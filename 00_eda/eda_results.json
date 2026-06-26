@@ -1,0 +1,527 @@
+{
+  "n_files": 10,
+  "per_file": [
+    {
+      "filename": "Tray1_day5_diseased.csv",
+      "class": "diseased",
+      "tray": "Tray1",
+      "n_spectra": 60,
+      "n_wavelengths": 300,
+      "wl_min_nm": 380.26,
+      "wl_max_nm": 1020.94,
+      "internal_naming_example": "tray1-spec-0"
+    },
+    {
+      "filename": "Tray1_day5_healthy.csv",
+      "class": "healthy",
+      "tray": "Tray1",
+      "n_spectra": 60,
+      "n_wavelengths": 300,
+      "wl_min_nm": 380.26,
+      "wl_max_nm": 1020.94,
+      "internal_naming_example": "tray7-spec-0"
+    },
+    {
+      "filename": "Tray2_day5_diseased.csv",
+      "class": "diseased",
+      "tray": "Tray2",
+      "n_spectra": 60,
+      "n_wavelengths": 300,
+      "wl_min_nm": 380.26,
+      "wl_max_nm": 1020.94,
+      "internal_naming_example": "tray1-spec-0"
+    },
+    {
+      "filename": "Tray2_day5_healthy.csv",
+      "class": "healthy",
+      "tray": "Tray2",
+      "n_spectra": 37,
+      "n_wavelengths": 300,
+      "wl_min_nm": 380.26,
+      "wl_max_nm": 1020.94,
+      "internal_naming_example": "tray8-spec-0"
+    },
+    {
+      "filename": "Tray3_day5_diseased.csv",
+      "class": "diseased",
+      "tray": "Tray3",
+      "n_spectra": 67,
+      "n_wavelengths": 300,
+      "wl_min_nm": 380.26,
+      "wl_max_nm": 1020.94,
+      "internal_naming_example": "tray3-spec-0"
+    },
+    {
+      "filename": "Tray3_day5_healthy.csv",
+      "class": "healthy",
+      "tray": "Tray3",
+      "n_spectra": 44,
+      "n_wavelengths": 300,
+      "wl_min_nm": 380.26,
+      "wl_max_nm": 1020.94,
+      "internal_naming_example": "tray9-spec-0"
+    },
+    {
+      "filename": "Tray4_day5_diseased.csv",
+      "class": "diseased",
+      "tray": "Tray4",
+      "n_spectra": 65,
+      "n_wavelengths": 300,
+      "wl_min_nm": 380.26,
+      "wl_max_nm": 1020.94,
+      "internal_naming_example": "tray4-spec-0"
+    },
+    {
+      "filename": "Tray4_day5_healthy.csv",
+      "class": "healthy",
+      "tray": "Tray4",
+      "n_spectra": 37,
+      "n_wavelengths": 300,
+      "wl_min_nm": 380.26,
+      "wl_max_nm": 1020.94,
+      "internal_naming_example": "tray10-spec-0"
+    },
+    {
+      "filename": "Tray5_day5_diseased.csv",
+      "class": "diseased",
+      "tray": "Tray5",
+      "n_spectra": 60,
+      "n_wavelengths": 300,
+      "wl_min_nm": 380.26,
+      "wl_max_nm": 1020.94,
+      "internal_naming_example": "tray5-spec-0"
+    },
+    {
+      "filename": "Tray5_day5_healthy.csv",
+      "class": "healthy",
+      "tray": "Tray5",
+      "n_spectra": 39,
+      "n_wavelengths": 300,
+      "wl_min_nm": 380.26,
+      "wl_max_nm": 1020.94,
+      "internal_naming_example": "tray11-spec-0"
+    }
+  ],
+  "wavelength_alignment_note": "All 10 files share an IDENTICAL wavelength grid; no resampling needed.",
+  "wavelengths_identical": true,
+  "total_spectra": 529,
+  "n_diseased": 312,
+  "n_healthy": 217,
+  "n_wavelengths": 300,
+  "wl_min_nm": 380.26,
+  "wl_max_nm": 1020.94,
+  "quirks": {
+    "n_nan": 0,
+    "n_negative_values": 0,
+    "value_min": 2404.41,
+    "value_max": 65535.0,
+    "value_mean": 29589.876120037807,
+    "n_duplicate_sample_rows": 60,
+    "n_saturated_at_65535": 4,
+    "duplicate_file_pairs": [
+      [
+        "Tray1_day5_diseased.csv",
+        "Tray2_day5_diseased.csv"
+      ]
+    ],
+    "internal_naming_note": "Healthy files internally reuse tray7-11 spec names; Tray2_diseased reuses tray1-spec names AND is a byte-identical copy of Tray1_diseased."
+  },
+  "baselines": {
+    "logistic_raw": {
+      "cv_mean": 0.9488948787061995,
+      "cv_std": 0.029779963329064775,
+      "cv_folds": [
+        0.9150943396226415,
+        0.9528301886792453,
+        0.9811320754716981,
+        0.9811320754716981,
+        0.9142857142857143
+      ],
+      "in_sample": 0.996219281663516,
+      "gap": 0.04732440295731655
+    },
+    "randomforest_raw": {
+      "cv_mean": 0.8411500449236298,
+      "cv_std": 0.026699304114501124,
+      "cv_folds": [
+        0.8773584905660378,
+        0.8490566037735849,
+        0.8584905660377359,
+        0.8113207547169812,
+        0.8095238095238095
+      ],
+      "in_sample": 1.0,
+      "gap": 0.15884995507637023
+    },
+    "logistic_on_indices": {
+      "cv_mean": 0.7298292902066486,
+      "cv_std": 0.052007207524690305,
+      "cv_folds": [
+        0.660377358490566,
+        0.7358490566037735,
+        0.6886792452830188,
+        0.7547169811320755,
+        0.8095238095238095
+      ],
+      "in_sample": 0.7296786389413988,
+      "gap": -0.00015065126524971273,
+      "indices_used": [
+        "NDVI",
+        "NDRE",
+        "GNDVI",
+        "PSRI",
+        "SR",
+        "GI"
+      ]
+    },
+    "pca95_logistic": {
+      "cv_mean": 0.9129739442946991,
+      "cv_std": 0.02141040403274812,
+      "cv_folds": [
+        0.9056603773584906,
+        0.9150943396226415,
+        0.9339622641509434,
+        0.9339622641509434,
+        0.8761904761904762
+      ],
+      "in_sample": 0.9149338374291115,
+      "gap": 0.0019598931344123605,
+      "n_components": 9
+    },
+    "knn1_raw": {
+      "cv_mean": 0.7939442946990116,
+      "cv_std": 0.02763971586209353,
+      "cv_folds": [
+        0.7452830188679245,
+        0.8018867924528302,
+        0.8018867924528302,
+        0.8301886792452831,
+        0.7904761904761904
+      ],
+      "in_sample": 1.0,
+      "gap": 0.20605570530098838
+    }
+  },
+  "leave_one_tray_out": {
+    "Tray1": {
+      "accuracy": 0.6,
+      "n_test": 120,
+      "test_diseased": 60,
+      "test_healthy": 60
+    },
+    "Tray2": {
+      "accuracy": 0.9896907216494846,
+      "n_test": 97,
+      "test_diseased": 60,
+      "test_healthy": 37
+    },
+    "Tray3": {
+      "accuracy": 0.8648648648648649,
+      "n_test": 111,
+      "test_diseased": 67,
+      "test_healthy": 44
+    },
+    "Tray4": {
+      "accuracy": 0.9215686274509803,
+      "n_test": 102,
+      "test_diseased": 65,
+      "test_healthy": 37
+    },
+    "Tray5": {
+      "accuracy": 0.8484848484848485,
+      "n_test": 99,
+      "test_diseased": 60,
+      "test_healthy": 39
+    },
+    "MEAN": 0.8449218124900357,
+    "STD": 0.13208322081158058
+  },
+  "top_wavelengths_by_tstat": [
+    {
+      "wavelength_nm": 933.22,
+      "abs_t_stat": 10.626213538014786,
+      "t_stat": -10.626213538014786,
+      "auc": 0.24963074559848752,
+      "mean_diseased": 9826.671346153857,
+      "mean_healthy": 11749.51216589861
+    },
+    {
+      "wavelength_nm": 935.45,
+      "abs_t_stat": 9.95611563279131,
+      "t_stat": -9.95611563279131,
+      "auc": 0.2615059671511285,
+      "mean_diseased": 9536.250737179485,
+      "mean_healthy": 11262.215576036857
+    },
+    {
+      "wavelength_nm": 930.98,
+      "abs_t_stat": 9.850959642769176,
+      "t_stat": -9.850959642769176,
+      "auc": 0.2639135058489897,
+      "mean_diseased": 10532.320705128206,
+      "mean_healthy": 12548.746958525342
+    },
+    {
+      "wavelength_nm": 937.68,
+      "abs_t_stat": 9.532164585526688,
+      "t_stat": -9.532164585526688,
+      "auc": 0.26661644806806095,
+      "mean_diseased": 9634.552019230763,
+      "mean_healthy": 11278.152764976958
+    },
+    {
+      "wavelength_nm": 942.16,
+      "abs_t_stat": 9.412869040233002,
+      "t_stat": -9.412869040233002,
+      "auc": 0.2727608413092284,
+      "mean_diseased": 8594.60195512821,
+      "mean_healthy": 10026.76198156682
+    },
+    {
+      "wavelength_nm": 946.63,
+      "abs_t_stat": 9.276541396199807,
+      "t_stat": -9.276541396199807,
+      "auc": 0.2765493914687463,
+      "mean_diseased": 7890.801923076922,
+      "mean_healthy": 9102.390184331796
+    },
+    {
+      "wavelength_nm": 953.35,
+      "abs_t_stat": 9.25355440456355,
+      "t_stat": -9.25355440456355,
+      "auc": 0.2769703414864705,
+      "mean_diseased": 7136.988301282048,
+      "mean_healthy": 8233.51654377881
+    },
+    {
+      "wavelength_nm": 944.39,
+      "abs_t_stat": 9.000426127235315,
+      "t_stat": -9.000426127235315,
+      "auc": 0.28079581708613965,
+      "mean_diseased": 8159.9756089743505,
+      "mean_healthy": 9417.94580645161
+    },
+    {
+      "wavelength_nm": 928.75,
+      "abs_t_stat": 8.702539829287112,
+      "t_stat": -8.702539829287112,
+      "auc": 0.28713960770412383,
+      "mean_diseased": 11915.999647435903,
+      "mean_healthy": 14022.22373271889
+    },
+    {
+      "wavelength_nm": 948.87,
+      "abs_t_stat": 8.618732108953484,
+      "t_stat": -8.618732108953484,
+      "auc": 0.285426267281106,
+      "mean_diseased": 7633.296923076918,
+      "mean_healthy": 8729.162165898622
+    }
+  ],
+  "top_wavelengths_by_auc": [
+    {
+      "wavelength_nm": 933.22,
+      "auc": 0.24963074559848752,
+      "auc_separability": 0.7503692544015125
+    },
+    {
+      "wavelength_nm": 935.45,
+      "auc": 0.2615059671511285,
+      "auc_separability": 0.7384940328488715
+    },
+    {
+      "wavelength_nm": 930.98,
+      "auc": 0.2639135058489897,
+      "auc_separability": 0.7360864941510104
+    },
+    {
+      "wavelength_nm": 937.68,
+      "auc": 0.26661644806806095,
+      "auc_separability": 0.733383551931939
+    },
+    {
+      "wavelength_nm": 942.16,
+      "auc": 0.2727608413092284,
+      "auc_separability": 0.7272391586907716
+    },
+    {
+      "wavelength_nm": 946.63,
+      "auc": 0.2765493914687463,
+      "auc_separability": 0.7234506085312538
+    },
+    {
+      "wavelength_nm": 953.35,
+      "auc": 0.2769703414864705,
+      "auc_separability": 0.7230296585135295
+    },
+    {
+      "wavelength_nm": 944.39,
+      "auc": 0.28079581708613965,
+      "auc_separability": 0.7192041829138603
+    },
+    {
+      "wavelength_nm": 948.87,
+      "auc": 0.285426267281106,
+      "auc_separability": 0.714573732718894
+    },
+    {
+      "wavelength_nm": 939.92,
+      "auc": 0.28547796289731775,
+      "auc_separability": 0.7145220371026823
+    }
+  ],
+  "vegetation_indices": {
+    "NDVI": {
+      "auc": 0.3890612076095947,
+      "auc_separability": 0.6109387923904053
+    },
+    "NDRE": {
+      "auc": 0.2748434361337587,
+      "auc_separability": 0.7251565638662413
+    },
+    "GNDVI": {
+      "auc": 0.4998079877112135,
+      "auc_separability": 0.5001920122887865
+    },
+    "PSRI": {
+      "auc": 0.6289584071842136,
+      "auc_separability": 0.6289584071842136
+    },
+    "SR": {
+      "auc": 0.3890612076095947,
+      "auc_separability": 0.6109387923904053
+    },
+    "GI": {
+      "auc": 0.368899917287014,
+      "auc_separability": 0.631100082712986
+    },
+    "_meta": {
+      "wl_min_nm": 380.26,
+      "wl_max_nm": 1020.94,
+      "n_bands": 300,
+      "bands_available": {
+        "blue_450": {
+          "target_nm": 450,
+          "available": true,
+          "nearest_actual_nm": 449.42
+        },
+        "green_550": {
+          "target_nm": 550,
+          "available": true,
+          "nearest_actual_nm": 550.76
+        },
+        "red_670": {
+          "target_nm": 670,
+          "available": true,
+          "nearest_actual_nm": 668.98
+        },
+        "red_680": {
+          "target_nm": 680,
+          "available": true,
+          "nearest_actual_nm": 679.66
+        },
+        "rededge_705": {
+          "target_nm": 705,
+          "available": true,
+          "nearest_actual_nm": 705.38
+        },
+        "rededge_720": {
+          "target_nm": 720,
+          "available": true,
+          "nearest_actual_nm": 720.44
+        },
+        "nir_750": {
+          "target_nm": 750,
+          "available": true,
+          "nearest_actual_nm": 750.68
+        },
+        "nir_800": {
+          "target_nm": 800,
+          "available": true,
+          "nearest_actual_nm": 800.7
+        },
+        "nir_900": {
+          "target_nm": 900,
+          "available": true,
+          "nearest_actual_nm": 899.82
+        },
+        "water_970": {
+          "target_nm": 970,
+          "available": true,
+          "nearest_actual_nm": 969.06
+        }
+      },
+      "note": "Range is VIS through NIR up to ~1021 nm. Water band ~970 nm IS inside range. Classic NIR plateau (750-900) and red-edge (700-720) present, enabling NDVI/NDRE/GNDVI/PSRI/SR/GI."
+    }
+  },
+  "deduplicated_analysis": {
+    "dropped_files": [
+      "Tray2_day5_diseased.csv"
+    ],
+    "n_spectra_kept": 469,
+    "n_diseased": 252,
+    "n_healthy": 217,
+    "baselines": {
+      "logistic_raw": {
+        "cv_mean": 0.9381148478609015,
+        "cv_std": 0.017274980523466352,
+        "cv_folds": [
+          0.9361702127659575,
+          0.9574468085106383,
+          0.9574468085106383,
+          0.925531914893617,
+          0.9139784946236559
+        ],
+        "in_sample": 0.9957356076759062,
+        "gap": 0.057620759815004696
+      },
+      "randomforest_raw": {
+        "cv_mean": 0.8166094715168153,
+        "cv_std": 0.026548744087569853,
+        "cv_folds": [
+          0.8297872340425532,
+          0.8617021276595744,
+          0.7872340425531915,
+          0.7978723404255319,
+          0.8064516129032258
+        ],
+        "in_sample": 1.0,
+        "gap": 0.1833905284831847
+      }
+    },
+    "leave_one_tray_out": {
+      "Tray1": {
+        "accuracy": 0.5666666666666667,
+        "n_test": 120,
+        "test_diseased": 60,
+        "test_healthy": 60
+      },
+      "Tray2": {
+        "accuracy": 0.972972972972973,
+        "n_test": 37,
+        "test_diseased": 0,
+        "test_healthy": 37
+      },
+      "Tray3": {
+        "accuracy": 0.8648648648648649,
+        "n_test": 111,
+        "test_diseased": 67,
+        "test_healthy": 44
+      },
+      "Tray4": {
+        "accuracy": 0.9215686274509803,
+        "n_test": 102,
+        "test_diseased": 65,
+        "test_healthy": 37
+      },
+      "Tray5": {
+        "accuracy": 0.8585858585858586,
+        "n_test": 99,
+        "test_diseased": 60,
+        "test_healthy": 39
+      },
+      "MEAN": 0.8369317981082688,
+      "STD": 0.14139518376981472
+    }
+  }
+}
