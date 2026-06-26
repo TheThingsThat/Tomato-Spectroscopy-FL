@@ -138,7 +138,11 @@ class BlackBoxLLM:
                     time.sleep(wait)
                     continue
                 resp.raise_for_status()
-                return resp.json()["choices"][0]["message"]["content"].strip()
+                # Reasoning models (e.g. gpt-oss) return a separate reasoning_content
+                # and may leave content empty/None if max_tokens is too small — guard
+                # against None so one such response can't crash a long run.
+                content = resp.json()["choices"][0]["message"].get("content")
+                return (content or "").strip()
             except requests.exceptions.RequestException as e:
                 last_detail = str(e)
                 time.sleep(min(2.0 ** attempt + random.random(), self.max_backoff))

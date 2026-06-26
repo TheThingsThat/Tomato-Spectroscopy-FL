@@ -50,7 +50,8 @@ class RoundConfig:
     min_lift: float = 0.05
     concurrency: int = 1          # thread-pool size for client API calls (live: 8)
     client_max_tokens: int = 128
-    aggregator_max_tokens: int = 256
+    aggregator_max_tokens: int = 1024   # gpt-oss is a reasoning model: needs room for
+                                        # reasoning_content + the final rule/operator output
     seed: int = 0
     mock: bool = True
 

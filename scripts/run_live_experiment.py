@@ -59,7 +59,9 @@ def preflight(client_model, aggregator_model):
             print(f"[preflight] {m}: {'OK' if m in ids else 'NOT LISTED (will try anyway)'}")
     except Exception as e:
         print(f"[preflight] /models check failed ({e}); proceeding to a test call")
-    out = BlackBoxLLM(provider="navigator", model=aggregator_model, max_tokens=8).complete(
+    # reasoning models (gpt-oss) need generous headroom for reasoning_content before
+    # the final answer — too small a budget returns empty content
+    out = BlackBoxLLM(provider="navigator", model=aggregator_model, max_tokens=256).complete(
         "Reply with exactly: ok")
     print(f"[preflight] {aggregator_model} test reply: {out!r}")
 
