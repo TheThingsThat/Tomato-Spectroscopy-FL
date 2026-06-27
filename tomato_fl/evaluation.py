@@ -81,6 +81,50 @@ def compare_baselines(domain: DataDomain, seed=0, val_frac=0.3) -> dict:
             "val_n": int(len(te))}
 
 
+def fedavg_logistic_cold_transfer(domain: DataDomain) -> dict:
+    """FAIR privacy-respecting baseline: a FEDERATED full-spectrum logistic.
+
+    Unlike the pooled logistic (a central-pooling CEILING that is not realizable
+    under the no-raw-data-sharing constraint), this never pools raw rows:
+      * federated standardization — each client shares only (count, mean, var)
+        summary stats; the server forms global mean/std via law-of-total-variance,
+      * each dual-class client trains a local logistic on globally-standardized raw
+        spectra and shares only its WEIGHTS,
+      * the server FedAvg-averages the weights (by client size) and applies the
+        global model cold to the held-out tray.
+    Same full 300-band input as the pooled ceiling, so the gap isolates the cost of
+    the privacy constraint (no pooling)."""
+    X, y, groups, meta = domain.load()
+    ci = {g: np.where(groups == g)[0] for g in sorted(set(groups.tolist()))}
+    dual = [t for t, idx in ci.items() if len(set(y[idx].tolist())) == 2]
+    all_groups = sorted(set(groups.tolist()))
+    rows = {}
+    for held in dual:
+        train = [g for g in all_groups if g != held]
+        cnt = np.array([len(ci[g]) for g in train], dtype=float)
+        means = np.array([X[ci[g]].mean(0) for g in train])
+        vars = np.array([X[ci[g]].var(0) for g in train])
+        gmean = np.average(means, axis=0, weights=cnt)
+        within = np.average(vars, axis=0, weights=cnt)
+        between = np.average((means - gmean) ** 2, axis=0, weights=cnt)   # law of total variance
+        gstd = np.sqrt(within + between) + 1e-9
+        coefs, ints, wts = [], [], []
+        for g in train:
+            idx = ci[g]
+            if len(set(y[idx].tolist())) < 2:      # single-class client can't train a logistic
+                continue
+            lr = LogisticRegression(max_iter=5000).fit((X[idx] - gmean) / gstd, y[idx])
+            coefs.append(lr.coef_[0]); ints.append(lr.intercept_[0]); wts.append(len(idx))
+        wts = np.array(wts, dtype=float)
+        gcoef = np.average(coefs, axis=0, weights=wts)
+        gint = float(np.average(ints, weights=wts))
+        te = ci[held]
+        pred = (((X[te] - gmean) / gstd) @ gcoef + gint > 0).astype(int)
+        rows[held] = round(float((pred == y[te]).mean()), 3)
+    rows["MEAN"] = round(float(np.mean([rows[t] for t in dual])), 3)
+    return rows
+
+
 def loto_cold_transfer(domain: DataDomain, base: RoundConfig,
                        strategies=("cluster", "hybrid", "llm", "expel")) -> dict:
     """HEADLINE metric: cold transfer to an UNSEEN tray (true leave-one-tray-out).

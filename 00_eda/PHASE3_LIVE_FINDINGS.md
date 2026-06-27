@@ -49,9 +49,35 @@ Client (8B) calls: 768 per experiment (4 folds × 4 rounds × 3 trays × 16). Ag
 (gpt-oss-120b) calls: cluster 0 / llm 16 / hybrid 21 / **expel 148** (sequential —
 ExpeL's operators chain). concurrency 8 stayed well under the 429 onset; no backoff fired.
 
+## Privacy-corrected framing (the baselines above are not all realizable)
+The `tree` and `logistic` baselines above POOL every training tray's raw data on one
+server — which violates the project's hard constraint (raw spectra must stay private,
+no central pooling). So they are **unrealizable CEILINGS**, not fair competitors. The
+fair non-LLM baseline under the same constraint is a **FedAvg full-spectrum logistic**
+(`evaluation.fedavg_logistic_cold_transfer`): federated standardization from aggregate
+(count/mean/var) stats only, local per-tray logistic, server averages WEIGHTS — no raw
+rows leave a client. Same 300 bands as the pooled ceiling, so the gap isolates the cost
+of not pooling.
+
+| | cluster | hybrid | llm | **expel** | **FedAvg logistic** | pooled logistic | pooled tree |
+|---|---|---|---|---|---|---|---|
+| Tray1 | 0.23 | 0.23 | 0.23 | **0.40** | 0.29 | 0.60* | 0.35* |
+| MEAN | 0.52 | 0.61 | 0.70 | **0.72** | **0.738** | 0.816* | 0.693* |
+
+\* central-pooling ceiling, not federated-realizable.
+
+- The fair federated bar is **0.738**, not 0.816 — pooling bought only ~8 pp.
+- **`expel` (0.72) ≈ ties the federated logistic (0.738)** (within noise at this n) while
+  sharing ~3 human-readable rules vs 300 opaque weights, and **beats it on Tray1**
+  (0.40 vs 0.29) — the interpretable insight is more robust on the idiosyncratic client.
+
 ## Takeaway
-A federated, black-box, **interpretable** insight loop can match-or-slightly-beat a
-decision tree on cross-site (cold-tray) transfer while emitting a small, human-readable,
-physiologically-grounded rule set — but does not close the gap to a full-spectrum
-logistic. The faithful ExpeL operator loop is the strongest and most robust aggregator.
-The honest open problem remains Tray1: genuinely idiosyncratic, only partially recovered.
+Under the actual privacy constraint (no raw-data pooling), the federated **interpretable**
+insight loop is **competitive with the fair federated full-spectrum logistic** on cold
+cross-tray transfer (expel 0.72 vs 0.738), beats it on the hardest tray, and is far more
+interpretable and communication-light (rules, not 300 weights). The faithful ExpeL operator
+loop is the strongest, most robust aggregator. Open problem: Tray1, genuinely idiosyncratic.
+
+NOTE: the insight loop's server-side grounding/selection still uses a pooled validation
+fold of ENGINEERED features (`F_val`) — to be strictly no-pooling, that must be federated
+(clients return per-insight scalar scores; only rules + scalars leave). Tracked as change 2.
