@@ -68,7 +68,8 @@ def test_select_respects_cap_and_improves():
     Fc, y = F[:, ci], ds.y
     useful = Insight(rule=Rule((Predicate("CTR2", "<=", 0.7),), 0), count=5)
     useless = Insight(rule=Rule((Predicate("CTR2", ">", 0.7),), 1), count=5)  # = default, no gain
-    sel = select_global_insights([useful, useless], Fc, y, features.CORE_FEATURES, k_cap=6)
+    # federated selector: one client == pooled; default class 1 (majority diseased)
+    sel = select_global_insights([useful, useless], {"c": (Fc, y)}, features.CORE_FEATURES, 1, k_cap=6)
     assert any(s is useful for s in sel)
     assert len(sel) <= 6
 
@@ -90,6 +91,27 @@ def test_loop_determinism():
     b = run_insight_refinement(dom, RoundConfig(strategy="expel", mock=True, max_rounds=3, seed=0))
     assert a.best_acc == b.best_acc
     assert [s.key() for s in a.best_selected] == [s.key() for s in b.best_selected]
+
+
+def test_fed_aggregate_modes():
+    from tomato_fl.federated_eval import aggregate_scalars
+    assert abs(aggregate_scalars([0.9, 0.5, 0.7], [1, 1, 1], "mean") - 0.7) < 1e-9
+    assert aggregate_scalars([0.9, 0.5, 0.7], [1, 1, 1], "min") == 0.5
+    assert abs(aggregate_scalars([0.9, 0.5, 0.7], [1, 1, 1], "worst2") - 0.6) < 1e-9
+
+
+def test_fed_accuracy_single_client_equals_pooled():
+    from tomato_fl.federated_eval import fed_accuracy
+    from tomato_fl.rules import RuleSet
+    ds = TomatoSpectraDomain().ds
+    F, names = features.compute_feature_matrix(ds.X, ds.wavelengths)
+    rs = RuleSet([Rule((Predicate("CTR2", "<=", 0.7),), 0)], 1)
+    assert abs(rs.accuracy(F, ds.y, names) - fed_accuracy_import(rs, F, ds.y, names)) < 1e-9
+
+
+def fed_accuracy_import(rs, F, y, names):
+    from tomato_fl.federated_eval import fed_accuracy
+    return fed_accuracy(rs, {"c": (F, y)}, names, "mean")
 
 
 def test_all_four_strategies_run():

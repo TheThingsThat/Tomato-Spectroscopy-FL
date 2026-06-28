@@ -23,7 +23,8 @@ from tomato_fl.aggregator import (AGGREGATORS, ExpeLAggregator, arrow,
                                   select_global_insights)
 from tomato_fl.black_box_llm import BlackBoxLLM
 from tomato_fl.domain import DataDomain
-from tomato_fl.grounding import filter_grounded, held_out_accuracy
+from tomato_fl.federated_eval import fed_accuracy
+from tomato_fl.grounding import filter_grounded
 from tomato_fl.insight import InsightStore
 from tomato_fl.insight_prompt import (build_insight_prompt, mock_client_answer,
                                       parse_classification, parse_explanation)
@@ -48,6 +49,7 @@ class RoundConfig:
     min_support: int = 5
     min_precision: float = 0.5
     min_lift: float = 0.05
+    fed_mode: str = "mean"        # federated scalar aggregation: mean | min | worst2
     concurrency: int = 1          # thread-pool size for client API calls (live: 8)
     client_max_tokens: int = 128
     aggregator_max_tokens: int = 1024   # gpt-oss is a reasoning model: needs room for
@@ -80,7 +82,8 @@ class RefinementResult:
 
 
 def _build_validation_fold(client_indices, y, val_frac, seed):
-    """Pooled, per-client stratified holdout → (val_idx, {client: train_idx})."""
+    """Pooled, per-client stratified holdout → (val_idx, {client: train_idx}).
+    Kept for evaluation/display helpers; the loop itself uses the per-client version."""
     rng = np.random.default_rng(seed)
     val, train = [], {}
     for c, idx in client_indices.items():
@@ -96,6 +99,25 @@ def _build_validation_fold(client_indices, y, val_frac, seed):
         val.extend(v)
         train[c] = np.array([i for i in idx if i not in v])
     return np.array(sorted(set(val))), train
+
+
+def _build_per_client_val(client_indices, y, val_frac, seed):
+    """Per-client stratified holdout → ({client: train_idx}, {client: val_idx}).
+    The val folds stay client-side; only scalar scores computed on them ever leave."""
+    rng = np.random.default_rng(seed)
+    train, client_val = {}, {}
+    for c, idx in client_indices.items():
+        idx = np.array(idx)
+        v = []
+        for lab in np.unique(y[idx]):
+            pool = idx[y[idx] == lab]
+            rng.shuffle(pool)
+            k = int(round(len(pool) * val_frac))
+            v.extend(pool[:k].tolist())
+        vset = set(v)
+        client_val[c] = np.array(sorted(vset))
+        train[c] = np.array([i for i in idx if i not in vset])
+    return train, client_val
 
 
 def _get_aggregator(cfg: RoundConfig):
@@ -167,8 +189,11 @@ def run_insight_refinement(domain: DataDomain, cfg: RoundConfig,
     subset = domain.feature_subset()
     use = list(include_groups) if include_groups is not None else sorted(set(groups.tolist()))
     client_indices = {g: np.where(groups == g)[0] for g in use}
-    val_idx, train_idx = _build_validation_fold(client_indices, y, cfg.val_frac, cfg.seed)
-    F_val, y_val = F[val_idx], y[val_idx]
+    # per-client val folds stay client-side; the server only ever sees aggregated scalars
+    train_idx, client_val = _build_per_client_val(client_indices, y, cfg.val_frac, cfg.seed)
+    client_vals = {c: (F[idx], y[idx]) for c, idx in client_val.items() if len(idx) > 0}
+    tr_all = np.concatenate(list(train_idx.values()))
+    default_cls = 1 if (y[tr_all] == 1).mean() >= 0.5 else 0   # a label COUNT (aggregate), not raw rows
 
     client_llm = BlackBoxLLM(provider=cfg.client_provider, model=cfg.client_model,
                              mock=cfg.mock, max_tokens=cfg.client_max_tokens)
@@ -184,13 +209,15 @@ def run_insight_refinement(domain: DataDomain, cfg: RoundConfig,
         q0 = aggregator_llm.n_calls
         crs, recs, accs = client_phase(domain, F, y, names, subset, train_idx,
                                        global_text, client_llm, cfg, rng)
-        cand = aggregator.aggregate(crs, recs, F_val, y_val, names, aggregator_llm,
-                                    mock=cfg.mock, **({"subset": subset} if cfg.strategy == "expel" else {}))
+        cand = aggregator.aggregate(crs, recs, client_vals, names, aggregator_llm,
+                                    mock=cfg.mock, fed_mode=cfg.fed_mode,
+                                    **({"subset": subset} if cfg.strategy == "expel" else {}))
         for ins in cand:
             state.store.add(ins)
-        selected = select_global_insights(state.store.all(), F_val, y_val, names, cfg.k_cap, cfg.eps_acc)
-        default = 1 if (y_val == 1).mean() >= 0.5 else 0
-        val_acc = held_out_accuracy(RuleSet([s.rule for s in selected], default), F_val, y_val, names)
+        selected = select_global_insights(state.store.all(), client_vals, names, default_cls,
+                                          cfg.k_cap, cfg.eps_acc, cfg.fed_mode)
+        val_acc = fed_accuracy(RuleSet([s.rule for s in selected], default_cls),
+                               client_vals, names, cfg.fed_mode)
 
         sel_keys = frozenset(s.key() for s in selected)
         for ins in state.store.all():

@@ -78,6 +78,8 @@ def main():
     ap.add_argument("--client-model", default="llama-3.1-8b-instruct")
     ap.add_argument("--aggregator-model", default="gpt-oss-120b")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--fed-mode", default="mean", choices=["mean", "min", "worst2"],
+                    help="federated scalar aggregation for grounding/selection")
     ap.add_argument("--skip-preflight", action="store_true")
     args = ap.parse_args()
     out = args.out or os.path.join(os.path.dirname(os.path.dirname(__file__)),
@@ -110,7 +112,7 @@ def main():
             strategy=args.aggregator, client_provider="navigator", client_model=args.client_model,
             aggregator_provider="navigator", aggregator_model=args.aggregator_model, mock=False,
             concurrency=args.concurrency, eval_examples_per_client=args.eval_examples,
-            max_rounds=args.rounds, query_budget=args.budget, seed=args.seed)
+            max_rounds=args.rounds, query_budget=args.budget, seed=args.seed, fed_mode=args.fed_mode)
         print(f"\n[fold] held-out={held}  train={train_groups}  (strategy={args.aggregator})")
         try:
             res = run_insight_refinement(dom, cfg, include_groups=train_groups)

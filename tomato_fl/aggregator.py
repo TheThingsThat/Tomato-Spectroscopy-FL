@@ -25,7 +25,7 @@ import numpy as np
 
 from tomato_fl import expel_core
 from tomato_fl import features as featmod
-from tomato_fl.grounding import filter_grounded, validate_rule
+from tomato_fl.federated_eval import fed_accuracy, fed_rule_stat
 from tomato_fl.insight import Insight, InsightStore
 from tomato_fl.insight_prompt import VERBALIZER, parse_explanation
 from tomato_fl.rules import Rule, RuleSet
@@ -45,27 +45,29 @@ def _record_block(rec: dict, subset: Sequence[str]) -> str:
             f"True: {VERBALIZER[rec['true']]} | Rule: {rec.get('rule_arrow', 'n/a')}")
 
 
-def _ground(rule: Optional[Rule], F_val, y_val, names, source, text="",
-            support=frozenset(), count=2, **th) -> Optional[Insight]:
+def _ground(rule: Optional[Rule], client_vals, names, source, text="",
+            support=frozenset(), count=2, mode="mean", **th) -> Optional[Insight]:
+    """Federated grounding: clients score the rule on their own data; server sees
+    only the aggregated scalars (no per-sample features leave)."""
     if rule is None:
         return None
-    st = validate_rule(rule, F_val, y_val, names, **th)
-    if not st.passes:
+    grounded, prec, _sup = fed_rule_stat(rule, client_vals, names, mode=mode, **th)
+    if not grounded:
         return None
     return Insight(rule=rule, text=text or rule.text(), source=source,
-                   support=support, count=count, grounded_acc=st.precision)
+                   support=support, count=count, grounded_acc=prec)
 
 
 # ===========================================================================
 class ClusterAggregator:
     name = "cluster"
 
-    def aggregate(self, client_rulesets, client_records, F_val, y_val, names,
-                  llm=None, *, mock=False) -> List[Insight]:
+    def aggregate(self, client_rulesets, client_records, client_vals, names,
+                  llm=None, *, mock=False, fed_mode="mean") -> List[Insight]:
         res = aggregate_rules_semantic(list(client_rulesets.values()), names)
         out = []
         for r in res.global_ruleset.rules:
-            ins = _ground(r, F_val, y_val, names, source="cluster")
+            ins = _ground(r, client_vals, names, source="cluster", mode=fed_mode)
             if ins:
                 out.append(ins)
         return out
@@ -74,8 +76,8 @@ class ClusterAggregator:
 class HybridAggregator:
     name = "hybrid"
 
-    def aggregate(self, client_rulesets, client_records, F_val, y_val, names,
-                  llm=None, *, mock=False) -> List[Insight]:
+    def aggregate(self, client_rulesets, client_records, client_vals, names,
+                  llm=None, *, mock=False, fed_mode="mean") -> List[Insight]:
         res = aggregate_rules_semantic(list(client_rulesets.values()), names)
         out = []
         for ci, cluster in enumerate(res.clusters):
@@ -91,7 +93,7 @@ class HybridAggregator:
                     "RULES:\n- <FEATURE> <OP> <THRESHOLD> -> <healthy|diseased>\nWHY: <one sentence>")
                 parsed, why = parse_explanation(llm.complete(prompt), names)
                 synth = parsed[0] if parsed else cluster[0]
-            ins = _ground(synth, F_val, y_val, names, source=f"synth:hybrid:c{ci}")
+            ins = _ground(synth, client_vals, names, source=f"synth:hybrid:c{ci}", mode=fed_mode)
             if ins:
                 out.append(ins)
         return out
@@ -100,8 +102,8 @@ class HybridAggregator:
 class LLMAggregator:
     name = "llm"
 
-    def aggregate(self, client_rulesets, client_records, F_val, y_val, names,
-                  llm=None, *, mock=False, k=6) -> List[Insight]:
+    def aggregate(self, client_rulesets, client_records, client_vals, names,
+                  llm=None, *, mock=False, fed_mode="mean", k=6) -> List[Insight]:
         all_rules = [r for rs in client_rulesets.values() for r in rs.rules]
         if not all_rules:
             return []
@@ -123,7 +125,7 @@ class LLMAggregator:
             cand, _ = parse_explanation(llm.complete(prompt), names)
         out = []
         for r in cand:
-            ins = _ground(r, F_val, y_val, names, source="synth:llm")
+            ins = _ground(r, client_vals, names, source="synth:llm", mode=fed_mode)
             if ins:
                 out.append(ins)
         return out
@@ -157,8 +159,8 @@ class ExpeLAggregator:
             return f"AGREE 1: {existing[0][0]}."
         return f"ADD: {top}."
 
-    def aggregate(self, client_rulesets, client_records, F_val, y_val, names,
-                  llm=None, *, mock=False, subset=None) -> List[Insight]:
+    def aggregate(self, client_rulesets, client_records, client_vals, names,
+                  llm=None, *, mock=False, fed_mode="mean", subset=None) -> List[Insight]:
         subset = subset or list(names)
         recs = [r for recs in client_records.values() for r in recs]
         success = [r for r in recs if r["correct"]]
@@ -194,7 +196,8 @@ class ExpeLAggregator:
             parsed, _ = parse_explanation(text, names)
             if not parsed:
                 continue
-            ins = _ground(parsed[0], F_val, y_val, names, source="expel", text=text, count=count)
+            ins = _ground(parsed[0], client_vals, names, source="expel", text=text,
+                          count=count, mode=fed_mode)
             if ins:
                 out_ins.append(ins)
         return out_ins
@@ -205,16 +208,16 @@ AGGREGATORS = {a.name: a for a in [ClusterAggregator(), HybridAggregator(), LLMA
 
 
 # ===========================================================================
-def select_global_insights(insights: Sequence[Insight], F_val, y_val, names,
-                           k_cap: int = 6, eps: float = 0.005) -> List[Insight]:
-    """Greedy set-cover on held-out accuracy + a drop pass. Operationalizes
-    'more is not better': add an insight only if it measurably improves the
-    grounded RuleSet's held-out accuracy; then drop any that aren't pulling weight."""
-    default = 1 if (y_val == 1).mean() >= 0.5 else 0
+def select_global_insights(insights: Sequence[Insight], client_vals, names, default_cls,
+                           k_cap: int = 6, eps: float = 0.005, mode: str = "mean") -> List[Insight]:
+    """Greedy set-cover on FEDERATED held-out accuracy + a drop pass. Operationalizes
+    'more is not better': add an insight only if it measurably improves the grounded
+    RuleSet's federated accuracy (each client scores on its own data; server aggregates
+    the scalars); then drop any that aren't pulling weight."""
     cand = [i for i in insights if i.rule is not None]
 
     def acc(sel):
-        return RuleSet([s.rule for s in sel], default).accuracy(F_val, y_val, names)
+        return fed_accuracy(RuleSet([s.rule for s in sel], default_cls), client_vals, names, mode)
 
     selected: List[Insight] = []
     base = acc(selected)
