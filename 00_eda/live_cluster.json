@@ -3,7 +3,7 @@
   "config": {
     "aggregator": "cluster",
     "out": null,
-    "resume": true,
+    "resume": false,
     "eval_examples": 16,
     "rounds": 4,
     "concurrency": 8,
@@ -11,7 +11,8 @@
     "client_model": "llama-3.1-8b-instruct",
     "aggregator_model": "gpt-oss-120b",
     "seed": 0,
-    "skip_preflight": true
+    "fed_mode": "mean",
+    "skip_preflight": false
   },
   "folds": {
     "Tray1": {
@@ -55,7 +56,7 @@
           "client_llm_acc": {
             "Tray3": 0.688,
             "Tray4": 0.875,
-            "Tray5": 0.938
+            "Tray5": 0.875
           },
           "aggregator_calls": 0,
           "total_aggregator_calls": 0
@@ -159,7 +160,7 @@
           "k": 0,
           "val_acc": 0.5091,
           "client_llm_acc": {
-            "Tray1": 0.438,
+            "Tray1": 0.375,
             "Tray3": 0.75,
             "Tray5": 0.875
           },
@@ -171,7 +172,7 @@
           "k": 0,
           "val_acc": 0.5091,
           "client_llm_acc": {
-            "Tray1": 0.375,
+            "Tray1": 0.438,
             "Tray3": 0.688,
             "Tray5": 0.75
           },
@@ -183,9 +184,9 @@
           "k": 0,
           "val_acc": 0.5091,
           "client_llm_acc": {
-            "Tray1": 0.375,
+            "Tray1": 0.312,
             "Tray3": 0.75,
-            "Tray5": 0.75
+            "Tray5": 0.688
           },
           "aggregator_calls": 0,
           "total_aggregator_calls": 0
@@ -195,9 +196,9 @@
           "k": 0,
           "val_acc": 0.5091,
           "client_llm_acc": {
-            "Tray1": 0.375,
+            "Tray1": 0.312,
             "Tray3": 0.688,
-            "Tray5": 0.812
+            "Tray5": 0.75
           },
           "aggregator_calls": 0,
           "total_aggregator_calls": 0
@@ -242,7 +243,7 @@
           "k": 0,
           "val_acc": 0.5225,
           "client_llm_acc": {
-            "Tray1": 0.438,
+            "Tray1": 0.375,
             "Tray3": 0.75,
             "Tray4": 0.812
           },
@@ -254,9 +255,9 @@
           "k": 0,
           "val_acc": 0.5225,
           "client_llm_acc": {
-            "Tray1": 0.188,
+            "Tray1": 0.375,
             "Tray3": 0.688,
-            "Tray4": 0.75
+            "Tray4": 0.812
           },
           "aggregator_calls": 0,
           "total_aggregator_calls": 0

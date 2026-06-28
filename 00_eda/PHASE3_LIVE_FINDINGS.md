@@ -71,13 +71,34 @@ of not pooling.
   sharing ~3 human-readable rules vs 300 opaque weights, and **beats it on Tray1**
   (0.40 vs 0.29) — the interpretable insight is more robust on the idiosyncratic client.
 
-## Takeaway
-Under the actual privacy constraint (no raw-data pooling), the federated **interpretable**
-insight loop is **competitive with the fair federated full-spectrum logistic** on cold
-cross-tray transfer (expel 0.72 vs 0.738), beats it on the hardest tray, and is far more
-interpretable and communication-light (rules, not 300 weights). The faithful ExpeL operator
-loop is the strongest, most robust aggregator. Open problem: Tray1, genuinely idiosyncratic.
+## Fully-federated run (change 2 — provably NO pooling anywhere)
+Re-ran all four aggregators with grounding AND selection **federated**: per-client
+validation folds stay client-side, clients return only scalar scores, the server
+aggregates them (`fed_mode=mean`). Only rules + scalars cross the wire — not even
+engineered features. (`live_*.json` now hold these; the earlier pooled-grounding
+numbers are preserved in git commit f06fd88.)
 
-NOTE: the insight loop's server-side grounding/selection still uses a pooled validation
-fold of ENGINEERED features (`F_val`) — to be strictly no-pooling, that must be federated
-(clients return per-insight scalar scores; only rules + scalars leave). Tracked as change 2.
+| | cluster | hybrid | llm | **expel** | FedAvg logistic |
+|---|---|---|---|---|---|
+| **federated** MEAN | 0.520 | 0.538 | 0.597 | **0.681** | 0.738 |
+| pooled-grounding MEAN (old) | 0.520 | 0.605 | 0.700 | 0.720 | — |
+| Tray1 (federated) | 0.23 | 0.23 | 0.23 | **0.37** | 0.29 |
+
+- **Federating grounding/selection LOWERED the LLM aggregators ~4–10 pp.** Correct and
+  honest: the old server-side pooled feature fold was a mild optimistic leak; requiring a
+  rule to hold on a MAJORITY of clients + selecting on per-client-aggregated accuracy is
+  stricter. `cluster` unchanged.
+- **ExpeL remains the strongest aggregator (0.681)** and the only one to lift Tray1
+  (0.37 vs the 0.23 floor) — beating even the FedAvg logistic *on Tray1* (0.37 vs 0.29),
+  though it now sits below it on the mean (0.68 vs 0.74).
+- Caveat: single-seed; LLM clients are non-deterministic, so part of each Δ is run-to-run
+  noise rather than pure methodology. A few seeds would separate the two.
+
+## Takeaway
+Under a **provably no-pooling** federated pipeline (no raw spectra AND no engineered
+features ever leave a client — only rules + scalars), the interpretable insight loop
+(expel **0.68**) sits modestly below the fair federated full-spectrum logistic (0.738) on
+mean cold-tray transfer, but **beats it on the hardest tray** and is far more interpretable
+and communication-light (1–4 named-feature rules vs 300 opaque weights). The faithful ExpeL
+operator loop is the strongest, most robust aggregator. Open problem: Tray1, genuinely
+idiosyncratic — only ExpeL recovers it partially.
