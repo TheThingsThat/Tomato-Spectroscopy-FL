@@ -94,11 +94,44 @@ numbers are preserved in git commit f06fd88.)
 - Caveat: single-seed; LLM clients are non-deterministic, so part of each Δ is run-to-run
   noise rather than pure methodology. A few seeds would separate the two.
 
-## Takeaway
-Under a **provably no-pooling** federated pipeline (no raw spectra AND no engineered
-features ever leave a client — only rules + scalars), the interpretable insight loop
-(expel **0.68**) sits modestly below the fair federated full-spectrum logistic (0.738) on
-mean cold-tray transfer, but **beats it on the hardest tray** and is far more interpretable
-and communication-light (1–4 named-feature rules vs 300 opaque weights). The faithful ExpeL
-operator loop is the strongest, most robust aggregator. Open problem: Tray1, genuinely
-idiosyncratic — only ExpeL recovers it partially.
+## Multi-seed (5 seeds) — error bars (definitive; `00_eda/multiseed.json`)
+Same federated pipeline/metric, **5 seeds × 4 aggregators** (each seed re-randomizes
+example sampling, per-client val splits, ExpeL shuffles + fresh LLM non-determinism).
+15,360 client + 914 aggregator live calls. `scripts/run_multiseed.py`.
+
+| aggregator | cold-transfer MEAN ± SD |
+|---|---|
+| cluster | 0.544 ± 0.031 |
+| hybrid | 0.605 ± 0.049 |
+| llm | 0.631 ± 0.045 |
+| expel | 0.648 ± 0.034 |
+| **FedAvg logistic** (fixed) | **0.738** |
+
+Per-tray (mean ± SD across seeds), vs the fixed FedAvg logistic:
+
+| | Tray1 | Tray3 | Tray4 | Tray5 |
+|---|---|---|---|---|
+| expel | **0.37 ± 0.05** | 0.70 | 0.83 | 0.70 |
+| llm | 0.23 ± 0.01 | 0.82 | 0.80 | 0.67 |
+| FedAvg logistic | 0.29 | **0.92** | **0.91** | **0.83** |
+
+What survives the noise:
+1. **"ExpeL is best" is NOT supported** — expel (0.648±0.034) ≈ llm (0.631±0.045) overlap →
+   tied. Robust ordering: **llm ≈ expel > hybrid > cluster**.
+2. **All four robustly trail FedAvg logistic (0.738)** — even expel's mean+2SD (~0.72) < 0.738.
+   The interpretable loop does NOT match the federated full-spectrum logistic on cold transfer.
+3. **FedAvg decisively wins 3 of 4 trays** (Tray3/4/5 0.83–0.92 vs loop 0.70–0.83). The loop's
+   ONLY robust edge is the **inverted Tray1** (expel 0.37±0.05 vs FedAvg 0.29; others 0.23) —
+   driven by the cross-tray-consistent PRI rule.
+4. Single-seed was noisy: expel seed-0 = 0.65 here vs 0.68 in the earlier committed run (same
+   seed, LLM non-determinism) — the error bars were necessary.
+
+## Takeaway (multi-seed corrected)
+Under the **provably no-pooling** privacy constraint, a **federated full-spectrum logistic
+(0.738) clearly beats** the interpretable insight loop (~0.63–0.65) on mean cold cross-tray
+transfer, **dominating the 3 "normal" trays**. The insight loop's defensible value is (a)
+**interpretability** — a few named-feature rules vs 300 opaque weights — and (b) **robustness
+on the inverted/pathological Tray1**, where ExpeL's consistent-feature (PRI) rule beats even
+the logistic. Among aggregators, **llm ≈ expel** (tied) > hybrid > cluster; ExpeL's only
+unique, reproducible advantage is on Tray1. No method recovers Tray1 to a usable level — it's
+genuinely a different (inverted) regime.
