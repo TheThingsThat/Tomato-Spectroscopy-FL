@@ -1,0 +1,895 @@
+{
+  "cells": {
+    "llm_showwork|static|0": {
+      "infed": {
+        "per": {
+          "Tray1": 0.7083,
+          "Tray3": 0.8261,
+          "Tray4": 0.9524,
+          "Tray5": 0.9
+        },
+        "general": 0.8467,
+        "rules": [
+          "IF WBI > 4 THEN healthy",
+          "IF PRI <= -0.005 THEN diseased",
+          "IF NDRE > 0 THEN healthy"
+        ]
+      },
+      "cold": {
+        "held": {
+          "Tray1": {
+            "all_acc": 0.7417,
+            "n_all": 2
+          },
+          "Tray3": {
+            "all_acc": 0.7748,
+            "n_all": 2
+          },
+          "Tray4": {
+            "all_acc": 0.8235,
+            "n_all": 1
+          },
+          "Tray5": {
+            "all_acc": 0.8687,
+            "n_all": 2
+          }
+        },
+        "MEAN_all": 0.8022
+      },
+      "_dur_s": 285.3
+    },
+    "llm_showwork|static|1": {
+      "infed": {
+        "per": {
+          "Tray1": 0.7083,
+          "Tray3": 0.8696,
+          "Tray4": 0.8571,
+          "Tray5": 0.8
+        },
+        "general": 0.8088,
+        "rules": [
+          "IF PRI > -0.005 THEN healthy",
+          "IF nir_ratio_930_860 <= 0.25 THEN diseased",
+          "IF WBI > 4 THEN healthy",
+          "IF PRI <= -0.005 THEN diseased"
+        ]
+      },
+      "cold": {
+        "held": {
+          "Tray1": {
+            "all_acc": 0.675,
+            "n_all": 3
+          },
+          "Tray3": {
+            "all_acc": 0.7748,
+            "n_all": 2
+          },
+          "Tray4": {
+            "all_acc": 0.902,
+            "n_all": 2
+          },
+          "Tray5": {
+            "all_acc": 0.8687,
+            "n_all": 2
+          }
+        },
+        "MEAN_all": 0.8051
+      },
+      "_dur_s": 282.4
+    },
+    "llm_showwork|static|2": {
+      "infed": {
+        "per": {
+          "Tray1": 0.6667,
+          "Tray3": 0.6087,
+          "Tray4": 1.0,
+          "Tray5": 0.85
+        },
+        "general": 0.7813,
+        "rules": [
+          "IF PRI > -0.005 THEN healthy",
+          "IF NDRE <= 0 THEN diseased"
+        ]
+      },
+      "cold": {
+        "held": {
+          "Tray1": {
+            "all_acc": 0.225,
+            "n_all": 1
+          },
+          "Tray3": {
+            "all_acc": 0.7207,
+            "n_all": 1
+          },
+          "Tray4": {
+            "all_acc": 0.8235,
+            "n_all": 1
+          },
+          "Tray5": {
+            "all_acc": 0.7879,
+            "n_all": 2
+          }
+        },
+        "MEAN_all": 0.6393
+      },
+      "_dur_s": 314.6
+    },
+    "llm_showwork|sdaap|0": {
+      "infed": {
+        "per": {
+          "Tray1": 0.7083,
+          "Tray3": 0.6522,
+          "Tray4": 0.7619,
+          "Tray5": 0.75
+        },
+        "general": 0.7181,
+        "rules": [
+          "IF nir_ratio_930_860 > 0.249 THEN healthy"
+        ]
+      },
+      "cold": {
+        "held": {
+          "Tray1": {
+            "all_acc": 0.2667,
+            "n_all": 2
+          },
+          "Tray3": {
+            "all_acc": 0.4955,
+            "n_all": 1
+          },
+          "Tray4": {
+            "all_acc": 0.6961,
+            "n_all": 2
+          },
+          "Tray5": {
+            "all_acc": 0.6768,
+            "n_all": 1
+          }
+        },
+        "MEAN_all": 0.5338
+      },
+      "_dur_s": 230.2
+    },
+    "llm_showwork|sdaap|1": {
+      "infed": {
+        "per": {
+          "Tray1": 0.7083,
+          "Tray3": 0.6087,
+          "Tray4": 0.7143,
+          "Tray5": 0.65
+        },
+        "general": 0.6703,
+        "rules": [
+          "IF nir_ratio_930_860 > 0.252 THEN healthy"
+        ]
+      },
+      "cold": {
+        "held": {
+          "Tray1": {
+            "all_acc": 0.2583,
+            "n_all": 1
+          },
+          "Tray3": {
+            "all_acc": 0.4865,
+            "n_all": 1
+          },
+          "Tray4": {
+            "all_acc": 0.6373,
+            "n_all": 3
+          },
+          "Tray5": {
+            "all_acc": 0.7172,
+            "n_all": 3
+          }
+        },
+        "MEAN_all": 0.5248
+      },
+      "_dur_s": 256.0
+    },
+    "llm_showwork|sdaap|2": {
+      "infed": {
+        "per": {
+          "Tray1": 0.5417,
+          "Tray3": 0.6957,
+          "Tray4": 0.5714,
+          "Tray5": 0.75
+        },
+        "general": 0.6397,
+        "rules": [
+          "IF nir_ratio_930_860 > 0.25 THEN healthy",
+          "IF GRR <= 1.07 THEN diseased"
+        ]
+      },
+      "cold": {
+        "held": {
+          "Tray1": {
+            "all_acc": 0.2583,
+            "n_all": 2
+          },
+          "Tray3": {
+            "all_acc": 0.6126,
+            "n_all": 2
+          },
+          "Tray4": {
+            "all_acc": 0.5098,
+            "n_all": 1
+          },
+          "Tray5": {
+            "all_acc": 0.6263,
+            "n_all": 1
+          }
+        },
+        "MEAN_all": 0.5018
+      },
+      "_dur_s": 228.8
+    },
+    "rb_showwork|static|0": {
+      "infed": {
+        "per": {
+          "Tray1": 0.6667,
+          "Tray3": 0.7391,
+          "Tray4": 0.8571,
+          "Tray5": 0.8
+        },
+        "general": 0.7657,
+        "rules": [
+          "IF PRI > -0.005 THEN healthy"
+        ]
+      },
+      "cold": {
+        "held": {
+          "Tray1": {
+            "all_acc": 0.7667,
+            "n_all": 1
+          },
+          "Tray3": {
+            "all_acc": 0.7207,
+            "n_all": 1
+          },
+          "Tray4": {
+            "all_acc": 0.7843,
+            "n_all": 2
+          },
+          "Tray5": {
+            "all_acc": 0.8586,
+            "n_all": 1
+          }
+        },
+        "MEAN_all": 0.7826
+      },
+      "_dur_s": 396.8
+    },
+    "rb_showwork|static|1": {
+      "infed": {
+        "per": {
+          "Tray1": 0.7083,
+          "Tray3": 0.8696,
+          "Tray4": 0.9524,
+          "Tray5": 0.8
+        },
+        "general": 0.8326,
+        "rules": [
+          "IF PRI > -0.005 THEN healthy",
+          "IF NDRE <= 0 THEN diseased"
+        ]
+      },
+      "cold": {
+        "held": {
+          "Tray1": {
+            "all_acc": 0.4083,
+            "n_all": 2
+          },
+          "Tray3": {
+            "all_acc": 0.7297,
+            "n_all": 2
+          },
+          "Tray4": {
+            "all_acc": 0.902,
+            "n_all": 2
+          },
+          "Tray5": {
+            "all_acc": 0.6364,
+            "n_all": 2
+          }
+        },
+        "MEAN_all": 0.6691
+      },
+      "_dur_s": 396.5
+    },
+    "rb_showwork|static|2": {
+      "infed": {
+        "per": {
+          "Tray1": 0.6667,
+          "Tray3": 0.5652,
+          "Tray4": 0.9524,
+          "Tray5": 0.85
+        },
+        "general": 0.7586,
+        "rules": [
+          "IF PRI > -0.005 THEN healthy"
+        ]
+      },
+      "cold": {
+        "held": {
+          "Tray1": {
+            "all_acc": 0.4667,
+            "n_all": 2
+          },
+          "Tray3": {
+            "all_acc": 0.6036,
+            "n_all": 0
+          },
+          "Tray4": {
+            "all_acc": 0.8235,
+            "n_all": 1
+          },
+          "Tray5": {
+            "all_acc": 0.6061,
+            "n_all": 0
+          }
+        },
+        "MEAN_all": 0.625
+      },
+      "_dur_s": 417.7
+    },
+    "rb_showwork|sdaap|0": {
+      "infed": {
+        "per": {
+          "Tray1": 0.7083,
+          "Tray3": 0.6522,
+          "Tray4": 0.7619,
+          "Tray5": 0.75
+        },
+        "general": 0.7181,
+        "rules": [
+          "IF nir_ratio_930_860 > 0.249 THEN healthy"
+        ]
+      },
+      "cold": {
+        "held": {
+          "Tray1": {
+            "all_acc": 0.2917,
+            "n_all": 1
+          },
+          "Tray3": {
+            "all_acc": 0.5225,
+            "n_all": 1
+          },
+          "Tray4": {
+            "all_acc": 0.7059,
+            "n_all": 1
+          },
+          "Tray5": {
+            "all_acc": 0.6768,
+            "n_all": 1
+          }
+        },
+        "MEAN_all": 0.5492
+      },
+      "_dur_s": 353.9
+    },
+    "rb_showwork|sdaap|1": {
+      "infed": {
+        "per": {
+          "Tray1": 0.7083,
+          "Tray3": 0.6087,
+          "Tray4": 0.7143,
+          "Tray5": 0.65
+        },
+        "general": 0.6703,
+        "rules": [
+          "IF nir_ratio_930_860 > 0.252 THEN healthy"
+        ]
+      },
+      "cold": {
+        "held": {
+          "Tray1": {
+            "all_acc": 0.2833,
+            "n_all": 2
+          },
+          "Tray3": {
+            "all_acc": 0.4685,
+            "n_all": 1
+          },
+          "Tray4": {
+            "all_acc": 0.6176,
+            "n_all": 2
+          },
+          "Tray5": {
+            "all_acc": 0.6061,
+            "n_all": 0
+          }
+        },
+        "MEAN_all": 0.4939
+      },
+      "_dur_s": 367.2
+    },
+    "rb_showwork|sdaap|2": {
+      "infed": {
+        "per": {
+          "Tray1": 0.5833,
+          "Tray3": 0.7391,
+          "Tray4": 0.4286,
+          "Tray5": 0.65
+        },
+        "general": 0.6002,
+        "rules": [
+          "IF GRR > 1.07 THEN healthy"
+        ]
+      },
+      "cold": {
+        "held": {
+          "Tray1": {
+            "all_acc": 0.2167,
+            "n_all": 3
+          },
+          "Tray3": {
+            "all_acc": 0.6486,
+            "n_all": 1
+          },
+          "Tray4": {
+            "all_acc": 0.6373,
+            "n_all": 0
+          },
+          "Tray5": {
+            "all_acc": 0.6263,
+            "n_all": 1
+          }
+        },
+        "MEAN_all": 0.5322
+      },
+      "_dur_s": 346.9
+    }
+  },
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "methods": [
+      "llm_showwork",
+      "rb_showwork"
+    ],
+    "arms": [
+      "static",
+      "sdaap"
+    ],
+    "eval_examples": 16,
+    "rounds": 4,
+    "concurrency": 8,
+    "client_model": "llama-3.1-8b-instruct",
+    "aggregator_model": "gpt-oss-120b",
+    "rag_artifact": null,
+    "mock": false,
+    "resume": true,
+    "skip_preflight": false,
+    "out": null
+  },
+  "agg": {
+    "llm_showwork|static": {
+      "infed_general": {
+        "mean": 0.8123,
+        "sd": 0.0268,
+        "n": 3,
+        "seeds": [
+          0.8467,
+          0.8088,
+          0.7813
+        ]
+      },
+      "cold_mean": {
+        "mean": 0.7489,
+        "sd": 0.0775,
+        "n": 3,
+        "seeds": [
+          0.8022,
+          0.8051,
+          0.6393
+        ]
+      },
+      "infed_per": {
+        "Tray1": {
+          "mean": 0.6944,
+          "sd": 0.0196,
+          "n": 3,
+          "seeds": [
+            0.7083,
+            0.7083,
+            0.6667
+          ]
+        },
+        "Tray3": {
+          "mean": 0.7681,
+          "sd": 0.1141,
+          "n": 3,
+          "seeds": [
+            0.8261,
+            0.8696,
+            0.6087
+          ]
+        },
+        "Tray4": {
+          "mean": 0.9365,
+          "sd": 0.0594,
+          "n": 3,
+          "seeds": [
+            0.9524,
+            0.8571,
+            1.0
+          ]
+        },
+        "Tray5": {
+          "mean": 0.85,
+          "sd": 0.0408,
+          "n": 3,
+          "seeds": [
+            0.9,
+            0.8,
+            0.85
+          ]
+        }
+      },
+      "cold_per": {
+        "Tray1": {
+          "mean": 0.5472,
+          "sd": 0.2295,
+          "n": 3,
+          "seeds": [
+            0.7417,
+            0.675,
+            0.225
+          ]
+        },
+        "Tray3": {
+          "mean": 0.7568,
+          "sd": 0.0255,
+          "n": 3,
+          "seeds": [
+            0.7748,
+            0.7748,
+            0.7207
+          ]
+        },
+        "Tray4": {
+          "mean": 0.8497,
+          "sd": 0.037,
+          "n": 3,
+          "seeds": [
+            0.8235,
+            0.902,
+            0.8235
+          ]
+        },
+        "Tray5": {
+          "mean": 0.8418,
+          "sd": 0.0381,
+          "n": 3,
+          "seeds": [
+            0.8687,
+            0.8687,
+            0.7879
+          ]
+        }
+      }
+    },
+    "llm_showwork|sdaap": {
+      "infed_general": {
+        "mean": 0.676,
+        "sd": 0.0323,
+        "n": 3,
+        "seeds": [
+          0.7181,
+          0.6703,
+          0.6397
+        ]
+      },
+      "cold_mean": {
+        "mean": 0.5201,
+        "sd": 0.0135,
+        "n": 3,
+        "seeds": [
+          0.5338,
+          0.5248,
+          0.5018
+        ]
+      },
+      "infed_per": {
+        "Tray1": {
+          "mean": 0.6528,
+          "sd": 0.0785,
+          "n": 3,
+          "seeds": [
+            0.7083,
+            0.7083,
+            0.5417
+          ]
+        },
+        "Tray3": {
+          "mean": 0.6522,
+          "sd": 0.0355,
+          "n": 3,
+          "seeds": [
+            0.6522,
+            0.6087,
+            0.6957
+          ]
+        },
+        "Tray4": {
+          "mean": 0.6825,
+          "sd": 0.081,
+          "n": 3,
+          "seeds": [
+            0.7619,
+            0.7143,
+            0.5714
+          ]
+        },
+        "Tray5": {
+          "mean": 0.7167,
+          "sd": 0.0471,
+          "n": 3,
+          "seeds": [
+            0.75,
+            0.65,
+            0.75
+          ]
+        }
+      },
+      "cold_per": {
+        "Tray1": {
+          "mean": 0.2611,
+          "sd": 0.004,
+          "n": 3,
+          "seeds": [
+            0.2667,
+            0.2583,
+            0.2583
+          ]
+        },
+        "Tray3": {
+          "mean": 0.5315,
+          "sd": 0.0574,
+          "n": 3,
+          "seeds": [
+            0.4955,
+            0.4865,
+            0.6126
+          ]
+        },
+        "Tray4": {
+          "mean": 0.6144,
+          "sd": 0.0778,
+          "n": 3,
+          "seeds": [
+            0.6961,
+            0.6373,
+            0.5098
+          ]
+        },
+        "Tray5": {
+          "mean": 0.6734,
+          "sd": 0.0372,
+          "n": 3,
+          "seeds": [
+            0.6768,
+            0.7172,
+            0.6263
+          ]
+        }
+      }
+    },
+    "rb_showwork|static": {
+      "infed_general": {
+        "mean": 0.7856,
+        "sd": 0.0333,
+        "n": 3,
+        "seeds": [
+          0.7657,
+          0.8326,
+          0.7586
+        ]
+      },
+      "cold_mean": {
+        "mean": 0.6922,
+        "sd": 0.0664,
+        "n": 3,
+        "seeds": [
+          0.7826,
+          0.6691,
+          0.625
+        ]
+      },
+      "infed_per": {
+        "Tray1": {
+          "mean": 0.6806,
+          "sd": 0.0196,
+          "n": 3,
+          "seeds": [
+            0.6667,
+            0.7083,
+            0.6667
+          ]
+        },
+        "Tray3": {
+          "mean": 0.7246,
+          "sd": 0.1247,
+          "n": 3,
+          "seeds": [
+            0.7391,
+            0.8696,
+            0.5652
+          ]
+        },
+        "Tray4": {
+          "mean": 0.9206,
+          "sd": 0.0449,
+          "n": 3,
+          "seeds": [
+            0.8571,
+            0.9524,
+            0.9524
+          ]
+        },
+        "Tray5": {
+          "mean": 0.8167,
+          "sd": 0.0236,
+          "n": 3,
+          "seeds": [
+            0.8,
+            0.8,
+            0.85
+          ]
+        }
+      },
+      "cold_per": {
+        "Tray1": {
+          "mean": 0.5472,
+          "sd": 0.157,
+          "n": 3,
+          "seeds": [
+            0.7667,
+            0.4083,
+            0.4667
+          ]
+        },
+        "Tray3": {
+          "mean": 0.6847,
+          "sd": 0.0574,
+          "n": 3,
+          "seeds": [
+            0.7207,
+            0.7297,
+            0.6036
+          ]
+        },
+        "Tray4": {
+          "mean": 0.8366,
+          "sd": 0.0489,
+          "n": 3,
+          "seeds": [
+            0.7843,
+            0.902,
+            0.8235
+          ]
+        },
+        "Tray5": {
+          "mean": 0.7004,
+          "sd": 0.1126,
+          "n": 3,
+          "seeds": [
+            0.8586,
+            0.6364,
+            0.6061
+          ]
+        }
+      }
+    },
+    "rb_showwork|sdaap": {
+      "infed_general": {
+        "mean": 0.6629,
+        "sd": 0.0484,
+        "n": 3,
+        "seeds": [
+          0.7181,
+          0.6703,
+          0.6002
+        ]
+      },
+      "cold_mean": {
+        "mean": 0.5251,
+        "sd": 0.0231,
+        "n": 3,
+        "seeds": [
+          0.5492,
+          0.4939,
+          0.5322
+        ]
+      },
+      "infed_per": {
+        "Tray1": {
+          "mean": 0.6666,
+          "sd": 0.0589,
+          "n": 3,
+          "seeds": [
+            0.7083,
+            0.7083,
+            0.5833
+          ]
+        },
+        "Tray3": {
+          "mean": 0.6667,
+          "sd": 0.0542,
+          "n": 3,
+          "seeds": [
+            0.6522,
+            0.6087,
+            0.7391
+          ]
+        },
+        "Tray4": {
+          "mean": 0.6349,
+          "sd": 0.1472,
+          "n": 3,
+          "seeds": [
+            0.7619,
+            0.7143,
+            0.4286
+          ]
+        },
+        "Tray5": {
+          "mean": 0.6833,
+          "sd": 0.0471,
+          "n": 3,
+          "seeds": [
+            0.75,
+            0.65,
+            0.65
+          ]
+        }
+      },
+      "cold_per": {
+        "Tray1": {
+          "mean": 0.2639,
+          "sd": 0.0336,
+          "n": 3,
+          "seeds": [
+            0.2917,
+            0.2833,
+            0.2167
+          ]
+        },
+        "Tray3": {
+          "mean": 0.5465,
+          "sd": 0.0755,
+          "n": 3,
+          "seeds": [
+            0.5225,
+            0.4685,
+            0.6486
+          ]
+        },
+        "Tray4": {
+          "mean": 0.6536,
+          "sd": 0.0378,
+          "n": 3,
+          "seeds": [
+            0.7059,
+            0.6176,
+            0.6373
+          ]
+        },
+        "Tray5": {
+          "mean": 0.6364,
+          "sd": 0.0297,
+          "n": 3,
+          "seeds": [
+            0.6768,
+            0.6061,
+            0.6263
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,163 @@
+"""Multiseed A/B over the FEATURE-SOURCE axis: which named scalars the LLM is SHOWN.
+
+  * indices : the CORE index subset (the existing arm — 8 named VIS/NIR indices);
+  * bspline : the B-spline COEFFICIENTS bspline_c0.. (default 12) — the lab-standard
+              functional summary of the whole curve (see tomato_fl.bspline_features);
+  * both    : CORE indices + B-spline coefficients concatenated.
+
+Reuses eval_method from run_showwork_eval on a FeatureSourceDomain (the 'indices' arm uses the
+plain TomatoSpectraDomain so it is byte-identical to what we already ran). Grid = methods x sources
+x seeds (default 2 x 3 x 3 = 18 cells); each cell = in-fed (per-tray) + cold-LOTO (mean of 4).
+Non-'indices' arms gate the cited-rule whitelist to the shown subset (RoundConfig.restrict_whitelist).
+Resumable (atomic write after every cell); --mock for a 0-API smoke; prints a mean±SD table.
+
+    python scripts/run_featsrc_multiseed.py                 # live, seeds 0 1 2, both showwork methods, 3 sources
+    python scripts/run_featsrc_multiseed.py --mock          # 0-API smoke
+    python scripts/run_featsrc_multiseed.py --resume        # continue an interrupted run
+    python scripts/run_featsrc_multiseed.py --sources bspline both   # skip the (already-have) indices arm
+Output: 00_eda/featsrc_ab_multiseed.json  (per-seed cells + mean±SD aggregate + printed table)
+"""
+import argparse
+import json
+import os
+import sys
+import time
+from argparse import Namespace
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # import the sibling runner
+from run_showwork_eval import METHODS, atomic_write, eval_method  # noqa: E402
+
+from tomato_fl.domain import FeatureSourceDomain, TomatoSpectraDomain   # noqa: E402
+from tomato_fl.evaluation import _core_matrix                          # noqa: E402
+
+TRAYS = ["Tray1", "Tray3", "Tray4", "Tray5"]
+METHOD_NAMES = ["llm_showwork", "rb_showwork"]
+SOURCE_NAMES = ["indices", "bspline", "both"]
+
+
+def _mean_sd(xs):
+    xs = [x for x in xs if x is not None]
+    if not xs:
+        return None
+    return {"mean": round(float(np.mean(xs)), 4), "sd": round(float(np.std(xs)), 4),
+            "n": len(xs), "seeds": [round(float(x), 4) for x in xs]}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
+    ap.add_argument("--methods", nargs="+", default=METHOD_NAMES, choices=METHOD_NAMES)
+    ap.add_argument("--sources", nargs="+", default=SOURCE_NAMES, choices=SOURCE_NAMES)
+    ap.add_argument("--bspline-n", type=int, default=12)
+    ap.add_argument("--capture-prompts", type=int, default=20,
+                    help="persist up to N client prompt/response samples per cell to <out>.prompts.json "
+                         "(keyed by 'method|source|seed'). ON by default (20) — always keep the record; "
+                         "pass 0 to disable. Adds no API cost beyond the run itself.")
+    ap.add_argument("--eval-examples", type=int, default=16)
+    ap.add_argument("--rounds", type=int, default=4)
+    ap.add_argument("--concurrency", type=int, default=8)
+    ap.add_argument("--client-model", default="llama-3.1-8b-instruct")
+    ap.add_argument("--aggregator-model", default="gpt-oss-120b")
+    ap.add_argument("--mock", action="store_true")
+    ap.add_argument("--resume", action="store_true")
+    ap.add_argument("--skip-preflight", action="store_true")
+    ap.add_argument("--out", default=None)
+    a = ap.parse_args()
+
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    out = a.out or os.path.join(root, "00_eda", "featsrc_ab_multiseed.json")
+
+    if not a.mock and not a.skip_preflight:
+        from tomato_fl.black_box_llm import BlackBoxLLM, resolve_api_key
+        if not resolve_api_key():
+            sys.exit("No NaviGator key (~/.navigator_key). Use --mock for an offline smoke.")
+        print("[preflight]", repr(BlackBoxLLM(provider="navigator", model=a.aggregator_model,
+              max_tokens=256).complete("Reply with exactly: ok")), flush=True)
+
+    # All FeatureSourceDomain arms share the base domain's dedup row order -> one cidx/clients/y for all.
+    base_dom = TomatoSpectraDomain()
+    F, names, subset, Fc, y, groups, ci = _core_matrix(base_dom)
+    cidx = {g: np.where(groups == g)[0] for g in sorted(set(groups.tolist()))}
+    clients = [c for c in sorted(cidx) if len(set(y[cidx[c]].tolist())) == 2]
+
+    ctx = {}
+    if "indices" in a.sources:
+        ctx["indices"] = (base_dom, Fc, subset)                       # == the existing arm, unchanged
+    for s in ("bspline", "both"):
+        if s in a.sources:
+            fdom = FeatureSourceDomain(source=s, n_basis=a.bspline_n)
+            m = _core_matrix(fdom)
+            ctx[s] = (fdom, m[3], m[2])
+
+    state = {"cells": {}, "config": vars(a)}
+    if a.resume and os.path.exists(out):
+        state = json.load(open(out))
+        print(f"[resume] {len(state['cells'])} cells already done", flush=True)
+
+    for name in a.methods:
+        mcfg = METHODS[name]
+        for src in a.sources:
+            dom_m, Fc_m, subset_m = ctx[src]
+            for seed in a.seeds:
+                key = f"{name}|{src}|{seed}"
+                if key in state["cells"]:
+                    continue
+                argns = Namespace(client_model=a.client_model, aggregator_model=a.aggregator_model,
+                                  mock=a.mock, concurrency=a.concurrency, eval_examples=a.eval_examples,
+                                  rounds=a.rounds, sdaap=False, capture_prompts=a.capture_prompts,
+                                  feat_src=src, bspline_n=a.bspline_n)
+                t0 = time.time()
+                try:
+                    res = eval_method(name, mcfg, dom_m, Fc_m, subset_m, y, cidx, clients, seed, argns)
+                except Exception as e:
+                    print(f"[{key}] ERROR {type(e).__name__}: {e} -- leaving for --resume", flush=True)
+                    continue
+                pr = res.pop("_prompts", [])           # keep prompts OUT of the main json (bloat)
+                res["_dur_s"] = round(time.time() - t0, 1)
+                state["cells"][key] = res
+                atomic_write(out, state)
+                if a.capture_prompts and pr:           # persist real prompt/response samples to a sidecar
+                    side_path = out + ".prompts.json"
+                    side = json.load(open(side_path)) if os.path.exists(side_path) else {}
+                    side[key] = pr
+                    atomic_write(side_path, side)
+                inf, cold = res["infed"], res["cold"]
+                print(f"[{key}] IN-FED g={inf['general']}(T1={inf['per'].get('Tray1')}) | "
+                      f"COLD(mean4)={cold['MEAN_all']}(T1={cold['held']['Tray1']['all_acc']})", flush=True)
+
+    # ---- aggregate mean±SD per (method, source) ----
+    agg = {}
+    for name in a.methods:
+        for src in a.sources:
+            cells = [state["cells"].get(f"{name}|{src}|{s}") for s in a.seeds]
+            cells = [c for c in cells if c]
+            if not cells:
+                continue
+            agg[f"{name}|{src}"] = {
+                "infed_general": _mean_sd([c["infed"]["general"] for c in cells]),
+                "cold_mean": _mean_sd([c["cold"]["MEAN_all"] for c in cells]),
+                "infed_per": {t: _mean_sd([c["infed"]["per"].get(t) for c in cells]) for t in TRAYS},
+                "cold_per": {t: _mean_sd([c["cold"]["held"][t]["all_acc"] for c in cells]) for t in TRAYS},
+            }
+    state["agg"] = agg
+    atomic_write(out, state)
+
+    # ---- print the A/B table ----
+    print("\n============= FEATURE-SOURCE A/B  (mean +/- SD over seeds) =============")
+    for name in a.methods:
+        print(f"\n#### {name}")
+        for src in a.sources:
+            r = agg.get(f"{name}|{src}")
+            if not r:
+                continue
+            ig, cm = r["infed_general"], r["cold_mean"]
+            it1, ct1 = r["infed_per"]["Tray1"], r["cold_per"]["Tray1"]
+            print(f"  {src:8s} in-fed g={ig['mean']:.3f}+/-{ig['sd']:.3f} (T1={it1['mean']:.3f}) | "
+                  f"cold mean={cm['mean']:.3f}+/-{cm['sd']:.3f} (T1={ct1['mean']:.3f})")
+    print("\nwrote", out, flush=True)
+
+
+if __name__ == "__main__":
+    main()

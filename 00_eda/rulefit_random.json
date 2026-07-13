@@ -1,0 +1,949 @@
+{
+  "cells": {
+    "rulefit_treeonly|0": {
+      "in_sample": {
+        "general": 0.8125,
+        "confusion": {
+          "tp": 42,
+          "fp": 8,
+          "tn": 36,
+          "fn": 10,
+          "n": 96,
+          "recall": 0.8077,
+          "specificity": 0.8182,
+          "precision": 0.84,
+          "accuracy": 0.8125
+        },
+        "conformal": {
+          "selective_acc": 0.8714285714285714,
+          "accept_rate": 0.7291666666666666,
+          "abstain_rate": 0.2708333333333333
+        },
+        "readout": [
+          "IF PRI > -0.00304 AND nir_ratio_950_800 > 0.127 AND NDRE > -0.000946 THEN healthy (w=-1.042)",
+          "IF PRI <= -0.00678 AND red_trough_depth > 0.584 THEN diseased (w=+0.885)",
+          "IF PRI > -0.00678 AND nir_ratio_950_800 > 0.127 THEN healthy (w=-0.745)",
+          "IF nir_ratio_950_800 > 0.147 AND nir_ratio_930_860 > 0.258 AND PRI > -0.00281 THEN healthy (w=-0.668)",
+          "IF PRI <= -0.00304 AND red_trough_depth > 0.578 AND CTR2 > 0.592 THEN diseased (w=+0.627)",
+          "IF nir_ratio_950_800 <= 0.147 AND CTR2 > 0.645 AND nir_ratio_930_860 <= 0.271 THEN diseased (w=+0.605)",
+          "IF PRI <= -0.00614 AND nir_ratio_950_800 > 0.116 AND CTR2 > 0.665 THEN diseased (w=+0.602)",
+          "IF PRI > -0.00614 AND CTR2 <= 0.749 AND WBI > 3.05 THEN healthy (w=-0.580)",
+          "IF nir_ratio_950_800 <= 0.147 AND CTR2 <= 0.645 AND PRI > 0.00295 THEN healthy (w=-0.385)",
+          "IF PRI > -0.00614 AND CTR2 > 0.749 AND PRI > -0.000439 THEN diseased (w=+0.384)"
+        ],
+        "n_active": 26
+      },
+      "generalization": {
+        "general": 0.8337,
+        "MEAN_all": 0.8337,
+        "held": {
+          "R0": {
+            "tp": 53,
+            "fp": 8,
+            "tn": 47,
+            "fn": 10,
+            "n": 118,
+            "recall": 0.8413,
+            "specificity": 0.8545,
+            "precision": 0.8689,
+            "accuracy": 0.8475
+          },
+          "R1": {
+            "tp": 54,
+            "fp": 11,
+            "tn": 43,
+            "fn": 9,
+            "n": 117,
+            "recall": 0.8571,
+            "specificity": 0.7963,
+            "precision": 0.8308,
+            "accuracy": 0.8291
+          },
+          "R2": {
+            "tp": 51,
+            "fp": 12,
+            "tn": 42,
+            "fn": 12,
+            "n": 117,
+            "recall": 0.8095,
+            "specificity": 0.7778,
+            "precision": 0.8095,
+            "accuracy": 0.7949
+          },
+          "R3": {
+            "tp": 59,
+            "fp": 12,
+            "tn": 42,
+            "fn": 4,
+            "n": 117,
+            "recall": 0.9365,
+            "specificity": 0.7778,
+            "precision": 0.831,
+            "accuracy": 0.8632
+          }
+        },
+        "confusion": {
+          "tp": 217,
+          "fp": 43,
+          "tn": 174,
+          "fn": 35,
+          "n": 469,
+          "recall": 0.8611,
+          "specificity": 0.8018,
+          "precision": 0.8346,
+          "accuracy": 0.8337
+        },
+        "conformal": {
+          "selective_acc_mean": 0.8615
+        }
+      },
+      "_dur_s": 0.2
+    },
+    "dense_logistic|0": {
+      "in_sample": {
+        "general": 0.8542,
+        "confusion": {
+          "tp": 46,
+          "fp": 8,
+          "tn": 36,
+          "fn": 6,
+          "n": 96,
+          "recall": 0.8846,
+          "specificity": 0.8182,
+          "precision": 0.8519,
+          "accuracy": 0.8542
+        },
+        "conformal": {
+          "selective_acc": 0.9342105263157895,
+          "accept_rate": 0.7916666666666666,
+          "abstain_rate": 0.20833333333333334
+        }
+      },
+      "generalization": {
+        "general": 0.8443,
+        "MEAN_all": 0.8443,
+        "held": {
+          "R0": {
+            "tp": 54,
+            "fp": 7,
+            "tn": 48,
+            "fn": 9,
+            "n": 118,
+            "recall": 0.8571,
+            "specificity": 0.8727,
+            "precision": 0.8852,
+            "accuracy": 0.8644
+          },
+          "R1": {
+            "tp": 54,
+            "fp": 10,
+            "tn": 44,
+            "fn": 9,
+            "n": 117,
+            "recall": 0.8571,
+            "specificity": 0.8148,
+            "precision": 0.8438,
+            "accuracy": 0.8376
+          },
+          "R2": {
+            "tp": 51,
+            "fp": 12,
+            "tn": 42,
+            "fn": 12,
+            "n": 117,
+            "recall": 0.8095,
+            "specificity": 0.7778,
+            "precision": 0.8095,
+            "accuracy": 0.7949
+          },
+          "R3": {
+            "tp": 58,
+            "fp": 9,
+            "tn": 45,
+            "fn": 5,
+            "n": 117,
+            "recall": 0.9206,
+            "specificity": 0.8333,
+            "precision": 0.8657,
+            "accuracy": 0.8803
+          }
+        },
+        "confusion": {
+          "tp": 217,
+          "fp": 38,
+          "tn": 179,
+          "fn": 35,
+          "n": 469,
+          "recall": 0.8611,
+          "specificity": 0.8249,
+          "precision": 0.851,
+          "accuracy": 0.8443
+        },
+        "conformal": {
+          "selective_acc_mean": 0.8848
+        }
+      },
+      "_dur_s": 0.0
+    },
+    "rulefit_linear|0": {
+      "in_sample": {
+        "general": 0.9167,
+        "confusion": {
+          "tp": 50,
+          "fp": 6,
+          "tn": 38,
+          "fn": 2,
+          "n": 96,
+          "recall": 0.9615,
+          "specificity": 0.8636,
+          "precision": 0.8929,
+          "accuracy": 0.9167
+        },
+        "conformal": {
+          "selective_acc": 0.9425287356321839,
+          "accept_rate": 0.90625,
+          "abstain_rate": 0.09375
+        },
+        "readout": [
+          "IF PRI > -0.00304 AND nir_ratio_950_800 > 0.127 AND NDRE > -0.000946 THEN healthy (w=-0.856)",
+          "IF PRI <= -0.00678 AND red_trough_depth > 0.584 THEN diseased (w=+0.739)",
+          "IF nir_ratio_950_800 <= 0.147 AND CTR2 > 0.645 AND nir_ratio_930_860 <= 0.271 THEN diseased (w=+0.692)",
+          "IF PRI > -0.00614 AND CTR2 <= 0.749 AND WBI > 3.05 THEN healthy (w=-0.538)",
+          "IF PRI > -0.00678 AND nir_ratio_950_800 > 0.127 THEN healthy (w=-0.446)",
+          "IF PRI <= -0.00614 AND nir_ratio_950_800 > 0.116 AND CTR2 > 0.665 THEN diseased (w=+0.409)",
+          "IF nir_ratio_930_860 <= 0.255 THEN diseased (w=+0.386)",
+          "IF PRI <= -0.00304 AND red_trough_depth > 0.578 AND CTR2 > 0.592 THEN diseased (w=+0.376)",
+          "IF CTR2 <= 0.582 THEN healthy (w=-0.349)",
+          "IF PRI > -0.00678 AND nir_ratio_950_800 <= 0.127 AND NDRE <= -5.52e-06 THEN diseased (w=+0.216)"
+        ],
+        "n_active": 25
+      },
+      "generalization": {
+        "general": 0.9104,
+        "MEAN_all": 0.9104,
+        "held": {
+          "R0": {
+            "tp": 58,
+            "fp": 6,
+            "tn": 49,
+            "fn": 5,
+            "n": 118,
+            "recall": 0.9206,
+            "specificity": 0.8909,
+            "precision": 0.9062,
+            "accuracy": 0.9068
+          },
+          "R1": {
+            "tp": 61,
+            "fp": 4,
+            "tn": 50,
+            "fn": 2,
+            "n": 117,
+            "recall": 0.9683,
+            "specificity": 0.9259,
+            "precision": 0.9385,
+            "accuracy": 0.9487
+          },
+          "R2": {
+            "tp": 54,
+            "fp": 7,
+            "tn": 47,
+            "fn": 9,
+            "n": 117,
+            "recall": 0.8571,
+            "specificity": 0.8704,
+            "precision": 0.8852,
+            "accuracy": 0.8632
+          },
+          "R3": {
+            "tp": 60,
+            "fp": 6,
+            "tn": 48,
+            "fn": 3,
+            "n": 117,
+            "recall": 0.9524,
+            "specificity": 0.8889,
+            "precision": 0.9091,
+            "accuracy": 0.9231
+          }
+        },
+        "confusion": {
+          "tp": 233,
+          "fp": 23,
+          "tn": 194,
+          "fn": 19,
+          "n": 469,
+          "recall": 0.9246,
+          "specificity": 0.894,
+          "precision": 0.9102,
+          "accuracy": 0.9104
+        },
+        "conformal": {
+          "selective_acc_mean": 0.9379
+        }
+      },
+      "_dur_s": 0.2
+    },
+    "rulefit_treeonly|1": {
+      "in_sample": {
+        "general": 0.7812,
+        "confusion": {
+          "tp": 42,
+          "fp": 11,
+          "tn": 33,
+          "fn": 10,
+          "n": 96,
+          "recall": 0.8077,
+          "specificity": 0.75,
+          "precision": 0.7925,
+          "accuracy": 0.7812
+        },
+        "conformal": {
+          "selective_acc": 0.8421052631578947,
+          "accept_rate": 0.7916666666666666,
+          "abstain_rate": 0.20833333333333334
+        },
+        "readout": [
+          "IF PRI > -0.00299 AND nir_ratio_930_860 > 0.215 AND red_trough_depth <= 0.761 THEN healthy (w=-1.284)",
+          "IF CTR2 > 0.63 AND WBI <= 3.96 AND nir_ratio_950_800 <= 0.171 THEN diseased (w=+0.852)",
+          "IF PRI > -0.00238 AND nir_ratio_950_800 > 0.12 AND red_trough_depth > 0.673 THEN healthy (w=-0.845)",
+          "IF PRI <= 0.0013 AND CTR2 > 0.59 AND nir_ratio_950_800 <= 0.185 THEN diseased (w=+0.823)",
+          "IF PRI <= -0.00299 AND CTR2 > 0.612 AND nir_ratio_930_860 <= 0.263 THEN diseased (w=+0.722)",
+          "IF PRI <= -0.00238 AND red_trough_depth > 0.576 AND nir_ratio_930_860 <= 0.274 THEN diseased (w=+0.659)",
+          "IF CTR2 <= 0.63 AND nir_ratio_930_860 > 0.259 THEN healthy (w=-0.549)",
+          "IF PRI > 0.0013 THEN healthy (w=-0.425)",
+          "IF PRI <= -0.00299 AND CTR2 <= 0.612 AND WBI > 3.32 THEN healthy (w=-0.405)",
+          "IF CTR2 <= 0.63 AND nir_ratio_930_860 <= 0.259 AND PRI <= 0.00524 THEN diseased (w=+0.346)"
+        ],
+        "n_active": 22
+      },
+      "generalization": {
+        "general": 0.8273,
+        "MEAN_all": 0.8273,
+        "held": {
+          "R0": {
+            "tp": 53,
+            "fp": 9,
+            "tn": 46,
+            "fn": 10,
+            "n": 118,
+            "recall": 0.8413,
+            "specificity": 0.8364,
+            "precision": 0.8548,
+            "accuracy": 0.839
+          },
+          "R1": {
+            "tp": 53,
+            "fp": 7,
+            "tn": 47,
+            "fn": 10,
+            "n": 117,
+            "recall": 0.8413,
+            "specificity": 0.8704,
+            "precision": 0.8833,
+            "accuracy": 0.8547
+          },
+          "R2": {
+            "tp": 54,
+            "fp": 14,
+            "tn": 40,
+            "fn": 9,
+            "n": 117,
+            "recall": 0.8571,
+            "specificity": 0.7407,
+            "precision": 0.7941,
+            "accuracy": 0.8034
+          },
+          "R3": {
+            "tp": 56,
+            "fp": 15,
+            "tn": 39,
+            "fn": 7,
+            "n": 117,
+            "recall": 0.8889,
+            "specificity": 0.7222,
+            "precision": 0.7887,
+            "accuracy": 0.812
+          }
+        },
+        "confusion": {
+          "tp": 216,
+          "fp": 45,
+          "tn": 172,
+          "fn": 36,
+          "n": 469,
+          "recall": 0.8571,
+          "specificity": 0.7926,
+          "precision": 0.8276,
+          "accuracy": 0.8273
+        },
+        "conformal": {
+          "selective_acc_mean": 0.8908
+        }
+      },
+      "_dur_s": 0.2
+    },
+    "dense_logistic|1": {
+      "in_sample": {
+        "general": 0.7708,
+        "confusion": {
+          "tp": 46,
+          "fp": 16,
+          "tn": 28,
+          "fn": 6,
+          "n": 96,
+          "recall": 0.8846,
+          "specificity": 0.6364,
+          "precision": 0.7419,
+          "accuracy": 0.7708
+        },
+        "conformal": {
+          "selective_acc": 0.8571428571428571,
+          "accept_rate": 0.7291666666666666,
+          "abstain_rate": 0.2708333333333333
+        }
+      },
+      "generalization": {
+        "general": 0.8593,
+        "MEAN_all": 0.8593,
+        "held": {
+          "R0": {
+            "tp": 57,
+            "fp": 9,
+            "tn": 46,
+            "fn": 6,
+            "n": 118,
+            "recall": 0.9048,
+            "specificity": 0.8364,
+            "precision": 0.8636,
+            "accuracy": 0.8729
+          },
+          "R1": {
+            "tp": 54,
+            "fp": 6,
+            "tn": 48,
+            "fn": 9,
+            "n": 117,
+            "recall": 0.8571,
+            "specificity": 0.8889,
+            "precision": 0.9,
+            "accuracy": 0.8718
+          },
+          "R2": {
+            "tp": 59,
+            "fp": 10,
+            "tn": 44,
+            "fn": 4,
+            "n": 117,
+            "recall": 0.9365,
+            "specificity": 0.8148,
+            "precision": 0.8551,
+            "accuracy": 0.8803
+          },
+          "R3": {
+            "tp": 56,
+            "fp": 15,
+            "tn": 39,
+            "fn": 7,
+            "n": 117,
+            "recall": 0.8889,
+            "specificity": 0.7222,
+            "precision": 0.7887,
+            "accuracy": 0.812
+          }
+        },
+        "confusion": {
+          "tp": 226,
+          "fp": 40,
+          "tn": 177,
+          "fn": 26,
+          "n": 469,
+          "recall": 0.8968,
+          "specificity": 0.8157,
+          "precision": 0.8496,
+          "accuracy": 0.8593
+        },
+        "conformal": {
+          "selective_acc_mean": 0.9102
+        }
+      },
+      "_dur_s": 0.0
+    },
+    "rulefit_linear|1": {
+      "in_sample": {
+        "general": 0.8646,
+        "confusion": {
+          "tp": 45,
+          "fp": 6,
+          "tn": 38,
+          "fn": 7,
+          "n": 96,
+          "recall": 0.8654,
+          "specificity": 0.8636,
+          "precision": 0.8824,
+          "accuracy": 0.8646
+        },
+        "conformal": {
+          "selective_acc": 0.9625,
+          "accept_rate": 0.8333333333333334,
+          "abstain_rate": 0.16666666666666666
+        },
+        "readout": [
+          "IF PRI <= -0.00299 AND CTR2 > 0.612 AND nir_ratio_930_860 <= 0.263 THEN diseased (w=+0.969)",
+          "IF PRI > -0.00299 AND nir_ratio_930_860 > 0.215 AND red_trough_depth <= 0.761 THEN healthy (w=-0.909)",
+          "IF PRI <= 0.0013 AND CTR2 > 0.59 AND nir_ratio_950_800 <= 0.185 THEN diseased (w=+0.903)",
+          "IF CTR2 > 0.63 AND WBI <= 3.96 AND nir_ratio_950_800 <= 0.171 THEN diseased (w=+0.626)",
+          "IF PRI > -0.00238 AND nir_ratio_950_800 > 0.12 AND red_trough_depth > 0.673 THEN healthy (w=-0.555)",
+          "IF CTR2 <= 0.632 THEN healthy (w=-0.451)",
+          "IF PRI <= -0.00238 AND red_trough_depth > 0.576 AND nir_ratio_930_860 <= 0.274 THEN diseased (w=+0.441)",
+          "IF CTR2 <= 0.63 AND nir_ratio_930_860 > 0.259 THEN healthy (w=-0.404)",
+          "IF PRI > 0.0013 THEN healthy (w=-0.325)",
+          "IF CTR2 <= 0.783 THEN healthy (w=-0.182)"
+        ],
+        "n_active": 25
+      },
+      "generalization": {
+        "general": 0.9189,
+        "MEAN_all": 0.9189,
+        "held": {
+          "R0": {
+            "tp": 60,
+            "fp": 4,
+            "tn": 51,
+            "fn": 3,
+            "n": 118,
+            "recall": 0.9524,
+            "specificity": 0.9273,
+            "precision": 0.9375,
+            "accuracy": 0.9407
+          },
+          "R1": {
+            "tp": 59,
+            "fp": 5,
+            "tn": 49,
+            "fn": 4,
+            "n": 117,
+            "recall": 0.9365,
+            "specificity": 0.9074,
+            "precision": 0.9219,
+            "accuracy": 0.9231
+          },
+          "R2": {
+            "tp": 62,
+            "fp": 7,
+            "tn": 47,
+            "fn": 1,
+            "n": 117,
+            "recall": 0.9841,
+            "specificity": 0.8704,
+            "precision": 0.8986,
+            "accuracy": 0.9316
+          },
+          "R3": {
+            "tp": 58,
+            "fp": 9,
+            "tn": 45,
+            "fn": 5,
+            "n": 117,
+            "recall": 0.9206,
+            "specificity": 0.8333,
+            "precision": 0.8657,
+            "accuracy": 0.8803
+          }
+        },
+        "confusion": {
+          "tp": 239,
+          "fp": 25,
+          "tn": 192,
+          "fn": 13,
+          "n": 469,
+          "recall": 0.9484,
+          "specificity": 0.8848,
+          "precision": 0.9053,
+          "accuracy": 0.919
+        },
+        "conformal": {
+          "selective_acc_mean": 0.9112
+        }
+      },
+      "_dur_s": 0.2
+    },
+    "rulefit_treeonly|2": {
+      "in_sample": {
+        "general": 0.7917,
+        "confusion": {
+          "tp": 42,
+          "fp": 10,
+          "tn": 34,
+          "fn": 10,
+          "n": 96,
+          "recall": 0.8077,
+          "specificity": 0.7727,
+          "precision": 0.8077,
+          "accuracy": 0.7917
+        },
+        "conformal": {
+          "selective_acc": 0.875,
+          "accept_rate": 0.75,
+          "abstain_rate": 0.25
+        },
+        "readout": [
+          "IF PRI > -0.00287 AND NDRE > -0.00188 THEN healthy (w=-0.979)",
+          "IF PRI > -0.00302 AND NDRE > 0.00106 AND CTR2 <= 0.802 THEN healthy (w=-0.769)",
+          "IF PRI <= -0.00302 AND nir_ratio_930_860 <= 0.272 AND PRI > -0.0325 THEN diseased (w=+0.739)",
+          "IF PRI > -0.00775 AND nir_plateau_norm > 1.53 AND nir_ratio_950_800 > 0.123 THEN healthy (w=-0.718)",
+          "IF PRI <= -0.00287 AND nir_ratio_950_800 <= 0.17 AND CTR2 > 0.526 THEN diseased (w=+0.658)",
+          "IF CTR2 <= 0.635 AND PRI > -0.00565 AND nir_ratio_950_800 > 0.12 THEN healthy (w=-0.600)",
+          "IF CTR2 > 0.635 AND nir_ratio_930_860 <= 0.268 AND nir_ratio_950_800 <= 0.172 THEN diseased (w=+0.598)",
+          "IF CTR2 > 0.635 AND nir_ratio_930_860 > 0.268 AND NDRE <= 0.0123 THEN healthy (w=-0.342)",
+          "IF CTR2 <= 0.781 THEN healthy (w=-0.320)",
+          "IF NDRE <= 0.00292 THEN diseased (w=+0.304)"
+        ],
+        "n_active": 31
+      },
+      "generalization": {
+        "general": 0.8337,
+        "MEAN_all": 0.8337,
+        "held": {
+          "R0": {
+            "tp": 54,
+            "fp": 9,
+            "tn": 46,
+            "fn": 9,
+            "n": 118,
+            "recall": 0.8571,
+            "specificity": 0.8364,
+            "precision": 0.8571,
+            "accuracy": 0.8475
+          },
+          "R1": {
+            "tp": 56,
+            "fp": 9,
+            "tn": 45,
+            "fn": 7,
+            "n": 117,
+            "recall": 0.8889,
+            "specificity": 0.8333,
+            "precision": 0.8615,
+            "accuracy": 0.8632
+          },
+          "R2": {
+            "tp": 45,
+            "fp": 4,
+            "tn": 50,
+            "fn": 18,
+            "n": 117,
+            "recall": 0.7143,
+            "specificity": 0.9259,
+            "precision": 0.9184,
+            "accuracy": 0.812
+          },
+          "R3": {
+            "tp": 54,
+            "fp": 13,
+            "tn": 41,
+            "fn": 9,
+            "n": 117,
+            "recall": 0.8571,
+            "specificity": 0.7593,
+            "precision": 0.806,
+            "accuracy": 0.812
+          }
+        },
+        "confusion": {
+          "tp": 209,
+          "fp": 35,
+          "tn": 182,
+          "fn": 43,
+          "n": 469,
+          "recall": 0.8294,
+          "specificity": 0.8387,
+          "precision": 0.8566,
+          "accuracy": 0.8337
+        },
+        "conformal": {
+          "selective_acc_mean": 0.9011
+        }
+      },
+      "_dur_s": 0.2
+    },
+    "dense_logistic|2": {
+      "in_sample": {
+        "general": 0.8229,
+        "confusion": {
+          "tp": 44,
+          "fp": 9,
+          "tn": 35,
+          "fn": 8,
+          "n": 96,
+          "recall": 0.8462,
+          "specificity": 0.7955,
+          "precision": 0.8302,
+          "accuracy": 0.8229
+        },
+        "conformal": {
+          "selective_acc": 0.8589743589743589,
+          "accept_rate": 0.8125,
+          "abstain_rate": 0.1875
+        }
+      },
+      "generalization": {
+        "general": 0.8422,
+        "MEAN_all": 0.8422,
+        "held": {
+          "R0": {
+            "tp": 54,
+            "fp": 12,
+            "tn": 43,
+            "fn": 9,
+            "n": 118,
+            "recall": 0.8571,
+            "specificity": 0.7818,
+            "precision": 0.8182,
+            "accuracy": 0.822
+          },
+          "R1": {
+            "tp": 53,
+            "fp": 9,
+            "tn": 45,
+            "fn": 10,
+            "n": 117,
+            "recall": 0.8413,
+            "specificity": 0.8333,
+            "precision": 0.8548,
+            "accuracy": 0.8376
+          },
+          "R2": {
+            "tp": 52,
+            "fp": 6,
+            "tn": 48,
+            "fn": 11,
+            "n": 117,
+            "recall": 0.8254,
+            "specificity": 0.8889,
+            "precision": 0.8966,
+            "accuracy": 0.8547
+          },
+          "R3": {
+            "tp": 58,
+            "fp": 12,
+            "tn": 42,
+            "fn": 5,
+            "n": 117,
+            "recall": 0.9206,
+            "specificity": 0.7778,
+            "precision": 0.8286,
+            "accuracy": 0.8547
+          }
+        },
+        "confusion": {
+          "tp": 217,
+          "fp": 39,
+          "tn": 178,
+          "fn": 35,
+          "n": 469,
+          "recall": 0.8611,
+          "specificity": 0.8203,
+          "precision": 0.8477,
+          "accuracy": 0.8422
+        },
+        "conformal": {
+          "selective_acc_mean": 0.9071
+        }
+      },
+      "_dur_s": 0.0
+    },
+    "rulefit_linear|2": {
+      "in_sample": {
+        "general": 0.8854,
+        "confusion": {
+          "tp": 47,
+          "fp": 6,
+          "tn": 38,
+          "fn": 5,
+          "n": 96,
+          "recall": 0.9038,
+          "specificity": 0.8636,
+          "precision": 0.8868,
+          "accuracy": 0.8854
+        },
+        "conformal": {
+          "selective_acc": 0.8924731182795699,
+          "accept_rate": 0.96875,
+          "abstain_rate": 0.03125
+        },
+        "readout": [
+          "IF PRI > -0.00287 AND NDRE > -0.00188 THEN healthy (w=-0.853)",
+          "IF CTR2 > 0.635 AND nir_ratio_930_860 <= 0.268 AND nir_ratio_950_800 <= 0.172 THEN diseased (w=+0.781)",
+          "IF PRI <= -0.00302 AND nir_ratio_930_860 <= 0.272 AND PRI > -0.0325 THEN diseased (w=+0.646)",
+          "IF PRI <= -0.00287 AND nir_ratio_950_800 <= 0.17 AND CTR2 > 0.526 THEN diseased (w=+0.565)",
+          "IF PRI > -0.00775 AND nir_plateau_norm > 1.53 AND nir_ratio_950_800 > 0.123 THEN healthy (w=-0.550)",
+          "IF PRI > -0.00302 AND NDRE > 0.00106 AND CTR2 <= 0.802 THEN healthy (w=-0.478)",
+          "IF CTR2 <= 0.635 AND PRI > -0.00565 AND nir_ratio_950_800 > 0.12 THEN healthy (w=-0.454)",
+          "IF nir_ratio_930_860 <= 0.223 THEN diseased (w=+0.348)",
+          "IF CTR2 <= 0.781 THEN healthy (w=-0.314)",
+          "IF nir_ratio_950_800 <= 0.159 THEN diseased (w=+0.306)"
+        ],
+        "n_active": 26
+      },
+      "generalization": {
+        "general": 0.9211,
+        "MEAN_all": 0.9211,
+        "held": {
+          "R0": {
+            "tp": 61,
+            "fp": 4,
+            "tn": 51,
+            "fn": 2,
+            "n": 118,
+            "recall": 0.9683,
+            "specificity": 0.9273,
+            "precision": 0.9385,
+            "accuracy": 0.9492
+          },
+          "R1": {
+            "tp": 62,
+            "fp": 4,
+            "tn": 50,
+            "fn": 1,
+            "n": 117,
+            "recall": 0.9841,
+            "specificity": 0.9259,
+            "precision": 0.9394,
+            "accuracy": 0.9573
+          },
+          "R2": {
+            "tp": 52,
+            "fp": 5,
+            "tn": 49,
+            "fn": 11,
+            "n": 117,
+            "recall": 0.8254,
+            "specificity": 0.9074,
+            "precision": 0.9123,
+            "accuracy": 0.8632
+          },
+          "R3": {
+            "tp": 58,
+            "fp": 5,
+            "tn": 49,
+            "fn": 5,
+            "n": 117,
+            "recall": 0.9206,
+            "specificity": 0.9074,
+            "precision": 0.9206,
+            "accuracy": 0.9145
+          }
+        },
+        "confusion": {
+          "tp": 233,
+          "fp": 18,
+          "tn": 199,
+          "fn": 19,
+          "n": 469,
+          "recall": 0.9246,
+          "specificity": 0.9171,
+          "precision": 0.9283,
+          "accuracy": 0.9211
+        },
+        "conformal": {
+          "selective_acc_mean": 0.9264
+        }
+      },
+      "_dur_s": 0.2
+    }
+  },
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "methods": [
+      "rulefit_treeonly",
+      "dense_logistic",
+      "rulefit_linear"
+    ],
+    "features": "core",
+    "threshold_grid": 4,
+    "C": 1.0,
+    "n_clients": 4,
+    "eval_examples": 16,
+    "rounds": 4,
+    "concurrency": 8,
+    "client_model": "llama-3.1-8b-instruct",
+    "aggregator_model": "gpt-oss-120b",
+    "mock": false,
+    "resume": false,
+    "skip_preflight": false,
+    "out": "00_eda/rulefit_random.json"
+  },
+  "agg": {
+    "rulefit_treeonly": {
+      "in_sample": {
+        "mean": 0.7951,
+        "sd": 0.013,
+        "n": 3,
+        "seeds": [
+          0.8125,
+          0.7812,
+          0.7917
+        ]
+      },
+      "generalization": {
+        "mean": 0.8316,
+        "sd": 0.003,
+        "n": 3,
+        "seeds": [
+          0.8337,
+          0.8273,
+          0.8337
+        ]
+      }
+    },
+    "dense_logistic": {
+      "in_sample": {
+        "mean": 0.816,
+        "sd": 0.0344,
+        "n": 3,
+        "seeds": [
+          0.8542,
+          0.7708,
+          0.8229
+        ]
+      },
+      "generalization": {
+        "mean": 0.8486,
+        "sd": 0.0076,
+        "n": 3,
+        "seeds": [
+          0.8443,
+          0.8593,
+          0.8422
+        ]
+      }
+    },
+    "rulefit_linear": {
+      "in_sample": {
+        "mean": 0.8889,
+        "sd": 0.0214,
+        "n": 3,
+        "seeds": [
+          0.9167,
+          0.8646,
+          0.8854
+        ]
+      },
+      "generalization": {
+        "mean": 0.9168,
+        "sd": 0.0046,
+        "n": 3,
+        "seeds": [
+          0.9104,
+          0.9189,
+          0.9211
+        ]
+      }
+    }
+  }
+}

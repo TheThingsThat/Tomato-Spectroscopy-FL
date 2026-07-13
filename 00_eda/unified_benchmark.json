@@ -1,0 +1,3361 @@
+{
+  "cells": {
+    "infed_nn_fedprox_s0": {
+      "per": {
+        "Tray1": {
+          "acc": 0.875,
+          "f1": 0.8696
+        },
+        "Tray3": {
+          "acc": 0.913,
+          "f1": 0.9286
+        },
+        "Tray4": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray5": {
+          "acc": 0.9,
+          "f1": 0.9167
+        }
+      },
+      "general": 0.922,
+      "conformal": {
+        "coverage": 0.8636363636363636,
+        "abstain_rate": 0.0,
+        "selective_acc": 0.95
+      },
+      "protocol": "infed",
+      "method": "nn_fedprox",
+      "seed": 0,
+      "_type": "dense",
+      "_dur_s": 4.87
+    },
+    "infed_nn_fedprox_s1": {
+      "per": {
+        "Tray1": {
+          "acc": 0.7917,
+          "f1": 0.7826
+        },
+        "Tray3": {
+          "acc": 0.8696,
+          "f1": 0.8889
+        },
+        "Tray4": {
+          "acc": 0.9524,
+          "f1": 0.96
+        },
+        "Tray5": {
+          "acc": 0.85,
+          "f1": 0.88
+        }
+      },
+      "general": 0.8659,
+      "conformal": {
+        "coverage": 0.7727272727272727,
+        "abstain_rate": 0.0,
+        "selective_acc": 0.8947368421052632
+      },
+      "protocol": "infed",
+      "method": "nn_fedprox",
+      "seed": 1,
+      "_type": "dense",
+      "_dur_s": 4.09
+    },
+    "infed_nn_fedprox_s2": {
+      "per": {
+        "Tray1": {
+          "acc": 0.7083,
+          "f1": 0.72
+        },
+        "Tray3": {
+          "acc": 0.913,
+          "f1": 0.9286
+        },
+        "Tray4": {
+          "acc": 0.9524,
+          "f1": 0.96
+        },
+        "Tray5": {
+          "acc": 0.9,
+          "f1": 0.9167
+        }
+      },
+      "general": 0.8684,
+      "conformal": {
+        "coverage": 0.9204545454545454,
+        "abstain_rate": 0.09090909090909091,
+        "selective_acc": 0.9125
+      },
+      "protocol": "infed",
+      "method": "nn_fedprox",
+      "seed": 2,
+      "_type": "dense",
+      "_dur_s": 3.96
+    },
+    "cold_loto_nn_fedprox_s0": {
+      "per_held": {
+        "Tray1": 0.5917,
+        "Tray3": 0.8829,
+        "Tray4": 0.9608,
+        "Tray5": 0.9394
+      },
+      "general": 0.8437,
+      "conformal_by_held": {
+        "Tray1": {
+          "coverage": 0.48333333333333334,
+          "abstain_rate": 0.0,
+          "selective_acc": 0.6041666666666666
+        },
+        "Tray3": {
+          "coverage": 0.9009009009009009,
+          "abstain_rate": 0.22522522522522523,
+          "selective_acc": 0.872093023255814
+        },
+        "Tray4": {
+          "coverage": 0.9803921568627451,
+          "abstain_rate": 0.058823529411764705,
+          "selective_acc": 0.9791666666666666
+        },
+        "Tray5": {
+          "coverage": 0.9292929292929293,
+          "abstain_rate": 0.0,
+          "selective_acc": 0.9583333333333334
+        }
+      },
+      "protocol": "cold_loto",
+      "method": "nn_fedprox",
+      "seed": 0,
+      "_type": "dense",
+      "_dur_s": 11.09
+    },
+    "cold_loto_nn_fedprox_s1": {
+      "per_held": {
+        "Tray1": 0.4583,
+        "Tray3": 0.8198,
+        "Tray4": 0.9608,
+        "Tray5": 0.9596
+      },
+      "general": 0.7996,
+      "conformal_by_held": {
+        "Tray1": {
+          "coverage": 0.525,
+          "abstain_rate": 0.13333333333333333,
+          "selective_acc": 0.4519230769230769
+        },
+        "Tray3": {
+          "coverage": 0.7927927927927928,
+          "abstain_rate": 0.2972972972972973,
+          "selective_acc": 0.7051282051282052
+        },
+        "Tray4": {
+          "coverage": 0.9705882352941176,
+          "abstain_rate": 0.08823529411764706,
+          "selective_acc": 0.967741935483871
+        },
+        "Tray5": {
+          "coverage": 0.9393939393939394,
+          "abstain_rate": 0.06060606060606061,
+          "selective_acc": 0.9354838709677419
+        }
+      },
+      "protocol": "cold_loto",
+      "method": "nn_fedprox",
+      "seed": 1,
+      "_type": "dense",
+      "_dur_s": 10.96
+    },
+    "cold_loto_nn_fedprox_s2": {
+      "per_held": {
+        "Tray1": 0.5167,
+        "Tray3": 0.7568,
+        "Tray4": 0.9608,
+        "Tray5": 0.9192
+      },
+      "general": 0.7884,
+      "conformal_by_held": {
+        "Tray1": {
+          "coverage": 0.45,
+          "abstain_rate": 0.0,
+          "selective_acc": 0.5142857142857142
+        },
+        "Tray3": {
+          "coverage": 0.3783783783783784,
+          "abstain_rate": 0.0,
+          "selective_acc": 0.44680851063829785
+        },
+        "Tray4": {
+          "coverage": 0.9705882352941176,
+          "abstain_rate": 0.13725490196078433,
+          "selective_acc": 0.9659090909090909
+        },
+        "Tray5": {
+          "coverage": 0.9292929292929293,
+          "abstain_rate": 0.010101010101010102,
+          "selective_acc": 0.9285714285714286
+        }
+      },
+      "protocol": "cold_loto",
+      "method": "nn_fedprox",
+      "seed": 2,
+      "_type": "dense",
+      "_dur_s": 12.57
+    },
+    "insample_nn_fedprox_s0": {
+      "per": {
+        "R0": {
+          "acc": 0.9167,
+          "f1": 0.9286
+        },
+        "R1": {
+          "acc": 0.9583,
+          "f1": 0.963
+        },
+        "R2": {
+          "acc": 0.875,
+          "f1": 0.88
+        },
+        "R3": {
+          "acc": 0.9583,
+          "f1": 0.963
+        }
+      },
+      "general": 0.9271,
+      "conformal": {
+        "coverage": 0.8958333333333334,
+        "abstain_rate": 0.0,
+        "selective_acc": 0.9347826086956522
+      },
+      "protocol": "insample",
+      "method": "nn_fedprox",
+      "seed": 0,
+      "_type": "dense",
+      "_dur_s": 4.2
+    },
+    "insample_nn_fedprox_s1": {
+      "per": {
+        "R0": {
+          "acc": 0.875,
+          "f1": 0.88
+        },
+        "R1": {
+          "acc": 0.9167,
+          "f1": 0.9286
+        },
+        "R2": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "R3": {
+          "acc": 0.8333,
+          "f1": 0.8571
+        }
+      },
+      "general": 0.9062,
+      "conformal": {
+        "coverage": 0.875,
+        "abstain_rate": 0.0,
+        "selective_acc": 0.9230769230769231
+      },
+      "protocol": "insample",
+      "method": "nn_fedprox",
+      "seed": 1,
+      "_type": "dense",
+      "_dur_s": 4.28
+    },
+    "insample_nn_fedprox_s2": {
+      "per": {
+        "R0": {
+          "acc": 0.9167,
+          "f1": 0.9286
+        },
+        "R1": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "R2": {
+          "acc": 0.875,
+          "f1": 0.88
+        },
+        "R3": {
+          "acc": 1.0,
+          "f1": 1.0
+        }
+      },
+      "general": 0.9479,
+      "conformal": {
+        "coverage": 0.9166666666666666,
+        "abstain_rate": 0.0,
+        "selective_acc": 0.9263157894736842
+      },
+      "protocol": "insample",
+      "method": "nn_fedprox",
+      "seed": 2,
+      "_type": "dense",
+      "_dur_s": 5.47
+    },
+    "generalization_nn_fedprox_s0": {
+      "per_held": {
+        "R0": 0.9407,
+        "R1": 0.9145,
+        "R2": 0.9145,
+        "R3": 0.9487
+      },
+      "general": 0.9296,
+      "conformal_by_held": {
+        "R0": {
+          "coverage": 0.8813559322033898,
+          "abstain_rate": 0.03389830508474576,
+          "selective_acc": 0.8771929824561403
+        },
+        "R1": {
+          "coverage": 0.8974358974358975,
+          "abstain_rate": 0.0,
+          "selective_acc": 0.8974358974358975
+        },
+        "R2": {
+          "coverage": 0.8803418803418803,
+          "abstain_rate": 0.02564102564102564,
+          "selective_acc": 0.8771929824561403
+        },
+        "R3": {
+          "coverage": 0.9230769230769231,
+          "abstain_rate": 0.10256410256410256,
+          "selective_acc": 0.9142857142857143
+        }
+      },
+      "protocol": "generalization",
+      "method": "nn_fedprox",
+      "seed": 0,
+      "_type": "dense",
+      "_dur_s": 17.06
+    },
+    "generalization_nn_fedprox_s1": {
+      "per_held": {
+        "R0": 0.9492,
+        "R1": 0.9402,
+        "R2": 0.9316,
+        "R3": 0.9145
+      },
+      "general": 0.9339,
+      "conformal_by_held": {
+        "R0": {
+          "coverage": 0.9322033898305084,
+          "abstain_rate": 0.0,
+          "selective_acc": 0.9322033898305084
+        },
+        "R1": {
+          "coverage": 0.9145299145299145,
+          "abstain_rate": 0.06837606837606838,
+          "selective_acc": 0.908256880733945
+        },
+        "R2": {
+          "coverage": 0.9316239316239316,
+          "abstain_rate": 0.02564102564102564,
+          "selective_acc": 0.9298245614035088
+        },
+        "R3": {
+          "coverage": 0.9658119658119658,
+          "abstain_rate": 0.17094017094017094,
+          "selective_acc": 0.9587628865979382
+        }
+      },
+      "protocol": "generalization",
+      "method": "nn_fedprox",
+      "seed": 1,
+      "_type": "dense",
+      "_dur_s": 16.86
+    },
+    "generalization_nn_fedprox_s2": {
+      "per_held": {
+        "R0": 0.9237,
+        "R1": 0.9487,
+        "R2": 0.9145,
+        "R3": 0.9402
+      },
+      "general": 0.9318,
+      "conformal_by_held": {
+        "R0": {
+          "coverage": 0.8813559322033898,
+          "abstain_rate": 0.0,
+          "selective_acc": 0.9454545454545454
+        },
+        "R1": {
+          "coverage": 0.9316239316239316,
+          "abstain_rate": 0.0,
+          "selective_acc": 0.9396551724137931
+        },
+        "R2": {
+          "coverage": 0.8547008547008547,
+          "abstain_rate": 0.0,
+          "selective_acc": 0.9345794392523364
+        },
+        "R3": {
+          "coverage": 0.9230769230769231,
+          "abstain_rate": 0.017094017094017096,
+          "selective_acc": 0.9217391304347826
+        }
+      },
+      "protocol": "generalization",
+      "method": "nn_fedprox",
+      "seed": 2,
+      "_type": "dense",
+      "_dur_s": 16.88
+    },
+    "infed_logistic_fedavg_s0": {
+      "per": {
+        "Tray1": {
+          "acc": 0.8333,
+          "f1": 0.8182
+        },
+        "Tray3": {
+          "acc": 0.8696,
+          "f1": 0.8889
+        },
+        "Tray4": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray5": {
+          "acc": 0.9,
+          "f1": 0.9167
+        }
+      },
+      "general": 0.9007,
+      "conformal": {
+        "coverage": 0.8068181818181818,
+        "abstain_rate": 0.0,
+        "selective_acc": 0.9466666666666667
+      },
+      "protocol": "infed",
+      "method": "logistic_fedavg",
+      "seed": 0,
+      "_type": "dense",
+      "_dur_s": 0.95
+    },
+    "infed_logistic_fedavg_s1": {
+      "per": {
+        "Tray1": {
+          "acc": 0.875,
+          "f1": 0.88
+        },
+        "Tray3": {
+          "acc": 0.8261,
+          "f1": 0.8571
+        },
+        "Tray4": {
+          "acc": 0.9524,
+          "f1": 0.96
+        },
+        "Tray5": {
+          "acc": 0.9,
+          "f1": 0.9231
+        }
+      },
+      "general": 0.8884,
+      "conformal": {
+        "coverage": 0.8068181818181818,
+        "abstain_rate": 0.0,
+        "selective_acc": 0.9594594594594594
+      },
+      "protocol": "infed",
+      "method": "logistic_fedavg",
+      "seed": 1,
+      "_type": "dense",
+      "_dur_s": 0.95
+    },
+    "infed_logistic_fedavg_s2": {
+      "per": {
+        "Tray1": {
+          "acc": 0.875,
+          "f1": 0.88
+        },
+        "Tray3": {
+          "acc": 0.8261,
+          "f1": 0.8571
+        },
+        "Tray4": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray5": {
+          "acc": 0.95,
+          "f1": 0.96
+        }
+      },
+      "general": 0.9128,
+      "conformal": {
+        "coverage": 0.9204545454545454,
+        "abstain_rate": 0.022727272727272728,
+        "selective_acc": 0.9186046511627907
+      },
+      "protocol": "infed",
+      "method": "logistic_fedavg",
+      "seed": 2,
+      "_type": "dense",
+      "_dur_s": 0.94
+    },
+    "cold_loto_logistic_fedavg_s0": {
+      "per_held": {
+        "Tray1": 0.6333,
+        "Tray3": 0.7207,
+        "Tray4": 0.9706,
+        "Tray5": 0.9394
+      },
+      "general": 0.816,
+      "conformal_by_held": {
+        "Tray1": {
+          "coverage": 0.325,
+          "abstain_rate": 0.0,
+          "selective_acc": 0.7090909090909091
+        },
+        "Tray3": {
+          "coverage": 0.7837837837837838,
+          "abstain_rate": 0.15315315315315314,
+          "selective_acc": 0.7446808510638298
+        },
+        "Tray4": {
+          "coverage": 0.9803921568627451,
+          "abstain_rate": 0.029411764705882353,
+          "selective_acc": 0.9797979797979798
+        },
+        "Tray5": {
+          "coverage": 0.9393939393939394,
+          "abstain_rate": 0.0,
+          "selective_acc": 0.9393939393939394
+        }
+      },
+      "protocol": "cold_loto",
+      "method": "logistic_fedavg",
+      "seed": 0,
+      "_type": "dense",
+      "_dur_s": 3.29
+    },
+    "cold_loto_logistic_fedavg_s1": {
+      "per_held": {
+        "Tray1": 0.6583,
+        "Tray3": 0.7117,
+        "Tray4": 0.9706,
+        "Tray5": 0.9293
+      },
+      "general": 0.8175,
+      "conformal_by_held": {
+        "Tray1": {
+          "coverage": 0.65,
+          "abstain_rate": 0.14166666666666666,
+          "selective_acc": 0.5922330097087378
+        },
+        "Tray3": {
+          "coverage": 0.7837837837837838,
+          "abstain_rate": 0.42342342342342343,
+          "selective_acc": 0.625
+        },
+        "Tray4": {
+          "coverage": 0.9803921568627451,
+          "abstain_rate": 0.09803921568627451,
+          "selective_acc": 0.9782608695652174
+        },
+        "Tray5": {
+          "coverage": 0.9292929292929293,
+          "abstain_rate": 0.0,
+          "selective_acc": 0.9292929292929293
+        }
+      },
+      "protocol": "cold_loto",
+      "method": "logistic_fedavg",
+      "seed": 1,
+      "_type": "dense",
+      "_dur_s": 3.13
+    },
+    "cold_loto_logistic_fedavg_s2": {
+      "per_held": {
+        "Tray1": 0.6833,
+        "Tray3": 0.6667,
+        "Tray4": 0.9706,
+        "Tray5": 0.9394
+      },
+      "general": 0.815,
+      "conformal_by_held": {
+        "Tray1": {
+          "coverage": 0.475,
+          "abstain_rate": 0.0,
+          "selective_acc": 0.7215189873417721
+        },
+        "Tray3": {
+          "coverage": 0.5675675675675675,
+          "abstain_rate": 0.0,
+          "selective_acc": 0.6363636363636364
+        },
+        "Tray4": {
+          "coverage": 0.9803921568627451,
+          "abstain_rate": 0.0392156862745098,
+          "selective_acc": 0.9795918367346939
+        },
+        "Tray5": {
+          "coverage": 0.9393939393939394,
+          "abstain_rate": 0.030303030303030304,
+          "selective_acc": 0.9375
+        }
+      },
+      "protocol": "cold_loto",
+      "method": "logistic_fedavg",
+      "seed": 2,
+      "_type": "dense",
+      "_dur_s": 3.13
+    },
+    "insample_logistic_fedavg_s0": {
+      "per": {
+        "R0": {
+          "acc": 0.9167,
+          "f1": 0.9286
+        },
+        "R1": {
+          "acc": 0.9583,
+          "f1": 0.963
+        },
+        "R2": {
+          "acc": 0.9167,
+          "f1": 0.9231
+        },
+        "R3": {
+          "acc": 0.9167,
+          "f1": 0.9286
+        }
+      },
+      "general": 0.9271,
+      "conformal": {
+        "coverage": 0.8645833333333334,
+        "abstain_rate": 0.0,
+        "selective_acc": 0.9540229885057471
+      },
+      "protocol": "insample",
+      "method": "logistic_fedavg",
+      "seed": 0,
+      "_type": "dense",
+      "_dur_s": 1.08
+    },
+    "insample_logistic_fedavg_s1": {
+      "per": {
+        "R0": {
+          "acc": 0.875,
+          "f1": 0.88
+        },
+        "R1": {
+          "acc": 0.875,
+          "f1": 0.8889
+        },
+        "R2": {
+          "acc": 0.9583,
+          "f1": 0.96
+        },
+        "R3": {
+          "acc": 0.8333,
+          "f1": 0.8667
+        }
+      },
+      "general": 0.8854,
+      "conformal": {
+        "coverage": 0.875,
+        "abstain_rate": 0.0,
+        "selective_acc": 0.8936170212765957
+      },
+      "protocol": "insample",
+      "method": "logistic_fedavg",
+      "seed": 1,
+      "_type": "dense",
+      "_dur_s": 1.07
+    },
+    "insample_logistic_fedavg_s2": {
+      "per": {
+        "R0": {
+          "acc": 0.875,
+          "f1": 0.8889
+        },
+        "R1": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "R2": {
+          "acc": 0.875,
+          "f1": 0.88
+        },
+        "R3": {
+          "acc": 0.9167,
+          "f1": 0.9167
+        }
+      },
+      "general": 0.9167,
+      "conformal": {
+        "coverage": 0.8958333333333334,
+        "abstain_rate": 0.0,
+        "selective_acc": 0.8958333333333334
+      },
+      "protocol": "insample",
+      "method": "logistic_fedavg",
+      "seed": 2,
+      "_type": "dense",
+      "_dur_s": 1.06
+    },
+    "generalization_logistic_fedavg_s0": {
+      "per_held": {
+        "R0": 0.9237,
+        "R1": 0.9487,
+        "R2": 0.9316,
+        "R3": 0.8974
+      },
+      "general": 0.9253,
+      "conformal_by_held": {
+        "R0": {
+          "coverage": 0.8983050847457628,
+          "abstain_rate": 0.01694915254237288,
+          "selective_acc": 0.896551724137931
+        },
+        "R1": {
+          "coverage": 0.8974358974358975,
+          "abstain_rate": 0.0,
+          "selective_acc": 0.8974358974358975
+        },
+        "R2": {
+          "coverage": 0.8974358974358975,
+          "abstain_rate": 0.0,
+          "selective_acc": 0.8974358974358975
+        },
+        "R3": {
+          "coverage": 0.9230769230769231,
+          "abstain_rate": 0.03418803418803419,
+          "selective_acc": 0.9203539823008849
+        }
+      },
+      "protocol": "generalization",
+      "method": "logistic_fedavg",
+      "seed": 0,
+      "_type": "dense",
+      "_dur_s": 3.19
+    },
+    "generalization_logistic_fedavg_s1": {
+      "per_held": {
+        "R0": 0.9492,
+        "R1": 0.8889,
+        "R2": 0.9231,
+        "R3": 0.8803
+      },
+      "general": 0.9104,
+      "conformal_by_held": {
+        "R0": {
+          "coverage": 0.9576271186440678,
+          "abstain_rate": 0.0423728813559322,
+          "selective_acc": 0.9557522123893806
+        },
+        "R1": {
+          "coverage": 0.8888888888888888,
+          "abstain_rate": 0.03418803418803419,
+          "selective_acc": 0.8849557522123894
+        },
+        "R2": {
+          "coverage": 0.9145299145299145,
+          "abstain_rate": 0.042735042735042736,
+          "selective_acc": 0.9107142857142857
+        },
+        "R3": {
+          "coverage": 0.9572649572649573,
+          "abstain_rate": 0.1282051282051282,
+          "selective_acc": 0.9509803921568627
+        }
+      },
+      "protocol": "generalization",
+      "method": "logistic_fedavg",
+      "seed": 1,
+      "_type": "dense",
+      "_dur_s": 3.14
+    },
+    "generalization_logistic_fedavg_s2": {
+      "per_held": {
+        "R0": 0.9153,
+        "R1": 0.9316,
+        "R2": 0.906,
+        "R3": 0.9316
+      },
+      "general": 0.9211,
+      "conformal_by_held": {
+        "R0": {
+          "coverage": 0.923728813559322,
+          "abstain_rate": 0.0,
+          "selective_acc": 0.923728813559322
+        },
+        "R1": {
+          "coverage": 0.9914529914529915,
+          "abstain_rate": 0.3162393162393162,
+          "selective_acc": 0.9875
+        },
+        "R2": {
+          "coverage": 0.8717948717948718,
+          "abstain_rate": 0.0,
+          "selective_acc": 0.9272727272727272
+        },
+        "R3": {
+          "coverage": 0.9572649572649573,
+          "abstain_rate": 0.27350427350427353,
+          "selective_acc": 0.9411764705882353
+        }
+      },
+      "protocol": "generalization",
+      "method": "logistic_fedavg",
+      "seed": 2,
+      "_type": "dense",
+      "_dur_s": 3.22
+    },
+    "infed_oneshot_logistic_s0": {
+      "per": {
+        "Tray1": {
+          "acc": 0.75,
+          "f1": 0.7
+        },
+        "Tray3": {
+          "acc": 0.8261,
+          "f1": 0.8571
+        },
+        "Tray4": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray5": {
+          "acc": 0.95,
+          "f1": 0.96
+        }
+      },
+      "general": 0.8815,
+      "conformal": {
+        "coverage": 0.8295454545454546,
+        "abstain_rate": 0.0,
+        "selective_acc": 0.9125
+      },
+      "protocol": "infed",
+      "method": "oneshot_logistic",
+      "seed": 0,
+      "_type": "ref",
+      "_dur_s": 0.02
+    },
+    "infed_oneshot_logistic_s1": {
+      "per": {
+        "Tray1": {
+          "acc": 0.875,
+          "f1": 0.88
+        },
+        "Tray3": {
+          "acc": 0.8261,
+          "f1": 0.8571
+        },
+        "Tray4": {
+          "acc": 0.9524,
+          "f1": 0.96
+        },
+        "Tray5": {
+          "acc": 0.9,
+          "f1": 0.9231
+        }
+      },
+      "general": 0.8884,
+      "conformal": {
+        "coverage": 0.8636363636363636,
+        "abstain_rate": 0.0,
+        "selective_acc": 0.9156626506024096
+      },
+      "protocol": "infed",
+      "method": "oneshot_logistic",
+      "seed": 1,
+      "_type": "ref",
+      "_dur_s": 0.02
+    },
+    "infed_oneshot_logistic_s2": {
+      "per": {
+        "Tray1": {
+          "acc": 0.7917,
+          "f1": 0.7826
+        },
+        "Tray3": {
+          "acc": 0.8261,
+          "f1": 0.8667
+        },
+        "Tray4": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray5": {
+          "acc": 0.95,
+          "f1": 0.96
+        }
+      },
+      "general": 0.892,
+      "conformal": {
+        "coverage": 0.8863636363636364,
+        "abstain_rate": 0.0,
+        "selective_acc": 0.8863636363636364
+      },
+      "protocol": "infed",
+      "method": "oneshot_logistic",
+      "seed": 2,
+      "_type": "ref",
+      "_dur_s": 0.02
+    },
+    "cold_loto_oneshot_logistic_s0": {
+      "per_held": {
+        "Tray1": 0.35,
+        "Tray3": 0.7387,
+        "Tray4": 0.9412,
+        "Tray5": 0.9192
+      },
+      "general": 0.7373,
+      "conformal_by_held": {
+        "Tray1": {
+          "coverage": 0.175,
+          "abstain_rate": 0.0,
+          "selective_acc": 0.31343283582089554
+        },
+        "Tray3": {
+          "coverage": 0.7657657657657657,
+          "abstain_rate": 0.35135135135135137,
+          "selective_acc": 0.6388888888888888
+        },
+        "Tray4": {
+          "coverage": 0.9901960784313726,
+          "abstain_rate": 0.3627450980392157,
+          "selective_acc": 0.9846153846153847
+        },
+        "Tray5": {
+          "coverage": 0.9393939393939394,
+          "abstain_rate": 0.0,
+          "selective_acc": 0.9393939393939394
+        }
+      },
+      "protocol": "cold_loto",
+      "method": "oneshot_logistic",
+      "seed": 0,
+      "_type": "ref",
+      "_dur_s": 0.05
+    },
+    "cold_loto_oneshot_logistic_s1": {
+      "per_held": {
+        "Tray1": 0.4083,
+        "Tray3": 0.7748,
+        "Tray4": 0.951,
+        "Tray5": 0.9394
+      },
+      "general": 0.7684,
+      "conformal_by_held": {
+        "Tray1": {
+          "coverage": 0.44166666666666665,
+          "abstain_rate": 0.058333333333333334,
+          "selective_acc": 0.40707964601769914
+        },
+        "Tray3": {
+          "coverage": 0.7567567567567568,
+          "abstain_rate": 0.4144144144144144,
+          "selective_acc": 0.5846153846153846
+        },
+        "Tray4": {
+          "coverage": 0.9803921568627451,
+          "abstain_rate": 0.3333333333333333,
+          "selective_acc": 0.9705882352941176
+        },
+        "Tray5": {
+          "coverage": 0.9393939393939394,
+          "abstain_rate": 0.04040404040404041,
+          "selective_acc": 0.9368421052631579
+        }
+      },
+      "protocol": "cold_loto",
+      "method": "oneshot_logistic",
+      "seed": 1,
+      "_type": "ref",
+      "_dur_s": 0.04
+    },
+    "cold_loto_oneshot_logistic_s2": {
+      "per_held": {
+        "Tray1": 0.525,
+        "Tray3": 0.7748,
+        "Tray4": 0.9608,
+        "Tray5": 0.9495
+      },
+      "general": 0.8025,
+      "conformal_by_held": {
+        "Tray1": {
+          "coverage": 0.5166666666666667,
+          "abstain_rate": 0.008333333333333333,
+          "selective_acc": 0.5126050420168067
+        },
+        "Tray3": {
+          "coverage": 0.6576576576576577,
+          "abstain_rate": 0.07207207207207207,
+          "selective_acc": 0.6310679611650486
+        },
+        "Tray4": {
+          "coverage": 0.9803921568627451,
+          "abstain_rate": 0.20588235294117646,
+          "selective_acc": 0.9753086419753086
+        },
+        "Tray5": {
+          "coverage": 0.9696969696969697,
+          "abstain_rate": 0.09090909090909091,
+          "selective_acc": 0.9666666666666667
+        }
+      },
+      "protocol": "cold_loto",
+      "method": "oneshot_logistic",
+      "seed": 2,
+      "_type": "ref",
+      "_dur_s": 0.03
+    },
+    "insample_oneshot_logistic_s0": {
+      "per": {
+        "R0": {
+          "acc": 0.9583,
+          "f1": 0.963
+        },
+        "R1": {
+          "acc": 0.9583,
+          "f1": 0.963
+        },
+        "R2": {
+          "acc": 0.9167,
+          "f1": 0.9231
+        },
+        "R3": {
+          "acc": 0.9167,
+          "f1": 0.9286
+        }
+      },
+      "general": 0.9375,
+      "conformal": {
+        "coverage": 0.875,
+        "abstain_rate": 0.0,
+        "selective_acc": 0.9545454545454546
+      },
+      "protocol": "insample",
+      "method": "oneshot_logistic",
+      "seed": 0,
+      "_type": "ref",
+      "_dur_s": 0.01
+    },
+    "insample_oneshot_logistic_s1": {
+      "per": {
+        "R0": {
+          "acc": 0.875,
+          "f1": 0.88
+        },
+        "R1": {
+          "acc": 0.875,
+          "f1": 0.8889
+        },
+        "R2": {
+          "acc": 0.9583,
+          "f1": 0.96
+        },
+        "R3": {
+          "acc": 0.8333,
+          "f1": 0.8667
+        }
+      },
+      "general": 0.8854,
+      "conformal": {
+        "coverage": 0.8854166666666666,
+        "abstain_rate": 0.0,
+        "selective_acc": 0.8947368421052632
+      },
+      "protocol": "insample",
+      "method": "oneshot_logistic",
+      "seed": 1,
+      "_type": "ref",
+      "_dur_s": 0.02
+    },
+    "insample_oneshot_logistic_s2": {
+      "per": {
+        "R0": {
+          "acc": 0.875,
+          "f1": 0.8889
+        },
+        "R1": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "R2": {
+          "acc": 0.875,
+          "f1": 0.88
+        },
+        "R3": {
+          "acc": 0.9583,
+          "f1": 0.96
+        }
+      },
+      "general": 0.9271,
+      "conformal": {
+        "coverage": 0.8958333333333334,
+        "abstain_rate": 0.0,
+        "selective_acc": 0.8958333333333334
+      },
+      "protocol": "insample",
+      "method": "oneshot_logistic",
+      "seed": 2,
+      "_type": "ref",
+      "_dur_s": 0.01
+    },
+    "generalization_oneshot_logistic_s0": {
+      "per_held": {
+        "R0": 0.9237,
+        "R1": 0.9487,
+        "R2": 0.9402,
+        "R3": 0.9231
+      },
+      "general": 0.9339,
+      "conformal_by_held": {
+        "R0": {
+          "coverage": 0.923728813559322,
+          "abstain_rate": 0.00847457627118644,
+          "selective_acc": 0.9230769230769231
+        },
+        "R1": {
+          "coverage": 0.905982905982906,
+          "abstain_rate": 0.0,
+          "selective_acc": 0.9137931034482759
+        },
+        "R2": {
+          "coverage": 0.8974358974358975,
+          "abstain_rate": 0.0,
+          "selective_acc": 0.8974358974358975
+        },
+        "R3": {
+          "coverage": 0.9145299145299145,
+          "abstain_rate": 0.017094017094017096,
+          "selective_acc": 0.9130434782608695
+        }
+      },
+      "protocol": "generalization",
+      "method": "oneshot_logistic",
+      "seed": 0,
+      "_type": "ref",
+      "_dur_s": 0.04
+    },
+    "generalization_oneshot_logistic_s1": {
+      "per_held": {
+        "R0": 0.9407,
+        "R1": 0.906,
+        "R2": 0.9402,
+        "R3": 0.8889
+      },
+      "general": 0.919,
+      "conformal_by_held": {
+        "R0": {
+          "coverage": 0.9661016949152542,
+          "abstain_rate": 0.05084745762711865,
+          "selective_acc": 0.9642857142857143
+        },
+        "R1": {
+          "coverage": 0.905982905982906,
+          "abstain_rate": 0.02564102564102564,
+          "selective_acc": 0.9035087719298246
+        },
+        "R2": {
+          "coverage": 0.9316239316239316,
+          "abstain_rate": 0.06837606837606838,
+          "selective_acc": 0.926605504587156
+        },
+        "R3": {
+          "coverage": 0.9230769230769231,
+          "abstain_rate": 0.09401709401709402,
+          "selective_acc": 0.9150943396226415
+        }
+      },
+      "protocol": "generalization",
+      "method": "oneshot_logistic",
+      "seed": 1,
+      "_type": "ref",
+      "_dur_s": 0.04
+    },
+    "generalization_oneshot_logistic_s2": {
+      "per_held": {
+        "R0": 0.9153,
+        "R1": 0.9402,
+        "R2": 0.9145,
+        "R3": 0.9316
+      },
+      "general": 0.9254,
+      "conformal_by_held": {
+        "R0": {
+          "coverage": 0.923728813559322,
+          "abstain_rate": 0.0,
+          "selective_acc": 0.923728813559322
+        },
+        "R1": {
+          "coverage": 0.9914529914529915,
+          "abstain_rate": 0.38461538461538464,
+          "selective_acc": 0.9861111111111112
+        },
+        "R2": {
+          "coverage": 0.8632478632478633,
+          "abstain_rate": 0.0,
+          "selective_acc": 0.9351851851851852
+        },
+        "R3": {
+          "coverage": 0.9401709401709402,
+          "abstain_rate": 0.2222222222222222,
+          "selective_acc": 0.9230769230769231
+        }
+      },
+      "protocol": "generalization",
+      "method": "oneshot_logistic",
+      "seed": 2,
+      "_type": "ref",
+      "_dur_s": 0.04
+    },
+    "infed_pooled_central_s0": {
+      "per": {
+        "Tray1": {
+          "acc": 0.875,
+          "f1": 0.8696
+        },
+        "Tray3": {
+          "acc": 0.913,
+          "f1": 0.9286
+        },
+        "Tray4": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray5": {
+          "acc": 0.9,
+          "f1": 0.9167
+        }
+      },
+      "general": 0.922,
+      "conformal": {
+        "coverage": 0.8181818181818182,
+        "abstain_rate": 0.0,
+        "selective_acc": 0.972972972972973
+      },
+      "protocol": "infed",
+      "method": "pooled_central",
+      "seed": 0,
+      "_type": "ref",
+      "_dur_s": 0.01
+    },
+    "infed_pooled_central_s1": {
+      "per": {
+        "Tray1": {
+          "acc": 0.875,
+          "f1": 0.8889
+        },
+        "Tray3": {
+          "acc": 0.913,
+          "f1": 0.9286
+        },
+        "Tray4": {
+          "acc": 0.9524,
+          "f1": 0.96
+        },
+        "Tray5": {
+          "acc": 0.85,
+          "f1": 0.88
+        }
+      },
+      "general": 0.8976,
+      "conformal": {
+        "coverage": 0.8181818181818182,
+        "abstain_rate": 0.0,
+        "selective_acc": 0.9473684210526315
+      },
+      "protocol": "infed",
+      "method": "pooled_central",
+      "seed": 1,
+      "_type": "ref",
+      "_dur_s": 0.01
+    },
+    "infed_pooled_central_s2": {
+      "per": {
+        "Tray1": {
+          "acc": 0.875,
+          "f1": 0.88
+        },
+        "Tray3": {
+          "acc": 0.8696,
+          "f1": 0.8966
+        },
+        "Tray4": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray5": {
+          "acc": 0.95,
+          "f1": 0.96
+        }
+      },
+      "general": 0.9237,
+      "conformal": {
+        "coverage": 0.9204545454545454,
+        "abstain_rate": 0.011363636363636364,
+        "selective_acc": 0.9195402298850575
+      },
+      "protocol": "infed",
+      "method": "pooled_central",
+      "seed": 2,
+      "_type": "ref",
+      "_dur_s": 0.01
+    },
+    "cold_loto_pooled_central_s0": {
+      "per_held": {
+        "Tray1": 0.7583,
+        "Tray3": 0.7928,
+        "Tray4": 0.9608,
+        "Tray5": 0.9293
+      },
+      "general": 0.8603,
+      "conformal_by_held": {
+        "Tray1": {
+          "coverage": 0.49166666666666664,
+          "abstain_rate": 0.0,
+          "selective_acc": 0.8309859154929577
+        },
+        "Tray3": {
+          "coverage": 0.8288288288288288,
+          "abstain_rate": 0.17117117117117117,
+          "selective_acc": 0.7934782608695652
+        },
+        "Tray4": {
+          "coverage": 0.9803921568627451,
+          "abstain_rate": 0.029411764705882353,
+          "selective_acc": 0.9797979797979798
+        },
+        "Tray5": {
+          "coverage": 0.9292929292929293,
+          "abstain_rate": 0.0,
+          "selective_acc": 0.9583333333333334
+        }
+      },
+      "protocol": "cold_loto",
+      "method": "pooled_central",
+      "seed": 0,
+      "_type": "ref",
+      "_dur_s": 0.03
+    },
+    "cold_loto_pooled_central_s1": {
+      "per_held": {
+        "Tray1": 0.775,
+        "Tray3": 0.7838,
+        "Tray4": 0.9706,
+        "Tray5": 0.9293
+      },
+      "general": 0.8647,
+      "conformal_by_held": {
+        "Tray1": {
+          "coverage": 0.875,
+          "abstain_rate": 0.325,
+          "selective_acc": 0.8148148148148148
+        },
+        "Tray3": {
+          "coverage": 0.8558558558558559,
+          "abstain_rate": 0.4594594594594595,
+          "selective_acc": 0.7333333333333333
+        },
+        "Tray4": {
+          "coverage": 0.9705882352941176,
+          "abstain_rate": 0.029411764705882353,
+          "selective_acc": 0.9696969696969697
+        },
+        "Tray5": {
+          "coverage": 0.9292929292929293,
+          "abstain_rate": 0.010101010101010102,
+          "selective_acc": 0.9285714285714286
+        }
+      },
+      "protocol": "cold_loto",
+      "method": "pooled_central",
+      "seed": 1,
+      "_type": "ref",
+      "_dur_s": 0.05
+    },
+    "cold_loto_pooled_central_s2": {
+      "per_held": {
+        "Tray1": 0.7833,
+        "Tray3": 0.7658,
+        "Tray4": 0.9706,
+        "Tray5": 0.9596
+      },
+      "general": 0.8698,
+      "conformal_by_held": {
+        "Tray1": {
+          "coverage": 0.8166666666666667,
+          "abstain_rate": 0.041666666666666664,
+          "selective_acc": 0.808695652173913
+        },
+        "Tray3": {
+          "coverage": 0.6846846846846847,
+          "abstain_rate": 0.0,
+          "selective_acc": 0.6972477064220184
+        },
+        "Tray4": {
+          "coverage": 0.9705882352941176,
+          "abstain_rate": 0.029411764705882353,
+          "selective_acc": 0.9696969696969697
+        },
+        "Tray5": {
+          "coverage": 0.9292929292929293,
+          "abstain_rate": 0.010101010101010102,
+          "selective_acc": 0.9285714285714286
+        }
+      },
+      "protocol": "cold_loto",
+      "method": "pooled_central",
+      "seed": 2,
+      "_type": "ref",
+      "_dur_s": 0.04
+    },
+    "insample_pooled_central_s0": {
+      "per": {
+        "R0": {
+          "acc": 0.9167,
+          "f1": 0.9286
+        },
+        "R1": {
+          "acc": 0.9167,
+          "f1": 0.9231
+        },
+        "R2": {
+          "acc": 0.9167,
+          "f1": 0.9231
+        },
+        "R3": {
+          "acc": 0.9167,
+          "f1": 0.9286
+        }
+      },
+      "general": 0.9167,
+      "conformal": {
+        "coverage": 0.8541666666666666,
+        "abstain_rate": 0.0,
+        "selective_acc": 0.9761904761904762
+      },
+      "protocol": "insample",
+      "method": "pooled_central",
+      "seed": 0,
+      "_type": "ref",
+      "_dur_s": 0.01
+    },
+    "insample_pooled_central_s1": {
+      "per": {
+        "R0": {
+          "acc": 0.8333,
+          "f1": 0.8462
+        },
+        "R1": {
+          "acc": 0.875,
+          "f1": 0.8889
+        },
+        "R2": {
+          "acc": 0.9583,
+          "f1": 0.96
+        },
+        "R3": {
+          "acc": 0.8333,
+          "f1": 0.8667
+        }
+      },
+      "general": 0.875,
+      "conformal": {
+        "coverage": 0.8645833333333334,
+        "abstain_rate": 0.0,
+        "selective_acc": 0.9021739130434783
+      },
+      "protocol": "insample",
+      "method": "pooled_central",
+      "seed": 1,
+      "_type": "ref",
+      "_dur_s": 0.01
+    },
+    "insample_pooled_central_s2": {
+      "per": {
+        "R0": {
+          "acc": 0.875,
+          "f1": 0.8889
+        },
+        "R1": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "R2": {
+          "acc": 0.875,
+          "f1": 0.88
+        },
+        "R3": {
+          "acc": 0.9167,
+          "f1": 0.9167
+        }
+      },
+      "general": 0.9167,
+      "conformal": {
+        "coverage": 0.9166666666666666,
+        "abstain_rate": 0.0,
+        "selective_acc": 0.9166666666666666
+      },
+      "protocol": "insample",
+      "method": "pooled_central",
+      "seed": 2,
+      "_type": "ref",
+      "_dur_s": 0.01
+    },
+    "generalization_pooled_central_s0": {
+      "per_held": {
+        "R0": 0.9407,
+        "R1": 0.9573,
+        "R2": 0.9316,
+        "R3": 0.906
+      },
+      "general": 0.9339,
+      "conformal_by_held": {
+        "R0": {
+          "coverage": 0.8898305084745762,
+          "abstain_rate": 0.0,
+          "selective_acc": 0.9130434782608695
+        },
+        "R1": {
+          "coverage": 0.9487179487179487,
+          "abstain_rate": 0.0,
+          "selective_acc": 0.9487179487179487
+        },
+        "R2": {
+          "coverage": 0.905982905982906,
+          "abstain_rate": 0.0,
+          "selective_acc": 0.9137931034482759
+        },
+        "R3": {
+          "coverage": 0.9316239316239316,
+          "abstain_rate": 0.03418803418803419,
+          "selective_acc": 0.9292035398230089
+        }
+      },
+      "protocol": "generalization",
+      "method": "pooled_central",
+      "seed": 0,
+      "_type": "ref",
+      "_dur_s": 0.03
+    },
+    "generalization_pooled_central_s1": {
+      "per_held": {
+        "R0": 0.9407,
+        "R1": 0.906,
+        "R2": 0.9402,
+        "R3": 0.906
+      },
+      "general": 0.9232,
+      "conformal_by_held": {
+        "R0": {
+          "coverage": 0.9491525423728814,
+          "abstain_rate": 0.03389830508474576,
+          "selective_acc": 0.9473684210526315
+        },
+        "R1": {
+          "coverage": 0.9230769230769231,
+          "abstain_rate": 0.042735042735042736,
+          "selective_acc": 0.9196428571428571
+        },
+        "R2": {
+          "coverage": 0.9316239316239316,
+          "abstain_rate": 0.05982905982905983,
+          "selective_acc": 0.9272727272727272
+        },
+        "R3": {
+          "coverage": 0.9572649572649573,
+          "abstain_rate": 0.13675213675213677,
+          "selective_acc": 0.9504950495049505
+        }
+      },
+      "protocol": "generalization",
+      "method": "pooled_central",
+      "seed": 1,
+      "_type": "ref",
+      "_dur_s": 0.03
+    },
+    "generalization_pooled_central_s2": {
+      "per_held": {
+        "R0": 0.9237,
+        "R1": 0.9573,
+        "R2": 0.9231,
+        "R3": 0.9573
+      },
+      "general": 0.9404,
+      "conformal_by_held": {
+        "R0": {
+          "coverage": 0.9152542372881356,
+          "abstain_rate": 0.0,
+          "selective_acc": 0.9230769230769231
+        },
+        "R1": {
+          "coverage": 0.9914529914529915,
+          "abstain_rate": 0.1794871794871795,
+          "selective_acc": 0.9895833333333334
+        },
+        "R2": {
+          "coverage": 0.8974358974358975,
+          "abstain_rate": 0.0,
+          "selective_acc": 0.9375
+        },
+        "R3": {
+          "coverage": 0.9316239316239316,
+          "abstain_rate": 0.02564102564102564,
+          "selective_acc": 0.9298245614035088
+        }
+      },
+      "protocol": "generalization",
+      "method": "pooled_central",
+      "seed": 2,
+      "_type": "ref",
+      "_dur_s": 0.03
+    },
+    "infed_psh_s0": {
+      "per": {
+        "Tray1": {
+          "acc": 0.8333,
+          "f1": 0.8182
+        },
+        "Tray3": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray4": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray5": {
+          "acc": 0.9,
+          "f1": 0.9091
+        }
+      },
+      "general": 0.9333,
+      "flagged": [
+        "Tray1"
+      ],
+      "conformal": {
+        "coverage": 0.8977272727272727,
+        "abstain_rate": 0.0,
+        "selective_acc": 0.9518072289156626
+      },
+      "protocol": "infed",
+      "method": "psh",
+      "seed": 0,
+      "_type": "hybrid",
+      "_dur_s": 0.05
+    },
+    "infed_psh_s1": {
+      "per": {
+        "Tray1": {
+          "acc": 0.8333,
+          "f1": 0.8462
+        },
+        "Tray3": {
+          "acc": 0.913,
+          "f1": 0.9333
+        },
+        "Tray4": {
+          "acc": 0.9524,
+          "f1": 0.96
+        },
+        "Tray5": {
+          "acc": 0.85,
+          "f1": 0.8696
+        }
+      },
+      "general": 0.8872,
+      "flagged": [
+        "Tray1"
+      ],
+      "conformal": {
+        "coverage": 0.8522727272727273,
+        "abstain_rate": 0.0,
+        "selective_acc": 0.8823529411764706
+      },
+      "protocol": "infed",
+      "method": "psh",
+      "seed": 1,
+      "_type": "hybrid",
+      "_dur_s": 0.05
+    },
+    "infed_psh_s2": {
+      "per": {
+        "Tray1": {
+          "acc": 0.9167,
+          "f1": 0.9091
+        },
+        "Tray3": {
+          "acc": 0.8261,
+          "f1": 0.8667
+        },
+        "Tray4": {
+          "acc": 0.9524,
+          "f1": 0.963
+        },
+        "Tray5": {
+          "acc": 0.85,
+          "f1": 0.8696
+        }
+      },
+      "general": 0.8863,
+      "flagged": [
+        "Tray1"
+      ],
+      "conformal": {
+        "coverage": 0.8863636363636364,
+        "abstain_rate": 0.0,
+        "selective_acc": 0.8863636363636364
+      },
+      "protocol": "infed",
+      "method": "psh",
+      "seed": 2,
+      "_type": "hybrid",
+      "_dur_s": 0.05
+    },
+    "cold_loto_psh_s0": {
+      "per_held": {
+        "Tray1": 0.5167,
+        "Tray3": 0.6757,
+        "Tray4": 0.7843,
+        "Tray5": 0.7677
+      },
+      "general": 0.6861,
+      "conformal_by_held": {
+        "Tray1": {
+          "coverage": 1.0,
+          "abstain_rate": 0.9833333333333333,
+          "selective_acc": 1.0
+        },
+        "Tray3": {
+          "coverage": 0.9459459459459459,
+          "abstain_rate": 0.8198198198198198,
+          "selective_acc": 0.7
+        },
+        "Tray4": {
+          "coverage": 0.9901960784313726,
+          "abstain_rate": 0.8333333333333334,
+          "selective_acc": 0.9411764705882353
+        },
+        "Tray5": {
+          "coverage": 1.0,
+          "abstain_rate": 0.8383838383838383,
+          "selective_acc": 1.0
+        }
+      },
+      "fewlabel_by_held": {
+        "Tray1": 0.8091,
+        "Tray3": 0.8218,
+        "Tray4": 0.8804,
+        "Tray5": 0.6854
+      },
+      "protocol": "cold_loto",
+      "method": "psh",
+      "seed": 0,
+      "_type": "hybrid",
+      "_dur_s": 0.23
+    },
+    "cold_loto_psh_s1": {
+      "per_held": {
+        "Tray1": 0.5,
+        "Tray3": 0.6486,
+        "Tray4": 0.8431,
+        "Tray5": 0.8788
+      },
+      "general": 0.7176,
+      "conformal_by_held": {
+        "Tray1": {
+          "coverage": 0.9833333333333333,
+          "abstain_rate": 0.9666666666666667,
+          "selective_acc": 0.5
+        },
+        "Tray3": {
+          "coverage": 0.9459459459459459,
+          "abstain_rate": 0.8468468468468469,
+          "selective_acc": 0.6470588235294118
+        },
+        "Tray4": {
+          "coverage": 0.9803921568627451,
+          "abstain_rate": 0.7549019607843137,
+          "selective_acc": 0.92
+        },
+        "Tray5": {
+          "coverage": 1.0,
+          "abstain_rate": 0.7272727272727273,
+          "selective_acc": 1.0
+        }
+      },
+      "fewlabel_by_held": {
+        "Tray1": 0.8,
+        "Tray3": 0.9208,
+        "Tray4": 0.913,
+        "Tray5": 0.7303
+      },
+      "protocol": "cold_loto",
+      "method": "psh",
+      "seed": 1,
+      "_type": "hybrid",
+      "_dur_s": 0.14
+    },
+    "cold_loto_psh_s2": {
+      "per_held": {
+        "Tray1": 0.5,
+        "Tray3": 0.6577,
+        "Tray4": 0.7941,
+        "Tray5": 0.7677
+      },
+      "general": 0.6799,
+      "conformal_by_held": {
+        "Tray1": {
+          "coverage": 0.9833333333333333,
+          "abstain_rate": 0.9666666666666667,
+          "selective_acc": 0.5
+        },
+        "Tray3": {
+          "coverage": 0.954954954954955,
+          "abstain_rate": 0.8558558558558559,
+          "selective_acc": 0.6875
+        },
+        "Tray4": {
+          "coverage": 1.0,
+          "abstain_rate": 1.0,
+          "selective_acc": null
+        },
+        "Tray5": {
+          "coverage": 1.0,
+          "abstain_rate": 0.8383838383838383,
+          "selective_acc": 1.0
+        }
+      },
+      "fewlabel_by_held": {
+        "Tray1": 0.5636,
+        "Tray3": 0.9307,
+        "Tray4": 0.913,
+        "Tray5": 0.764
+      },
+      "protocol": "cold_loto",
+      "method": "psh",
+      "seed": 2,
+      "_type": "hybrid",
+      "_dur_s": 0.22
+    },
+    "insample_psh_s0": {
+      "per": {
+        "R0": {
+          "acc": 0.9583,
+          "f1": 0.96
+        },
+        "R1": {
+          "acc": 0.8333,
+          "f1": 0.8571
+        },
+        "R2": {
+          "acc": 0.7917,
+          "f1": 0.8
+        },
+        "R3": {
+          "acc": 0.8333,
+          "f1": 0.8571
+        }
+      },
+      "general": 0.8541,
+      "flagged": [],
+      "conformal": {
+        "coverage": 0.9375,
+        "abstain_rate": 0.3854166666666667,
+        "selective_acc": 0.8983050847457628
+      },
+      "protocol": "insample",
+      "method": "psh",
+      "seed": 0,
+      "_type": "hybrid",
+      "_dur_s": 0.08
+    },
+    "insample_psh_s1": {
+      "per": {
+        "R0": {
+          "acc": 0.7917,
+          "f1": 0.8148
+        },
+        "R1": {
+          "acc": 0.7917,
+          "f1": 0.8276
+        },
+        "R2": {
+          "acc": 0.875,
+          "f1": 0.8966
+        },
+        "R3": {
+          "acc": 0.625,
+          "f1": 0.6897
+        }
+      },
+      "general": 0.7709,
+      "flagged": [],
+      "conformal": {
+        "coverage": 0.9583333333333334,
+        "abstain_rate": 0.4791666666666667,
+        "selective_acc": 0.92
+      },
+      "protocol": "insample",
+      "method": "psh",
+      "seed": 1,
+      "_type": "hybrid",
+      "_dur_s": 0.06
+    },
+    "insample_psh_s2": {
+      "per": {
+        "R0": {
+          "acc": 0.75,
+          "f1": 0.8
+        },
+        "R1": {
+          "acc": 0.8333,
+          "f1": 0.8333
+        },
+        "R2": {
+          "acc": 0.9167,
+          "f1": 0.9167
+        },
+        "R3": {
+          "acc": 0.7917,
+          "f1": 0.8276
+        }
+      },
+      "general": 0.8229,
+      "flagged": [],
+      "conformal": {
+        "coverage": 0.7916666666666666,
+        "abstain_rate": 0.052083333333333336,
+        "selective_acc": 0.7802197802197802
+      },
+      "protocol": "insample",
+      "method": "psh",
+      "seed": 2,
+      "_type": "hybrid",
+      "_dur_s": 0.06
+    },
+    "generalization_psh_s0": {
+      "per_held": {
+        "R0": 0.6525,
+        "R1": 0.6581,
+        "R2": 0.641,
+        "R3": 0.641
+      },
+      "general": 0.6482,
+      "conformal_by_held": {
+        "R0": {
+          "coverage": 0.9915254237288136,
+          "abstain_rate": 0.864406779661017,
+          "selective_acc": 0.9375
+        },
+        "R1": {
+          "coverage": 1.0,
+          "abstain_rate": 0.8803418803418803,
+          "selective_acc": 1.0
+        },
+        "R2": {
+          "coverage": 1.0,
+          "abstain_rate": 0.8974358974358975,
+          "selective_acc": 1.0
+        },
+        "R3": {
+          "coverage": 1.0,
+          "abstain_rate": 0.8974358974358975,
+          "selective_acc": 1.0
+        }
+      },
+      "fewlabel_by_held": {
+        "R0": 0.8611,
+        "R1": 0.8318,
+        "R2": 0.7944,
+        "R3": 0.8785
+      },
+      "protocol": "generalization",
+      "method": "psh",
+      "seed": 0,
+      "_type": "hybrid",
+      "_dur_s": 0.17
+    },
+    "generalization_psh_s1": {
+      "per_held": {
+        "R0": 0.661,
+        "R1": 0.6667,
+        "R2": 0.6325,
+        "R3": 0.5812
+      },
+      "general": 0.6353,
+      "conformal_by_held": {
+        "R0": {
+          "coverage": 1.0,
+          "abstain_rate": 0.8728813559322034,
+          "selective_acc": 1.0
+        },
+        "R1": {
+          "coverage": 1.0,
+          "abstain_rate": 0.8717948717948718,
+          "selective_acc": 1.0
+        },
+        "R2": {
+          "coverage": 1.0,
+          "abstain_rate": 0.905982905982906,
+          "selective_acc": 1.0
+        },
+        "R3": {
+          "coverage": 0.9914529914529915,
+          "abstain_rate": 0.9401709401709402,
+          "selective_acc": 0.8571428571428571
+        }
+      },
+      "fewlabel_by_held": {
+        "R0": 0.8704,
+        "R1": 0.8692,
+        "R2": 0.8785,
+        "R3": 0.7944
+      },
+      "protocol": "generalization",
+      "method": "psh",
+      "seed": 1,
+      "_type": "hybrid",
+      "_dur_s": 0.2
+    },
+    "generalization_psh_s2": {
+      "per_held": {
+        "R0": 0.6356,
+        "R1": 0.641,
+        "R2": 0.6581,
+        "R3": 0.6496
+      },
+      "general": 0.6461,
+      "conformal_by_held": {
+        "R0": {
+          "coverage": 1.0,
+          "abstain_rate": 0.8983050847457628,
+          "selective_acc": 1.0
+        },
+        "R1": {
+          "coverage": 1.0,
+          "abstain_rate": 0.8974358974358975,
+          "selective_acc": 1.0
+        },
+        "R2": {
+          "coverage": 0.9914529914529915,
+          "abstain_rate": 0.8632478632478633,
+          "selective_acc": 0.9375
+        },
+        "R3": {
+          "coverage": 1.0,
+          "abstain_rate": 0.8888888888888888,
+          "selective_acc": 1.0
+        }
+      },
+      "fewlabel_by_held": {
+        "R0": 0.8148,
+        "R1": 0.8411,
+        "R2": 0.8598,
+        "R3": 0.8598
+      },
+      "protocol": "generalization",
+      "method": "psh",
+      "seed": 2,
+      "_type": "hybrid",
+      "_dur_s": 0.17
+    },
+    "infed_reasoningbank_s0": {
+      "per": {
+        "Tray1": {
+          "acc": 0.4167,
+          "f1": 0.5882
+        },
+        "Tray3": {
+          "acc": 0.8696,
+          "f1": 0.9032
+        },
+        "Tray4": {
+          "acc": 0.9524,
+          "f1": 0.963
+        },
+        "Tray5": {
+          "acc": 0.75,
+          "f1": 0.8148
+        }
+      },
+      "general": 0.7472,
+      "rules": [
+        "IF CTR2 <= 0.6 THEN healthy"
+      ],
+      "conformal": {
+        "coverage": 1.0,
+        "abstain_rate": 1.0,
+        "selective_acc": null
+      },
+      "protocol": "infed",
+      "method": "reasoningbank",
+      "seed": 0,
+      "_type": "llm",
+      "_dur_s": 56.55
+    },
+    "infed_reasoningbank_s1": {
+      "per": {
+        "Tray1": {
+          "acc": 0.3333,
+          "f1": 0.3846
+        },
+        "Tray3": {
+          "acc": 0.9565,
+          "f1": 0.9655
+        },
+        "Tray4": {
+          "acc": 0.9524,
+          "f1": 0.96
+        },
+        "Tray5": {
+          "acc": 0.7,
+          "f1": 0.75
+        }
+      },
+      "general": 0.7355,
+      "rules": [
+        "IF NDRE > 0.005 THEN healthy",
+        "IF CTR2 > 0.7 THEN diseased"
+      ],
+      "conformal": {
+        "coverage": 1.0,
+        "abstain_rate": 1.0,
+        "selective_acc": null
+      },
+      "protocol": "infed",
+      "method": "reasoningbank",
+      "seed": 1,
+      "_type": "llm",
+      "_dur_s": 51.0
+    },
+    "infed_reasoningbank_s2": {
+      "per": {
+        "Tray1": {
+          "acc": 0.6667,
+          "f1": 0.6667
+        },
+        "Tray3": {
+          "acc": 0.6957,
+          "f1": 0.7742
+        },
+        "Tray4": {
+          "acc": 0.8095,
+          "f1": 0.8667
+        },
+        "Tray5": {
+          "acc": 0.8,
+          "f1": 0.8571
+        }
+      },
+      "general": 0.743,
+      "rules": [
+        "IF PRI > 0 THEN healthy"
+      ],
+      "conformal": {
+        "coverage": 1.0,
+        "abstain_rate": 1.0,
+        "selective_acc": null
+      },
+      "protocol": "infed",
+      "method": "reasoningbank",
+      "seed": 2,
+      "_type": "llm",
+      "_dur_s": 55.69
+    },
+    "cold_loto_reasoningbank_s0": {
+      "per_held": {
+        "Tray1": 0.25,
+        "Tray3": 0.6036,
+        "Tray4": 0.8725,
+        "Tray5": 0.8586
+      },
+      "general": 0.6462,
+      "conformal_by_held": {
+        "Tray1": {
+          "coverage": 0.6833333333333333,
+          "abstain_rate": 0.575,
+          "selective_acc": 0.2549019607843137
+        },
+        "Tray3": {
+          "coverage": 1.0,
+          "abstain_rate": 1.0,
+          "selective_acc": null
+        },
+        "Tray4": {
+          "coverage": 0.9803921568627451,
+          "abstain_rate": 0.6274509803921569,
+          "selective_acc": 0.9473684210526315
+        },
+        "Tray5": {
+          "coverage": 1.0,
+          "abstain_rate": 1.0,
+          "selective_acc": null
+        }
+      },
+      "protocol": "cold_loto",
+      "method": "reasoningbank",
+      "seed": 0,
+      "_type": "llm",
+      "_dur_s": 203.02
+    },
+    "cold_loto_reasoningbank_s1": {
+      "per_held": {
+        "Tray1": 0.4417,
+        "Tray3": 0.5225,
+        "Tray4": 0.7549,
+        "Tray5": 0.5354
+      },
+      "general": 0.5636,
+      "conformal_by_held": {
+        "Tray1": {
+          "coverage": 0.9416666666666667,
+          "abstain_rate": 0.9416666666666667,
+          "selective_acc": 0.0
+        },
+        "Tray3": {
+          "coverage": 1.0,
+          "abstain_rate": 1.0,
+          "selective_acc": null
+        },
+        "Tray4": {
+          "coverage": 1.0,
+          "abstain_rate": 1.0,
+          "selective_acc": null
+        },
+        "Tray5": {
+          "coverage": 1.0,
+          "abstain_rate": 1.0,
+          "selective_acc": null
+        }
+      },
+      "protocol": "cold_loto",
+      "method": "reasoningbank",
+      "seed": 1,
+      "_type": "llm",
+      "_dur_s": 201.96
+    },
+    "cold_loto_reasoningbank_s2": {
+      "per_held": {
+        "Tray1": 0.2917,
+        "Tray3": 0.7658,
+        "Tray4": 0.7059,
+        "Tray5": 0.7475
+      },
+      "general": 0.6277,
+      "conformal_by_held": {
+        "Tray1": {
+          "coverage": 0.9166666666666666,
+          "abstain_rate": 0.8416666666666667,
+          "selective_acc": 0.47368421052631576
+        },
+        "Tray3": {
+          "coverage": 1.0,
+          "abstain_rate": 1.0,
+          "selective_acc": null
+        },
+        "Tray4": {
+          "coverage": 1.0,
+          "abstain_rate": 0.9313725490196079,
+          "selective_acc": 1.0
+        },
+        "Tray5": {
+          "coverage": 1.0,
+          "abstain_rate": 1.0,
+          "selective_acc": null
+        }
+      },
+      "protocol": "cold_loto",
+      "method": "reasoningbank",
+      "seed": 2,
+      "_type": "llm",
+      "_dur_s": 196.34
+    },
+    "insample_reasoningbank_s0": {
+      "per": {
+        "R0": {
+          "acc": 0.875,
+          "f1": 0.88
+        },
+        "R1": {
+          "acc": 0.7083,
+          "f1": 0.72
+        },
+        "R2": {
+          "acc": 0.7083,
+          "f1": 0.72
+        },
+        "R3": {
+          "acc": 0.6667,
+          "f1": 0.6667
+        }
+      },
+      "general": 0.7396,
+      "rules": [
+        "IF PRI > 0 THEN healthy",
+        "IF NDRE <= 0 THEN diseased",
+        "IF nir_ratio_950_800 > 0.15 THEN healthy",
+        "IF CTR2 > 0.8 THEN diseased"
+      ],
+      "conformal": {
+        "coverage": 0.84375,
+        "abstain_rate": 0.4375,
+        "selective_acc": 0.7222222222222222
+      },
+      "protocol": "insample",
+      "method": "reasoningbank",
+      "seed": 0,
+      "_type": "llm",
+      "_dur_s": 57.05
+    },
+    "insample_reasoningbank_s1": {
+      "per": {
+        "R0": {
+          "acc": 0.5417,
+          "f1": 0.4211
+        },
+        "R1": {
+          "acc": 0.75,
+          "f1": 0.7273
+        },
+        "R2": {
+          "acc": 0.75,
+          "f1": 0.7273
+        },
+        "R3": {
+          "acc": 0.75,
+          "f1": 0.75
+        }
+      },
+      "general": 0.6979,
+      "rules": [
+        "IF NDRE > 0 THEN healthy"
+      ],
+      "conformal": {
+        "coverage": 1.0,
+        "abstain_rate": 1.0,
+        "selective_acc": null
+      },
+      "protocol": "insample",
+      "method": "reasoningbank",
+      "seed": 1,
+      "_type": "llm",
+      "_dur_s": 48.59
+    },
+    "insample_reasoningbank_s2": {
+      "per": {
+        "R0": {
+          "acc": 0.7083,
+          "f1": 0.7742
+        },
+        "R1": {
+          "acc": 0.8333,
+          "f1": 0.8462
+        },
+        "R2": {
+          "acc": 0.5417,
+          "f1": 0.5926
+        },
+        "R3": {
+          "acc": 0.7083,
+          "f1": 0.7407
+        }
+      },
+      "general": 0.6979,
+      "rules": [
+        "IF PRI > 0 THEN healthy"
+      ],
+      "conformal": {
+        "coverage": 0.8854166666666666,
+        "abstain_rate": 0.6145833333333334,
+        "selective_acc": 0.7027027027027027
+      },
+      "protocol": "insample",
+      "method": "reasoningbank",
+      "seed": 2,
+      "_type": "llm",
+      "_dur_s": 53.92
+    },
+    "generalization_reasoningbank_s0": {
+      "per_held": {
+        "R0": 0.6441,
+        "R1": 0.7179,
+        "R2": 0.7094,
+        "R3": 0.6923
+      },
+      "general": 0.6909,
+      "conformal_by_held": {
+        "R0": {
+          "coverage": 1.0,
+          "abstain_rate": 0.8898305084745762,
+          "selective_acc": 1.0
+        },
+        "R1": {
+          "coverage": 0.9487179487179487,
+          "abstain_rate": 0.7094017094017094,
+          "selective_acc": 0.8235294117647058
+        },
+        "R2": {
+          "coverage": 0.9316239316239316,
+          "abstain_rate": 0.6923076923076923,
+          "selective_acc": 0.7777777777777778
+        },
+        "R3": {
+          "coverage": 1.0,
+          "abstain_rate": 1.0,
+          "selective_acc": null
+        }
+      },
+      "protocol": "generalization",
+      "method": "reasoningbank",
+      "seed": 0,
+      "_type": "llm",
+      "_dur_s": 205.9
+    },
+    "generalization_reasoningbank_s1": {
+      "per_held": {
+        "R0": 0.7458,
+        "R1": 0.8462,
+        "R2": 0.7521,
+        "R3": 0.7949
+      },
+      "general": 0.7848,
+      "conformal_by_held": {
+        "R0": {
+          "coverage": 0.9915254237288136,
+          "abstain_rate": 0.7711864406779662,
+          "selective_acc": 0.9629629629629629
+        },
+        "R1": {
+          "coverage": 0.9572649572649573,
+          "abstain_rate": 0.6239316239316239,
+          "selective_acc": 0.8863636363636364
+        },
+        "R2": {
+          "coverage": 1.0,
+          "abstain_rate": 1.0,
+          "selective_acc": null
+        },
+        "R3": {
+          "coverage": 0.9401709401709402,
+          "abstain_rate": 0.5299145299145299,
+          "selective_acc": 0.8727272727272727
+        }
+      },
+      "protocol": "generalization",
+      "method": "reasoningbank",
+      "seed": 1,
+      "_type": "llm",
+      "_dur_s": 246.84
+    },
+    "generalization_reasoningbank_s2": {
+      "per_held": {
+        "R0": 0.7034,
+        "R1": 0.641,
+        "R2": 0.6923,
+        "R3": 0.7521
+      },
+      "general": 0.6972,
+      "conformal_by_held": {
+        "R0": {
+          "coverage": 1.0,
+          "abstain_rate": 0.7966101694915254,
+          "selective_acc": 1.0
+        },
+        "R1": {
+          "coverage": 1.0,
+          "abstain_rate": 1.0,
+          "selective_acc": null
+        },
+        "R2": {
+          "coverage": 1.0,
+          "abstain_rate": 1.0,
+          "selective_acc": null
+        },
+        "R3": {
+          "coverage": 1.0,
+          "abstain_rate": 1.0,
+          "selective_acc": null
+        }
+      },
+      "protocol": "generalization",
+      "method": "reasoningbank",
+      "seed": 2,
+      "_type": "llm",
+      "_dur_s": 220.13
+    },
+    "infed_cot_llm_s0": {
+      "per": {
+        "Tray1": {
+          "acc": 0.7083,
+          "f1": 0.7407
+        },
+        "Tray3": {
+          "acc": 0.6957,
+          "f1": 0.7586
+        },
+        "Tray4": {
+          "acc": 0.8571,
+          "f1": 0.8889
+        },
+        "Tray5": {
+          "acc": 0.75,
+          "f1": 0.7619
+        }
+      },
+      "general": 0.7528,
+      "rules": [
+        "IF nir_ratio_930_860 > 0.25 THEN healthy",
+        "IF NDRE <= 0 THEN diseased"
+      ],
+      "conformal": {
+        "coverage": 1.0,
+        "abstain_rate": 1.0,
+        "selective_acc": null
+      },
+      "protocol": "infed",
+      "method": "cot_llm",
+      "seed": 0,
+      "_type": "llm",
+      "_dur_s": 90.25
+    },
+    "infed_cot_llm_s1": {
+      "per": {
+        "Tray1": {
+          "acc": 0.75,
+          "f1": 0.7857
+        },
+        "Tray3": {
+          "acc": 0.6087,
+          "f1": 0.6897
+        },
+        "Tray4": {
+          "acc": 0.8095,
+          "f1": 0.8571
+        },
+        "Tray5": {
+          "acc": 0.65,
+          "f1": 0.7407
+        }
+      },
+      "general": 0.7046,
+      "rules": [
+        "IF nir_ratio_950_800 > 0.15 THEN healthy",
+        "IF NDRE <= 0 THEN diseased"
+      ],
+      "conformal": {
+        "coverage": 0.9772727272727273,
+        "abstain_rate": 0.7159090909090909,
+        "selective_acc": 0.92
+      },
+      "protocol": "infed",
+      "method": "cot_llm",
+      "seed": 1,
+      "_type": "llm",
+      "_dur_s": 99.98
+    },
+    "infed_cot_llm_s2": {
+      "per": {
+        "Tray1": {
+          "acc": 0.4583,
+          "f1": 0.6286
+        },
+        "Tray3": {
+          "acc": 0.8696,
+          "f1": 0.9032
+        },
+        "Tray4": {
+          "acc": 0.8571,
+          "f1": 0.8966
+        },
+        "Tray5": {
+          "acc": 0.6,
+          "f1": 0.6
+        }
+      },
+      "general": 0.6963,
+      "rules": [
+        "IF nir_ratio_930_860 > 0.25 THEN healthy",
+        "IF CTR2 > 0.7 THEN diseased"
+      ],
+      "conformal": {
+        "coverage": 0.9772727272727273,
+        "abstain_rate": 0.7386363636363636,
+        "selective_acc": 0.9130434782608695
+      },
+      "protocol": "infed",
+      "method": "cot_llm",
+      "seed": 2,
+      "_type": "llm",
+      "_dur_s": 91.47
+    },
+    "cold_loto_cot_llm_s0": {
+      "per_held": {
+        "Tray1": 0.4917,
+        "Tray3": 0.7027,
+        "Tray4": 0.7549,
+        "Tray5": 0.7071
+      },
+      "general": 0.6641,
+      "conformal_by_held": {
+        "Tray1": {
+          "coverage": 0.725,
+          "abstain_rate": 0.5166666666666667,
+          "selective_acc": 0.43103448275862066
+        },
+        "Tray3": {
+          "coverage": 1.0,
+          "abstain_rate": 1.0,
+          "selective_acc": null
+        },
+        "Tray4": {
+          "coverage": 1.0,
+          "abstain_rate": 1.0,
+          "selective_acc": null
+        },
+        "Tray5": {
+          "coverage": 1.0,
+          "abstain_rate": 1.0,
+          "selective_acc": null
+        }
+      },
+      "protocol": "cold_loto",
+      "method": "cot_llm",
+      "seed": 0,
+      "_type": "llm",
+      "_dur_s": 293.66
+    },
+    "cold_loto_cot_llm_s1": {
+      "per_held": {
+        "Tray1": 0.3417,
+        "Tray3": 0.7658,
+        "Tray4": 0.7549,
+        "Tray5": 0.6768
+      },
+      "general": 0.6348,
+      "conformal_by_held": {
+        "Tray1": {
+          "coverage": 0.8083333333333333,
+          "abstain_rate": 0.725,
+          "selective_acc": 0.30303030303030304
+        },
+        "Tray3": {
+          "coverage": 1.0,
+          "abstain_rate": 1.0,
+          "selective_acc": null
+        },
+        "Tray4": {
+          "coverage": 1.0,
+          "abstain_rate": 1.0,
+          "selective_acc": null
+        },
+        "Tray5": {
+          "coverage": 1.0,
+          "abstain_rate": 1.0,
+          "selective_acc": null
+        }
+      },
+      "protocol": "cold_loto",
+      "method": "cot_llm",
+      "seed": 1,
+      "_type": "llm",
+      "_dur_s": 297.07
+    },
+    "cold_loto_cot_llm_s2": {
+      "per_held": {
+        "Tray1": 0.2917,
+        "Tray3": 0.7027,
+        "Tray4": 0.7549,
+        "Tray5": 0.8182
+      },
+      "general": 0.6419,
+      "conformal_by_held": {
+        "Tray1": {
+          "coverage": 0.9166666666666666,
+          "abstain_rate": 0.8416666666666667,
+          "selective_acc": 0.47368421052631576
+        },
+        "Tray3": {
+          "coverage": 1.0,
+          "abstain_rate": 1.0,
+          "selective_acc": null
+        },
+        "Tray4": {
+          "coverage": 1.0,
+          "abstain_rate": 1.0,
+          "selective_acc": null
+        },
+        "Tray5": {
+          "coverage": 1.0,
+          "abstain_rate": 1.0,
+          "selective_acc": null
+        }
+      },
+      "protocol": "cold_loto",
+      "method": "cot_llm",
+      "seed": 2,
+      "_type": "llm",
+      "_dur_s": 271.7
+    },
+    "insample_cot_llm_s0": {
+      "per": {
+        "R0": {
+          "acc": 0.875,
+          "f1": 0.88
+        },
+        "R1": {
+          "acc": 0.6667,
+          "f1": 0.6364
+        },
+        "R2": {
+          "acc": 0.7917,
+          "f1": 0.8
+        },
+        "R3": {
+          "acc": 0.75,
+          "f1": 0.7273
+        }
+      },
+      "general": 0.7709,
+      "rules": [
+        "IF NDRE > 0 THEN healthy",
+        "IF PRI <= 0 THEN diseased",
+        "IF nir_ratio_930_860 > 0.25 THEN healthy"
+      ],
+      "conformal": {
+        "coverage": 0.9583333333333334,
+        "abstain_rate": 0.71875,
+        "selective_acc": 0.8518518518518519
+      },
+      "protocol": "insample",
+      "method": "cot_llm",
+      "seed": 0,
+      "_type": "llm",
+      "_dur_s": 87.18
+    },
+    "insample_cot_llm_s1": {
+      "per": {
+        "R0": {
+          "acc": 0.5,
+          "f1": 0.5
+        },
+        "R1": {
+          "acc": 0.7917,
+          "f1": 0.8
+        },
+        "R2": {
+          "acc": 0.875,
+          "f1": 0.8889
+        },
+        "R3": {
+          "acc": 0.4583,
+          "f1": 0.5185
+        }
+      },
+      "general": 0.6562,
+      "rules": [
+        "IF nir_ratio_930_860 > 0.25 THEN healthy"
+      ],
+      "conformal": {
+        "coverage": 1.0,
+        "abstain_rate": 1.0,
+        "selective_acc": null
+      },
+      "protocol": "insample",
+      "method": "cot_llm",
+      "seed": 1,
+      "_type": "llm",
+      "_dur_s": 95.58
+    },
+    "insample_cot_llm_s2": {
+      "per": {
+        "R0": {
+          "acc": 0.5833,
+          "f1": 0.5833
+        },
+        "R1": {
+          "acc": 0.7917,
+          "f1": 0.8
+        },
+        "R2": {
+          "acc": 0.7917,
+          "f1": 0.8
+        },
+        "R3": {
+          "acc": 0.6667,
+          "f1": 0.6923
+        }
+      },
+      "general": 0.7084,
+      "rules": [
+        "IF nir_ratio_930_860 > 0.25 THEN healthy",
+        "IF PRI <= 0 THEN diseased",
+        "IF CTR2 <= 0.7 THEN healthy"
+      ],
+      "conformal": {
+        "coverage": 0.8645833333333334,
+        "abstain_rate": 0.4375,
+        "selective_acc": 0.7592592592592593
+      },
+      "protocol": "insample",
+      "method": "cot_llm",
+      "seed": 2,
+      "_type": "llm",
+      "_dur_s": 92.29
+    },
+    "generalization_cot_llm_s0": {
+      "per_held": {
+        "R0": 0.839,
+        "R1": 0.7009,
+        "R2": 0.7863,
+        "R3": 0.6496
+      },
+      "general": 0.744,
+      "conformal_by_held": {
+        "R0": {
+          "coverage": 0.9745762711864406,
+          "abstain_rate": 0.4491525423728814,
+          "selective_acc": 0.9538461538461539
+        },
+        "R1": {
+          "coverage": 0.9230769230769231,
+          "abstain_rate": 0.7435897435897436,
+          "selective_acc": 0.7
+        },
+        "R2": {
+          "coverage": 0.9572649572649573,
+          "abstain_rate": 0.8376068376068376,
+          "selective_acc": 0.7368421052631579
+        },
+        "R3": {
+          "coverage": 0.9658119658119658,
+          "abstain_rate": 0.7948717948717948,
+          "selective_acc": 0.8333333333333334
+        }
+      },
+      "protocol": "generalization",
+      "method": "cot_llm",
+      "seed": 0,
+      "_type": "llm",
+      "_dur_s": 293.66
+    },
+    "generalization_cot_llm_s1": {
+      "per_held": {
+        "R0": 0.7712,
+        "R1": 0.7009,
+        "R2": 0.7179,
+        "R3": 0.6239
+      },
+      "general": 0.7035,
+      "conformal_by_held": {
+        "R0": {
+          "coverage": 0.9576271186440678,
+          "abstain_rate": 0.6779661016949152,
+          "selective_acc": 0.868421052631579
+        },
+        "R1": {
+          "coverage": 0.9401709401709402,
+          "abstain_rate": 0.7521367521367521,
+          "selective_acc": 0.7586206896551724
+        },
+        "R2": {
+          "coverage": 0.9658119658119658,
+          "abstain_rate": 0.7521367521367521,
+          "selective_acc": 0.8620689655172413
+        },
+        "R3": {
+          "coverage": 1.0,
+          "abstain_rate": 1.0,
+          "selective_acc": null
+        }
+      },
+      "protocol": "generalization",
+      "method": "cot_llm",
+      "seed": 1,
+      "_type": "llm",
+      "_dur_s": 305.34
+    },
+    "generalization_cot_llm_s2": {
+      "per_held": {
+        "R0": 0.6441,
+        "R1": 0.6239,
+        "R2": 0.7265,
+        "R3": 0.7094
+      },
+      "general": 0.676,
+      "conformal_by_held": {
+        "R0": {
+          "coverage": 1.0,
+          "abstain_rate": 1.0,
+          "selective_acc": null
+        },
+        "R1": {
+          "coverage": 1.0,
+          "abstain_rate": 1.0,
+          "selective_acc": null
+        },
+        "R2": {
+          "coverage": 1.0,
+          "abstain_rate": 1.0,
+          "selective_acc": null
+        },
+        "R3": {
+          "coverage": 1.0,
+          "abstain_rate": 1.0,
+          "selective_acc": null
+        }
+      },
+      "protocol": "generalization",
+      "method": "cot_llm",
+      "seed": 2,
+      "_type": "llm",
+      "_dur_s": 311.49
+    },
+    "infed_expelbank_s0": {
+      "per": {
+        "Tray1": {
+          "acc": 0.5833,
+          "f1": 0.5833
+        },
+        "Tray3": {
+          "acc": 0.8261,
+          "f1": 0.8462
+        },
+        "Tray4": {
+          "acc": 0.8095,
+          "f1": 0.8571
+        },
+        "Tray5": {
+          "acc": 0.85,
+          "f1": 0.88
+        }
+      },
+      "general": 0.7672,
+      "rules": [
+        "IF PRI > 0 THEN healthy"
+      ],
+      "conformal": {
+        "coverage": 1.0,
+        "abstain_rate": 1.0,
+        "selective_acc": null
+      },
+      "protocol": "infed",
+      "method": "expelbank",
+      "seed": 0,
+      "_type": "llm",
+      "_dur_s": 236.29
+    },
+    "infed_expelbank_s1": {
+      "per": {
+        "Tray1": {
+          "acc": 0.25,
+          "f1": 0.25
+        },
+        "Tray3": {
+          "acc": 0.9565,
+          "f1": 0.9655
+        },
+        "Tray4": {
+          "acc": 0.9048,
+          "f1": 0.9167
+        },
+        "Tray5": {
+          "acc": 0.65,
+          "f1": 0.6667
+        }
+      },
+      "general": 0.6903,
+      "rules": [
+        "IF CTR2 <= 0.7 THEN healthy",
+        "IF PRI <= -0.02 THEN diseased"
+      ],
+      "conformal": {
+        "coverage": 0.9886363636363636,
+        "abstain_rate": 0.9090909090909091,
+        "selective_acc": 0.875
+      },
+      "protocol": "infed",
+      "method": "expelbank",
+      "seed": 1,
+      "_type": "llm",
+      "_dur_s": 230.02
+    },
+    "infed_expelbank_s2": {
+      "per": {
+        "Tray1": {
+          "acc": 0.6667,
+          "f1": 0.7143
+        },
+        "Tray3": {
+          "acc": 0.6957,
+          "f1": 0.7742
+        },
+        "Tray4": {
+          "acc": 0.8095,
+          "f1": 0.8667
+        },
+        "Tray5": {
+          "acc": 0.8,
+          "f1": 0.8571
+        }
+      },
+      "general": 0.743,
+      "rules": [
+        "IF PRI > 0 THEN healthy",
+        "IF NDRE <= 0 THEN diseased"
+      ],
+      "conformal": {
+        "coverage": 0.9772727272727273,
+        "abstain_rate": 0.7272727272727273,
+        "selective_acc": 0.9166666666666666
+      },
+      "protocol": "infed",
+      "method": "expelbank",
+      "seed": 2,
+      "_type": "llm",
+      "_dur_s": 231.0
+    },
+    "cold_loto_expelbank_s0": {
+      "per_held": {
+        "Tray1": 0.2917,
+        "Tray3": 0.7658,
+        "Tray4": 0.8627,
+        "Tray5": 0.8586
+      },
+      "general": 0.6947,
+      "conformal_by_held": {
+        "Tray1": {
+          "coverage": 0.6,
+          "abstain_rate": 0.4083333333333333,
+          "selective_acc": 0.323943661971831
+        },
+        "Tray3": {
+          "coverage": 1.0,
+          "abstain_rate": 1.0,
+          "selective_acc": null
+        },
+        "Tray4": {
+          "coverage": 1.0,
+          "abstain_rate": 0.8431372549019608,
+          "selective_acc": 1.0
+        },
+        "Tray5": {
+          "coverage": 1.0,
+          "abstain_rate": 1.0,
+          "selective_acc": null
+        }
+      },
+      "protocol": "cold_loto",
+      "method": "expelbank",
+      "seed": 0,
+      "_type": "llm",
+      "_dur_s": 726.28
+    },
+    "cold_loto_expelbank_s1": {
+      "per_held": {
+        "Tray1": 0.2917,
+        "Tray3": 0.3874,
+        "Tray4": 0.7255,
+        "Tray5": 0.6869
+      },
+      "general": 0.5229,
+      "conformal_by_held": {
+        "Tray1": {
+          "coverage": 0.9166666666666666,
+          "abstain_rate": 0.8416666666666667,
+          "selective_acc": 0.47368421052631576
+        },
+        "Tray3": {
+          "coverage": 0.963963963963964,
+          "abstain_rate": 0.963963963963964,
+          "selective_acc": 0.0
+        },
+        "Tray4": {
+          "coverage": 1.0,
+          "abstain_rate": 1.0,
+          "selective_acc": null
+        },
+        "Tray5": {
+          "coverage": 0.98989898989899,
+          "abstain_rate": 0.6262626262626263,
+          "selective_acc": 0.972972972972973
+        }
+      },
+      "protocol": "cold_loto",
+      "method": "expelbank",
+      "seed": 1,
+      "_type": "llm",
+      "_dur_s": 710.38
+    },
+    "cold_loto_expelbank_s2": {
+      "per_held": {
+        "Tray1": 0.2917,
+        "Tray3": 0.7027,
+        "Tray4": 0.7549,
+        "Tray5": 0.7273
+      },
+      "general": 0.6191,
+      "conformal_by_held": {
+        "Tray1": {
+          "coverage": 0.36666666666666664,
+          "abstain_rate": 0.19166666666666668,
+          "selective_acc": 0.21649484536082475
+        },
+        "Tray3": {
+          "coverage": 1.0,
+          "abstain_rate": 1.0,
+          "selective_acc": null
+        },
+        "Tray4": {
+          "coverage": 1.0,
+          "abstain_rate": 1.0,
+          "selective_acc": null
+        },
+        "Tray5": {
+          "coverage": 0.98989898989899,
+          "abstain_rate": 0.8585858585858586,
+          "selective_acc": 0.9285714285714286
+        }
+      },
+      "protocol": "cold_loto",
+      "method": "expelbank",
+      "seed": 2,
+      "_type": "llm",
+      "_dur_s": 760.84
+    },
+    "insample_expelbank_s0": {
+      "per": {
+        "R0": {
+          "acc": 0.8333,
+          "f1": 0.8667
+        },
+        "R1": {
+          "acc": 0.7917,
+          "f1": 0.8276
+        },
+        "R2": {
+          "acc": 0.625,
+          "f1": 0.7273
+        },
+        "R3": {
+          "acc": 0.7083,
+          "f1": 0.7742
+        }
+      },
+      "general": 0.7396,
+      "rules": [
+        "IF PRI > 0 THEN healthy",
+        "IF NDRE <= 0 THEN diseased",
+        "IF CTR2 > 0.8 THEN diseased"
+      ],
+      "conformal": {
+        "coverage": 0.9583333333333334,
+        "abstain_rate": 0.6666666666666666,
+        "selective_acc": 0.875
+      },
+      "protocol": "insample",
+      "method": "expelbank",
+      "seed": 0,
+      "_type": "llm",
+      "_dur_s": 201.29
+    },
+    "insample_expelbank_s1": {
+      "per": {
+        "R0": {
+          "acc": 0.5417,
+          "f1": 0.6667
+        },
+        "R1": {
+          "acc": 0.625,
+          "f1": 0.7097
+        },
+        "R2": {
+          "acc": 0.6667,
+          "f1": 0.75
+        },
+        "R3": {
+          "acc": 0.625,
+          "f1": 0.7273
+        }
+      },
+      "general": 0.6146,
+      "rules": [
+        "IF CTR2 <= 0.6 THEN healthy",
+        "IF nir_plateau_norm > 1.6 THEN healthy"
+      ],
+      "conformal": {
+        "coverage": 1.0,
+        "abstain_rate": 1.0,
+        "selective_acc": null
+      },
+      "protocol": "insample",
+      "method": "expelbank",
+      "seed": 1,
+      "_type": "llm",
+      "_dur_s": 209.26
+    },
+    "insample_expelbank_s2": {
+      "per": {
+        "R0": {
+          "acc": 0.7083,
+          "f1": 0.7407
+        },
+        "R1": {
+          "acc": 0.8333,
+          "f1": 0.8462
+        },
+        "R2": {
+          "acc": 0.625,
+          "f1": 0.6087
+        },
+        "R3": {
+          "acc": 0.7083,
+          "f1": 0.7407
+        }
+      },
+      "general": 0.7187,
+      "rules": [
+        "IF PRI > 0 THEN healthy",
+        "IF nir_plateau_norm > 1.6 THEN healthy"
+      ],
+      "conformal": {
+        "coverage": 0.96875,
+        "abstain_rate": 0.8020833333333334,
+        "selective_acc": 0.8421052631578947
+      },
+      "protocol": "insample",
+      "method": "expelbank",
+      "seed": 2,
+      "_type": "llm",
+      "_dur_s": 210.74
+    },
+    "generalization_expelbank_s0": {
+      "per_held": {
+        "R0": 0.7288,
+        "R1": 0.6752,
+        "R2": 0.7094,
+        "R3": 0.7863
+      },
+      "general": 0.7249,
+      "conformal_by_held": {
+        "R0": {
+          "coverage": 0.9915254237288136,
+          "abstain_rate": 0.847457627118644,
+          "selective_acc": 0.9444444444444444
+        },
+        "R1": {
+          "coverage": 1.0,
+          "abstain_rate": 1.0,
+          "selective_acc": null
+        },
+        "R2": {
+          "coverage": 1.0,
+          "abstain_rate": 1.0,
+          "selective_acc": null
+        },
+        "R3": {
+          "coverage": 1.0,
+          "abstain_rate": 0.905982905982906,
+          "selective_acc": 1.0
+        }
+      },
+      "protocol": "generalization",
+      "method": "expelbank",
+      "seed": 0,
+      "_type": "llm",
+      "_dur_s": 713.1
+    },
+    "generalization_expelbank_s1": {
+      "per_held": {
+        "R0": 0.7203,
+        "R1": 0.8205,
+        "R2": 0.7179,
+        "R3": 0.7094
+      },
+      "general": 0.742,
+      "conformal_by_held": {
+        "R0": {
+          "coverage": 0.9576271186440678,
+          "abstain_rate": 0.7288135593220338,
+          "selective_acc": 0.84375
+        },
+        "R1": {
+          "coverage": 1.0,
+          "abstain_rate": 0.811965811965812,
+          "selective_acc": 1.0
+        },
+        "R2": {
+          "coverage": 0.9743589743589743,
+          "abstain_rate": 0.8290598290598291,
+          "selective_acc": 0.85
+        },
+        "R3": {
+          "coverage": 0.9572649572649573,
+          "abstain_rate": 0.7435897435897436,
+          "selective_acc": 0.8333333333333334
+        }
+      },
+      "protocol": "generalization",
+      "method": "expelbank",
+      "seed": 1,
+      "_type": "llm",
+      "_dur_s": 702.97
+    },
+    "generalization_expelbank_s2": {
+      "per_held": {
+        "R0": 0.6017,
+        "R1": 0.7436,
+        "R2": 0.7265,
+        "R3": 0.7179
+      },
+      "general": 0.6974,
+      "conformal_by_held": {
+        "R0": {
+          "coverage": 1.0,
+          "abstain_rate": 1.0,
+          "selective_acc": null
+        },
+        "R1": {
+          "coverage": 1.0,
+          "abstain_rate": 0.9829059829059829,
+          "selective_acc": 1.0
+        },
+        "R2": {
+          "coverage": 1.0,
+          "abstain_rate": 1.0,
+          "selective_acc": null
+        },
+        "R3": {
+          "coverage": 0.9487179487179487,
+          "abstain_rate": 0.6324786324786325,
+          "selective_acc": 0.8604651162790697
+        }
+      },
+      "protocol": "generalization",
+      "method": "expelbank",
+      "seed": 2,
+      "_type": "llm",
+      "_dur_s": 847.82
+    }
+  },
+  "config": {
+    "seeds": 3,
+    "n_clients": 4,
+    "k_label": 10,
+    "no_llm": true,
+    "mock": false,
+    "eval_examples": 16,
+    "rounds": 4,
+    "concurrency": 8,
+    "client_model": "llama-3.1-8b-instruct",
+    "aggregator_model": "gpt-oss-120b",
+    "resume": false,
+    "skip_preflight": false,
+    "out": null
+  },
+  "progress": {
+    "cells_done": 96,
+    "cells_total": 96,
+    "pct_time": 100.0,
+    "elapsed_s": 9846,
+    "est_remaining_s": 0
+  }
+}

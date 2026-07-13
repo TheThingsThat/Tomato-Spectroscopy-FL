@@ -1,0 +1,87 @@
+{
+  "group": "Cow_ID",
+  "n_clients": 5,
+  "pos_frac": 0.203,
+  "cells": {
+    "fedavg_logistic": {
+      "seeds": [
+        0
+      ],
+      "tuned": {
+        "auc": 0.6237,
+        "f1": 0.3377,
+        "recall": 0.4637,
+        "precision": 0.2656,
+        "acc": 0.6315,
+        "thr_mean": 0.204
+      },
+      "at_0.5": {
+        "auc": 0.6237,
+        "f1": 0.0217,
+        "recall": 0.0121,
+        "precision": 0.1071,
+        "acc": 0.7794
+      }
+    },
+    "centralized_logistic": {
+      "seeds": [
+        0
+      ],
+      "tuned": {
+        "auc": 0.6451,
+        "f1": 0.3588,
+        "recall": 0.5202,
+        "precision": 0.2739,
+        "acc": 0.6234,
+        "thr_mean": 0.228
+      },
+      "at_0.5": {
+        "auc": 0.6451,
+        "f1": 0.0767,
+        "recall": 0.0444,
+        "precision": 0.2821,
+        "acc": 0.7835
+      }
+    },
+    "nn_fedprox": {
+      "seeds": [
+        0
+      ],
+      "tuned": {
+        "auc": 0.6367,
+        "f1": 0.3107,
+        "recall": 0.3871,
+        "precision": 0.2595,
+        "acc": 0.652,
+        "thr_mean": 0.392
+      },
+      "at_0.5": {
+        "auc": 0.6367,
+        "f1": 0.2513,
+        "recall": 0.1935,
+        "precision": 0.3582,
+        "acc": 0.7663
+      }
+    },
+    "rulefit_linear": {
+      "seeds": [
+        0
+      ],
+      "tuned": {
+        "auc": 0.647,
+        "f1": 0.3719,
+        "recall": 0.4798,
+        "precision": 0.3036,
+        "acc": 0.6716,
+        "thr_mean": 0.182
+      },
+      "at_0.5": {
+        "auc": 0.647,
+        "f1": 0.2216,
+        "recall": 0.1492,
+        "precision": 0.4302,
+        "acc": 0.7876
+      }
+    }
+  }
+}

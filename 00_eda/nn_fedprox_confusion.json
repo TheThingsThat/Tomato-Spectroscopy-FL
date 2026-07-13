@@ -1,0 +1,1079 @@
+{
+  "cells": {
+    "infed_tray_mlp_fedprox_raw_s0": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.9167,
+          "f1": 0.9189
+        },
+        "Tray3": {
+          "acc": 0.6765,
+          "f1": 0.7027
+        },
+        "Tray4": {
+          "acc": 0.871,
+          "f1": 0.9048
+        },
+        "Tray5": {
+          "acc": 0.9,
+          "f1": 0.9231
+        }
+      },
+      "general_acc": 0.841,
+      "general_f1": 0.8624,
+      "confusion": {
+        "tp": 67,
+        "fp": 11,
+        "tn": 43,
+        "fn": 10,
+        "n": 131,
+        "recall": 0.8701,
+        "specificity": 0.7963,
+        "precision": 0.859,
+        "accuracy": 0.8397,
+        "per_tray": {
+          "Tray1": {
+            "tp": 17,
+            "fp": 2,
+            "tn": 16,
+            "fn": 1,
+            "n": 36,
+            "recall": 0.9444,
+            "specificity": 0.8889,
+            "precision": 0.8947,
+            "accuracy": 0.9167
+          },
+          "Tray3": {
+            "tp": 13,
+            "fp": 3,
+            "tn": 10,
+            "fn": 8,
+            "n": 34,
+            "recall": 0.619,
+            "specificity": 0.7692,
+            "precision": 0.8125,
+            "accuracy": 0.6765
+          },
+          "Tray4": {
+            "tp": 19,
+            "fp": 3,
+            "tn": 8,
+            "fn": 1,
+            "n": 31,
+            "recall": 0.95,
+            "specificity": 0.7273,
+            "precision": 0.8636,
+            "accuracy": 0.871
+          },
+          "Tray5": {
+            "tp": 18,
+            "fp": 3,
+            "tn": 9,
+            "fn": 0,
+            "n": 30,
+            "recall": 1.0,
+            "specificity": 0.75,
+            "precision": 0.8571,
+            "accuracy": 0.9
+          }
+        }
+      },
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedprox",
+      "rep": "raw",
+      "seed": 0,
+      "_type": "mlp_infed",
+      "_dur_s": 6.55
+    },
+    "infed_tray_mlp_fedprox_bspline10_s0": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.8056,
+          "f1": 0.8108
+        },
+        "Tray3": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray4": {
+          "acc": 0.9677,
+          "f1": 0.9756
+        },
+        "Tray5": {
+          "acc": 0.9333,
+          "f1": 0.9444
+        }
+      },
+      "general_acc": 0.9266,
+      "general_f1": 0.9327,
+      "confusion": {
+        "tp": 73,
+        "fp": 6,
+        "tn": 48,
+        "fn": 4,
+        "n": 131,
+        "recall": 0.9481,
+        "specificity": 0.8889,
+        "precision": 0.9241,
+        "accuracy": 0.9237,
+        "per_tray": {
+          "Tray1": {
+            "tp": 15,
+            "fp": 4,
+            "tn": 14,
+            "fn": 3,
+            "n": 36,
+            "recall": 0.8333,
+            "specificity": 0.7778,
+            "precision": 0.7895,
+            "accuracy": 0.8056
+          },
+          "Tray3": {
+            "tp": 21,
+            "fp": 0,
+            "tn": 13,
+            "fn": 0,
+            "n": 34,
+            "recall": 1.0,
+            "specificity": 1.0,
+            "precision": 1.0,
+            "accuracy": 1.0
+          },
+          "Tray4": {
+            "tp": 20,
+            "fp": 1,
+            "tn": 10,
+            "fn": 0,
+            "n": 31,
+            "recall": 1.0,
+            "specificity": 0.9091,
+            "precision": 0.9524,
+            "accuracy": 0.9677
+          },
+          "Tray5": {
+            "tp": 17,
+            "fp": 1,
+            "tn": 11,
+            "fn": 1,
+            "n": 30,
+            "recall": 0.9444,
+            "specificity": 0.9167,
+            "precision": 0.9444,
+            "accuracy": 0.9333
+          }
+        }
+      },
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedprox",
+      "rep": "bspline10",
+      "seed": 0,
+      "_type": "mlp_infed",
+      "_dur_s": 5.15
+    },
+    "infed_tray_mlp_fedprox_raw_s1": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.6111,
+          "f1": 0.65
+        },
+        "Tray3": {
+          "acc": 0.9412,
+          "f1": 0.9545
+        },
+        "Tray4": {
+          "acc": 0.9355,
+          "f1": 0.9474
+        },
+        "Tray5": {
+          "acc": 0.8667,
+          "f1": 0.8947
+        }
+      },
+      "general_acc": 0.8386,
+      "general_f1": 0.8617,
+      "confusion": {
+        "tp": 69,
+        "fp": 14,
+        "tn": 40,
+        "fn": 8,
+        "n": 131,
+        "recall": 0.8961,
+        "specificity": 0.7407,
+        "precision": 0.8313,
+        "accuracy": 0.8321,
+        "per_tray": {
+          "Tray1": {
+            "tp": 13,
+            "fp": 9,
+            "tn": 9,
+            "fn": 5,
+            "n": 36,
+            "recall": 0.7222,
+            "specificity": 0.5,
+            "precision": 0.5909,
+            "accuracy": 0.6111
+          },
+          "Tray3": {
+            "tp": 21,
+            "fp": 2,
+            "tn": 11,
+            "fn": 0,
+            "n": 34,
+            "recall": 1.0,
+            "specificity": 0.8462,
+            "precision": 0.913,
+            "accuracy": 0.9412
+          },
+          "Tray4": {
+            "tp": 18,
+            "fp": 0,
+            "tn": 11,
+            "fn": 2,
+            "n": 31,
+            "recall": 0.9,
+            "specificity": 1.0,
+            "precision": 1.0,
+            "accuracy": 0.9355
+          },
+          "Tray5": {
+            "tp": 17,
+            "fp": 3,
+            "tn": 9,
+            "fn": 1,
+            "n": 30,
+            "recall": 0.9444,
+            "specificity": 0.75,
+            "precision": 0.85,
+            "accuracy": 0.8667
+          }
+        }
+      },
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedprox",
+      "rep": "raw",
+      "seed": 1,
+      "_type": "mlp_infed",
+      "_dur_s": 5.54
+    },
+    "infed_tray_mlp_fedprox_bspline10_s1": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.7778,
+          "f1": 0.8
+        },
+        "Tray3": {
+          "acc": 0.8824,
+          "f1": 0.9048
+        },
+        "Tray4": {
+          "acc": 0.9677,
+          "f1": 0.9744
+        },
+        "Tray5": {
+          "acc": 0.9333,
+          "f1": 0.9474
+        }
+      },
+      "general_acc": 0.8903,
+      "general_f1": 0.9067,
+      "confusion": {
+        "tp": 72,
+        "fp": 10,
+        "tn": 44,
+        "fn": 5,
+        "n": 131,
+        "recall": 0.9351,
+        "specificity": 0.8148,
+        "precision": 0.878,
+        "accuracy": 0.8855,
+        "per_tray": {
+          "Tray1": {
+            "tp": 16,
+            "fp": 6,
+            "tn": 12,
+            "fn": 2,
+            "n": 36,
+            "recall": 0.8889,
+            "specificity": 0.6667,
+            "precision": 0.7273,
+            "accuracy": 0.7778
+          },
+          "Tray3": {
+            "tp": 19,
+            "fp": 2,
+            "tn": 11,
+            "fn": 2,
+            "n": 34,
+            "recall": 0.9048,
+            "specificity": 0.8462,
+            "precision": 0.9048,
+            "accuracy": 0.8824
+          },
+          "Tray4": {
+            "tp": 19,
+            "fp": 0,
+            "tn": 11,
+            "fn": 1,
+            "n": 31,
+            "recall": 0.95,
+            "specificity": 1.0,
+            "precision": 1.0,
+            "accuracy": 0.9677
+          },
+          "Tray5": {
+            "tp": 18,
+            "fp": 2,
+            "tn": 10,
+            "fn": 0,
+            "n": 30,
+            "recall": 1.0,
+            "specificity": 0.8333,
+            "precision": 0.9,
+            "accuracy": 0.9333
+          }
+        }
+      },
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedprox",
+      "rep": "bspline10",
+      "seed": 1,
+      "_type": "mlp_infed",
+      "_dur_s": 5.18
+    },
+    "infed_tray_mlp_fedprox_raw_s2": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.4444,
+          "f1": 0.5652
+        },
+        "Tray3": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray4": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray5": {
+          "acc": 0.8,
+          "f1": 0.8125
+        }
+      },
+      "general_acc": 0.8111,
+      "general_f1": 0.8444,
+      "confusion": {
+        "tp": 67,
+        "fp": 16,
+        "tn": 38,
+        "fn": 10,
+        "n": 131,
+        "recall": 0.8701,
+        "specificity": 0.7037,
+        "precision": 0.8072,
+        "accuracy": 0.8015,
+        "per_tray": {
+          "Tray1": {
+            "tp": 13,
+            "fp": 15,
+            "tn": 3,
+            "fn": 5,
+            "n": 36,
+            "recall": 0.7222,
+            "specificity": 0.1667,
+            "precision": 0.4643,
+            "accuracy": 0.4444
+          },
+          "Tray3": {
+            "tp": 21,
+            "fp": 0,
+            "tn": 13,
+            "fn": 0,
+            "n": 34,
+            "recall": 1.0,
+            "specificity": 1.0,
+            "precision": 1.0,
+            "accuracy": 1.0
+          },
+          "Tray4": {
+            "tp": 20,
+            "fp": 0,
+            "tn": 11,
+            "fn": 0,
+            "n": 31,
+            "recall": 1.0,
+            "specificity": 1.0,
+            "precision": 1.0,
+            "accuracy": 1.0
+          },
+          "Tray5": {
+            "tp": 13,
+            "fp": 1,
+            "tn": 11,
+            "fn": 5,
+            "n": 30,
+            "recall": 0.7222,
+            "specificity": 0.9167,
+            "precision": 0.9286,
+            "accuracy": 0.8
+          }
+        }
+      },
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedprox",
+      "rep": "raw",
+      "seed": 2,
+      "_type": "mlp_infed",
+      "_dur_s": 4.85
+    },
+    "infed_tray_mlp_fedprox_bspline10_s2": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.8889,
+          "f1": 0.8947
+        },
+        "Tray3": {
+          "acc": 0.8824,
+          "f1": 0.9091
+        },
+        "Tray4": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray5": {
+          "acc": 0.9667,
+          "f1": 0.973
+        }
+      },
+      "general_acc": 0.9345,
+      "general_f1": 0.9442,
+      "confusion": {
+        "tp": 75,
+        "fp": 7,
+        "tn": 47,
+        "fn": 2,
+        "n": 131,
+        "recall": 0.974,
+        "specificity": 0.8704,
+        "precision": 0.9146,
+        "accuracy": 0.9313,
+        "per_tray": {
+          "Tray1": {
+            "tp": 17,
+            "fp": 3,
+            "tn": 15,
+            "fn": 1,
+            "n": 36,
+            "recall": 0.9444,
+            "specificity": 0.8333,
+            "precision": 0.85,
+            "accuracy": 0.8889
+          },
+          "Tray3": {
+            "tp": 20,
+            "fp": 3,
+            "tn": 10,
+            "fn": 1,
+            "n": 34,
+            "recall": 0.9524,
+            "specificity": 0.7692,
+            "precision": 0.8696,
+            "accuracy": 0.8824
+          },
+          "Tray4": {
+            "tp": 20,
+            "fp": 0,
+            "tn": 11,
+            "fn": 0,
+            "n": 31,
+            "recall": 1.0,
+            "specificity": 1.0,
+            "precision": 1.0,
+            "accuracy": 1.0
+          },
+          "Tray5": {
+            "tp": 18,
+            "fp": 1,
+            "tn": 11,
+            "fn": 0,
+            "n": 30,
+            "recall": 1.0,
+            "specificity": 0.9167,
+            "precision": 0.9474,
+            "accuracy": 0.9667
+          }
+        }
+      },
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedprox",
+      "rep": "bspline10",
+      "seed": 2,
+      "_type": "mlp_infed",
+      "_dur_s": 5.12
+    },
+    "cold_loto_tray_mlp_fedprox_raw_s0": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.2583,
+          "f1": 0.3101
+        },
+        "Tray3": {
+          "acc": 0.7568,
+          "f1": 0.7805
+        },
+        "Tray4": {
+          "acc": 0.8824,
+          "f1": 0.9048
+        },
+        "Tray5": {
+          "acc": 0.697,
+          "f1": 0.6739
+        }
+      },
+      "general_acc": 0.6486,
+      "general_f1": 0.6673,
+      "confusion": {
+        "tp": 156,
+        "fp": 62,
+        "tn": 118,
+        "fn": 96,
+        "n": 432,
+        "recall": 0.619,
+        "specificity": 0.6556,
+        "precision": 0.7156,
+        "accuracy": 0.6343,
+        "per_tray": {
+          "Tray1": {
+            "tp": 20,
+            "fp": 49,
+            "tn": 11,
+            "fn": 40,
+            "n": 120,
+            "recall": 0.3333,
+            "specificity": 0.1833,
+            "precision": 0.2899,
+            "accuracy": 0.2583
+          },
+          "Tray3": {
+            "tp": 48,
+            "fp": 8,
+            "tn": 36,
+            "fn": 19,
+            "n": 111,
+            "recall": 0.7164,
+            "specificity": 0.8182,
+            "precision": 0.8571,
+            "accuracy": 0.7568
+          },
+          "Tray4": {
+            "tp": 57,
+            "fp": 4,
+            "tn": 33,
+            "fn": 8,
+            "n": 102,
+            "recall": 0.8769,
+            "specificity": 0.8919,
+            "precision": 0.9344,
+            "accuracy": 0.8824
+          },
+          "Tray5": {
+            "tp": 31,
+            "fp": 1,
+            "tn": 38,
+            "fn": 29,
+            "n": 99,
+            "recall": 0.5167,
+            "specificity": 0.9744,
+            "precision": 0.9688,
+            "accuracy": 0.697
+          }
+        }
+      },
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedprox",
+      "rep": "raw",
+      "seed": 0,
+      "_type": "mlp_cold",
+      "_dur_s": 21.47
+    },
+    "cold_loto_tray_mlp_fedprox_bspline10_s0": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.5667,
+          "f1": 0.6486
+        },
+        "Tray3": {
+          "acc": 0.8378,
+          "f1": 0.8657
+        },
+        "Tray4": {
+          "acc": 0.9608,
+          "f1": 0.9697
+        },
+        "Tray5": {
+          "acc": 0.9192,
+          "f1": 0.9322
+        }
+      },
+      "general_acc": 0.8211,
+      "general_f1": 0.854,
+      "confusion": {
+        "tp": 225,
+        "fp": 55,
+        "tn": 125,
+        "fn": 27,
+        "n": 432,
+        "recall": 0.8929,
+        "specificity": 0.6944,
+        "precision": 0.8036,
+        "accuracy": 0.8102,
+        "per_tray": {
+          "Tray1": {
+            "tp": 48,
+            "fp": 40,
+            "tn": 20,
+            "fn": 12,
+            "n": 120,
+            "recall": 0.8,
+            "specificity": 0.3333,
+            "precision": 0.5455,
+            "accuracy": 0.5667
+          },
+          "Tray3": {
+            "tp": 58,
+            "fp": 9,
+            "tn": 35,
+            "fn": 9,
+            "n": 111,
+            "recall": 0.8657,
+            "specificity": 0.7955,
+            "precision": 0.8657,
+            "accuracy": 0.8378
+          },
+          "Tray4": {
+            "tp": 64,
+            "fp": 3,
+            "tn": 34,
+            "fn": 1,
+            "n": 102,
+            "recall": 0.9846,
+            "specificity": 0.9189,
+            "precision": 0.9552,
+            "accuracy": 0.9608
+          },
+          "Tray5": {
+            "tp": 55,
+            "fp": 3,
+            "tn": 36,
+            "fn": 5,
+            "n": 99,
+            "recall": 0.9167,
+            "specificity": 0.9231,
+            "precision": 0.9483,
+            "accuracy": 0.9192
+          }
+        }
+      },
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedprox",
+      "rep": "bspline10",
+      "seed": 0,
+      "_type": "mlp_cold",
+      "_dur_s": 21.46
+    },
+    "cold_loto_tray_mlp_fedprox_raw_s1": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.225,
+          "f1": 0.3008
+        },
+        "Tray3": {
+          "acc": 0.7748,
+          "f1": 0.8092
+        },
+        "Tray4": {
+          "acc": 0.902,
+          "f1": 0.9231
+        },
+        "Tray5": {
+          "acc": 0.8586,
+          "f1": 0.8833
+        }
+      },
+      "general_acc": 0.6901,
+      "general_f1": 0.7291,
+      "confusion": {
+        "tp": 186,
+        "fp": 76,
+        "tn": 104,
+        "fn": 66,
+        "n": 432,
+        "recall": 0.7381,
+        "specificity": 0.5778,
+        "precision": 0.7099,
+        "accuracy": 0.6713,
+        "per_tray": {
+          "Tray1": {
+            "tp": 20,
+            "fp": 53,
+            "tn": 7,
+            "fn": 40,
+            "n": 120,
+            "recall": 0.3333,
+            "specificity": 0.1167,
+            "precision": 0.274,
+            "accuracy": 0.225
+          },
+          "Tray3": {
+            "tp": 53,
+            "fp": 11,
+            "tn": 33,
+            "fn": 14,
+            "n": 111,
+            "recall": 0.791,
+            "specificity": 0.75,
+            "precision": 0.8281,
+            "accuracy": 0.7748
+          },
+          "Tray4": {
+            "tp": 60,
+            "fp": 5,
+            "tn": 32,
+            "fn": 5,
+            "n": 102,
+            "recall": 0.9231,
+            "specificity": 0.8649,
+            "precision": 0.9231,
+            "accuracy": 0.902
+          },
+          "Tray5": {
+            "tp": 53,
+            "fp": 7,
+            "tn": 32,
+            "fn": 7,
+            "n": 99,
+            "recall": 0.8833,
+            "specificity": 0.8205,
+            "precision": 0.8833,
+            "accuracy": 0.8586
+          }
+        }
+      },
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedprox",
+      "rep": "raw",
+      "seed": 1,
+      "_type": "mlp_cold",
+      "_dur_s": 21.59
+    },
+    "cold_loto_tray_mlp_fedprox_bspline10_s1": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.5583,
+          "f1": 0.5391
+        },
+        "Tray3": {
+          "acc": 0.8198,
+          "f1": 0.8485
+        },
+        "Tray4": {
+          "acc": 0.9608,
+          "f1": 0.9697
+        },
+        "Tray5": {
+          "acc": 0.9293,
+          "f1": 0.9402
+        }
+      },
+      "general_acc": 0.817,
+      "general_f1": 0.8244,
+      "confusion": {
+        "tp": 206,
+        "fp": 38,
+        "tn": 142,
+        "fn": 46,
+        "n": 432,
+        "recall": 0.8175,
+        "specificity": 0.7889,
+        "precision": 0.8443,
+        "accuracy": 0.8056,
+        "per_tray": {
+          "Tray1": {
+            "tp": 31,
+            "fp": 24,
+            "tn": 36,
+            "fn": 29,
+            "n": 120,
+            "recall": 0.5167,
+            "specificity": 0.6,
+            "precision": 0.5636,
+            "accuracy": 0.5583
+          },
+          "Tray3": {
+            "tp": 56,
+            "fp": 9,
+            "tn": 35,
+            "fn": 11,
+            "n": 111,
+            "recall": 0.8358,
+            "specificity": 0.7955,
+            "precision": 0.8615,
+            "accuracy": 0.8198
+          },
+          "Tray4": {
+            "tp": 64,
+            "fp": 3,
+            "tn": 34,
+            "fn": 1,
+            "n": 102,
+            "recall": 0.9846,
+            "specificity": 0.9189,
+            "precision": 0.9552,
+            "accuracy": 0.9608
+          },
+          "Tray5": {
+            "tp": 55,
+            "fp": 2,
+            "tn": 37,
+            "fn": 5,
+            "n": 99,
+            "recall": 0.9167,
+            "specificity": 0.9487,
+            "precision": 0.9649,
+            "accuracy": 0.9293
+          }
+        }
+      },
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedprox",
+      "rep": "bspline10",
+      "seed": 1,
+      "_type": "mlp_cold",
+      "_dur_s": 21.21
+    },
+    "cold_loto_tray_mlp_fedprox_raw_s2": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.3833,
+          "f1": 0.5195
+        },
+        "Tray3": {
+          "acc": 0.6667,
+          "f1": 0.6606
+        },
+        "Tray4": {
+          "acc": 0.9216,
+          "f1": 0.9375
+        },
+        "Tray5": {
+          "acc": 0.8485,
+          "f1": 0.8673
+        }
+      },
+      "general_acc": 0.705,
+      "general_f1": 0.7462,
+      "confusion": {
+        "tp": 185,
+        "fp": 67,
+        "tn": 113,
+        "fn": 67,
+        "n": 432,
+        "recall": 0.7341,
+        "specificity": 0.6278,
+        "precision": 0.7341,
+        "accuracy": 0.6898,
+        "per_tray": {
+          "Tray1": {
+            "tp": 40,
+            "fp": 54,
+            "tn": 6,
+            "fn": 20,
+            "n": 120,
+            "recall": 0.6667,
+            "specificity": 0.1,
+            "precision": 0.4255,
+            "accuracy": 0.3833
+          },
+          "Tray3": {
+            "tp": 36,
+            "fp": 6,
+            "tn": 38,
+            "fn": 31,
+            "n": 111,
+            "recall": 0.5373,
+            "specificity": 0.8636,
+            "precision": 0.8571,
+            "accuracy": 0.6667
+          },
+          "Tray4": {
+            "tp": 60,
+            "fp": 3,
+            "tn": 34,
+            "fn": 5,
+            "n": 102,
+            "recall": 0.9231,
+            "specificity": 0.9189,
+            "precision": 0.9524,
+            "accuracy": 0.9216
+          },
+          "Tray5": {
+            "tp": 49,
+            "fp": 4,
+            "tn": 35,
+            "fn": 11,
+            "n": 99,
+            "recall": 0.8167,
+            "specificity": 0.8974,
+            "precision": 0.9245,
+            "accuracy": 0.8485
+          }
+        }
+      },
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedprox",
+      "rep": "raw",
+      "seed": 2,
+      "_type": "mlp_cold",
+      "_dur_s": 23.1
+    },
+    "cold_loto_tray_mlp_fedprox_bspline10_s2": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.3667,
+          "f1": 0.4722
+        },
+        "Tray3": {
+          "acc": 0.8468,
+          "f1": 0.8722
+        },
+        "Tray4": {
+          "acc": 0.9706,
+          "f1": 0.9771
+        },
+        "Tray5": {
+          "acc": 0.9192,
+          "f1": 0.9322
+        }
+      },
+      "general_acc": 0.7758,
+      "general_f1": 0.8134,
+      "confusion": {
+        "tp": 211,
+        "fp": 63,
+        "tn": 117,
+        "fn": 41,
+        "n": 432,
+        "recall": 0.8373,
+        "specificity": 0.65,
+        "precision": 0.7701,
+        "accuracy": 0.7593,
+        "per_tray": {
+          "Tray1": {
+            "tp": 34,
+            "fp": 50,
+            "tn": 10,
+            "fn": 26,
+            "n": 120,
+            "recall": 0.5667,
+            "specificity": 0.1667,
+            "precision": 0.4048,
+            "accuracy": 0.3667
+          },
+          "Tray3": {
+            "tp": 58,
+            "fp": 8,
+            "tn": 36,
+            "fn": 9,
+            "n": 111,
+            "recall": 0.8657,
+            "specificity": 0.8182,
+            "precision": 0.8788,
+            "accuracy": 0.8468
+          },
+          "Tray4": {
+            "tp": 64,
+            "fp": 2,
+            "tn": 35,
+            "fn": 1,
+            "n": 102,
+            "recall": 0.9846,
+            "specificity": 0.9459,
+            "precision": 0.9697,
+            "accuracy": 0.9706
+          },
+          "Tray5": {
+            "tp": 55,
+            "fp": 3,
+            "tn": 36,
+            "fn": 5,
+            "n": 99,
+            "recall": 0.9167,
+            "specificity": 0.9231,
+            "precision": 0.9483,
+            "accuracy": 0.9192
+          }
+        }
+      },
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedprox",
+      "rep": "bspline10",
+      "seed": 2,
+      "_type": "mlp_cold",
+      "_dur_s": 22.24
+    }
+  },
+  "config": {
+    "seeds": 3,
+    "n_clients": 4,
+    "models": [
+      "mlp"
+    ],
+    "strategies": [
+      "fedprox"
+    ],
+    "reps": [
+      "raw",
+      "bspline10"
+    ],
+    "partitions": [
+      "tray"
+    ],
+    "protocols": [
+      "infed",
+      "cold_loto"
+    ],
+    "resume": false,
+    "out": "C:\\Users\\ziyou.tian\\Desktop\\Tomato Data FL\\00_eda\\nn_fedprox_confusion.json"
+  },
+  "progress": {
+    "cells_done": 12,
+    "cells_total": 12,
+    "pct_time": 100.0,
+    "elapsed_s": 163,
+    "est_remaining_s": 0,
+    "est_total_s": 163
+  }
+}

@@ -1,0 +1,439 @@
+{
+  "aggregator": "llm",
+  "config": {
+    "aggregator": "llm",
+    "out": null,
+    "resume": false,
+    "eval_examples": 16,
+    "rounds": 4,
+    "concurrency": 8,
+    "budget": null,
+    "client_model": "llama-3.1-8b-instruct",
+    "aggregator_model": "gpt-oss-120b",
+    "seed": 0,
+    "fed_mode": "mean",
+    "regime_conditional": true,
+    "regime_cluster": "matrix",
+    "skip_preflight": true
+  },
+  "folds": {
+    "Tray1": {
+      "baseline_tree": 0.35,
+      "baseline_logistic": 0.6,
+      "client_calls": 192,
+      "aggregator_calls": 4,
+      "history": [
+        {
+          "round": 1,
+          "val_acc": 0.8381,
+          "branch_k": {
+            "R0": 3,
+            "R1": 0
+          },
+          "n_regimes": 2,
+          "n_anchors": 3,
+          "client_llm_acc": {
+            "Tray3": 0.688,
+            "Tray4": 0.812,
+            "Tray5": 0.75
+          },
+          "aggregator_calls": 1
+        },
+        {
+          "round": 2,
+          "val_acc": 0.8667,
+          "branch_k": {
+            "R0": 2,
+            "R1": 0
+          },
+          "n_regimes": 2,
+          "n_anchors": 3,
+          "client_llm_acc": {
+            "Tray3": 0.5,
+            "Tray4": 0.562,
+            "Tray5": 0.562
+          },
+          "aggregator_calls": 1
+        },
+        {
+          "round": 3,
+          "val_acc": 0.8667,
+          "branch_k": {
+            "R0": 2,
+            "R1": 0
+          },
+          "n_regimes": 2,
+          "n_anchors": 3,
+          "client_llm_acc": {
+            "Tray3": 0.5,
+            "Tray4": 0.688,
+            "Tray5": 0.5
+          },
+          "aggregator_calls": 1
+        },
+        {
+          "round": 4,
+          "val_acc": 0.8667,
+          "branch_k": {
+            "R0": 2,
+            "R1": 0
+          },
+          "n_regimes": 2,
+          "n_anchors": 3,
+          "client_llm_acc": {
+            "Tray3": 0.625,
+            "Tray4": 0.562,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 1
+        }
+      ],
+      "cold_acc": 0.4167,
+      "regime_match": {
+        "regime": "R0",
+        "distance": 4.908,
+        "n_branch": 2,
+        "n_anchors": 3,
+        "n_rules": 5
+      },
+      "n_regimes": 2,
+      "consistent_features": [
+        "CTR2",
+        "PRI"
+      ],
+      "anchors": [
+        "IF CTR2 > 0.697 THEN diseased",
+        "IF PRI <= -0.0092 THEN diseased",
+        "IF PRI > -0.0092 THEN healthy"
+      ],
+      "assignment": {
+        "Tray3": "R0",
+        "Tray4": "R0",
+        "Tray5": "R0",
+        "Tray2": "R1"
+      },
+      "branches": {
+        "R0": [
+          "IF CTR2 <= 0.7 THEN healthy",
+          "IF PRI <= -0.0092 THEN diseased"
+        ],
+        "R1": []
+      }
+    },
+    "Tray3": {
+      "baseline_tree": 0.7297,
+      "baseline_logistic": 0.8739,
+      "client_calls": 192,
+      "aggregator_calls": 8,
+      "history": [
+        {
+          "round": 1,
+          "val_acc": 0.8056,
+          "branch_k": {
+            "R0": 1,
+            "R1": 2,
+            "R2": 0
+          },
+          "n_regimes": 3,
+          "n_anchors": 2,
+          "client_llm_acc": {
+            "Tray1": 0.375,
+            "Tray4": 0.875,
+            "Tray5": 0.688
+          },
+          "aggregator_calls": 2
+        },
+        {
+          "round": 2,
+          "val_acc": 0.8241,
+          "branch_k": {
+            "R0": 1,
+            "R1": 3,
+            "R2": 0
+          },
+          "n_regimes": 3,
+          "n_anchors": 2,
+          "client_llm_acc": {
+            "Tray1": 0.812,
+            "Tray4": 0.812,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 2
+        },
+        {
+          "round": 3,
+          "val_acc": 0.8241,
+          "branch_k": {
+            "R0": 1,
+            "R1": 3,
+            "R2": 0
+          },
+          "n_regimes": 3,
+          "n_anchors": 2,
+          "client_llm_acc": {
+            "Tray1": 0.812,
+            "Tray4": 0.938,
+            "Tray5": 0.562
+          },
+          "aggregator_calls": 2
+        },
+        {
+          "round": 4,
+          "val_acc": 0.8241,
+          "branch_k": {
+            "R0": 1,
+            "R1": 3,
+            "R2": 0
+          },
+          "n_regimes": 3,
+          "n_anchors": 2,
+          "client_llm_acc": {
+            "Tray1": 0.75,
+            "Tray4": 0.875,
+            "Tray5": 0.688
+          },
+          "aggregator_calls": 2
+        }
+      ],
+      "cold_acc": 0.3243,
+      "regime_match": {
+        "regime": "R0",
+        "distance": 7.104,
+        "n_branch": 1,
+        "n_anchors": 2,
+        "n_rules": 3
+      },
+      "n_regimes": 3,
+      "consistent_features": [
+        "PRI"
+      ],
+      "anchors": [
+        "IF PRI <= -0.00894 THEN diseased",
+        "IF PRI > -0.00894 THEN healthy"
+      ],
+      "assignment": {
+        "Tray1": "R0",
+        "Tray4": "R1",
+        "Tray5": "R1",
+        "Tray2": "R2"
+      },
+      "branches": {
+        "R0": [
+          "IF CTR2 > 0.7 THEN healthy"
+        ],
+        "R1": [
+          "IF red_trough_depth > 0.7 THEN healthy",
+          "IF PRI <= -0.00894 THEN diseased",
+          "IF CTR2 > 0.7 THEN diseased"
+        ],
+        "R2": []
+      }
+    },
+    "Tray4": {
+      "baseline_tree": 0.8529,
+      "baseline_logistic": 0.9118,
+      "client_calls": 192,
+      "aggregator_calls": 8,
+      "history": [
+        {
+          "round": 1,
+          "val_acc": 0.7,
+          "branch_k": {
+            "R0": 1,
+            "R1": 1,
+            "R2": 0
+          },
+          "n_regimes": 3,
+          "n_anchors": 0,
+          "client_llm_acc": {
+            "Tray1": 0.375,
+            "Tray3": 0.75,
+            "Tray5": 0.875
+          },
+          "aggregator_calls": 2
+        },
+        {
+          "round": 2,
+          "val_acc": 0.7,
+          "branch_k": {
+            "R0": 1,
+            "R1": 1,
+            "R2": 0
+          },
+          "n_regimes": 3,
+          "n_anchors": 0,
+          "client_llm_acc": {
+            "Tray1": 0.75,
+            "Tray3": 0.875,
+            "Tray5": 0.562
+          },
+          "aggregator_calls": 2
+        },
+        {
+          "round": 3,
+          "val_acc": 0.7182,
+          "branch_k": {
+            "R0": 2,
+            "R1": 1,
+            "R2": 0
+          },
+          "n_regimes": 3,
+          "n_anchors": 0,
+          "client_llm_acc": {
+            "Tray1": 0.75,
+            "Tray3": 0.75,
+            "Tray5": 0.688
+          },
+          "aggregator_calls": 2
+        },
+        {
+          "round": 4,
+          "val_acc": 0.7182,
+          "branch_k": {
+            "R0": 2,
+            "R1": 1,
+            "R2": 0
+          },
+          "n_regimes": 3,
+          "n_anchors": 0,
+          "client_llm_acc": {
+            "Tray1": 1.0,
+            "Tray3": 0.75,
+            "Tray5": 0.5
+          },
+          "aggregator_calls": 2
+        }
+      ],
+      "cold_acc": 0.3333,
+      "regime_match": {
+        "regime": "R0",
+        "distance": 4.71,
+        "n_branch": 2,
+        "n_anchors": 0,
+        "n_rules": 2
+      },
+      "n_regimes": 3,
+      "consistent_features": [],
+      "anchors": [],
+      "assignment": {
+        "Tray1": "R0",
+        "Tray3": "R1",
+        "Tray5": "R1",
+        "Tray2": "R2"
+      },
+      "branches": {
+        "R0": [
+          "IF CTR2 > 0.7 THEN healthy",
+          "IF nir_ratio_930_860 > 0.263 THEN healthy"
+        ],
+        "R1": [
+          "IF red_trough_depth > 0.7 THEN healthy"
+        ],
+        "R2": []
+      }
+    },
+    "Tray5": {
+      "baseline_tree": 0.8384,
+      "baseline_logistic": 0.8788,
+      "client_calls": 192,
+      "aggregator_calls": 8,
+      "history": [
+        {
+          "round": 1,
+          "val_acc": 0.7748,
+          "branch_k": {
+            "R0": 1,
+            "R1": 1,
+            "R2": 0
+          },
+          "n_regimes": 3,
+          "n_anchors": 0,
+          "client_llm_acc": {
+            "Tray1": 0.375,
+            "Tray3": 0.75,
+            "Tray4": 0.75
+          },
+          "aggregator_calls": 2
+        },
+        {
+          "round": 2,
+          "val_acc": 0.7748,
+          "branch_k": {
+            "R0": 1,
+            "R1": 1,
+            "R2": 0
+          },
+          "n_regimes": 3,
+          "n_anchors": 0,
+          "client_llm_acc": {
+            "Tray1": 0.812,
+            "Tray3": 0.875,
+            "Tray4": 0.812
+          },
+          "aggregator_calls": 2
+        },
+        {
+          "round": 3,
+          "val_acc": 0.7928,
+          "branch_k": {
+            "R0": 2,
+            "R1": 1,
+            "R2": 0
+          },
+          "n_regimes": 3,
+          "n_anchors": 0,
+          "client_llm_acc": {
+            "Tray1": 0.75,
+            "Tray3": 0.938,
+            "Tray4": 0.812
+          },
+          "aggregator_calls": 2
+        },
+        {
+          "round": 4,
+          "val_acc": 0.7928,
+          "branch_k": {
+            "R0": 2,
+            "R1": 1,
+            "R2": 0
+          },
+          "n_regimes": 3,
+          "n_anchors": 0,
+          "client_llm_acc": {
+            "Tray1": 1.0,
+            "Tray3": 1.0,
+            "Tray4": 0.812
+          },
+          "aggregator_calls": 2
+        }
+      ],
+      "cold_acc": 0.8283,
+      "regime_match": {
+        "regime": "R1",
+        "distance": 5.66,
+        "n_branch": 1,
+        "n_anchors": 0,
+        "n_rules": 1
+      },
+      "n_regimes": 3,
+      "consistent_features": [],
+      "anchors": [],
+      "assignment": {
+        "Tray1": "R0",
+        "Tray3": "R1",
+        "Tray4": "R1",
+        "Tray2": "R2"
+      },
+      "branches": {
+        "R0": [
+          "IF CTR2 > 0.7 THEN healthy",
+          "IF nir_ratio_930_860 > 0.263 THEN healthy"
+        ],
+        "R1": [
+          "IF CTR2 <= 0.613 THEN healthy"
+        ],
+        "R2": []
+      }
+    }
+  }
+}

@@ -26,7 +26,7 @@ from tomato_fl.evaluation import _core_matrix, fedavg_logistic_cold_transfer
 from tomato_fl.round_loop import RoundConfig, run_insight_refinement
 from tomato_fl.rules import RuleSet, fit_rule_oracle
 
-AGGS = ["cluster", "hybrid", "llm", "expel"]
+AGGS = ["cluster", "hybrid", "llm", "expel", "reasoningbank", "expelbank"]
 
 
 def atomic_write(path, obj):
@@ -81,9 +81,23 @@ def main():
     ap.add_argument("--aggregator-model", default="gpt-oss-120b")
     ap.add_argument("--out", default=None)
     ap.add_argument("--resume", action="store_true")
+    ap.add_argument("--fewshot", action="store_true",
+                    help="prepend K class-balanced label-only exemplars to the client prompt")
+    ap.add_argument("--fewshot-k", type=int, default=4)
+    ap.add_argument("--cot", action="store_true",
+                    help="Auto-CoT: cluster client leaves -> zero-shot-CoT rationale demos")
+    ap.add_argument("--cot-k", type=int, default=4)
+    ap.add_argument("--agg-cot", action="store_true",
+                    help="reason about cross-site feature-consistency before merging (hybrid/llm)")
+    ap.add_argument("--agg-fewshot", action="store_true",
+                    help="prepend 'site rules -> consensus' demos to the synthesis prompt (hybrid/llm)")
+    ap.add_argument("--agg-fewshot-k", type=int, default=2)
     ap.add_argument("--skip-preflight", action="store_true")
     args = ap.parse_args()
-    out = args.out or os.path.join(os.path.dirname(os.path.dirname(__file__)), "00_eda", "multiseed.json")
+    mode = (("_cot" if args.cot else "") + ("_fewshot" if args.fewshot else "")
+            + ("_aggcot" if args.agg_cot else "") + ("_aggfewshot" if args.agg_fewshot else ""))
+    out = args.out or os.path.join(os.path.dirname(os.path.dirname(__file__)), "00_eda",
+                                   f"multiseed{mode}.json")
 
     if not args.skip_preflight:
         preflight(args.aggregator_model)
@@ -133,7 +147,9 @@ def main():
                     strategy=agg, client_provider="navigator", client_model=args.client_model,
                     aggregator_provider="navigator", aggregator_model=args.aggregator_model, mock=False,
                     concurrency=args.concurrency, eval_examples_per_client=args.eval_examples,
-                    max_rounds=args.rounds, seed=seed, fed_mode="mean")
+                    max_rounds=args.rounds, seed=seed, fed_mode="mean",
+                    fewshot=args.fewshot, fewshot_k=args.fewshot_k, cot=args.cot, cot_k=args.cot_k,
+                    agg_cot=args.agg_cot, agg_fewshot=args.agg_fewshot, agg_fewshot_k=args.agg_fewshot_k)
                 try:
                     res = run_insight_refinement(dom, cfg, include_groups=train)
                 except Exception as e:

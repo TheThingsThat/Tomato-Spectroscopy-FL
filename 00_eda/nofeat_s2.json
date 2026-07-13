@@ -1,0 +1,57 @@
+{
+  "cells": {
+    "llm_nofeat": {
+      "infed": {
+        "per": {
+          "Tray1": 0.5,
+          "Tray3": 0.6087,
+          "Tray4": 0.619,
+          "Tray5": 0.6
+        },
+        "general": 0.5819,
+        "rules": []
+      },
+      "cold": {
+        "held": {
+          "Tray1": {
+            "all_acc": 0.5,
+            "n_all": 0
+          },
+          "Tray3": {
+            "all_acc": 0.6036,
+            "n_all": 0
+          },
+          "Tray4": {
+            "all_acc": 0.6373,
+            "n_all": 0
+          },
+          "Tray5": {
+            "all_acc": 0.6061,
+            "n_all": 0
+          }
+        },
+        "MEAN_all": 0.5867
+      },
+      "_dur_s": 174.7
+    }
+  },
+  "config": {
+    "seed": 2,
+    "methods": [
+      "llm_nofeat"
+    ],
+    "eval_examples": 16,
+    "rounds": 4,
+    "concurrency": 8,
+    "client_model": "llama-3.1-8b-instruct",
+    "aggregator_model": "gpt-oss-120b",
+    "mock": false,
+    "resume": false,
+    "skip_preflight": false,
+    "rag_artifact": null,
+    "need": null,
+    "sdaap": false,
+    "capture_prompts": 8,
+    "out": "00_eda/nofeat_s2.json"
+  }
+}

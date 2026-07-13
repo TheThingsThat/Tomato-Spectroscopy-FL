@@ -1,0 +1,517 @@
+{
+  "config": {
+    "seeds": 3,
+    "n_basis": [
+      10,
+      13
+    ],
+    "trays": [
+      "Tray1",
+      "Tray3",
+      "Tray4",
+      "Tray5"
+    ],
+    "n_samples": 469,
+    "n_bands": 300
+  },
+  "reconstruction_err": {
+    "bspline10_mean": 0.1076,
+    "bspline10_none": 0.1075,
+    "bspline13_mean": 0.0951,
+    "bspline13_none": 0.0946
+  },
+  "cold": {
+    "raw": {
+      "fedavg_logit": {
+        "Tray1": 0.2917,
+        "Tray3": 0.9189,
+        "Tray4": 0.902,
+        "Tray5": 0.8283,
+        "MEAN": 0.7352,
+        "NORMAL_MEAN": 0.8831
+      },
+      "pooled_logit": {
+        "Tray1": 0.6,
+        "Tray3": 0.8739,
+        "Tray4": 0.9118,
+        "Tray5": 0.8788,
+        "MEAN": 0.8161,
+        "NORMAL_MEAN": 0.8882
+      },
+      "tree_d3": {
+        "Tray1": 0.2167,
+        "Tray3": 0.7748,
+        "Tray4": 0.6569,
+        "Tray5": 0.6364,
+        "MEAN": 0.5712,
+        "NORMAL_MEAN": 0.6894
+      }
+    },
+    "indices23": {
+      "fedavg_logit": {
+        "Tray1": 0.35,
+        "Tray3": 0.9009,
+        "Tray4": 0.902,
+        "Tray5": 0.7677,
+        "MEAN": 0.7302,
+        "NORMAL_MEAN": 0.8569
+      },
+      "pooled_logit": {
+        "Tray1": 0.4333,
+        "Tray3": 0.6937,
+        "Tray4": 0.902,
+        "Tray5": 0.7879,
+        "MEAN": 0.7042,
+        "NORMAL_MEAN": 0.7945
+      },
+      "tree_d3": {
+        "Tray1": 0.3167,
+        "Tray3": 0.7387,
+        "Tray4": 0.8529,
+        "Tray5": 0.8384,
+        "MEAN": 0.6867,
+        "NORMAL_MEAN": 0.81
+      }
+    },
+    "core8": {
+      "fedavg_logit": {
+        "Tray1": 0.5417,
+        "Tray3": 0.8559,
+        "Tray4": 0.8627,
+        "Tray5": 0.8384,
+        "MEAN": 0.7747,
+        "NORMAL_MEAN": 0.8523
+      },
+      "pooled_logit": {
+        "Tray1": 0.5417,
+        "Tray3": 0.8288,
+        "Tray4": 0.8824,
+        "Tray5": 0.7778,
+        "MEAN": 0.7577,
+        "NORMAL_MEAN": 0.8297
+      },
+      "tree_d3": {
+        "Tray1": 0.35,
+        "Tray3": 0.7297,
+        "Tray4": 0.8529,
+        "Tray5": 0.8384,
+        "MEAN": 0.6927,
+        "NORMAL_MEAN": 0.807
+      }
+    },
+    "bspline10_mean": {
+      "fedavg_logit": {
+        "Tray1": 0.4917,
+        "Tray3": 0.7658,
+        "Tray4": 0.9608,
+        "Tray5": 0.9192,
+        "MEAN": 0.7844,
+        "NORMAL_MEAN": 0.8819
+      },
+      "pooled_logit": {
+        "Tray1": 0.7917,
+        "Tray3": 0.7748,
+        "Tray4": 0.9608,
+        "Tray5": 0.9394,
+        "MEAN": 0.8667,
+        "NORMAL_MEAN": 0.8917
+      },
+      "tree_d3": {
+        "Tray1": 0.2833,
+        "Tray3": 0.5495,
+        "Tray4": 0.7941,
+        "Tray5": 0.8182,
+        "MEAN": 0.6113,
+        "NORMAL_MEAN": 0.7206
+      }
+    },
+    "bspline10_none": {
+      "fedavg_logit": {
+        "Tray1": 0.3833,
+        "Tray3": 0.7658,
+        "Tray4": 0.951,
+        "Tray5": 0.9192,
+        "MEAN": 0.7548,
+        "NORMAL_MEAN": 0.8787
+      },
+      "pooled_logit": {
+        "Tray1": 0.7667,
+        "Tray3": 0.7658,
+        "Tray4": 0.9608,
+        "Tray5": 0.9495,
+        "MEAN": 0.8607,
+        "NORMAL_MEAN": 0.892
+      },
+      "tree_d3": {
+        "Tray1": 0.3167,
+        "Tray3": 0.4595,
+        "Tray4": 0.8922,
+        "Tray5": 0.7374,
+        "MEAN": 0.6015,
+        "NORMAL_MEAN": 0.6964
+      }
+    },
+    "bspline13_mean": {
+      "fedavg_logit": {
+        "Tray1": 0.3083,
+        "Tray3": 0.9099,
+        "Tray4": 0.9608,
+        "Tray5": 0.798,
+        "MEAN": 0.7442,
+        "NORMAL_MEAN": 0.8896
+      },
+      "pooled_logit": {
+        "Tray1": 0.55,
+        "Tray3": 0.8829,
+        "Tray4": 0.9314,
+        "Tray5": 0.899,
+        "MEAN": 0.8158,
+        "NORMAL_MEAN": 0.9044
+      },
+      "tree_d3": {
+        "Tray1": 0.2917,
+        "Tray3": 0.5045,
+        "Tray4": 0.7549,
+        "Tray5": 0.5859,
+        "MEAN": 0.5343,
+        "NORMAL_MEAN": 0.6151
+      }
+    },
+    "bspline13_none": {
+      "fedavg_logit": {
+        "Tray1": 0.25,
+        "Tray3": 0.8919,
+        "Tray4": 0.9314,
+        "Tray5": 0.6465,
+        "MEAN": 0.68,
+        "NORMAL_MEAN": 0.8233
+      },
+      "pooled_logit": {
+        "Tray1": 0.5583,
+        "Tray3": 0.8919,
+        "Tray4": 0.9412,
+        "Tray5": 0.8586,
+        "MEAN": 0.8125,
+        "NORMAL_MEAN": 0.8972
+      },
+      "tree_d3": {
+        "Tray1": 0.175,
+        "Tray3": 0.4234,
+        "Tray4": 0.6961,
+        "Tray5": 0.7475,
+        "MEAN": 0.5105,
+        "NORMAL_MEAN": 0.6223
+      }
+    }
+  },
+  "infed": {
+    "raw": {
+      "fedavg_logit": {
+        "Tray1": 0.5463,
+        "Tray3": 0.9412,
+        "Tray4": 0.957,
+        "Tray5": 0.9,
+        "MEAN": 0.8361,
+        "NORMAL_MEAN": 0.9327,
+        "_sd": {
+          "Tray1": 0.0472,
+          "Tray3": 0.024,
+          "Tray4": 0.0304,
+          "Tray5": 0.0272
+        }
+      },
+      "pooled_logit": {
+        "Tray1": 0.8981,
+        "Tray3": 0.9118,
+        "Tray4": 0.9892,
+        "Tray5": 0.9222,
+        "MEAN": 0.9303,
+        "NORMAL_MEAN": 0.9411,
+        "_sd": {
+          "Tray1": 0.0524,
+          "Tray3": 0.0,
+          "Tray4": 0.0152,
+          "Tray5": 0.0157
+        }
+      },
+      "tree_d3": {
+        "Tray1": 0.6296,
+        "Tray3": 0.6569,
+        "Tray4": 0.7742,
+        "Tray5": 0.7222,
+        "MEAN": 0.6957,
+        "NORMAL_MEAN": 0.7178,
+        "_sd": {
+          "Tray1": 0.0131,
+          "Tray3": 0.1083,
+          "Tray4": 0.1394,
+          "Tray5": 0.0956
+        }
+      }
+    },
+    "indices23": {
+      "fedavg_logit": {
+        "Tray1": 0.5278,
+        "Tray3": 0.9608,
+        "Tray4": 0.957,
+        "Tray5": 0.8889,
+        "MEAN": 0.8336,
+        "NORMAL_MEAN": 0.9356,
+        "_sd": {
+          "Tray1": 0.0454,
+          "Tray3": 0.0139,
+          "Tray4": 0.0402,
+          "Tray5": 0.0157
+        }
+      },
+      "pooled_logit": {
+        "Tray1": 0.6852,
+        "Tray3": 0.8333,
+        "Tray4": 0.8925,
+        "Tray5": 0.9,
+        "MEAN": 0.8277,
+        "NORMAL_MEAN": 0.8753,
+        "_sd": {
+          "Tray1": 0.1023,
+          "Tray3": 0.0277,
+          "Tray4": 0.0152,
+          "Tray5": 0.0272
+        }
+      },
+      "tree_d3": {
+        "Tray1": 0.7407,
+        "Tray3": 0.7843,
+        "Tray4": 0.9032,
+        "Tray5": 0.8111,
+        "MEAN": 0.8098,
+        "NORMAL_MEAN": 0.8329,
+        "_sd": {
+          "Tray1": 0.0729,
+          "Tray3": 0.05,
+          "Tray4": 0.095,
+          "Tray5": 0.0416
+        }
+      }
+    },
+    "core8": {
+      "fedavg_logit": {
+        "Tray1": 0.6574,
+        "Tray3": 0.8725,
+        "Tray4": 0.8925,
+        "Tray5": 0.8889,
+        "MEAN": 0.8278,
+        "NORMAL_MEAN": 0.8846,
+        "_sd": {
+          "Tray1": 0.0472,
+          "Tray3": 0.0367,
+          "Tray4": 0.0152,
+          "Tray5": 0.0157
+        }
+      },
+      "pooled_logit": {
+        "Tray1": 0.6759,
+        "Tray3": 0.8529,
+        "Tray4": 0.9247,
+        "Tray5": 0.8889,
+        "MEAN": 0.8356,
+        "NORMAL_MEAN": 0.8888,
+        "_sd": {
+          "Tray1": 0.0797,
+          "Tray3": 0.024,
+          "Tray4": 0.0152,
+          "Tray5": 0.0157
+        }
+      },
+      "tree_d3": {
+        "Tray1": 0.713,
+        "Tray3": 0.7941,
+        "Tray4": 0.871,
+        "Tray5": 0.8,
+        "MEAN": 0.7945,
+        "NORMAL_MEAN": 0.8217,
+        "_sd": {
+          "Tray1": 0.0729,
+          "Tray3": 0.048,
+          "Tray4": 0.0697,
+          "Tray5": 0.0272
+        }
+      }
+    },
+    "bspline10_mean": {
+      "fedavg_logit": {
+        "Tray1": 0.8056,
+        "Tray3": 0.8824,
+        "Tray4": 0.9892,
+        "Tray5": 0.9111,
+        "MEAN": 0.8971,
+        "NORMAL_MEAN": 0.9276,
+        "_sd": {
+          "Tray1": 0.0393,
+          "Tray3": 0.0416,
+          "Tray4": 0.0152,
+          "Tray5": 0.0314
+        }
+      },
+      "pooled_logit": {
+        "Tray1": 0.8704,
+        "Tray3": 0.9216,
+        "Tray4": 0.9892,
+        "Tray5": 0.9222,
+        "MEAN": 0.9258,
+        "NORMAL_MEAN": 0.9443,
+        "_sd": {
+          "Tray1": 0.0346,
+          "Tray3": 0.0277,
+          "Tray4": 0.0152,
+          "Tray5": 0.0314
+        }
+      },
+      "tree_d3": {
+        "Tray1": 0.6667,
+        "Tray3": 0.7157,
+        "Tray4": 0.871,
+        "Tray5": 0.8556,
+        "MEAN": 0.7772,
+        "NORMAL_MEAN": 0.8141,
+        "_sd": {
+          "Tray1": 0.0454,
+          "Tray3": 0.0277,
+          "Tray4": 0.0,
+          "Tray5": 0.0685
+        }
+      }
+    },
+    "bspline10_none": {
+      "fedavg_logit": {
+        "Tray1": 0.7685,
+        "Tray3": 0.9216,
+        "Tray4": 0.9785,
+        "Tray5": 0.9333,
+        "MEAN": 0.9005,
+        "NORMAL_MEAN": 0.9445,
+        "_sd": {
+          "Tray1": 0.0571,
+          "Tray3": 0.0555,
+          "Tray4": 0.0152,
+          "Tray5": 0.0272
+        }
+      },
+      "pooled_logit": {
+        "Tray1": 0.8704,
+        "Tray3": 0.902,
+        "Tray4": 0.9892,
+        "Tray5": 0.9333,
+        "MEAN": 0.9237,
+        "NORMAL_MEAN": 0.9415,
+        "_sd": {
+          "Tray1": 0.0472,
+          "Tray3": 0.0555,
+          "Tray4": 0.0152,
+          "Tray5": 0.0272
+        }
+      },
+      "tree_d3": {
+        "Tray1": 0.6389,
+        "Tray3": 0.7255,
+        "Tray4": 0.8495,
+        "Tray5": 0.7889,
+        "MEAN": 0.7507,
+        "NORMAL_MEAN": 0.788,
+        "_sd": {
+          "Tray1": 0.0989,
+          "Tray3": 0.0971,
+          "Tray4": 0.0548,
+          "Tray5": 0.0956
+        }
+      }
+    },
+    "bspline13_mean": {
+      "fedavg_logit": {
+        "Tray1": 0.5,
+        "Tray3": 0.9706,
+        "Tray4": 0.9892,
+        "Tray5": 0.8667,
+        "MEAN": 0.8316,
+        "NORMAL_MEAN": 0.9422,
+        "_sd": {
+          "Tray1": 0.0454,
+          "Tray3": 0.0,
+          "Tray4": 0.0152,
+          "Tray5": 0.0
+        }
+      },
+      "pooled_logit": {
+        "Tray1": 0.8889,
+        "Tray3": 0.9118,
+        "Tray4": 0.9677,
+        "Tray5": 0.9333,
+        "MEAN": 0.9254,
+        "NORMAL_MEAN": 0.9376,
+        "_sd": {
+          "Tray1": 0.0227,
+          "Tray3": 0.048,
+          "Tray4": 0.0263,
+          "Tray5": 0.0272
+        }
+      },
+      "tree_d3": {
+        "Tray1": 0.5833,
+        "Tray3": 0.7157,
+        "Tray4": 0.871,
+        "Tray5": 0.7,
+        "MEAN": 0.7175,
+        "NORMAL_MEAN": 0.7622,
+        "_sd": {
+          "Tray1": 0.0818,
+          "Tray3": 0.0367,
+          "Tray4": 0.0263,
+          "Tray5": 0.0272
+        }
+      }
+    },
+    "bspline13_none": {
+      "fedavg_logit": {
+        "Tray1": 0.5093,
+        "Tray3": 0.9706,
+        "Tray4": 0.9785,
+        "Tray5": 0.8111,
+        "MEAN": 0.8174,
+        "NORMAL_MEAN": 0.9201,
+        "_sd": {
+          "Tray1": 0.0693,
+          "Tray3": 0.024,
+          "Tray4": 0.0304,
+          "Tray5": 0.0157
+        }
+      },
+      "pooled_logit": {
+        "Tray1": 0.9074,
+        "Tray3": 0.9118,
+        "Tray4": 0.9677,
+        "Tray5": 0.9111,
+        "MEAN": 0.9245,
+        "NORMAL_MEAN": 0.9302,
+        "_sd": {
+          "Tray1": 0.0346,
+          "Tray3": 0.048,
+          "Tray4": 0.0263,
+          "Tray5": 0.0314
+        }
+      },
+      "tree_d3": {
+        "Tray1": 0.3611,
+        "Tray3": 0.8627,
+        "Tray4": 0.8172,
+        "Tray5": 0.6778,
+        "MEAN": 0.6797,
+        "NORMAL_MEAN": 0.7859,
+        "_sd": {
+          "Tray1": 0.0907,
+          "Tray3": 0.0367,
+          "Tray4": 0.0997,
+          "Tray5": 0.0416
+        }
+      }
+    }
+  }
+}

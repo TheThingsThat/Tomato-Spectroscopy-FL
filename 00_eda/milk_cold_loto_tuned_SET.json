@@ -1,0 +1,87 @@
+{
+  "group": "SET",
+  "n_clients": 8,
+  "pos_frac": 0.203,
+  "cells": {
+    "fedavg_logistic": {
+      "seeds": [
+        0
+      ],
+      "tuned": {
+        "auc": 0.6597,
+        "f1": 0.348,
+        "recall": 0.4153,
+        "precision": 0.2994,
+        "acc": 0.6846,
+        "thr_mean": 0.255
+      },
+      "at_0.5": {
+        "auc": 0.6597,
+        "f1": 0.0232,
+        "recall": 0.0121,
+        "precision": 0.2727,
+        "acc": 0.7933
+      }
+    },
+    "centralized_logistic": {
+      "seeds": [
+        0
+      ],
+      "tuned": {
+        "auc": 0.6839,
+        "f1": 0.3833,
+        "recall": 0.5726,
+        "precision": 0.288,
+        "acc": 0.6266,
+        "thr_mean": 0.225
+      },
+      "at_0.5": {
+        "auc": 0.6839,
+        "f1": 0.1014,
+        "recall": 0.0565,
+        "precision": 0.5,
+        "acc": 0.7974
+      }
+    },
+    "nn_fedprox": {
+      "seeds": [
+        0
+      ],
+      "tuned": {
+        "auc": 0.6837,
+        "f1": 0.3919,
+        "recall": 0.621,
+        "precision": 0.2862,
+        "acc": 0.6095,
+        "thr_mean": 0.213
+      },
+      "at_0.5": {
+        "auc": 0.6837,
+        "f1": 0.0,
+        "recall": 0.0,
+        "precision": null,
+        "acc": 0.7974
+      }
+    },
+    "rulefit_linear": {
+      "seeds": [
+        0
+      ],
+      "tuned": {
+        "auc": 0.6644,
+        "f1": 0.371,
+        "recall": 0.4234,
+        "precision": 0.3302,
+        "acc": 0.7092,
+        "thr_mean": 0.249
+      },
+      "at_0.5": {
+        "auc": 0.6644,
+        "f1": 0.3025,
+        "recall": 0.2177,
+        "precision": 0.4954,
+        "acc": 0.7966
+      }
+    }
+  }
+}

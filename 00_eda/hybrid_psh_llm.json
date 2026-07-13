@@ -1,0 +1,272 @@
+{
+  "cells": {
+    "infed_tray_s0": {
+      "flagged": [
+        "Tray1"
+      ],
+      "det_scores": {
+        "Tray1": 0.4523,
+        "Tray3": 0.1475,
+        "Tray4": 0.0164,
+        "Tray5": 0.1393
+      },
+      "safe_features": [
+        "PRI",
+        "nir_ratio_930_860",
+        "WBI"
+      ],
+      "rules": [
+        "IF PRI <= -0.00345 THEN diseased",
+        "IF nir_ratio_930_860 <= 0.253 THEN diseased",
+        "IF WBI <= 3.61 THEN diseased"
+      ],
+      "llm": {
+        "inverted": [
+          "Tray1"
+        ],
+        "safe": [
+          "PRI",
+          "CTR2",
+          "nir_ratio_930_860",
+          "nir_plateau_norm"
+        ],
+        "rules": [
+          "IF PRI <= 0 THEN diseased",
+          "IF CTR2 > 0 THEN diseased",
+          "IF nir_ratio_930_860 <= 0 THEN diseased",
+          "IF nir_plateau_norm <= 0 THEN diseased"
+        ],
+        "why": "These four features keep the same sign across the three non\u2011inverted trays, so their relationship to disease is stable and can be safely transferred to an unseen site.",
+        "empty": false
+      },
+      "hybrid": {
+        "per": {
+          "Tray1": 0.7778,
+          "Tray3": 1.0,
+          "Tray4": 0.871,
+          "Tray5": 0.8667
+        },
+        "general": 0.8789
+      },
+      "consensus": {
+        "per": {
+          "Tray1": 0.3889,
+          "Tray3": 1.0,
+          "Tray4": 0.871,
+          "Tray5": 0.8667
+        },
+        "general": 0.7816
+      },
+      "rules_only": {
+        "per": {
+          "Tray1": 0.6389,
+          "Tray3": 0.7941,
+          "Tray4": 0.7419,
+          "Tray5": 0.7667
+        },
+        "general": 0.7354
+      },
+      "fedavg_all": {
+        "per": {
+          "Tray1": 0.5833,
+          "Tray3": 0.9412,
+          "Tray4": 0.871,
+          "Tray5": 0.9
+        },
+        "general": 0.8239
+      },
+      "conformal": {
+        "coverage": 0.8778625954198473,
+        "abstain_rate": 0.03816793893129771,
+        "selective_acc": 0.873015873015873,
+        "hard_accuracy": 0.8778625954198473
+      },
+      "_dur_s": 16.44
+    },
+    "infed_tray_s1": {
+      "flagged": [
+        "Tray1"
+      ],
+      "det_scores": {
+        "Tray1": 0.6376,
+        "Tray3": 0.0596,
+        "Tray4": 0.1275,
+        "Tray5": 0.0547
+      },
+      "safe_features": [
+        "PRI",
+        "nir_ratio_930_860",
+        "nir_ratio_950_800"
+      ],
+      "rules": [
+        "IF PRI <= -0.00402 THEN diseased",
+        "IF nir_ratio_930_860 <= 0.252 THEN diseased",
+        "IF nir_ratio_950_800 <= 0.143 THEN diseased"
+      ],
+      "llm": {
+        "inverted": [
+          "Tray1"
+        ],
+        "safe": [
+          "PRI",
+          "CTR2",
+          "nir_ratio_930_860",
+          "NDRE",
+          "red_trough_depth"
+        ],
+        "rules": [
+          "IF PRI <= 0 THEN diseased",
+          "IF CTR2 > 0 THEN diseased",
+          "IF nir_ratio_930_860 <= 0 THEN diseased",
+          "IF NDRE > 0 THEN diseased"
+        ],
+        "why": "These rules rely only on features whose coefficient sign is consistent across the non\u2011inverted sites, ensuring a stable disease relationship when transferred to an unseen site.",
+        "empty": false
+      },
+      "hybrid": {
+        "per": {
+          "Tray1": 0.7778,
+          "Tray3": 0.9412,
+          "Tray4": 0.871,
+          "Tray5": 0.8333
+        },
+        "general": 0.8558
+      },
+      "consensus": {
+        "per": {
+          "Tray1": 0.4722,
+          "Tray3": 0.9412,
+          "Tray4": 0.871,
+          "Tray5": 0.8333
+        },
+        "general": 0.7794
+      },
+      "rules_only": {
+        "per": {
+          "Tray1": 0.5833,
+          "Tray3": 0.6765,
+          "Tray4": 0.9032,
+          "Tray5": 0.7333
+        },
+        "general": 0.7241
+      },
+      "fedavg_all": {
+        "per": {
+          "Tray1": 0.6667,
+          "Tray3": 0.9118,
+          "Tray4": 0.9032,
+          "Tray5": 0.8667
+        },
+        "general": 0.8371
+      },
+      "conformal": {
+        "coverage": 0.8320610687022901,
+        "abstain_rate": 0.0,
+        "selective_acc": 0.8861788617886179,
+        "hard_accuracy": 0.8549618320610687
+      },
+      "_dur_s": 12.11
+    },
+    "infed_tray_s2": {
+      "flagged": [
+        "Tray1"
+      ],
+      "det_scores": {
+        "Tray1": 0.5428,
+        "Tray3": 0.0226,
+        "Tray4": 0.0549,
+        "Tray5": 0.1134
+      },
+      "safe_features": [
+        "PRI",
+        "nir_ratio_930_860",
+        "WBI",
+        "nir_ratio_950_800"
+      ],
+      "rules": [
+        "IF PRI <= -0.00505 THEN diseased",
+        "IF nir_ratio_930_860 <= 0.248 THEN diseased",
+        "IF WBI <= 3.63 THEN diseased",
+        "IF nir_ratio_950_800 <= 0.143 THEN diseased"
+      ],
+      "llm": {
+        "inverted": [
+          "Tray1"
+        ],
+        "safe": [
+          "PRI",
+          "CTR2",
+          "nir_ratio_930_860",
+          "NDRE",
+          "WBI"
+        ],
+        "rules": [
+          "IF PRI > 0 THEN healthy",
+          "IF CTR2 > 0 THEN diseased",
+          "IF NDRE > 0 THEN healthy",
+          "IF WBI > 0 THEN healthy"
+        ],
+        "why": "These features keep the same sign across the non\u2011inverted sites, so their direction of influence on disease risk is reliable for new sites.",
+        "empty": false
+      },
+      "hybrid": {
+        "per": {
+          "Tray1": 0.9167,
+          "Tray3": 0.8235,
+          "Tray4": 0.9032,
+          "Tray5": 0.8667
+        },
+        "general": 0.8775
+      },
+      "consensus": {
+        "per": {
+          "Tray1": 0.5833,
+          "Tray3": 0.8235,
+          "Tray4": 0.9032,
+          "Tray5": 0.8667
+        },
+        "general": 0.7942
+      },
+      "rules_only": {
+        "per": {
+          "Tray1": 0.75,
+          "Tray3": 0.5882,
+          "Tray4": 0.8387,
+          "Tray5": 0.7667
+        },
+        "general": 0.7359
+      },
+      "fedavg_all": {
+        "per": {
+          "Tray1": 0.7778,
+          "Tray3": 0.7941,
+          "Tray4": 0.9355,
+          "Tray5": 0.9
+        },
+        "general": 0.8518
+      },
+      "conformal": {
+        "coverage": 0.8702290076335878,
+        "abstain_rate": 0.0,
+        "selective_acc": 0.9047619047619048,
+        "hard_accuracy": 0.8778625954198473
+      },
+      "_dur_s": 8.71
+    }
+  },
+  "config": {
+    "seeds": 3,
+    "partitions": [
+      "tray"
+    ],
+    "protocols": [
+      "infed"
+    ],
+    "k_label": 10,
+    "n_clients": 4,
+    "llm": true,
+    "aggregator_model": "gpt-oss-120b",
+    "resume": false,
+    "out": "00_eda/hybrid_psh_llm.json"
+  }
+}

@@ -25,6 +25,7 @@ import numpy as np
 
 from tomato_fl import expel_core
 from tomato_fl import features as featmod
+from tomato_fl import reasoningbank_core
 from tomato_fl.federated_eval import fed_accuracy, fed_rule_stat
 from tomato_fl.insight import Insight, InsightStore
 from tomato_fl.insight_prompt import VERBALIZER, parse_explanation
@@ -73,24 +74,80 @@ class ClusterAggregator:
         return out
 
 
+# --- aggregator-side prompting (hybrid/llm): CoT synthesis + few-shot demos derived from the
+#     round's OWN site rules. Defaults reproduce the byte-identical baseline synth prompts. ---
+def _agg_fewshot_block(all_rules, k: int = 2) -> str:
+    """K worked 'site rules -> consensus' demos DERIVED from the round's site rules: group by
+    feature, and for the most-proposed features show a median-threshold consensus exemplar."""
+    from collections import Counter, defaultdict
+    if not all_rules:
+        return ""
+    byf = defaultdict(list)
+    for r in all_rules:
+        byf[r.predicates[0].feature].append(r)
+    demos = []
+    for feat, _n in Counter(r.predicates[0].feature for r in all_rules).most_common(k):
+        rs = byf[feat][:3]
+        med = float(np.median([r.predicates[0].threshold for r in rs]))
+        op = Counter(r.predicates[0].op for r in rs).most_common(1)[0][0]
+        cls = Counter(r.cls for r in rs).most_common(1)[0][0]
+        proposed = "; ".join(arrow(r) for r in rs)
+        demos.append(f"Sites proposed: {proposed}\nConsensus:\n- {feat} {op} {med:.3g} -> {VERBALIZER[cls]}")
+    return "\n\n".join(demos)
+
+
+def _hybrid_synth_prompt(member_lines: str, cot: bool = False, demo_block: str = "") -> str:
+    demo = f"WORKED EXAMPLES (site rules -> consensus):\n{demo_block}\n\n" if demo_block else ""
+    head = ("Several field sites proposed these diagnostic rules for tomato leaf "
+            "disease (healthy vs diseased) from named spectral features:\n" + member_lines +
+            "\n\nMerge them into ONE concise rule that captures their shared meaning. "
+            "Cite ONLY features already used above.")
+    if cot:
+        tail = (" First reason step by step about which feature is most CONSISTENT in class-"
+                "direction across these sites, then respond. Respond EXACTLY:\n"
+                "REASONING: <1-2 sentences>\nRULES:\n"
+                "- <FEATURE> <OP> <THRESHOLD> -> <healthy|diseased>\nWHY: <one sentence>")
+    else:
+        tail = (" Respond EXACTLY:\nRULES:\n"
+                "- <FEATURE> <OP> <THRESHOLD> -> <healthy|diseased>\nWHY: <one sentence>")
+    return demo + head + tail
+
+
+def _llm_synth_prompt(n_sites: int, listing: str, k: int, cot: bool = False, demo_block: str = "") -> str:
+    demo = f"WORKED EXAMPLES (site rules -> consensus):\n{demo_block}\n\n" if demo_block else ""
+    head = (f"Rules proposed by {n_sites} tomato field sites (healthy vs "
+            f"diseased, named spectral features):\n{listing}\n\nSynthesize at most {k} "
+            "GENERAL global insights that capture the cross-site consensus. Cite ONLY "
+            "features used above.")
+    if cot:
+        tail = (" First reason step by step about which features the most sites agree on and which "
+                "are CONSISTENT in class-direction, then respond. Respond EXACTLY:\n"
+                "REASONING: <1-2 sentences>\nRULES:\n"
+                "- <FEATURE> <OP> <THRESHOLD> -> <healthy|diseased>")
+    else:
+        tail = (" Respond EXACTLY as repeated lines:\n"
+                "- <FEATURE> <OP> <THRESHOLD> -> <healthy|diseased>")
+    return demo + head + tail
+
+
 class HybridAggregator:
     name = "hybrid"
 
     def aggregate(self, client_rulesets, client_records, client_vals, names,
-                  llm=None, *, mock=False, fed_mode="mean") -> List[Insight]:
+                  llm=None, *, mock=False, fed_mode="mean",
+                  agg_cot=False, agg_fewshot=False, agg_fewshot_k=2) -> List[Insight]:
         res = aggregate_rules_semantic(list(client_rulesets.values()), names)
+        demo_block = ""
+        if agg_fewshot and not (mock or llm is None):
+            demo_block = _agg_fewshot_block(
+                [r for rs in client_rulesets.values() for r in rs.rules], agg_fewshot_k)
         out = []
         for ci, cluster in enumerate(res.clusters):
             member_lines = "\n".join(f"- {arrow(r)}" for r in cluster)
             if mock or llm is None:
                 synth = cluster[0]                       # mock: keep a representative
             else:
-                prompt = (
-                    "Several field sites proposed these diagnostic rules for tomato leaf "
-                    "disease (healthy vs diseased) from named spectral features:\n"
-                    f"{member_lines}\n\nMerge them into ONE concise rule that captures their "
-                    "shared meaning. Cite ONLY features already used above. Respond EXACTLY:\n"
-                    "RULES:\n- <FEATURE> <OP> <THRESHOLD> -> <healthy|diseased>\nWHY: <one sentence>")
+                prompt = _hybrid_synth_prompt(member_lines, agg_cot, demo_block)
                 parsed, why = parse_explanation(llm.complete(prompt), names)
                 synth = parsed[0] if parsed else cluster[0]
             ins = _ground(synth, client_vals, names, source=f"synth:hybrid:c{ci}", mode=fed_mode)
@@ -103,7 +160,8 @@ class LLMAggregator:
     name = "llm"
 
     def aggregate(self, client_rulesets, client_records, client_vals, names,
-                  llm=None, *, mock=False, fed_mode="mean", k=6) -> List[Insight]:
+                  llm=None, *, mock=False, fed_mode="mean", k=6,
+                  agg_cot=False, agg_fewshot=False, agg_fewshot_k=2) -> List[Insight]:
         all_rules = [r for rs in client_rulesets.values() for r in rs.rules]
         if not all_rules:
             return []
@@ -116,12 +174,8 @@ class LLMAggregator:
             cand = [grp[0] for grp in ranked[:k]]
         else:
             listing = "\n".join(f"- {arrow(r)}" for r in all_rules)
-            prompt = (
-                f"Rules proposed by {len(client_rulesets)} tomato field sites (healthy vs "
-                f"diseased, named spectral features):\n{listing}\n\nSynthesize at most {k} "
-                "GENERAL global insights that capture the cross-site consensus. Cite ONLY "
-                "features used above. Respond EXACTLY as repeated lines:\n"
-                "- <FEATURE> <OP> <THRESHOLD> -> <healthy|diseased>")
+            demo_block = _agg_fewshot_block(all_rules, agg_fewshot_k) if agg_fewshot else ""
+            prompt = _llm_synth_prompt(len(client_rulesets), listing, k, agg_cot, demo_block)
             cand, _ = parse_explanation(llm.complete(prompt), names)
         out = []
         for r in cand:
@@ -144,6 +198,9 @@ class ExpeLAggregator:
         self.success_chunk = success_chunk
         self.compare_pairs = compare_pairs
         self.rng = random.Random(seed)
+        self.compare_preamble = ""            # ExpeLBank prepends ReasoningBank reasoning
+        self.success_preamble = ""            # (empty here → ExpeL behaviour unchanged)
+        self.source_tag = "expel"
 
     def _list_full(self) -> bool:
         return self.max_num_rules + 5 <= len(self.rule_items)
@@ -174,7 +231,7 @@ class ExpeLAggregator:
                 pairs.append((match, f))
         self.rng.shuffle(pairs)
         for s, f in pairs[: self.compare_pairs]:
-            prompt = expel_core.build_compare_prompt(
+            prompt = self.compare_preamble + expel_core.build_compare_prompt(
                 self.rule_items, _record_block(s, subset), _record_block(f, subset), self._list_full())
             out = self._mock_ops([s], self.rule_items) if (mock or llm is None) else llm.complete(prompt)
             self.rule_items = expel_core.update_rules(
@@ -185,7 +242,8 @@ class ExpeLAggregator:
         for i in range(0, len(success), self.success_chunk):
             chunk = success[i: i + self.success_chunk]
             block = "\n\n".join(_record_block(r, subset) for r in chunk)
-            prompt = expel_core.build_all_success_prompt(self.rule_items, block, self._list_full())
+            prompt = self.success_preamble + expel_core.build_all_success_prompt(
+                self.rule_items, block, self._list_full())
             out = self._mock_ops(chunk, self.rule_items) if (mock or llm is None) else llm.complete(prompt)
             self.rule_items = expel_core.update_rules(
                 self.rule_items, expel_core.parse_rules(out), list_full=self._list_full())
@@ -196,15 +254,120 @@ class ExpeLAggregator:
             parsed, _ = parse_explanation(text, names)
             if not parsed:
                 continue
-            ins = _ground(parsed[0], client_vals, names, source="expel", text=text,
+            ins = _ground(parsed[0], client_vals, names, source=self.source_tag, text=text,
                           count=count, mode=fed_mode)
             if ins:
                 out_ins.append(ins)
         return out_ins
 
 
+class ReasoningBankAggregator:
+    """ReasoningBank-style memory distillation (arXiv:2509.25140; vendored prompts in
+    reasoningbank_core), adapted to federated rule synthesis. Distills grounded Insights
+    SEPARATELY from CORRECT (success) and INCORRECT (failure) client classifications — the
+    failure pass yields corrective/guardrail rules, which is the paper's headline advantage
+    over success-only memory (AWM/Synapse). Our `correct` flag IS the ground-truth success
+    signal (no LLM-judge needed). Stateless across rounds; constructed per run for determinism."""
+    name = "reasoningbank"
+
+    def __init__(self, max_examples: int = 10, seed: int = 0):
+        self.max_examples = max_examples
+        self.rng = random.Random(seed)
+
+    def _mock_items(self, records, kind: str, n: int = 2) -> str:
+        from collections import Counter
+        arrows = [a for a, _ in Counter(
+            r["rule_arrow"] for r in records
+            if r.get("rule_arrow") and r["rule_arrow"] != "n/a").most_common(n)]
+        if not arrows:
+            return ""
+        tag = "validated" if kind == "success" else "corrective"
+        return "\n\n".join(
+            f"# Memory Item {i}\n## Title {tag} spectral rule {i}\n"
+            f"## Description {tag} diagnostic from {kind} cases.\n"
+            f"## Content A {tag} insight. Decision rule: {arrow}"
+            for i, arrow in enumerate(arrows, 1))
+
+    def aggregate(self, client_rulesets, client_records, client_vals, names,
+                  llm=None, *, mock=False, fed_mode="mean", subset=None) -> List[Insight]:
+        subset = subset or list(names)
+        recs = [r for recs in client_records.values() for r in recs]
+        success = [r for r in recs if r["correct"]]
+        fail = [r for r in recs if not r["correct"]]
+        out: List[Insight] = []
+        for kind, group in (("success", success), ("failure", fail)):
+            if not group:
+                continue
+            g = list(group)
+            self.rng.shuffle(g)
+            block = "\n\n".join(_record_block(r, subset) for r in g[: self.max_examples])
+            signal = "CORRECT" if kind == "success" else "INCORRECT"
+            traj = f"## Classified leaves (Correctness Signal: {signal})\n{block}\n\n## Updated Memory"
+            if mock or llm is None:
+                # mock: the failure pass leans on validated success rules as the corrective signal
+                text = self._mock_items(success if kind == "failure" else g, kind)
+            else:
+                text = llm.complete(reasoningbank_core.system_for(kind, subset) + "\n\n" + traj)
+            for it in reasoningbank_core.parse_memory_items(text):
+                parsed, _ = parse_explanation(it["content"], names)
+                if not parsed:
+                    continue
+                label = f"{it['title']} — {it['description']}".strip(" —") or parsed[0].text()
+                ins = _ground(parsed[0], client_vals, names, source=f"reasoningbank:{kind}",
+                              text=label, mode=fed_mode)
+                if ins:
+                    out.append(ins)
+        return out
+
+
+# --- ExpeL x ReasoningBank hybrid ---------------------------------------------------------
+_EXPELBANK_COMPARE_PREAMBLE = (
+    "Think like a diagnostician before editing the rules. You are shown a leaf the agent "
+    "classified CORRECTLY and a similar one it got WRONG. First reflect WHY the rule failed on "
+    "the incorrect leaf — often a feature points the WRONG way for that leaf/site. Prefer a "
+    "corrective rule built on a MORE RELIABLE feature whose class-direction is CONSISTENT across "
+    "sites, rather than re-asserting the feature that just failed. Then apply your changes using "
+    "the rule operations specified below.\n\n")
+_EXPELBANK_SUCCESS_PREAMBLE = (
+    "Extract VALIDATED, transferable diagnostic strategies that should generalize to OTHER field "
+    "sites; prefer features whose class-direction is consistent across sites. Then apply your "
+    "changes using the rule operations specified below.\n\n")
+
+
+class ExpeLBankAggregator(ExpeLAggregator):
+    """Hybrid (ExpeL x ReasoningBank): keeps ExpeL's contrastive success-vs-failure pairing and
+    its persistent count-based ADD/AGREE/EDIT/REMOVE store (the curation ReasoningBank lacks),
+    but prepends ReasoningBank's success+failure CORRECTIVE-distillation reasoning to the prompts
+    — steering the contrast toward a more reliable, cross-site-CONSISTENT feature (the move that
+    surfaces PRI). expel_core stays byte-identical; only the preambles + source tag differ."""
+    name = "expelbank"
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.compare_preamble = _EXPELBANK_COMPARE_PREAMBLE
+        self.success_preamble = _EXPELBANK_SUCCESS_PREAMBLE
+        self.source_tag = "expelbank"
+
+
 AGGREGATORS = {a.name: a for a in [ClusterAggregator(), HybridAggregator(), LLMAggregator()]}
-# ExpeL is stateful → constructed per run in the loop, not shared here.
+# ExpeL / ExpeLBank / ReasoningBank are constructed per run in the loop (stateful), not shared.
+
+_AGG_CLASSES = {ClusterAggregator.name: ClusterAggregator,
+                HybridAggregator.name: HybridAggregator,
+                LLMAggregator.name: LLMAggregator}
+
+
+def make_aggregator(strategy: str, seed: int = 0):
+    """Fresh aggregator instance for `strategy`. Used by the regime-conditional path,
+    which needs an INDEPENDENT instance per regime (ExpeL is stateful — one rule list
+    per regime; the stateless others get fresh instances too for symmetry)."""
+    if strategy == "expel":
+        return ExpeLAggregator(seed=seed)
+    if strategy == "expelbank":
+        return ExpeLBankAggregator(seed=seed)
+    if strategy == "reasoningbank":
+        return ReasoningBankAggregator(seed=seed)
+    return _AGG_CLASSES[strategy]()
 
 
 # ===========================================================================

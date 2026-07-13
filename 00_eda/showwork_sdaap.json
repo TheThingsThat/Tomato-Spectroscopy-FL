@@ -1,0 +1,57 @@
+{
+  "cells": {
+    "sdaap": {
+      "infed": {
+        "per": {
+          "Tray1": 0.7083,
+          "Tray3": 0.4348,
+          "Tray4": 0.7619,
+          "Tray5": 0.6
+        },
+        "general": 0.6262,
+        "rules": [
+          "IF nir_ratio_950_800 > 0.143 THEN healthy"
+        ]
+      },
+      "cold": {
+        "held": {
+          "Tray1": {
+            "all_acc": 0.2083,
+            "n_all": 1
+          },
+          "Tray3": {
+            "all_acc": 0.5676,
+            "n_all": 1
+          },
+          "Tray4": {
+            "all_acc": 0.6471,
+            "n_all": 3
+          },
+          "Tray5": {
+            "all_acc": 0.6768,
+            "n_all": 1
+          }
+        },
+        "MEAN_all": 0.525
+      },
+      "_dur_s": 379.6
+    }
+  },
+  "config": {
+    "seed": 0,
+    "methods": [
+      "sdaap"
+    ],
+    "eval_examples": 16,
+    "rounds": 4,
+    "concurrency": 8,
+    "client_model": "llama-3.1-8b-instruct",
+    "aggregator_model": "gpt-oss-120b",
+    "mock": false,
+    "resume": false,
+    "skip_preflight": false,
+    "rag_artifact": "00_eda/sdaap_rag.json",
+    "need": null,
+    "out": "00_eda/showwork_sdaap.json"
+  }
+}

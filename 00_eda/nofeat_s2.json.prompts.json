@@ -1,0 +1,60 @@
+{
+  "llm_nofeat": [
+    {
+      "tray": "Tray1",
+      "true": 0,
+      "pred": 0,
+      "prompt": "You are an expert plant pathologist analyzing a tomato leaf. Decide whether it is healthy or diseased.\n\nTASK: 1) CLASSIFY as healthy OR diseased. 2) EXPLAIN your reasoning with the calculations you used.\n\nSHOW YOUR WORK: write out your reasoning and any calculations, then decide. RESPOND EXACTLY in this order:\nCALCULATION:\n- <your calculation / reasoning line>\nLABEL: <healthy|diseased>\nRULES:\n- <FEATURE> <OP> <THRESHOLD> -> <healthy|diseased>\nWHY: <one sentence>",
+      "response": "CALCULATION:\n- Chlorophyll content: 0.8 (measured using a chlorophyll meter) > 0.7 (threshold for healthy leaves) -> healthy\n- Leaf color: green (observed visually) = green (threshold for healthy leaves) -> healthy\n- Leaf texture: smooth (observed visually) = smooth (threshold for healthy leaves) -> healthy\n- Presence of lesions: 2 (counted visually) < 5 (threshold for diseased leaves) -> healthy\n- Leaf size: 10 cm (measured using a ruler) > 5 cm (threshold for healthy leaves) -> healthy\n\nLABEL: healthy\n\nRULES:\n- Chlorophyll content > 0.7 -> healthy\n- Leaf color = green -> healthy\n- Leaf texture = smooth -> healthy\n- Presence of lesions < 5 -> healthy\n- Leaf size > 5 cm -> healthy\n\nWHY: The tomato leaf exhibits characteristics typical of a healthy leaf, including high chlorophyll content, green color, smooth texture, fewer than 5 lesions, and a size greater than 5 cm."
+    },
+    {
+      "tray": "Tray1",
+      "true": 1,
+      "pred": 0,
+      "prompt": "You are an expert plant pathologist analyzing a tomato leaf. Decide whether it is healthy or diseased.\n\nTASK: 1) CLASSIFY as healthy OR diseased. 2) EXPLAIN your reasoning with the calculations you used.\n\nSHOW YOUR WORK: write out your reasoning and any calculations, then decide. RESPOND EXACTLY in this order:\nCALCULATION:\n- <your calculation / reasoning line>\nLABEL: <healthy|diseased>\nRULES:\n- <FEATURE> <OP> <THRESHOLD> -> <healthy|diseased>\nWHY: <one sentence>",
+      "response": "CALCULATION:\n- Chlorophyll content: 0.8 (measured using a chlorophyll meter) > 0.7 (threshold for healthy leaves) -> healthy\n- Leaf color: green (observed visually) = green (threshold for healthy leaves) -> healthy\n- Leaf texture: smooth (observed visually) = smooth (threshold for healthy leaves) -> healthy\n- Presence of lesions: 2 (counted visually) < 5 (threshold for diseased leaves) -> healthy\n- Leaf size: 10 cm (measured using a ruler) > 5 cm (threshold for healthy leaves) -> healthy\n\nLABEL: healthy\n\nRULES:\n- Chlorophyll content > 0.7 -> healthy\n- Leaf color = green -> healthy\n- Leaf texture = smooth -> healthy\n- Presence of lesions < 5 -> healthy\n- Leaf size > 5 cm -> healthy\n\nWHY: The tomato leaf exhibits characteristics typical of a healthy leaf, including high chlorophyll content, green color, smooth texture, fewer than 5 lesions, and a size greater than 5 cm."
+    },
+    {
+      "tray": "Tray1",
+      "true": 0,
+      "pred": 0,
+      "prompt": "You are an expert plant pathologist analyzing a tomato leaf. Decide whether it is healthy or diseased.\n\nTASK: 1) CLASSIFY as healthy OR diseased. 2) EXPLAIN your reasoning with the calculations you used.\n\nSHOW YOUR WORK: write out your reasoning and any calculations, then decide. RESPOND EXACTLY in this order:\nCALCULATION:\n- <your calculation / reasoning line>\nLABEL: <healthy|diseased>\nRULES:\n- <FEATURE> <OP> <THRESHOLD> -> <healthy|diseased>\nWHY: <one sentence>",
+      "response": "CALCULATION:\n- Chlorophyll content: 0.8 (measured using a chlorophyll meter) > 0.7 (threshold for healthy leaves) -> healthy\n- Leaf color: green (observed visually) = green (threshold for healthy leaves) -> healthy\n- Leaf texture: smooth (observed visually) = smooth (threshold for healthy leaves) -> healthy\n- Presence of lesions: 2 (counted visually) < 5 (threshold for diseased leaves) -> healthy\n- Leaf size: 15 cm (measured using a ruler) > 10 cm (threshold for healthy leaves) -> healthy\n\nLABEL: healthy\n\nRULES:\n- Chlorophyll content > 0.7 -> healthy\n- Leaf color = green -> healthy\n- Leaf texture = smooth -> healthy\n- Presence of lesions < 5 -> healthy\n- Leaf size > 10 cm -> healthy\n\nWHY: The tomato leaf exhibits characteristics typical of a healthy leaf, including sufficient chlorophyll content, a green color, smooth texture, fewer than 5 lesions, and a size above the threshold."
+    },
+    {
+      "tray": "Tray1",
+      "true": 0,
+      "pred": 0,
+      "prompt": "You are an expert plant pathologist analyzing a tomato leaf. Decide whether it is healthy or diseased.\n\nTASK: 1) CLASSIFY as healthy OR diseased. 2) EXPLAIN your reasoning with the calculations you used.\n\nSHOW YOUR WORK: write out your reasoning and any calculations, then decide. RESPOND EXACTLY in this order:\nCALCULATION:\n- <your calculation / reasoning line>\nLABEL: <healthy|diseased>\nRULES:\n- <FEATURE> <OP> <THRESHOLD> -> <healthy|diseased>\nWHY: <one sentence>",
+      "response": "CALCULATION:\n- Chlorophyll content: 0.8 (measured using a chlorophyll meter) > 0.7 (threshold for healthy leaves) -> healthy\n- Leaf color: green (observed visually) = green (threshold for healthy leaves) -> healthy\n- Leaf texture: smooth (observed visually) = smooth (threshold for healthy leaves) -> healthy\n- Presence of lesions: 2 (counted visually) < 5 (threshold for diseased leaves) -> healthy\n- Leaf size: 15 cm (measured using a ruler) > 10 cm (threshold for healthy leaves) -> healthy\n\nLABEL: healthy\n\nRULES:\n- Chlorophyll content > 0.7 -> healthy\n- Leaf color = green -> healthy\n- Leaf texture = smooth -> healthy\n- Presence of lesions < 5 -> healthy\n- Leaf size > 10 cm -> healthy\n\nWHY: The tomato leaf exhibits characteristics typical of a healthy leaf, including adequate chlorophyll content, a green color, smooth texture, fewer than 5 lesions, and a size greater than 10 cm."
+    },
+    {
+      "tray": "Tray1",
+      "true": 0,
+      "pred": 0,
+      "prompt": "You are an expert plant pathologist analyzing a tomato leaf. Decide whether it is healthy or diseased.\n\nTASK: 1) CLASSIFY as healthy OR diseased. 2) EXPLAIN your reasoning with the calculations you used.\n\nSHOW YOUR WORK: write out your reasoning and any calculations, then decide. RESPOND EXACTLY in this order:\nCALCULATION:\n- <your calculation / reasoning line>\nLABEL: <healthy|diseased>\nRULES:\n- <FEATURE> <OP> <THRESHOLD> -> <healthy|diseased>\nWHY: <one sentence>",
+      "response": "CALCULATION:\n- Chlorophyll content: 0.8 (measured using a chlorophyll meter) > 0.7 (threshold for healthy leaves) -> healthy\n- Leaf color: green (observed visually) = green (threshold for healthy leaves) -> healthy\n- Leaf texture: smooth (observed visually) = smooth (threshold for healthy leaves) -> healthy\n- Presence of lesions: 2 (counted visually) < 5 (threshold for diseased leaves) -> healthy\n- Leaf size: 15 cm (measured using a ruler) > 10 cm (threshold for healthy leaves) -> healthy\n\nLABEL: healthy\n\nRULES:\n- Chlorophyll content > 0.7 -> healthy\n- Leaf color = green -> healthy\n- Leaf texture = smooth -> healthy\n- Presence of lesions < 5 -> healthy\n- Leaf size > 10 cm -> healthy\n\nWHY: The tomato leaf exhibits characteristics typical of a healthy leaf, including adequate chlorophyll content, a green color, smooth texture, fewer than 5 lesions, and a size greater than 10 cm."
+    },
+    {
+      "tray": "Tray1",
+      "true": 1,
+      "pred": 0,
+      "prompt": "You are an expert plant pathologist analyzing a tomato leaf. Decide whether it is healthy or diseased.\n\nTASK: 1) CLASSIFY as healthy OR diseased. 2) EXPLAIN your reasoning with the calculations you used.\n\nSHOW YOUR WORK: write out your reasoning and any calculations, then decide. RESPOND EXACTLY in this order:\nCALCULATION:\n- <your calculation / reasoning line>\nLABEL: <healthy|diseased>\nRULES:\n- <FEATURE> <OP> <THRESHOLD> -> <healthy|diseased>\nWHY: <one sentence>",
+      "response": "CALCULATION:\n- Chlorophyll content: 0.8 (measured using a chlorophyll meter) > 0.7 (threshold for healthy leaves) -> healthy\n- Leaf color: green (observed visually) = green (threshold for healthy leaves) -> healthy\n- Leaf texture: smooth (observed visually) = smooth (threshold for healthy leaves) -> healthy\n- Presence of lesions: 2 (counted visually) < 5 (threshold for diseased leaves) -> healthy\n- Leaf size: 15 cm (measured using a ruler) > 10 cm (threshold for healthy leaves) -> healthy\n\nLABEL: healthy\n\nRULES:\n- Chlorophyll content > 0.7 -> healthy\n- Leaf color = green -> healthy\n- Leaf texture = smooth -> healthy\n- Presence of lesions < 5 -> healthy\n- Leaf size > 10 cm -> healthy\n\nWHY: The tomato leaf exhibits characteristics typical of a healthy leaf, including sufficient chlorophyll content, a green color, smooth texture, fewer than 5 lesions, and a size above the threshold."
+    },
+    {
+      "tray": "Tray1",
+      "true": 1,
+      "pred": 0,
+      "prompt": "You are an expert plant pathologist analyzing a tomato leaf. Decide whether it is healthy or diseased.\n\nTASK: 1) CLASSIFY as healthy OR diseased. 2) EXPLAIN your reasoning with the calculations you used.\n\nSHOW YOUR WORK: write out your reasoning and any calculations, then decide. RESPOND EXACTLY in this order:\nCALCULATION:\n- <your calculation / reasoning line>\nLABEL: <healthy|diseased>\nRULES:\n- <FEATURE> <OP> <THRESHOLD> -> <healthy|diseased>\nWHY: <one sentence>",
+      "response": "CALCULATION:\n- Chlorophyll content: 0.8 (measured using a chlorophyll meter) > 0.7 (threshold for healthy leaves) -> healthy\n- Leaf color: green (observed visually) = green (threshold for healthy leaves) -> healthy\n- Leaf texture: smooth (observed visually) = smooth (threshold for healthy leaves) -> healthy\n- Presence of lesions: 2 (counted visually) < 5 (threshold for diseased leaves) -> healthy\n- Leaf size: 15 cm (measured using a ruler) > 10 cm (threshold for healthy leaves) -> healthy\n\nLABEL: healthy\n\nRULES:\n- Chlorophyll content > 0.7 -> healthy\n- Leaf color = green -> healthy\n- Leaf texture = smooth -> healthy\n- Presence of lesions < 5 -> healthy\n- Leaf size > 10 cm -> healthy\n\nWHY: The tomato leaf exhibits characteristics typical of a healthy leaf, including adequate chlorophyll content, a green color, smooth texture, fewer than 5 lesions, and a size greater than 10 cm."
+    },
+    {
+      "tray": "Tray1",
+      "true": 0,
+      "pred": 0,
+      "prompt": "You are an expert plant pathologist analyzing a tomato leaf. Decide whether it is healthy or diseased.\n\nTASK: 1) CLASSIFY as healthy OR diseased. 2) EXPLAIN your reasoning with the calculations you used.\n\nSHOW YOUR WORK: write out your reasoning and any calculations, then decide. RESPOND EXACTLY in this order:\nCALCULATION:\n- <your calculation / reasoning line>\nLABEL: <healthy|diseased>\nRULES:\n- <FEATURE> <OP> <THRESHOLD> -> <healthy|diseased>\nWHY: <one sentence>",
+      "response": "CALCULATION:\n- Chlorophyll content: 0.8 (measured using a chlorophyll meter) > 0.7 (threshold for healthy leaves) -> healthy\n- Leaf color: green (observed visually) = green (threshold for healthy leaves) -> healthy\n- Leaf texture: smooth (observed visually) = smooth (threshold for healthy leaves) -> healthy\n- Presence of lesions: 2 (counted visually) < 5 (threshold for diseased leaves) -> healthy\n- Leaf size: 15 cm (measured using a ruler) > 10 cm (threshold for healthy leaves) -> healthy\n\nLABEL: healthy\n\nRULES:\n- Chlorophyll content > 0.7 -> healthy\n- Leaf color = green -> healthy\n- Leaf texture = smooth -> healthy\n- Presence of lesions < 5 -> healthy\n- Leaf size > 10 cm -> healthy\n\nWHY: The tomato leaf exhibits characteristics typical of a healthy leaf, including sufficient chlorophyll content, a green color, smooth texture, fewer than 5 lesions, and a size above the threshold."
+    }
+  ]
+}

@@ -1,0 +1,1031 @@
+{
+  "_note": "RECONSTRUCTED in-fed confusion for the R30 run (capture was off; validated vs stored acc). positive=diseased(1); FN=missed disease. cold not recoverable. Future runs store this natively.",
+  "cells": {
+    "llm_showwork|indices|0": {
+      "tp": 36,
+      "fp": 6,
+      "tn": 31,
+      "fn": 15,
+      "n": 88,
+      "recall": 0.7059,
+      "specificity": 0.8378,
+      "precision": 0.8571,
+      "accuracy": 0.7614,
+      "per_tray": {
+        "Tray1": {
+          "tp": 6,
+          "fp": 2,
+          "tn": 10,
+          "fn": 6,
+          "n": 24,
+          "recall": 0.5,
+          "specificity": 0.8333,
+          "precision": 0.75,
+          "accuracy": 0.6667
+        },
+        "Tray3": {
+          "tp": 9,
+          "fp": 1,
+          "tn": 8,
+          "fn": 5,
+          "n": 23,
+          "recall": 0.6429,
+          "specificity": 0.8889,
+          "precision": 0.9,
+          "accuracy": 0.7391
+        },
+        "Tray4": {
+          "tp": 11,
+          "fp": 1,
+          "tn": 7,
+          "fn": 2,
+          "n": 21,
+          "recall": 0.8462,
+          "specificity": 0.875,
+          "precision": 0.9167,
+          "accuracy": 0.8571
+        },
+        "Tray5": {
+          "tp": 10,
+          "fp": 2,
+          "tn": 6,
+          "fn": 2,
+          "n": 20,
+          "recall": 0.8333,
+          "specificity": 0.75,
+          "precision": 0.8333,
+          "accuracy": 0.8
+        }
+      }
+    },
+    "llm_showwork|indices|1": {
+      "tp": 45,
+      "fp": 9,
+      "tn": 28,
+      "fn": 6,
+      "n": 88,
+      "recall": 0.8824,
+      "specificity": 0.7568,
+      "precision": 0.8333,
+      "accuracy": 0.8295,
+      "per_tray": {
+        "Tray1": {
+          "tp": 8,
+          "fp": 3,
+          "tn": 9,
+          "fn": 4,
+          "n": 24,
+          "recall": 0.6667,
+          "specificity": 0.75,
+          "precision": 0.7273,
+          "accuracy": 0.7083
+        },
+        "Tray3": {
+          "tp": 13,
+          "fp": 2,
+          "tn": 7,
+          "fn": 1,
+          "n": 23,
+          "recall": 0.9286,
+          "specificity": 0.7778,
+          "precision": 0.8667,
+          "accuracy": 0.8696
+        },
+        "Tray4": {
+          "tp": 12,
+          "fp": 0,
+          "tn": 8,
+          "fn": 1,
+          "n": 21,
+          "recall": 0.9231,
+          "specificity": 1.0,
+          "precision": 1.0,
+          "accuracy": 0.9524
+        },
+        "Tray5": {
+          "tp": 12,
+          "fp": 4,
+          "tn": 4,
+          "fn": 0,
+          "n": 20,
+          "recall": 1.0,
+          "specificity": 0.5,
+          "precision": 0.75,
+          "accuracy": 0.8
+        }
+      }
+    },
+    "llm_showwork|indices|2": {
+      "tp": 44,
+      "fp": 13,
+      "tn": 24,
+      "fn": 7,
+      "n": 88,
+      "recall": 0.8627,
+      "specificity": 0.6486,
+      "precision": 0.7719,
+      "accuracy": 0.7727,
+      "per_tray": {
+        "Tray1": {
+          "tp": 9,
+          "fp": 5,
+          "tn": 7,
+          "fn": 3,
+          "n": 24,
+          "recall": 0.75,
+          "specificity": 0.5833,
+          "precision": 0.6429,
+          "accuracy": 0.6667
+        },
+        "Tray3": {
+          "tp": 10,
+          "fp": 5,
+          "tn": 4,
+          "fn": 4,
+          "n": 23,
+          "recall": 0.7143,
+          "specificity": 0.4444,
+          "precision": 0.6667,
+          "accuracy": 0.6087
+        },
+        "Tray4": {
+          "tp": 13,
+          "fp": 0,
+          "tn": 8,
+          "fn": 0,
+          "n": 21,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "precision": 1.0,
+          "accuracy": 1.0
+        },
+        "Tray5": {
+          "tp": 12,
+          "fp": 3,
+          "tn": 5,
+          "fn": 0,
+          "n": 20,
+          "recall": 1.0,
+          "specificity": 0.625,
+          "precision": 0.8,
+          "accuracy": 0.85
+        }
+      }
+    },
+    "llm_showwork|bspline|0": {
+      "tp": 51,
+      "fp": 37,
+      "tn": 0,
+      "fn": 0,
+      "n": 88,
+      "recall": 1.0,
+      "specificity": 0.0,
+      "precision": 0.5795,
+      "accuracy": 0.5795,
+      "per_tray": {
+        "Tray1": {
+          "tp": 12,
+          "fp": 12,
+          "tn": 0,
+          "fn": 0,
+          "n": 24,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "precision": 0.5,
+          "accuracy": 0.5
+        },
+        "Tray3": {
+          "tp": 14,
+          "fp": 9,
+          "tn": 0,
+          "fn": 0,
+          "n": 23,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "precision": 0.6087,
+          "accuracy": 0.6087
+        },
+        "Tray4": {
+          "tp": 13,
+          "fp": 8,
+          "tn": 0,
+          "fn": 0,
+          "n": 21,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "precision": 0.619,
+          "accuracy": 0.619
+        },
+        "Tray5": {
+          "tp": 12,
+          "fp": 8,
+          "tn": 0,
+          "fn": 0,
+          "n": 20,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "precision": 0.6,
+          "accuracy": 0.6
+        }
+      }
+    },
+    "llm_showwork|bspline|1": {
+      "tp": 51,
+      "fp": 37,
+      "tn": 0,
+      "fn": 0,
+      "n": 88,
+      "recall": 1.0,
+      "specificity": 0.0,
+      "precision": 0.5795,
+      "accuracy": 0.5795,
+      "per_tray": {
+        "Tray1": {
+          "tp": 12,
+          "fp": 12,
+          "tn": 0,
+          "fn": 0,
+          "n": 24,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "precision": 0.5,
+          "accuracy": 0.5
+        },
+        "Tray3": {
+          "tp": 14,
+          "fp": 9,
+          "tn": 0,
+          "fn": 0,
+          "n": 23,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "precision": 0.6087,
+          "accuracy": 0.6087
+        },
+        "Tray4": {
+          "tp": 13,
+          "fp": 8,
+          "tn": 0,
+          "fn": 0,
+          "n": 21,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "precision": 0.619,
+          "accuracy": 0.619
+        },
+        "Tray5": {
+          "tp": 12,
+          "fp": 8,
+          "tn": 0,
+          "fn": 0,
+          "n": 20,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "precision": 0.6,
+          "accuracy": 0.6
+        }
+      }
+    },
+    "llm_showwork|bspline|2": {
+      "tp": 51,
+      "fp": 37,
+      "tn": 0,
+      "fn": 0,
+      "n": 88,
+      "recall": 1.0,
+      "specificity": 0.0,
+      "precision": 0.5795,
+      "accuracy": 0.5795,
+      "per_tray": {
+        "Tray1": {
+          "tp": 12,
+          "fp": 12,
+          "tn": 0,
+          "fn": 0,
+          "n": 24,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "precision": 0.5,
+          "accuracy": 0.5
+        },
+        "Tray3": {
+          "tp": 14,
+          "fp": 9,
+          "tn": 0,
+          "fn": 0,
+          "n": 23,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "precision": 0.6087,
+          "accuracy": 0.6087
+        },
+        "Tray4": {
+          "tp": 13,
+          "fp": 8,
+          "tn": 0,
+          "fn": 0,
+          "n": 21,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "precision": 0.619,
+          "accuracy": 0.619
+        },
+        "Tray5": {
+          "tp": 12,
+          "fp": 8,
+          "tn": 0,
+          "fn": 0,
+          "n": 20,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "precision": 0.6,
+          "accuracy": 0.6
+        }
+      }
+    },
+    "llm_showwork|both|0": {
+      "tp": 36,
+      "fp": 6,
+      "tn": 31,
+      "fn": 15,
+      "n": 88,
+      "recall": 0.7059,
+      "specificity": 0.8378,
+      "precision": 0.8571,
+      "accuracy": 0.7614,
+      "per_tray": {
+        "Tray1": {
+          "tp": 6,
+          "fp": 2,
+          "tn": 10,
+          "fn": 6,
+          "n": 24,
+          "recall": 0.5,
+          "specificity": 0.8333,
+          "precision": 0.75,
+          "accuracy": 0.6667
+        },
+        "Tray3": {
+          "tp": 9,
+          "fp": 1,
+          "tn": 8,
+          "fn": 5,
+          "n": 23,
+          "recall": 0.6429,
+          "specificity": 0.8889,
+          "precision": 0.9,
+          "accuracy": 0.7391
+        },
+        "Tray4": {
+          "tp": 11,
+          "fp": 1,
+          "tn": 7,
+          "fn": 2,
+          "n": 21,
+          "recall": 0.8462,
+          "specificity": 0.875,
+          "precision": 0.9167,
+          "accuracy": 0.8571
+        },
+        "Tray5": {
+          "tp": 10,
+          "fp": 2,
+          "tn": 6,
+          "fn": 2,
+          "n": 20,
+          "recall": 0.8333,
+          "specificity": 0.75,
+          "precision": 0.8333,
+          "accuracy": 0.8
+        }
+      }
+    },
+    "llm_showwork|both|1": {
+      "tp": 45,
+      "fp": 9,
+      "tn": 28,
+      "fn": 6,
+      "n": 88,
+      "recall": 0.8824,
+      "specificity": 0.7568,
+      "precision": 0.8333,
+      "accuracy": 0.8295,
+      "per_tray": {
+        "Tray1": {
+          "tp": 8,
+          "fp": 3,
+          "tn": 9,
+          "fn": 4,
+          "n": 24,
+          "recall": 0.6667,
+          "specificity": 0.75,
+          "precision": 0.7273,
+          "accuracy": 0.7083
+        },
+        "Tray3": {
+          "tp": 13,
+          "fp": 2,
+          "tn": 7,
+          "fn": 1,
+          "n": 23,
+          "recall": 0.9286,
+          "specificity": 0.7778,
+          "precision": 0.8667,
+          "accuracy": 0.8696
+        },
+        "Tray4": {
+          "tp": 12,
+          "fp": 0,
+          "tn": 8,
+          "fn": 1,
+          "n": 21,
+          "recall": 0.9231,
+          "specificity": 1.0,
+          "precision": 1.0,
+          "accuracy": 0.9524
+        },
+        "Tray5": {
+          "tp": 12,
+          "fp": 4,
+          "tn": 4,
+          "fn": 0,
+          "n": 20,
+          "recall": 1.0,
+          "specificity": 0.5,
+          "precision": 0.75,
+          "accuracy": 0.8
+        }
+      }
+    },
+    "llm_showwork|both|2": {
+      "tp": 44,
+      "fp": 13,
+      "tn": 24,
+      "fn": 7,
+      "n": 88,
+      "recall": 0.8627,
+      "specificity": 0.6486,
+      "precision": 0.7719,
+      "accuracy": 0.7727,
+      "per_tray": {
+        "Tray1": {
+          "tp": 9,
+          "fp": 5,
+          "tn": 7,
+          "fn": 3,
+          "n": 24,
+          "recall": 0.75,
+          "specificity": 0.5833,
+          "precision": 0.6429,
+          "accuracy": 0.6667
+        },
+        "Tray3": {
+          "tp": 10,
+          "fp": 5,
+          "tn": 4,
+          "fn": 4,
+          "n": 23,
+          "recall": 0.7143,
+          "specificity": 0.4444,
+          "precision": 0.6667,
+          "accuracy": 0.6087
+        },
+        "Tray4": {
+          "tp": 13,
+          "fp": 0,
+          "tn": 8,
+          "fn": 0,
+          "n": 21,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "precision": 1.0,
+          "accuracy": 1.0
+        },
+        "Tray5": {
+          "tp": 12,
+          "fp": 3,
+          "tn": 5,
+          "fn": 0,
+          "n": 20,
+          "recall": 1.0,
+          "specificity": 0.625,
+          "precision": 0.8,
+          "accuracy": 0.85
+        }
+      }
+    },
+    "rb_showwork|indices|0": {
+      "tp": 36,
+      "fp": 6,
+      "tn": 31,
+      "fn": 15,
+      "n": 88,
+      "recall": 0.7059,
+      "specificity": 0.8378,
+      "precision": 0.8571,
+      "accuracy": 0.7614,
+      "per_tray": {
+        "Tray1": {
+          "tp": 6,
+          "fp": 2,
+          "tn": 10,
+          "fn": 6,
+          "n": 24,
+          "recall": 0.5,
+          "specificity": 0.8333,
+          "precision": 0.75,
+          "accuracy": 0.6667
+        },
+        "Tray3": {
+          "tp": 9,
+          "fp": 1,
+          "tn": 8,
+          "fn": 5,
+          "n": 23,
+          "recall": 0.6429,
+          "specificity": 0.8889,
+          "precision": 0.9,
+          "accuracy": 0.7391
+        },
+        "Tray4": {
+          "tp": 11,
+          "fp": 1,
+          "tn": 7,
+          "fn": 2,
+          "n": 21,
+          "recall": 0.8462,
+          "specificity": 0.875,
+          "precision": 0.9167,
+          "accuracy": 0.8571
+        },
+        "Tray5": {
+          "tp": 10,
+          "fp": 2,
+          "tn": 6,
+          "fn": 2,
+          "n": 20,
+          "recall": 0.8333,
+          "specificity": 0.75,
+          "precision": 0.8333,
+          "accuracy": 0.8
+        }
+      }
+    },
+    "rb_showwork|indices|1": {
+      "tp": 45,
+      "fp": 9,
+      "tn": 28,
+      "fn": 6,
+      "n": 88,
+      "recall": 0.8824,
+      "specificity": 0.7568,
+      "precision": 0.8333,
+      "accuracy": 0.8295,
+      "per_tray": {
+        "Tray1": {
+          "tp": 8,
+          "fp": 3,
+          "tn": 9,
+          "fn": 4,
+          "n": 24,
+          "recall": 0.6667,
+          "specificity": 0.75,
+          "precision": 0.7273,
+          "accuracy": 0.7083
+        },
+        "Tray3": {
+          "tp": 13,
+          "fp": 2,
+          "tn": 7,
+          "fn": 1,
+          "n": 23,
+          "recall": 0.9286,
+          "specificity": 0.7778,
+          "precision": 0.8667,
+          "accuracy": 0.8696
+        },
+        "Tray4": {
+          "tp": 12,
+          "fp": 0,
+          "tn": 8,
+          "fn": 1,
+          "n": 21,
+          "recall": 0.9231,
+          "specificity": 1.0,
+          "precision": 1.0,
+          "accuracy": 0.9524
+        },
+        "Tray5": {
+          "tp": 12,
+          "fp": 4,
+          "tn": 4,
+          "fn": 0,
+          "n": 20,
+          "recall": 1.0,
+          "specificity": 0.5,
+          "precision": 0.75,
+          "accuracy": 0.8
+        }
+      }
+    },
+    "rb_showwork|indices|2": {
+      "tp": 40,
+      "fp": 11,
+      "tn": 26,
+      "fn": 11,
+      "n": 88,
+      "recall": 0.7843,
+      "specificity": 0.7027,
+      "precision": 0.7843,
+      "accuracy": 0.75,
+      "per_tray": {
+        "Tray1": {
+          "tp": 7,
+          "fp": 3,
+          "tn": 9,
+          "fn": 5,
+          "n": 24,
+          "recall": 0.5833,
+          "specificity": 0.75,
+          "precision": 0.7,
+          "accuracy": 0.6667
+        },
+        "Tray3": {
+          "tp": 9,
+          "fp": 5,
+          "tn": 4,
+          "fn": 5,
+          "n": 23,
+          "recall": 0.6429,
+          "specificity": 0.4444,
+          "precision": 0.6429,
+          "accuracy": 0.5652
+        },
+        "Tray4": {
+          "tp": 12,
+          "fp": 0,
+          "tn": 8,
+          "fn": 1,
+          "n": 21,
+          "recall": 0.9231,
+          "specificity": 1.0,
+          "precision": 1.0,
+          "accuracy": 0.9524
+        },
+        "Tray5": {
+          "tp": 12,
+          "fp": 3,
+          "tn": 5,
+          "fn": 0,
+          "n": 20,
+          "recall": 1.0,
+          "specificity": 0.625,
+          "precision": 0.8,
+          "accuracy": 0.85
+        }
+      }
+    },
+    "rb_showwork|bspline|0": {
+      "tp": 46,
+      "fp": 24,
+      "tn": 13,
+      "fn": 5,
+      "n": 88,
+      "recall": 0.902,
+      "specificity": 0.3514,
+      "precision": 0.6571,
+      "accuracy": 0.6705,
+      "per_tray": {
+        "Tray1": {
+          "tp": 7,
+          "fp": 12,
+          "tn": 0,
+          "fn": 5,
+          "n": 24,
+          "recall": 0.5833,
+          "specificity": 0.0,
+          "precision": 0.3684,
+          "accuracy": 0.2917
+        },
+        "Tray3": {
+          "tp": 14,
+          "fp": 5,
+          "tn": 4,
+          "fn": 0,
+          "n": 23,
+          "recall": 1.0,
+          "specificity": 0.4444,
+          "precision": 0.7368,
+          "accuracy": 0.7826
+        },
+        "Tray4": {
+          "tp": 13,
+          "fp": 3,
+          "tn": 5,
+          "fn": 0,
+          "n": 21,
+          "recall": 1.0,
+          "specificity": 0.625,
+          "precision": 0.8125,
+          "accuracy": 0.8571
+        },
+        "Tray5": {
+          "tp": 12,
+          "fp": 4,
+          "tn": 4,
+          "fn": 0,
+          "n": 20,
+          "recall": 1.0,
+          "specificity": 0.5,
+          "precision": 0.75,
+          "accuracy": 0.8
+        }
+      }
+    },
+    "rb_showwork|bspline|1": {
+      "tp": 51,
+      "fp": 37,
+      "tn": 0,
+      "fn": 0,
+      "n": 88,
+      "recall": 1.0,
+      "specificity": 0.0,
+      "precision": 0.5795,
+      "accuracy": 0.5795,
+      "per_tray": {
+        "Tray1": {
+          "tp": 12,
+          "fp": 12,
+          "tn": 0,
+          "fn": 0,
+          "n": 24,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "precision": 0.5,
+          "accuracy": 0.5
+        },
+        "Tray3": {
+          "tp": 14,
+          "fp": 9,
+          "tn": 0,
+          "fn": 0,
+          "n": 23,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "precision": 0.6087,
+          "accuracy": 0.6087
+        },
+        "Tray4": {
+          "tp": 13,
+          "fp": 8,
+          "tn": 0,
+          "fn": 0,
+          "n": 21,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "precision": 0.619,
+          "accuracy": 0.619
+        },
+        "Tray5": {
+          "tp": 12,
+          "fp": 8,
+          "tn": 0,
+          "fn": 0,
+          "n": 20,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "precision": 0.6,
+          "accuracy": 0.6
+        }
+      }
+    },
+    "rb_showwork|bspline|2": {
+      "tp": 33,
+      "fp": 15,
+      "tn": 22,
+      "fn": 18,
+      "n": 88,
+      "recall": 0.6471,
+      "specificity": 0.5946,
+      "precision": 0.6875,
+      "accuracy": 0.625,
+      "per_tray": {
+        "Tray1": {
+          "tp": 2,
+          "fp": 11,
+          "tn": 1,
+          "fn": 10,
+          "n": 24,
+          "recall": 0.1667,
+          "specificity": 0.0833,
+          "precision": 0.1538,
+          "accuracy": 0.125
+        },
+        "Tray3": {
+          "tp": 14,
+          "fp": 3,
+          "tn": 6,
+          "fn": 0,
+          "n": 23,
+          "recall": 1.0,
+          "specificity": 0.6667,
+          "precision": 0.8235,
+          "accuracy": 0.8696
+        },
+        "Tray4": {
+          "tp": 11,
+          "fp": 0,
+          "tn": 8,
+          "fn": 2,
+          "n": 21,
+          "recall": 0.8462,
+          "specificity": 1.0,
+          "precision": 1.0,
+          "accuracy": 0.9048
+        },
+        "Tray5": {
+          "tp": 6,
+          "fp": 1,
+          "tn": 7,
+          "fn": 6,
+          "n": 20,
+          "recall": 0.5,
+          "specificity": 0.875,
+          "precision": 0.8571,
+          "accuracy": 0.65
+        }
+      }
+    },
+    "rb_showwork|both|0": {
+      "tp": 44,
+      "fp": 9,
+      "tn": 28,
+      "fn": 7,
+      "n": 88,
+      "recall": 0.8627,
+      "specificity": 0.7568,
+      "precision": 0.8302,
+      "accuracy": 0.8182,
+      "per_tray": {
+        "Tray1": {
+          "tp": 8,
+          "fp": 5,
+          "tn": 7,
+          "fn": 4,
+          "n": 24,
+          "recall": 0.6667,
+          "specificity": 0.5833,
+          "precision": 0.6154,
+          "accuracy": 0.625
+        },
+        "Tray3": {
+          "tp": 13,
+          "fp": 1,
+          "tn": 8,
+          "fn": 1,
+          "n": 23,
+          "recall": 0.9286,
+          "specificity": 0.8889,
+          "precision": 0.9286,
+          "accuracy": 0.913
+        },
+        "Tray4": {
+          "tp": 12,
+          "fp": 1,
+          "tn": 7,
+          "fn": 1,
+          "n": 21,
+          "recall": 0.9231,
+          "specificity": 0.875,
+          "precision": 0.9231,
+          "accuracy": 0.9048
+        },
+        "Tray5": {
+          "tp": 11,
+          "fp": 2,
+          "tn": 6,
+          "fn": 1,
+          "n": 20,
+          "recall": 0.9167,
+          "specificity": 0.75,
+          "precision": 0.8462,
+          "accuracy": 0.85
+        }
+      }
+    },
+    "rb_showwork|both|1": {
+      "tp": 45,
+      "fp": 9,
+      "tn": 28,
+      "fn": 6,
+      "n": 88,
+      "recall": 0.8824,
+      "specificity": 0.7568,
+      "precision": 0.8333,
+      "accuracy": 0.8295,
+      "per_tray": {
+        "Tray1": {
+          "tp": 8,
+          "fp": 3,
+          "tn": 9,
+          "fn": 4,
+          "n": 24,
+          "recall": 0.6667,
+          "specificity": 0.75,
+          "precision": 0.7273,
+          "accuracy": 0.7083
+        },
+        "Tray3": {
+          "tp": 13,
+          "fp": 2,
+          "tn": 7,
+          "fn": 1,
+          "n": 23,
+          "recall": 0.9286,
+          "specificity": 0.7778,
+          "precision": 0.8667,
+          "accuracy": 0.8696
+        },
+        "Tray4": {
+          "tp": 12,
+          "fp": 0,
+          "tn": 8,
+          "fn": 1,
+          "n": 21,
+          "recall": 0.9231,
+          "specificity": 1.0,
+          "precision": 1.0,
+          "accuracy": 0.9524
+        },
+        "Tray5": {
+          "tp": 12,
+          "fp": 4,
+          "tn": 4,
+          "fn": 0,
+          "n": 20,
+          "recall": 1.0,
+          "specificity": 0.5,
+          "precision": 0.75,
+          "accuracy": 0.8
+        }
+      }
+    },
+    "rb_showwork|both|2": {
+      "tp": 40,
+      "fp": 11,
+      "tn": 26,
+      "fn": 11,
+      "n": 88,
+      "recall": 0.7843,
+      "specificity": 0.7027,
+      "precision": 0.7843,
+      "accuracy": 0.75,
+      "per_tray": {
+        "Tray1": {
+          "tp": 7,
+          "fp": 3,
+          "tn": 9,
+          "fn": 5,
+          "n": 24,
+          "recall": 0.5833,
+          "specificity": 0.75,
+          "precision": 0.7,
+          "accuracy": 0.6667
+        },
+        "Tray3": {
+          "tp": 9,
+          "fp": 5,
+          "tn": 4,
+          "fn": 5,
+          "n": 23,
+          "recall": 0.6429,
+          "specificity": 0.4444,
+          "precision": 0.6429,
+          "accuracy": 0.5652
+        },
+        "Tray4": {
+          "tp": 12,
+          "fp": 0,
+          "tn": 8,
+          "fn": 1,
+          "n": 21,
+          "recall": 0.9231,
+          "specificity": 1.0,
+          "precision": 1.0,
+          "accuracy": 0.9524
+        },
+        "Tray5": {
+          "tp": 12,
+          "fp": 3,
+          "tn": 5,
+          "fn": 0,
+          "n": 20,
+          "recall": 1.0,
+          "specificity": 0.625,
+          "precision": 0.8,
+          "accuracy": 0.85
+        }
+      }
+    }
+  }
+}

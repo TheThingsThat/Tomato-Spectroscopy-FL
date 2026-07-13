@@ -1,0 +1,1277 @@
+{
+  "cells": {
+    "infed_tray_s0": {
+      "flagged": [
+        "Tray1"
+      ],
+      "det_scores": {
+        "Tray1": 0.4523,
+        "Tray3": 0.1475,
+        "Tray4": 0.0164,
+        "Tray5": 0.1393
+      },
+      "safe_features": [
+        "PRI",
+        "nir_ratio_930_860",
+        "WBI"
+      ],
+      "rules": [
+        "IF PRI <= -0.00345 THEN diseased",
+        "IF nir_ratio_930_860 <= 0.253 THEN diseased",
+        "IF WBI <= 3.61 THEN diseased"
+      ],
+      "llm": null,
+      "hybrid": {
+        "per": {
+          "Tray1": 0.7778,
+          "Tray3": 1.0,
+          "Tray4": 0.871,
+          "Tray5": 0.8667
+        },
+        "general": 0.8789
+      },
+      "consensus": {
+        "per": {
+          "Tray1": 0.3889,
+          "Tray3": 1.0,
+          "Tray4": 0.871,
+          "Tray5": 0.8667
+        },
+        "general": 0.7816
+      },
+      "rules_only": {
+        "per": {
+          "Tray1": 0.6389,
+          "Tray3": 0.7941,
+          "Tray4": 0.7419,
+          "Tray5": 0.7667
+        },
+        "general": 0.7354
+      },
+      "fedavg_all": {
+        "per": {
+          "Tray1": 0.5833,
+          "Tray3": 0.9412,
+          "Tray4": 0.871,
+          "Tray5": 0.9
+        },
+        "general": 0.8239
+      },
+      "conformal": {
+        "coverage": 0.8778625954198473,
+        "abstain_rate": 0.03816793893129771,
+        "selective_acc": 0.873015873015873,
+        "hard_accuracy": 0.8778625954198473
+      },
+      "_dur_s": 0.07
+    },
+    "cold_loto_tray_s0": {
+      "held": {
+        "Tray1": {
+          "flagged": [],
+          "safe_rules_acc": 0.5083,
+          "dense_acc": 0.5417,
+          "fewlabel_acc": 0.8091,
+          "fewlabel_route": {
+            "route": "local_inverted",
+            "inversion_score": 0.6395
+          },
+          "safe_features": [
+            "PRI",
+            "CTR2",
+            "nir_ratio_930_860",
+            "NDRE",
+            "nir_plateau_norm",
+            "red_trough_depth"
+          ],
+          "rules": [
+            "IF PRI <= -0.00575 THEN diseased",
+            "IF CTR2 > 0.661 THEN diseased",
+            "IF nir_ratio_930_860 <= 0.254 THEN diseased",
+            "IF NDRE <= 0.00783 THEN diseased",
+            "IF nir_plateau_norm <= 1.56 THEN diseased",
+            "IF red_trough_depth <= 0.693 THEN diseased"
+          ],
+          "llm": null,
+          "conformal": {
+            "coverage": 0.9916666666666667,
+            "abstain_rate": 0.975,
+            "selective_acc": 0.6666666666666666,
+            "hard_accuracy": 0.5083333333333333
+          }
+        },
+        "Tray3": {
+          "flagged": [
+            "Tray1"
+          ],
+          "safe_rules_acc": 0.6667,
+          "dense_acc": 0.9189,
+          "fewlabel_acc": 0.9109,
+          "fewlabel_route": {
+            "route": "consensus",
+            "inversion_score": 0.1383
+          },
+          "safe_features": [
+            "PRI",
+            "nir_ratio_930_860",
+            "WBI",
+            "nir_ratio_950_800"
+          ],
+          "rules": [
+            "IF PRI <= -0.00618 THEN diseased",
+            "IF nir_ratio_930_860 <= 0.257 THEN diseased",
+            "IF WBI <= 3.61 THEN diseased",
+            "IF nir_ratio_950_800 <= 0.143 THEN diseased"
+          ],
+          "llm": null,
+          "conformal": {
+            "coverage": 0.963963963963964,
+            "abstain_rate": 0.8648648648648649,
+            "selective_acc": 0.7333333333333333,
+            "hard_accuracy": 0.6666666666666666
+          }
+        },
+        "Tray4": {
+          "flagged": [
+            "Tray1"
+          ],
+          "safe_rules_acc": 0.8431,
+          "dense_acc": 0.9216,
+          "fewlabel_acc": 0.913,
+          "fewlabel_route": {
+            "route": "consensus",
+            "inversion_score": 0.0972
+          },
+          "safe_features": [
+            "PRI",
+            "nir_ratio_930_860"
+          ],
+          "rules": [
+            "IF PRI <= -0.00504 THEN diseased",
+            "IF nir_ratio_930_860 <= 0.254 THEN diseased"
+          ],
+          "llm": null,
+          "conformal": {
+            "coverage": 1.0,
+            "abstain_rate": 1.0,
+            "selective_acc": null,
+            "hard_accuracy": 0.8431372549019608
+          }
+        },
+        "Tray5": {
+          "flagged": [
+            "Tray1"
+          ],
+          "safe_rules_acc": 0.8586,
+          "dense_acc": 0.7172,
+          "fewlabel_acc": 0.6966,
+          "fewlabel_route": {
+            "route": "consensus",
+            "inversion_score": 0.0885
+          },
+          "safe_features": [
+            "PRI",
+            "nir_ratio_930_860"
+          ],
+          "rules": [
+            "IF PRI <= -0.00461 THEN diseased",
+            "IF nir_ratio_930_860 <= 0.25 THEN diseased"
+          ],
+          "llm": null,
+          "conformal": {
+            "coverage": 1.0,
+            "abstain_rate": 1.0,
+            "selective_acc": null,
+            "hard_accuracy": 0.8585858585858586
+          }
+        }
+      },
+      "MEAN_safe_rules_acc": 0.7192,
+      "MEAN_dense_acc": 0.7749,
+      "_dur_s": 0.14
+    },
+    "infed_random_s0": {
+      "flagged": [],
+      "det_scores": {
+        "R0": 0.0027,
+        "R1": 0.0109,
+        "R2": 0.0139,
+        "R3": 0.018
+      },
+      "safe_features": [
+        "PRI",
+        "CTR2",
+        "nir_ratio_930_860",
+        "NDRE",
+        "nir_plateau_norm",
+        "WBI",
+        "nir_ratio_950_800",
+        "red_trough_depth"
+      ],
+      "rules": [
+        "IF PRI <= -0.00406 THEN diseased",
+        "IF CTR2 > 0.661 THEN diseased",
+        "IF nir_ratio_930_860 <= 0.249 THEN diseased",
+        "IF NDRE <= 0.00556 THEN diseased",
+        "IF nir_plateau_norm <= 1.56 THEN diseased",
+        "IF WBI <= 3.62 THEN diseased",
+        "IF nir_ratio_950_800 <= 0.142 THEN diseased",
+        "IF red_trough_depth <= 0.685 THEN diseased"
+      ],
+      "llm": null,
+      "hybrid": {
+        "per": {
+          "R0": 0.8611,
+          "R1": 0.8333,
+          "R2": 0.7778,
+          "R3": 0.9167
+        },
+        "general": 0.8472
+      },
+      "consensus": {
+        "per": {
+          "R0": 0.8611,
+          "R1": 0.8333,
+          "R2": 0.7778,
+          "R3": 0.9167
+        },
+        "general": 0.8472
+      },
+      "rules_only": {
+        "per": {
+          "R0": 0.6389,
+          "R1": 0.6667,
+          "R2": 0.6111,
+          "R3": 0.6111
+        },
+        "general": 0.632
+      },
+      "fedavg_all": {
+        "per": {
+          "R0": 0.8611,
+          "R1": 0.8333,
+          "R2": 0.7778,
+          "R3": 0.9167
+        },
+        "general": 0.8472
+      },
+      "conformal": {
+        "coverage": 0.9166666666666666,
+        "abstain_rate": 0.1527777777777778,
+        "selective_acc": 0.9016393442622951,
+        "hard_accuracy": 0.8472222222222222
+      },
+      "_dur_s": 0.06
+    },
+    "cold_loto_random_s0": {
+      "held": {
+        "R0": {
+          "flagged": [],
+          "safe_rules_acc": 0.6525,
+          "dense_acc": 0.8729,
+          "fewlabel_acc": 0.8704,
+          "fewlabel_route": {
+            "route": "consensus",
+            "inversion_score": 0.0532
+          },
+          "safe_features": [
+            "PRI",
+            "CTR2",
+            "nir_ratio_930_860",
+            "NDRE",
+            "nir_plateau_norm",
+            "WBI",
+            "nir_ratio_950_800",
+            "red_trough_depth"
+          ],
+          "rules": [
+            "IF PRI <= -0.00435 THEN diseased",
+            "IF CTR2 > 0.67 THEN diseased",
+            "IF nir_ratio_930_860 <= 0.247 THEN diseased",
+            "IF NDRE <= 0.00551 THEN diseased",
+            "IF nir_plateau_norm <= 1.55 THEN diseased",
+            "IF WBI <= 3.66 THEN diseased",
+            "IF nir_ratio_950_800 <= 0.143 THEN diseased",
+            "IF red_trough_depth <= 0.685 THEN diseased"
+          ],
+          "llm": null,
+          "conformal": {
+            "coverage": 0.9915254237288136,
+            "abstain_rate": 0.864406779661017,
+            "selective_acc": 0.9375,
+            "hard_accuracy": 0.652542372881356
+          }
+        },
+        "R1": {
+          "flagged": [],
+          "safe_rules_acc": 0.6496,
+          "dense_acc": 0.8376,
+          "fewlabel_acc": 0.8318,
+          "fewlabel_route": {
+            "route": "consensus",
+            "inversion_score": 0.0
+          },
+          "safe_features": [
+            "PRI",
+            "CTR2",
+            "nir_ratio_930_860",
+            "NDRE",
+            "nir_plateau_norm",
+            "WBI",
+            "nir_ratio_950_800",
+            "red_trough_depth"
+          ],
+          "rules": [
+            "IF PRI <= -0.00435 THEN diseased",
+            "IF CTR2 > 0.663 THEN diseased",
+            "IF nir_ratio_930_860 <= 0.248 THEN diseased",
+            "IF NDRE <= 0.00576 THEN diseased",
+            "IF nir_plateau_norm <= 1.56 THEN diseased",
+            "IF WBI <= 3.67 THEN diseased",
+            "IF nir_ratio_950_800 <= 0.143 THEN diseased",
+            "IF red_trough_depth <= 0.685 THEN diseased"
+          ],
+          "llm": null,
+          "conformal": {
+            "coverage": 1.0,
+            "abstain_rate": 0.8888888888888888,
+            "selective_acc": 1.0,
+            "hard_accuracy": 0.6495726495726496
+          }
+        },
+        "R2": {
+          "flagged": [],
+          "safe_rules_acc": 0.6325,
+          "dense_acc": 0.7863,
+          "fewlabel_acc": 0.785,
+          "fewlabel_route": {
+            "route": "consensus",
+            "inversion_score": 0.16
+          },
+          "safe_features": [
+            "PRI",
+            "CTR2",
+            "nir_ratio_930_860",
+            "NDRE",
+            "nir_plateau_norm",
+            "WBI",
+            "nir_ratio_950_800",
+            "red_trough_depth"
+          ],
+          "rules": [
+            "IF PRI <= -0.00455 THEN diseased",
+            "IF CTR2 > 0.67 THEN diseased",
+            "IF nir_ratio_930_860 <= 0.247 THEN diseased",
+            "IF NDRE <= 0.00551 THEN diseased",
+            "IF nir_plateau_norm <= 1.55 THEN diseased",
+            "IF WBI <= 3.66 THEN diseased",
+            "IF nir_ratio_950_800 <= 0.143 THEN diseased",
+            "IF red_trough_depth <= 0.683 THEN diseased"
+          ],
+          "llm": null,
+          "conformal": {
+            "coverage": 1.0,
+            "abstain_rate": 0.905982905982906,
+            "selective_acc": 1.0,
+            "hard_accuracy": 0.6324786324786325
+          }
+        },
+        "R3": {
+          "flagged": [],
+          "safe_rules_acc": 0.6325,
+          "dense_acc": 0.8718,
+          "fewlabel_acc": 0.8785,
+          "fewlabel_route": {
+            "route": "consensus",
+            "inversion_score": 0.0207
+          },
+          "safe_features": [
+            "PRI",
+            "CTR2",
+            "nir_ratio_930_860",
+            "NDRE",
+            "nir_plateau_norm",
+            "WBI",
+            "nir_ratio_950_800",
+            "red_trough_depth"
+          ],
+          "rules": [
+            "IF PRI <= -0.00455 THEN diseased",
+            "IF CTR2 > 0.663 THEN diseased",
+            "IF nir_ratio_930_860 <= 0.248 THEN diseased",
+            "IF NDRE <= 0.00576 THEN diseased",
+            "IF nir_plateau_norm <= 1.56 THEN diseased",
+            "IF WBI <= 3.67 THEN diseased",
+            "IF nir_ratio_950_800 <= 0.143 THEN diseased",
+            "IF red_trough_depth <= 0.683 THEN diseased"
+          ],
+          "llm": null,
+          "conformal": {
+            "coverage": 1.0,
+            "abstain_rate": 0.905982905982906,
+            "selective_acc": 1.0,
+            "hard_accuracy": 0.6324786324786325
+          }
+        }
+      },
+      "MEAN_safe_rules_acc": 0.6418,
+      "MEAN_dense_acc": 0.8422,
+      "_dur_s": 0.18
+    },
+    "infed_tray_s1": {
+      "flagged": [
+        "Tray1"
+      ],
+      "det_scores": {
+        "Tray1": 0.6376,
+        "Tray3": 0.0596,
+        "Tray4": 0.1275,
+        "Tray5": 0.0547
+      },
+      "safe_features": [
+        "PRI",
+        "nir_ratio_930_860",
+        "nir_ratio_950_800"
+      ],
+      "rules": [
+        "IF PRI <= -0.00402 THEN diseased",
+        "IF nir_ratio_930_860 <= 0.252 THEN diseased",
+        "IF nir_ratio_950_800 <= 0.143 THEN diseased"
+      ],
+      "llm": null,
+      "hybrid": {
+        "per": {
+          "Tray1": 0.7778,
+          "Tray3": 0.9412,
+          "Tray4": 0.871,
+          "Tray5": 0.8333
+        },
+        "general": 0.8558
+      },
+      "consensus": {
+        "per": {
+          "Tray1": 0.4722,
+          "Tray3": 0.9412,
+          "Tray4": 0.871,
+          "Tray5": 0.8333
+        },
+        "general": 0.7794
+      },
+      "rules_only": {
+        "per": {
+          "Tray1": 0.5833,
+          "Tray3": 0.6765,
+          "Tray4": 0.9032,
+          "Tray5": 0.7333
+        },
+        "general": 0.7241
+      },
+      "fedavg_all": {
+        "per": {
+          "Tray1": 0.6667,
+          "Tray3": 0.9118,
+          "Tray4": 0.9032,
+          "Tray5": 0.8667
+        },
+        "general": 0.8371
+      },
+      "conformal": {
+        "coverage": 0.8320610687022901,
+        "abstain_rate": 0.0,
+        "selective_acc": 0.8861788617886179,
+        "hard_accuracy": 0.8549618320610687
+      },
+      "_dur_s": 0.05
+    },
+    "cold_loto_tray_s1": {
+      "held": {
+        "Tray1": {
+          "flagged": [],
+          "safe_rules_acc": 0.5083,
+          "dense_acc": 0.5417,
+          "fewlabel_acc": 0.8091,
+          "fewlabel_route": {
+            "route": "local_inverted",
+            "inversion_score": 0.5818
+          },
+          "safe_features": [
+            "PRI",
+            "CTR2",
+            "nir_ratio_930_860",
+            "NDRE",
+            "nir_plateau_norm",
+            "red_trough_depth"
+          ],
+          "rules": [
+            "IF PRI <= -0.00575 THEN diseased",
+            "IF CTR2 > 0.661 THEN diseased",
+            "IF nir_ratio_930_860 <= 0.254 THEN diseased",
+            "IF NDRE <= 0.00783 THEN diseased",
+            "IF nir_plateau_norm <= 1.56 THEN diseased",
+            "IF red_trough_depth <= 0.693 THEN diseased"
+          ],
+          "llm": null,
+          "conformal": {
+            "coverage": 0.9916666666666667,
+            "abstain_rate": 0.975,
+            "selective_acc": 0.6666666666666666,
+            "hard_accuracy": 0.5083333333333333
+          }
+        },
+        "Tray3": {
+          "flagged": [
+            "Tray1"
+          ],
+          "safe_rules_acc": 0.6667,
+          "dense_acc": 0.9189,
+          "fewlabel_acc": 0.9208,
+          "fewlabel_route": {
+            "route": "consensus",
+            "inversion_score": 0.1419
+          },
+          "safe_features": [
+            "PRI",
+            "nir_ratio_930_860",
+            "WBI",
+            "nir_ratio_950_800"
+          ],
+          "rules": [
+            "IF PRI <= -0.00618 THEN diseased",
+            "IF nir_ratio_930_860 <= 0.257 THEN diseased",
+            "IF WBI <= 3.61 THEN diseased",
+            "IF nir_ratio_950_800 <= 0.143 THEN diseased"
+          ],
+          "llm": null,
+          "conformal": {
+            "coverage": 0.963963963963964,
+            "abstain_rate": 0.8648648648648649,
+            "selective_acc": 0.7333333333333333,
+            "hard_accuracy": 0.6666666666666666
+          }
+        },
+        "Tray4": {
+          "flagged": [
+            "Tray1"
+          ],
+          "safe_rules_acc": 0.8431,
+          "dense_acc": 0.9216,
+          "fewlabel_acc": 0.9239,
+          "fewlabel_route": {
+            "route": "consensus",
+            "inversion_score": 0.0544
+          },
+          "safe_features": [
+            "PRI",
+            "nir_ratio_930_860"
+          ],
+          "rules": [
+            "IF PRI <= -0.00504 THEN diseased",
+            "IF nir_ratio_930_860 <= 0.254 THEN diseased"
+          ],
+          "llm": null,
+          "conformal": {
+            "coverage": 0.9803921568627451,
+            "abstain_rate": 0.7549019607843137,
+            "selective_acc": 0.92,
+            "hard_accuracy": 0.8431372549019608
+          }
+        },
+        "Tray5": {
+          "flagged": [
+            "Tray1"
+          ],
+          "safe_rules_acc": 0.8586,
+          "dense_acc": 0.7172,
+          "fewlabel_acc": 0.7191,
+          "fewlabel_route": {
+            "route": "consensus",
+            "inversion_score": 0.116
+          },
+          "safe_features": [
+            "PRI",
+            "nir_ratio_930_860"
+          ],
+          "rules": [
+            "IF PRI <= -0.00461 THEN diseased",
+            "IF nir_ratio_930_860 <= 0.25 THEN diseased"
+          ],
+          "llm": null,
+          "conformal": {
+            "coverage": 1.0,
+            "abstain_rate": 0.7474747474747475,
+            "selective_acc": 1.0,
+            "hard_accuracy": 0.8585858585858586
+          }
+        }
+      },
+      "MEAN_safe_rules_acc": 0.7192,
+      "MEAN_dense_acc": 0.7749,
+      "_dur_s": 0.13
+    },
+    "infed_random_s1": {
+      "flagged": [],
+      "det_scores": {
+        "R0": 0.0205,
+        "R1": 0.033,
+        "R2": 0.0213,
+        "R3": 0.033
+      },
+      "safe_features": [
+        "PRI",
+        "CTR2",
+        "nir_ratio_930_860",
+        "NDRE",
+        "nir_plateau_norm",
+        "WBI",
+        "nir_ratio_950_800",
+        "red_trough_depth"
+      ],
+      "rules": [
+        "IF PRI <= -0.00407 THEN diseased",
+        "IF CTR2 > 0.658 THEN diseased",
+        "IF nir_ratio_930_860 <= 0.249 THEN diseased",
+        "IF NDRE <= 0.006 THEN diseased",
+        "IF nir_plateau_norm <= 1.56 THEN diseased",
+        "IF WBI <= 3.7 THEN diseased",
+        "IF nir_ratio_950_800 <= 0.142 THEN diseased",
+        "IF red_trough_depth <= 0.687 THEN diseased"
+      ],
+      "llm": null,
+      "hybrid": {
+        "per": {
+          "R0": 0.8333,
+          "R1": 0.8056,
+          "R2": 0.8056,
+          "R3": 0.6944
+        },
+        "general": 0.7847
+      },
+      "consensus": {
+        "per": {
+          "R0": 0.8333,
+          "R1": 0.8056,
+          "R2": 0.8056,
+          "R3": 0.6944
+        },
+        "general": 0.7847
+      },
+      "rules_only": {
+        "per": {
+          "R0": 0.5556,
+          "R1": 0.6667,
+          "R2": 0.6667,
+          "R3": 0.5278
+        },
+        "general": 0.6042
+      },
+      "fedavg_all": {
+        "per": {
+          "R0": 0.8333,
+          "R1": 0.8056,
+          "R2": 0.8056,
+          "R3": 0.6944
+        },
+        "general": 0.7847
+      },
+      "conformal": {
+        "coverage": 0.8472222222222222,
+        "abstain_rate": 0.125,
+        "selective_acc": 0.8253968253968254,
+        "hard_accuracy": 0.7847222222222222
+      },
+      "_dur_s": 0.06
+    },
+    "cold_loto_random_s1": {
+      "held": {
+        "R0": {
+          "flagged": [],
+          "safe_rules_acc": 0.6695,
+          "dense_acc": 0.8475,
+          "fewlabel_acc": 0.8519,
+          "fewlabel_route": {
+            "route": "consensus",
+            "inversion_score": 0.1077
+          },
+          "safe_features": [
+            "PRI",
+            "CTR2",
+            "nir_ratio_930_860",
+            "NDRE",
+            "nir_plateau_norm",
+            "WBI",
+            "nir_ratio_950_800",
+            "red_trough_depth"
+          ],
+          "rules": [
+            "IF PRI <= -0.00477 THEN diseased",
+            "IF CTR2 > 0.67 THEN diseased",
+            "IF nir_ratio_930_860 <= 0.247 THEN diseased",
+            "IF NDRE <= 0.00496 THEN diseased",
+            "IF nir_plateau_norm <= 1.55 THEN diseased",
+            "IF WBI <= 3.65 THEN diseased",
+            "IF nir_ratio_950_800 <= 0.142 THEN diseased",
+            "IF red_trough_depth <= 0.684 THEN diseased"
+          ],
+          "llm": null,
+          "conformal": {
+            "coverage": 1.0,
+            "abstain_rate": 0.864406779661017,
+            "selective_acc": 1.0,
+            "hard_accuracy": 0.6694915254237288
+          }
+        },
+        "R1": {
+          "flagged": [],
+          "safe_rules_acc": 0.6838,
+          "dense_acc": 0.8632,
+          "fewlabel_acc": 0.8598,
+          "fewlabel_route": {
+            "route": "consensus",
+            "inversion_score": 0.2185
+          },
+          "safe_features": [
+            "PRI",
+            "CTR2",
+            "nir_ratio_930_860",
+            "NDRE",
+            "nir_plateau_norm",
+            "WBI",
+            "nir_ratio_950_800",
+            "red_trough_depth"
+          ],
+          "rules": [
+            "IF PRI <= -0.00489 THEN diseased",
+            "IF CTR2 > 0.67 THEN diseased",
+            "IF nir_ratio_930_860 <= 0.247 THEN diseased",
+            "IF NDRE <= 0.00496 THEN diseased",
+            "IF nir_plateau_norm <= 1.55 THEN diseased",
+            "IF WBI <= 3.65 THEN diseased",
+            "IF nir_ratio_950_800 <= 0.142 THEN diseased",
+            "IF red_trough_depth <= 0.686 THEN diseased"
+          ],
+          "llm": null,
+          "conformal": {
+            "coverage": 1.0,
+            "abstain_rate": 0.8547008547008547,
+            "selective_acc": 1.0,
+            "hard_accuracy": 0.6837606837606838
+          }
+        },
+        "R2": {
+          "flagged": [],
+          "safe_rules_acc": 0.6496,
+          "dense_acc": 0.8632,
+          "fewlabel_acc": 0.8598,
+          "fewlabel_route": {
+            "route": "consensus",
+            "inversion_score": 0.0436
+          },
+          "safe_features": [
+            "PRI",
+            "CTR2",
+            "nir_ratio_930_860",
+            "NDRE",
+            "nir_plateau_norm",
+            "WBI",
+            "nir_ratio_950_800",
+            "red_trough_depth"
+          ],
+          "rules": [
+            "IF PRI <= -0.00489 THEN diseased",
+            "IF CTR2 > 0.658 THEN diseased",
+            "IF nir_ratio_930_860 <= 0.25 THEN diseased",
+            "IF NDRE <= 0.00603 THEN diseased",
+            "IF nir_plateau_norm <= 1.56 THEN diseased",
+            "IF WBI <= 3.66 THEN diseased",
+            "IF nir_ratio_950_800 <= 0.144 THEN diseased",
+            "IF red_trough_depth <= 0.684 THEN diseased"
+          ],
+          "llm": null,
+          "conformal": {
+            "coverage": 1.0,
+            "abstain_rate": 0.8888888888888888,
+            "selective_acc": 1.0,
+            "hard_accuracy": 0.6495726495726496
+          }
+        },
+        "R3": {
+          "flagged": [],
+          "safe_rules_acc": 0.5983,
+          "dense_acc": 0.8205,
+          "fewlabel_acc": 0.8037,
+          "fewlabel_route": {
+            "route": "consensus",
+            "inversion_score": 0.02
+          },
+          "safe_features": [
+            "PRI",
+            "CTR2",
+            "nir_ratio_930_860",
+            "NDRE",
+            "nir_plateau_norm",
+            "WBI",
+            "nir_ratio_950_800",
+            "red_trough_depth"
+          ],
+          "rules": [
+            "IF PRI <= -0.00477 THEN diseased",
+            "IF CTR2 > 0.658 THEN diseased",
+            "IF nir_ratio_930_860 <= 0.25 THEN diseased",
+            "IF NDRE <= 0.00603 THEN diseased",
+            "IF nir_plateau_norm <= 1.56 THEN diseased",
+            "IF WBI <= 3.66 THEN diseased",
+            "IF nir_ratio_950_800 <= 0.144 THEN diseased",
+            "IF red_trough_depth <= 0.686 THEN diseased"
+          ],
+          "llm": null,
+          "conformal": {
+            "coverage": 0.9914529914529915,
+            "abstain_rate": 0.9230769230769231,
+            "selective_acc": 0.8888888888888888,
+            "hard_accuracy": 0.5982905982905983
+          }
+        }
+      },
+      "MEAN_safe_rules_acc": 0.6503,
+      "MEAN_dense_acc": 0.8486,
+      "_dur_s": 0.19
+    },
+    "infed_tray_s2": {
+      "flagged": [
+        "Tray1"
+      ],
+      "det_scores": {
+        "Tray1": 0.5428,
+        "Tray3": 0.0226,
+        "Tray4": 0.0549,
+        "Tray5": 0.1134
+      },
+      "safe_features": [
+        "PRI",
+        "nir_ratio_930_860",
+        "WBI",
+        "nir_ratio_950_800"
+      ],
+      "rules": [
+        "IF PRI <= -0.00505 THEN diseased",
+        "IF nir_ratio_930_860 <= 0.248 THEN diseased",
+        "IF WBI <= 3.63 THEN diseased",
+        "IF nir_ratio_950_800 <= 0.143 THEN diseased"
+      ],
+      "llm": null,
+      "hybrid": {
+        "per": {
+          "Tray1": 0.9167,
+          "Tray3": 0.8235,
+          "Tray4": 0.9032,
+          "Tray5": 0.8667
+        },
+        "general": 0.8775
+      },
+      "consensus": {
+        "per": {
+          "Tray1": 0.5833,
+          "Tray3": 0.8235,
+          "Tray4": 0.9032,
+          "Tray5": 0.8667
+        },
+        "general": 0.7942
+      },
+      "rules_only": {
+        "per": {
+          "Tray1": 0.75,
+          "Tray3": 0.5882,
+          "Tray4": 0.8387,
+          "Tray5": 0.7667
+        },
+        "general": 0.7359
+      },
+      "fedavg_all": {
+        "per": {
+          "Tray1": 0.7778,
+          "Tray3": 0.7941,
+          "Tray4": 0.9355,
+          "Tray5": 0.9
+        },
+        "general": 0.8518
+      },
+      "conformal": {
+        "coverage": 0.8702290076335878,
+        "abstain_rate": 0.0,
+        "selective_acc": 0.9047619047619048,
+        "hard_accuracy": 0.8778625954198473
+      },
+      "_dur_s": 0.06
+    },
+    "cold_loto_tray_s2": {
+      "held": {
+        "Tray1": {
+          "flagged": [],
+          "safe_rules_acc": 0.5083,
+          "dense_acc": 0.5417,
+          "fewlabel_acc": 0.7364,
+          "fewlabel_route": {
+            "route": "local_inverted",
+            "inversion_score": 0.3569
+          },
+          "safe_features": [
+            "PRI",
+            "CTR2",
+            "nir_ratio_930_860",
+            "NDRE",
+            "nir_plateau_norm",
+            "red_trough_depth"
+          ],
+          "rules": [
+            "IF PRI <= -0.00575 THEN diseased",
+            "IF CTR2 > 0.661 THEN diseased",
+            "IF nir_ratio_930_860 <= 0.254 THEN diseased",
+            "IF NDRE <= 0.00783 THEN diseased",
+            "IF nir_plateau_norm <= 1.56 THEN diseased",
+            "IF red_trough_depth <= 0.693 THEN diseased"
+          ],
+          "llm": null,
+          "conformal": {
+            "coverage": 0.9916666666666667,
+            "abstain_rate": 0.975,
+            "selective_acc": 0.6666666666666666,
+            "hard_accuracy": 0.5083333333333333
+          }
+        },
+        "Tray3": {
+          "flagged": [
+            "Tray1"
+          ],
+          "safe_rules_acc": 0.6667,
+          "dense_acc": 0.9189,
+          "fewlabel_acc": 0.9307,
+          "fewlabel_route": {
+            "route": "consensus",
+            "inversion_score": 0.1588
+          },
+          "safe_features": [
+            "PRI",
+            "nir_ratio_930_860",
+            "WBI",
+            "nir_ratio_950_800"
+          ],
+          "rules": [
+            "IF PRI <= -0.00618 THEN diseased",
+            "IF nir_ratio_930_860 <= 0.257 THEN diseased",
+            "IF WBI <= 3.61 THEN diseased",
+            "IF nir_ratio_950_800 <= 0.143 THEN diseased"
+          ],
+          "llm": null,
+          "conformal": {
+            "coverage": 0.963963963963964,
+            "abstain_rate": 0.8648648648648649,
+            "selective_acc": 0.7333333333333333,
+            "hard_accuracy": 0.6666666666666666
+          }
+        },
+        "Tray4": {
+          "flagged": [
+            "Tray1"
+          ],
+          "safe_rules_acc": 0.8431,
+          "dense_acc": 0.9216,
+          "fewlabel_acc": 0.9239,
+          "fewlabel_route": {
+            "route": "consensus",
+            "inversion_score": 0.0706
+          },
+          "safe_features": [
+            "PRI",
+            "nir_ratio_930_860"
+          ],
+          "rules": [
+            "IF PRI <= -0.00504 THEN diseased",
+            "IF nir_ratio_930_860 <= 0.254 THEN diseased"
+          ],
+          "llm": null,
+          "conformal": {
+            "coverage": 0.9803921568627451,
+            "abstain_rate": 0.7549019607843137,
+            "selective_acc": 0.92,
+            "hard_accuracy": 0.8431372549019608
+          }
+        },
+        "Tray5": {
+          "flagged": [
+            "Tray1"
+          ],
+          "safe_rules_acc": 0.8586,
+          "dense_acc": 0.7172,
+          "fewlabel_acc": 0.7191,
+          "fewlabel_route": {
+            "route": "consensus",
+            "inversion_score": 0.1753
+          },
+          "safe_features": [
+            "PRI",
+            "nir_ratio_930_860"
+          ],
+          "rules": [
+            "IF PRI <= -0.00461 THEN diseased",
+            "IF nir_ratio_930_860 <= 0.25 THEN diseased"
+          ],
+          "llm": null,
+          "conformal": {
+            "coverage": 1.0,
+            "abstain_rate": 0.7474747474747475,
+            "selective_acc": 1.0,
+            "hard_accuracy": 0.8585858585858586
+          }
+        }
+      },
+      "MEAN_safe_rules_acc": 0.7192,
+      "MEAN_dense_acc": 0.7749,
+      "_dur_s": 0.14
+    },
+    "infed_random_s2": {
+      "flagged": [],
+      "det_scores": {
+        "R0": 0.0332,
+        "R1": 0.0,
+        "R2": 0.0252,
+        "R3": 0.0123
+      },
+      "safe_features": [
+        "PRI",
+        "CTR2",
+        "nir_ratio_930_860",
+        "NDRE",
+        "nir_plateau_norm",
+        "WBI",
+        "nir_ratio_950_800",
+        "red_trough_depth"
+      ],
+      "rules": [
+        "IF PRI <= -0.00506 THEN diseased",
+        "IF CTR2 > 0.685 THEN diseased",
+        "IF nir_ratio_930_860 <= 0.251 THEN diseased",
+        "IF NDRE <= 0.0045 THEN diseased",
+        "IF nir_plateau_norm <= 1.55 THEN diseased",
+        "IF WBI <= 3.71 THEN diseased",
+        "IF nir_ratio_950_800 <= 0.144 THEN diseased",
+        "IF red_trough_depth <= 0.673 THEN diseased"
+      ],
+      "llm": null,
+      "hybrid": {
+        "per": {
+          "R0": 0.8611,
+          "R1": 0.7778,
+          "R2": 0.8889,
+          "R3": 0.8333
+        },
+        "general": 0.8403
+      },
+      "consensus": {
+        "per": {
+          "R0": 0.8611,
+          "R1": 0.7778,
+          "R2": 0.8889,
+          "R3": 0.8333
+        },
+        "general": 0.8403
+      },
+      "rules_only": {
+        "per": {
+          "R0": 0.6389,
+          "R1": 0.6111,
+          "R2": 0.7222,
+          "R3": 0.6667
+        },
+        "general": 0.6597
+      },
+      "fedavg_all": {
+        "per": {
+          "R0": 0.8611,
+          "R1": 0.7778,
+          "R2": 0.8889,
+          "R3": 0.8333
+        },
+        "general": 0.8403
+      },
+      "conformal": {
+        "coverage": 0.9166666666666666,
+        "abstain_rate": 0.20833333333333334,
+        "selective_acc": 0.8947368421052632,
+        "hard_accuracy": 0.8402777777777778
+      },
+      "_dur_s": 0.07
+    },
+    "cold_loto_random_s2": {
+      "held": {
+        "R0": {
+          "flagged": [],
+          "safe_rules_acc": 0.6356,
+          "dense_acc": 0.8559,
+          "fewlabel_acc": 0.8426,
+          "fewlabel_route": {
+            "route": "consensus",
+            "inversion_score": 0.0394
+          },
+          "safe_features": [
+            "PRI",
+            "CTR2",
+            "nir_ratio_930_860",
+            "NDRE",
+            "nir_plateau_norm",
+            "WBI",
+            "nir_ratio_950_800",
+            "red_trough_depth"
+          ],
+          "rules": [
+            "IF PRI <= -0.00452 THEN diseased",
+            "IF CTR2 > 0.666 THEN diseased",
+            "IF nir_ratio_930_860 <= 0.248 THEN diseased",
+            "IF NDRE <= 0.00563 THEN diseased",
+            "IF nir_plateau_norm <= 1.56 THEN diseased",
+            "IF WBI <= 3.67 THEN diseased",
+            "IF nir_ratio_950_800 <= 0.143 THEN diseased",
+            "IF red_trough_depth <= 0.68 THEN diseased"
+          ],
+          "llm": null,
+          "conformal": {
+            "coverage": 1.0,
+            "abstain_rate": 0.8983050847457628,
+            "selective_acc": 1.0,
+            "hard_accuracy": 0.635593220338983
+          }
+        },
+        "R1": {
+          "flagged": [],
+          "safe_rules_acc": 0.641,
+          "dense_acc": 0.8547,
+          "fewlabel_acc": 0.8598,
+          "fewlabel_route": {
+            "route": "consensus",
+            "inversion_score": 0.1569
+          },
+          "safe_features": [
+            "PRI",
+            "CTR2",
+            "nir_ratio_930_860",
+            "NDRE",
+            "nir_plateau_norm",
+            "WBI",
+            "nir_ratio_950_800",
+            "red_trough_depth"
+          ],
+          "rules": [
+            "IF PRI <= -0.00452 THEN diseased",
+            "IF CTR2 > 0.658 THEN diseased",
+            "IF nir_ratio_930_860 <= 0.25 THEN diseased",
+            "IF NDRE <= 0.00563 THEN diseased",
+            "IF nir_plateau_norm <= 1.55 THEN diseased",
+            "IF WBI <= 3.66 THEN diseased",
+            "IF nir_ratio_950_800 <= 0.145 THEN diseased",
+            "IF red_trough_depth <= 0.679 THEN diseased"
+          ],
+          "llm": null,
+          "conformal": {
+            "coverage": 1.0,
+            "abstain_rate": 0.8974358974358975,
+            "selective_acc": 1.0,
+            "hard_accuracy": 0.6410256410256411
+          }
+        },
+        "R2": {
+          "flagged": [],
+          "safe_rules_acc": 0.6581,
+          "dense_acc": 0.8291,
+          "fewlabel_acc": 0.8318,
+          "fewlabel_route": {
+            "route": "consensus",
+            "inversion_score": 0.0874
+          },
+          "safe_features": [
+            "PRI",
+            "CTR2",
+            "nir_ratio_930_860",
+            "NDRE",
+            "nir_plateau_norm",
+            "WBI",
+            "nir_ratio_950_800",
+            "red_trough_depth"
+          ],
+          "rules": [
+            "IF PRI <= -0.00469 THEN diseased",
+            "IF CTR2 > 0.666 THEN diseased",
+            "IF nir_ratio_930_860 <= 0.248 THEN diseased",
+            "IF NDRE <= 0.00579 THEN diseased",
+            "IF nir_plateau_norm <= 1.55 THEN diseased",
+            "IF WBI <= 3.66 THEN diseased",
+            "IF nir_ratio_950_800 <= 0.145 THEN diseased",
+            "IF red_trough_depth <= 0.679 THEN diseased"
+          ],
+          "llm": null,
+          "conformal": {
+            "coverage": 0.9914529914529915,
+            "abstain_rate": 0.8632478632478633,
+            "selective_acc": 0.9375,
+            "hard_accuracy": 0.6581196581196581
+          }
+        },
+        "R3": {
+          "flagged": [],
+          "safe_rules_acc": 0.6496,
+          "dense_acc": 0.8462,
+          "fewlabel_acc": 0.8505,
+          "fewlabel_route": {
+            "route": "consensus",
+            "inversion_score": 0.2004
+          },
+          "safe_features": [
+            "PRI",
+            "CTR2",
+            "nir_ratio_930_860",
+            "NDRE",
+            "nir_plateau_norm",
+            "WBI",
+            "nir_ratio_950_800",
+            "red_trough_depth"
+          ],
+          "rules": [
+            "IF PRI <= -0.00469 THEN diseased",
+            "IF CTR2 > 0.658 THEN diseased",
+            "IF nir_ratio_930_860 <= 0.25 THEN diseased",
+            "IF NDRE <= 0.00579 THEN diseased",
+            "IF nir_plateau_norm <= 1.56 THEN diseased",
+            "IF WBI <= 3.67 THEN diseased",
+            "IF nir_ratio_950_800 <= 0.143 THEN diseased",
+            "IF red_trough_depth <= 0.68 THEN diseased"
+          ],
+          "llm": null,
+          "conformal": {
+            "coverage": 1.0,
+            "abstain_rate": 0.8888888888888888,
+            "selective_acc": 1.0,
+            "hard_accuracy": 0.6495726495726496
+          }
+        }
+      },
+      "MEAN_safe_rules_acc": 0.6461,
+      "MEAN_dense_acc": 0.8465,
+      "_dur_s": 0.18
+    }
+  },
+  "config": {
+    "seeds": 3,
+    "partitions": [
+      "tray",
+      "random"
+    ],
+    "protocols": [
+      "infed",
+      "cold_loto"
+    ],
+    "k_label": 10,
+    "n_clients": 4,
+    "llm": false,
+    "aggregator_model": "gpt-oss-120b",
+    "resume": false,
+    "out": null
+  }
+}

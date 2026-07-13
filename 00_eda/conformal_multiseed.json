@@ -1,0 +1,426 @@
+{
+  "cells": {
+    "prob_logistic_heldTray1_s0": {
+      "held": "Tray1",
+      "base": "prob",
+      "agg": "logistic",
+      "report": {
+        "alpha": 0.1,
+        "scorer": "prob",
+        "n_cal": 95,
+        "mondrian": true,
+        "q": 0.5190594409644782,
+        "q_by_class": {
+          "0": 0.2592284564347114,
+          "1": 0.5492727677344619
+        },
+        "empty_rate": 0.08333333333333333,
+        "singleton_rate": 0.9166666666666666,
+        "abstain_rate": 0.0,
+        "mean_set_size": 0.9166666666666666,
+        "coverage": 0.24166666666666667,
+        "coverage_by_class": {
+          "0": 0.05,
+          "1": 0.43333333333333335
+        },
+        "selective_acc": 0.2636363636363636,
+        "accept_rate": 0.9166666666666666,
+        "hard_accuracy": 0.20833333333333334
+      },
+      "few_label": {
+        "5": 0.22,
+        "10": 0.24,
+        "20": 0.205
+      }
+    },
+    "prob_logistic_heldTray3_s0": {
+      "held": "Tray3",
+      "base": "prob",
+      "agg": "logistic",
+      "report": {
+        "alpha": 0.1,
+        "scorer": "prob",
+        "n_cal": 97,
+        "mondrian": true,
+        "q": 0.7792638470551657,
+        "q_by_class": {
+          "0": 0.8897719222777317,
+          "1": 0.2618554078435964
+        },
+        "empty_rate": 0.0,
+        "singleton_rate": 0.8738738738738738,
+        "abstain_rate": 0.12612612612612611,
+        "mean_set_size": 1.1261261261261262,
+        "coverage": 0.918918918918919,
+        "coverage_by_class": {
+          "0": 0.9090909090909091,
+          "1": 0.9253731343283582
+        },
+        "selective_acc": 0.9072164948453608,
+        "accept_rate": 0.8738738738738738,
+        "hard_accuracy": 0.9009009009009009
+      },
+      "few_label": {
+        "5": 0.94,
+        "10": 0.93,
+        "20": 0.91
+      }
+    },
+    "prob_logistic_heldTray4_s0": {
+      "held": "Tray4",
+      "base": "prob",
+      "agg": "logistic",
+      "report": {
+        "alpha": 0.1,
+        "scorer": "prob",
+        "n_cal": 100,
+        "mondrian": true,
+        "q": 0.6745166919484916,
+        "q_by_class": {
+          "0": 0.7238827234508695,
+          "1": 0.6916638089763762
+        },
+        "empty_rate": 0.0,
+        "singleton_rate": 0.6862745098039216,
+        "abstain_rate": 0.3137254901960784,
+        "mean_set_size": 1.3137254901960784,
+        "coverage": 0.9411764705882353,
+        "coverage_by_class": {
+          "0": 0.9459459459459459,
+          "1": 0.9384615384615385
+        },
+        "selective_acc": 0.9142857142857143,
+        "accept_rate": 0.6862745098039216,
+        "hard_accuracy": 0.8333333333333334
+      },
+      "few_label": {
+        "5": 0.92,
+        "10": 0.95,
+        "20": 0.945
+      }
+    },
+    "prob_logistic_heldTray5_s0": {
+      "held": "Tray5",
+      "base": "prob",
+      "agg": "logistic",
+      "report": {
+        "alpha": 0.1,
+        "scorer": "prob",
+        "n_cal": 101,
+        "mondrian": true,
+        "q": 0.6360737117270643,
+        "q_by_class": {
+          "0": 0.6975698756872231,
+          "1": 0.6209299978751512
+        },
+        "empty_rate": 0.0,
+        "singleton_rate": 0.6868686868686869,
+        "abstain_rate": 0.31313131313131315,
+        "mean_set_size": 1.3131313131313131,
+        "coverage": 0.8585858585858586,
+        "coverage_by_class": {
+          "0": 1.0,
+          "1": 0.7666666666666667
+        },
+        "selective_acc": 0.7941176470588235,
+        "accept_rate": 0.6868686868686869,
+        "hard_accuracy": 0.7272727272727273
+      },
+      "few_label": {
+        "5": 0.8,
+        "10": 0.85,
+        "20": 0.875
+      }
+    },
+    "prob_logistic_heldTray1_s1": {
+      "held": "Tray1",
+      "base": "prob",
+      "agg": "logistic",
+      "report": {
+        "alpha": 0.1,
+        "scorer": "prob",
+        "n_cal": 95,
+        "mondrian": true,
+        "q": 0.5529233637995057,
+        "q_by_class": {
+          "0": 0.4304018754046953,
+          "1": 0.6462403372824141
+        },
+        "empty_rate": 0.0,
+        "singleton_rate": 0.9333333333333333,
+        "abstain_rate": 0.06666666666666667,
+        "mean_set_size": 1.0666666666666667,
+        "coverage": 0.31666666666666665,
+        "coverage_by_class": {
+          "0": 0.1,
+          "1": 0.5333333333333333
+        },
+        "selective_acc": 0.26785714285714285,
+        "accept_rate": 0.9333333333333333,
+        "hard_accuracy": 0.225
+      },
+      "few_label": {
+        "5": 0.26,
+        "10": 0.36,
+        "20": 0.305
+      }
+    },
+    "prob_logistic_heldTray3_s1": {
+      "held": "Tray3",
+      "base": "prob",
+      "agg": "logistic",
+      "report": {
+        "alpha": 0.1,
+        "scorer": "prob",
+        "n_cal": 97,
+        "mondrian": true,
+        "q": 0.8003914448035316,
+        "q_by_class": {
+          "0": 0.9584211066760954,
+          "1": 0.34948121146111744
+        },
+        "empty_rate": 0.0,
+        "singleton_rate": 0.6666666666666666,
+        "abstain_rate": 0.3333333333333333,
+        "mean_set_size": 1.3333333333333333,
+        "coverage": 0.8108108108108109,
+        "coverage_by_class": {
+          "0": 0.8636363636363636,
+          "1": 0.7761194029850746
+        },
+        "selective_acc": 0.7162162162162162,
+        "accept_rate": 0.6666666666666666,
+        "hard_accuracy": 0.8198198198198198
+      },
+      "few_label": {
+        "5": 0.82,
+        "10": 0.81,
+        "20": 0.79
+      }
+    },
+    "prob_logistic_heldTray4_s1": {
+      "held": "Tray4",
+      "base": "prob",
+      "agg": "logistic",
+      "report": {
+        "alpha": 0.1,
+        "scorer": "prob",
+        "n_cal": 100,
+        "mondrian": true,
+        "q": 0.8050600453372262,
+        "q_by_class": {
+          "0": 0.9120670837717696,
+          "1": 0.8477344128755786
+        },
+        "empty_rate": 0.0,
+        "singleton_rate": 0.38235294117647056,
+        "abstain_rate": 0.6176470588235294,
+        "mean_set_size": 1.6176470588235294,
+        "coverage": 0.9411764705882353,
+        "coverage_by_class": {
+          "0": 0.918918918918919,
+          "1": 0.9538461538461539
+        },
+        "selective_acc": 0.8461538461538461,
+        "accept_rate": 0.38235294117647056,
+        "hard_accuracy": 0.7843137254901961
+      },
+      "few_label": {
+        "5": 0.92,
+        "10": 0.94,
+        "20": 0.955
+      }
+    },
+    "prob_logistic_heldTray5_s1": {
+      "held": "Tray5",
+      "base": "prob",
+      "agg": "logistic",
+      "report": {
+        "alpha": 0.1,
+        "scorer": "prob",
+        "n_cal": 101,
+        "mondrian": true,
+        "q": 0.6300458347727882,
+        "q_by_class": {
+          "0": 0.7452751347137918,
+          "1": 0.5442231197332633
+        },
+        "empty_rate": 0.0,
+        "singleton_rate": 0.7070707070707071,
+        "abstain_rate": 0.29292929292929293,
+        "mean_set_size": 1.292929292929293,
+        "coverage": 0.8686868686868687,
+        "coverage_by_class": {
+          "0": 0.9743589743589743,
+          "1": 0.8
+        },
+        "selective_acc": 0.8142857142857143,
+        "accept_rate": 0.7070707070707071,
+        "hard_accuracy": 0.7777777777777778
+      },
+      "few_label": {
+        "5": 0.74,
+        "10": 0.86,
+        "20": 0.89
+      }
+    },
+    "prob_logistic_heldTray1_s2": {
+      "held": "Tray1",
+      "base": "prob",
+      "agg": "logistic",
+      "report": {
+        "alpha": 0.1,
+        "scorer": "prob",
+        "n_cal": 95,
+        "mondrian": true,
+        "q": 0.6573396510104602,
+        "q_by_class": {
+          "0": 0.22156896873088716,
+          "1": 0.6837613584137402
+        },
+        "empty_rate": 0.1,
+        "singleton_rate": 0.9,
+        "abstain_rate": 0.0,
+        "mean_set_size": 0.9,
+        "coverage": 0.30833333333333335,
+        "coverage_by_class": {
+          "0": 0.05,
+          "1": 0.5666666666666667
+        },
+        "selective_acc": 0.3425925925925926,
+        "accept_rate": 0.9,
+        "hard_accuracy": 0.275
+      },
+      "few_label": {
+        "5": 0.24,
+        "10": 0.31,
+        "20": 0.33
+      }
+    },
+    "prob_logistic_heldTray3_s2": {
+      "held": "Tray3",
+      "base": "prob",
+      "agg": "logistic",
+      "report": {
+        "alpha": 0.1,
+        "scorer": "prob",
+        "n_cal": 97,
+        "mondrian": true,
+        "q": 0.6993767852022424,
+        "q_by_class": {
+          "0": 0.8008409083807013,
+          "1": 0.38903931110477474
+        },
+        "empty_rate": 0.0,
+        "singleton_rate": 0.9369369369369369,
+        "abstain_rate": 0.06306306306306306,
+        "mean_set_size": 1.063063063063063,
+        "coverage": 0.963963963963964,
+        "coverage_by_class": {
+          "0": 0.9090909090909091,
+          "1": 1.0
+        },
+        "selective_acc": 0.9615384615384616,
+        "accept_rate": 0.9369369369369369,
+        "hard_accuracy": 0.8918918918918919
+      },
+      "few_label": {
+        "5": 0.92,
+        "10": 0.93,
+        "20": 0.95
+      }
+    },
+    "prob_logistic_heldTray4_s2": {
+      "held": "Tray4",
+      "base": "prob",
+      "agg": "logistic",
+      "report": {
+        "alpha": 0.1,
+        "scorer": "prob",
+        "n_cal": 100,
+        "mondrian": true,
+        "q": 0.614272693420639,
+        "q_by_class": {
+          "0": 0.638164073149097,
+          "1": 0.6140577064546507
+        },
+        "empty_rate": 0.0,
+        "singleton_rate": 0.9313725490196079,
+        "abstain_rate": 0.06862745098039216,
+        "mean_set_size": 1.0686274509803921,
+        "coverage": 0.9117647058823529,
+        "coverage_by_class": {
+          "0": 0.8648648648648649,
+          "1": 0.9384615384615385
+        },
+        "selective_acc": 0.9052631578947369,
+        "accept_rate": 0.9313725490196079,
+        "hard_accuracy": 0.8921568627450981
+      },
+      "few_label": {
+        "5": 0.92,
+        "10": 0.89,
+        "20": 0.93
+      }
+    },
+    "prob_logistic_heldTray5_s2": {
+      "held": "Tray5",
+      "base": "prob",
+      "agg": "logistic",
+      "report": {
+        "alpha": 0.1,
+        "scorer": "prob",
+        "n_cal": 101,
+        "mondrian": true,
+        "q": 0.7714979531647702,
+        "q_by_class": {
+          "0": 0.8445909720114533,
+          "1": 0.6122581968757403
+        },
+        "empty_rate": 0.0,
+        "singleton_rate": 0.5454545454545454,
+        "abstain_rate": 0.45454545454545453,
+        "mean_set_size": 1.4545454545454546,
+        "coverage": 0.9191919191919192,
+        "coverage_by_class": {
+          "0": 0.9743589743589743,
+          "1": 0.8833333333333333
+        },
+        "selective_acc": 0.8518518518518519,
+        "accept_rate": 0.5454545454545454,
+        "hard_accuracy": 0.7878787878787878
+      },
+      "few_label": {
+        "5": 0.9,
+        "10": 0.87,
+        "20": 0.925
+      }
+    }
+  },
+  "config": {
+    "seeds": 3,
+    "aggregators": [
+      "reasoningbank",
+      "expel"
+    ],
+    "bases": [
+      "prob"
+    ],
+    "alpha": 0.1,
+    "no_mondrian": false,
+    "cal_frac": 0.3,
+    "k_cold": [
+      5,
+      10,
+      20
+    ],
+    "eval_examples": 16,
+    "rounds": 4,
+    "concurrency": 8,
+    "client_model": "llama-3.1-8b-instruct",
+    "aggregator_model": "gpt-oss-120b",
+    "mock": false,
+    "resume": false,
+    "skip_preflight": true
+  }
+}

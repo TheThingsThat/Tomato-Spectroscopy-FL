@@ -1,0 +1,182 @@
+{
+  "ceilings_randomCV_auc": {
+    "raw256": 0.674,
+    "bspline10": 0.696,
+    "named15": 0.676
+  },
+  "federated_classical": {
+    "fedavg_logistic": [
+      0.6217,
+      0.0133,
+      0.6597,
+      0.0121,
+      0.2727
+    ],
+    "rulefit": [
+      0.6774,
+      0.1733,
+      0.6707,
+      0.1008,
+      0.3731
+    ],
+    "nn_fedprox": [
+      0.6859,
+      0.0133,
+      0.6837,
+      0.0,
+      null
+    ]
+  },
+  "llm_rules": {
+    "rb_showwork|core4": {
+      "n_shown": 4,
+      "infed_acc": 0.797,
+      "cross_acc": 0.7972,
+      "cross_recall": 0.0148,
+      "cross_precision": 0.5789
+    },
+    "rb_showwork|core8": {
+      "n_shown": 8,
+      "infed_acc": 0.8,
+      "cross_acc": 0.7946,
+      "cross_recall": 0.0121,
+      "cross_precision": 0.2812
+    },
+    "rb_showwork|core12": {
+      "n_shown": 12,
+      "infed_acc": 0.8,
+      "cross_acc": 0.7965,
+      "cross_recall": 0.0,
+      "cross_precision": null
+    },
+    "rb_showwork|all15": {
+      "n_shown": 15,
+      "infed_acc": 0.8,
+      "cross_acc": 0.7938,
+      "cross_recall": 0.0013,
+      "cross_precision": 0.0714
+    },
+    "llm_showwork|core4": {
+      "n_shown": 4,
+      "infed_acc": 0.8,
+      "cross_acc": 0.7965,
+      "cross_recall": 0.0,
+      "cross_precision": null
+    },
+    "llm_showwork|core8": {
+      "n_shown": 8,
+      "infed_acc": 0.8,
+      "cross_acc": 0.7965,
+      "cross_recall": 0.0,
+      "cross_precision": null
+    },
+    "llm_showwork|core12": {
+      "n_shown": 12,
+      "infed_acc": 0.8,
+      "cross_acc": 0.7965,
+      "cross_recall": 0.0,
+      "cross_precision": null
+    },
+    "llm_showwork|all15": {
+      "n_shown": 15,
+      "infed_acc": 0.8,
+      "cross_acc": 0.7965,
+      "cross_recall": 0.0,
+      "cross_precision": null
+    }
+  },
+  "pos_frac": 0.203,
+  "n": 1224,
+  "transferable_ranked_by_f1": [
+    {
+      "method": "RuleFit-linear (B-spline lin + NAMED rules)",
+      "type": "classical",
+      "auc": 0.6731,
+      "f1": 0.267,
+      "mcc": 0.195,
+      "recall": 0.187,
+      "precision": 0.466
+    },
+    {
+      "method": "RuleFit (named rules only)",
+      "type": "classical",
+      "auc": 0.6353,
+      "f1": 0.257,
+      "mcc": 0.199,
+      "recall": 0.175,
+      "precision": 0.489
+    },
+    {
+      "method": "RuleFit (B-spline lin + B-SPLINE rules)",
+      "type": "classical",
+      "auc": 0.6707,
+      "f1": 0.159,
+      "mcc": 0.102,
+      "recall": 0.101,
+      "precision": 0.373
+    },
+    {
+      "method": "dense logistic (named)",
+      "type": "classical",
+      "auc": 0.648,
+      "f1": 0.038,
+      "mcc": 0.035,
+      "recall": 0.02,
+      "precision": 0.326
+    },
+    {
+      "method": "dense logistic (B-spline)",
+      "type": "classical",
+      "auc": 0.6596,
+      "f1": 0.035,
+      "mcc": 0.029,
+      "recall": 0.019,
+      "precision": 0.304
+    },
+    {
+      "method": "rb_showwork\u00b7core4 (LLM rules)",
+      "type": "LLM",
+      "auc": null,
+      "f1": 0.029,
+      "mcc": 0.068,
+      "recall": 0.015,
+      "precision": 0.579
+    },
+    {
+      "method": "FedAvg logistic (B-spline)",
+      "type": "classical",
+      "auc": 0.6597,
+      "f1": 0.023,
+      "mcc": 0.017,
+      "recall": 0.012,
+      "precision": 0.273
+    },
+    {
+      "method": "rb_showwork\u00b7core8 (LLM rules)",
+      "type": "LLM",
+      "auc": null,
+      "f1": 0.023,
+      "mcc": 0.018,
+      "recall": 0.012,
+      "precision": 0.281
+    },
+    {
+      "method": "NN + FedProx (B-spline)",
+      "type": "classical",
+      "auc": 0.6837,
+      "f1": 0.0,
+      "mcc": 0.0,
+      "recall": 0.0,
+      "precision": 0.0
+    },
+    {
+      "method": "llm_showwork\u00b7core4 (LLM rules)",
+      "type": "LLM",
+      "auc": null,
+      "f1": 0.0,
+      "mcc": 0.0,
+      "recall": 0.0,
+      "precision": 0.0
+    }
+  ]
+}

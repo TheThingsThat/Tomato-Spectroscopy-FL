@@ -1,0 +1,526 @@
+{
+  "cells": {
+    "fedavg_logistic_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.5,
+          "f1": 0.5909
+        },
+        "Tray3": {
+          "acc": 0.9706,
+          "f1": 0.9767
+        },
+        "Tray4": {
+          "acc": 0.9355,
+          "f1": 0.95
+        },
+        "Tray5": {
+          "acc": 0.9333,
+          "f1": 0.9474
+        }
+      },
+      "general_acc": 0.8349,
+      "general_f1": 0.8662
+    },
+    "cluster_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.5,
+          "f1": 0.6667
+        },
+        "Tray3": {
+          "acc": 0.6176,
+          "f1": 0.7636
+        },
+        "Tray4": {
+          "acc": 0.6452,
+          "f1": 0.7843
+        },
+        "Tray5": {
+          "acc": 0.6,
+          "f1": 0.75
+        }
+      },
+      "general_acc": 0.5907,
+      "general_f1": 0.7411,
+      "rules": [],
+      "history": [
+        {
+          "round": 1,
+          "k": 0,
+          "val_acc": 0.587,
+          "client_llm_acc": {
+            "Tray1": 0.688,
+            "Tray3": 0.688,
+            "Tray4": 0.562,
+            "Tray5": 0.5
+          },
+          "aggregator_calls": 0,
+          "total_aggregator_calls": 0
+        },
+        {
+          "round": 2,
+          "k": 0,
+          "val_acc": 0.587,
+          "client_llm_acc": {
+            "Tray1": 0.562,
+            "Tray3": 0.562,
+            "Tray4": 0.688,
+            "Tray5": 0.5
+          },
+          "aggregator_calls": 0,
+          "total_aggregator_calls": 0
+        },
+        {
+          "round": 3,
+          "k": 0,
+          "val_acc": 0.587,
+          "client_llm_acc": {
+            "Tray1": 0.562,
+            "Tray3": 0.625,
+            "Tray4": 0.625,
+            "Tray5": 0.5
+          },
+          "aggregator_calls": 0,
+          "total_aggregator_calls": 0
+        },
+        {
+          "round": 4,
+          "k": 0,
+          "val_acc": 0.587,
+          "client_llm_acc": {
+            "Tray1": 0.562,
+            "Tray3": 0.625,
+            "Tray4": 0.562,
+            "Tray5": 0.5
+          },
+          "aggregator_calls": 0,
+          "total_aggregator_calls": 0
+        }
+      ],
+      "aggregator_calls": 0
+    },
+    "hybrid_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.3333,
+          "f1": 0.3333
+        },
+        "Tray3": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray4": {
+          "acc": 0.871,
+          "f1": 0.8947
+        },
+        "Tray5": {
+          "acc": 0.5333,
+          "f1": 0.4167
+        }
+      },
+      "general_acc": 0.6844,
+      "general_f1": 0.6612,
+      "rules": [
+        "IF CTR2 <= 0.7 THEN healthy"
+      ],
+      "history": [
+        {
+          "round": 1,
+          "k": 1,
+          "val_acc": 0.6304,
+          "client_llm_acc": {
+            "Tray1": 0.688,
+            "Tray3": 0.688,
+            "Tray4": 0.562,
+            "Tray5": 0.5
+          },
+          "aggregator_calls": 2,
+          "total_aggregator_calls": 2
+        },
+        {
+          "round": 2,
+          "k": 1,
+          "val_acc": 0.6304,
+          "client_llm_acc": {
+            "Tray1": 0.688,
+            "Tray3": 0.625,
+            "Tray4": 0.688,
+            "Tray5": 0.438
+          },
+          "aggregator_calls": 1,
+          "total_aggregator_calls": 3
+        },
+        {
+          "round": 3,
+          "k": 1,
+          "val_acc": 0.6304,
+          "client_llm_acc": {
+            "Tray1": 0.875,
+            "Tray3": 0.75,
+            "Tray4": 0.312,
+            "Tray5": 0.438
+          },
+          "aggregator_calls": 2,
+          "total_aggregator_calls": 5
+        },
+        {
+          "round": 4,
+          "k": 1,
+          "val_acc": 0.6304,
+          "client_llm_acc": {
+            "Tray1": 0.875,
+            "Tray3": 0.688,
+            "Tray4": 0.438,
+            "Tray5": 0.438
+          },
+          "aggregator_calls": 2,
+          "total_aggregator_calls": 7
+        }
+      ],
+      "aggregator_calls": 7
+    },
+    "llm_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.4722,
+          "f1": 0.6275
+        },
+        "Tray3": {
+          "acc": 0.8824,
+          "f1": 0.913
+        },
+        "Tray4": {
+          "acc": 0.8387,
+          "f1": 0.8889
+        },
+        "Tray5": {
+          "acc": 0.7667,
+          "f1": 0.8293
+        }
+      },
+      "general_acc": 0.74,
+      "general_f1": 0.8147,
+      "rules": [
+        "IF CTR2 <= 0.587 THEN healthy"
+      ],
+      "history": [
+        {
+          "round": 1,
+          "k": 1,
+          "val_acc": 0.6957,
+          "client_llm_acc": {
+            "Tray1": 0.688,
+            "Tray3": 0.688,
+            "Tray4": 0.625,
+            "Tray5": 0.5
+          },
+          "aggregator_calls": 1,
+          "total_aggregator_calls": 1
+        },
+        {
+          "round": 2,
+          "k": 1,
+          "val_acc": 0.6957,
+          "client_llm_acc": {
+            "Tray1": 0.562,
+            "Tray3": 0.562,
+            "Tray4": 0.688,
+            "Tray5": 0.562
+          },
+          "aggregator_calls": 1,
+          "total_aggregator_calls": 2
+        },
+        {
+          "round": 3,
+          "k": 1,
+          "val_acc": 0.6957,
+          "client_llm_acc": {
+            "Tray1": 0.625,
+            "Tray3": 0.688,
+            "Tray4": 0.625,
+            "Tray5": 0.562
+          },
+          "aggregator_calls": 1,
+          "total_aggregator_calls": 3
+        },
+        {
+          "round": 4,
+          "k": 1,
+          "val_acc": 0.6957,
+          "client_llm_acc": {
+            "Tray1": 0.562,
+            "Tray3": 0.688,
+            "Tray4": 0.688,
+            "Tray5": 0.562
+          },
+          "aggregator_calls": 1,
+          "total_aggregator_calls": 4
+        }
+      ],
+      "aggregator_calls": 4
+    },
+    "expel_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.5833,
+          "f1": 0.5714
+        },
+        "Tray3": {
+          "acc": 0.8235,
+          "f1": 0.8571
+        },
+        "Tray4": {
+          "acc": 0.7097,
+          "f1": 0.7907
+        },
+        "Tray5": {
+          "acc": 0.8,
+          "f1": 0.8421
+        }
+      },
+      "general_acc": 0.7291,
+      "general_f1": 0.7653,
+      "rules": [
+        "IF PRI > 0 THEN healthy"
+      ],
+      "history": [
+        {
+          "round": 1,
+          "k": 1,
+          "val_acc": 0.8043,
+          "client_llm_acc": {
+            "Tray1": 0.688,
+            "Tray3": 0.688,
+            "Tray4": 0.625,
+            "Tray5": 0.5
+          },
+          "aggregator_calls": 11,
+          "total_aggregator_calls": 11
+        },
+        {
+          "round": 2,
+          "k": 1,
+          "val_acc": 0.8043,
+          "client_llm_acc": {
+            "Tray1": 0.312,
+            "Tray3": 0.5,
+            "Tray4": 0.875,
+            "Tray5": 0.5
+          },
+          "aggregator_calls": 11,
+          "total_aggregator_calls": 22
+        },
+        {
+          "round": 3,
+          "k": 1,
+          "val_acc": 0.8043,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.5,
+            "Tray4": 0.75,
+            "Tray5": 0.5
+          },
+          "aggregator_calls": 11,
+          "total_aggregator_calls": 33
+        },
+        {
+          "round": 4,
+          "k": 1,
+          "val_acc": 0.8043,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.5,
+            "Tray4": 0.75,
+            "Tray5": 0.5
+          },
+          "aggregator_calls": 11,
+          "total_aggregator_calls": 44
+        }
+      ],
+      "aggregator_calls": 44
+    },
+    "reasoningbank_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.5,
+          "f1": 0.6667
+        },
+        "Tray3": {
+          "acc": 0.6176,
+          "f1": 0.7636
+        },
+        "Tray4": {
+          "acc": 0.6452,
+          "f1": 0.7843
+        },
+        "Tray5": {
+          "acc": 0.6,
+          "f1": 0.75
+        }
+      },
+      "general_acc": 0.5907,
+      "general_f1": 0.7411,
+      "rules": [],
+      "history": [
+        {
+          "round": 1,
+          "k": 0,
+          "val_acc": 0.587,
+          "client_llm_acc": {
+            "Tray1": 0.688,
+            "Tray3": 0.688,
+            "Tray4": 0.562,
+            "Tray5": 0.5
+          },
+          "aggregator_calls": 2,
+          "total_aggregator_calls": 2
+        },
+        {
+          "round": 2,
+          "k": 0,
+          "val_acc": 0.587,
+          "client_llm_acc": {
+            "Tray1": 0.562,
+            "Tray3": 0.562,
+            "Tray4": 0.688,
+            "Tray5": 0.5
+          },
+          "aggregator_calls": 2,
+          "total_aggregator_calls": 4
+        },
+        {
+          "round": 3,
+          "k": 0,
+          "val_acc": 0.587,
+          "client_llm_acc": {
+            "Tray1": 0.562,
+            "Tray3": 0.625,
+            "Tray4": 0.625,
+            "Tray5": 0.5
+          },
+          "aggregator_calls": 2,
+          "total_aggregator_calls": 6
+        },
+        {
+          "round": 4,
+          "k": 0,
+          "val_acc": 0.587,
+          "client_llm_acc": {
+            "Tray1": 0.562,
+            "Tray3": 0.625,
+            "Tray4": 0.562,
+            "Tray5": 0.5
+          },
+          "aggregator_calls": 2,
+          "total_aggregator_calls": 8
+        }
+      ],
+      "aggregator_calls": 8
+    },
+    "expelbank_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.7222,
+          "f1": 0.75
+        },
+        "Tray3": {
+          "acc": 0.7059,
+          "f1": 0.7059
+        },
+        "Tray4": {
+          "acc": 0.7419,
+          "f1": 0.7895
+        },
+        "Tray5": {
+          "acc": 0.7,
+          "f1": 0.7273
+        }
+      },
+      "general_acc": 0.7175,
+      "general_f1": 0.7432,
+      "rules": [
+        "IF nir_ratio_950_800 > 0.15 THEN healthy",
+        "IF CTR2 <= 0.6 THEN healthy"
+      ],
+      "history": [
+        {
+          "round": 1,
+          "k": 1,
+          "val_acc": 0.6739,
+          "client_llm_acc": {
+            "Tray1": 0.688,
+            "Tray3": 0.688,
+            "Tray4": 0.562,
+            "Tray5": 0.5
+          },
+          "aggregator_calls": 11,
+          "total_aggregator_calls": 11
+        },
+        {
+          "round": 2,
+          "k": 1,
+          "val_acc": 0.6739,
+          "client_llm_acc": {
+            "Tray1": 0.562,
+            "Tray3": 0.5,
+            "Tray4": 0.625,
+            "Tray5": 0.5
+          },
+          "aggregator_calls": 11,
+          "total_aggregator_calls": 22
+        },
+        {
+          "round": 3,
+          "k": 2,
+          "val_acc": 0.7717,
+          "client_llm_acc": {
+            "Tray1": 0.5,
+            "Tray3": 0.5,
+            "Tray4": 0.75,
+            "Tray5": 0.562
+          },
+          "aggregator_calls": 11,
+          "total_aggregator_calls": 33
+        },
+        {
+          "round": 4,
+          "k": 2,
+          "val_acc": 0.7717,
+          "client_llm_acc": {
+            "Tray1": 0.562,
+            "Tray3": 0.625,
+            "Tray4": 0.562,
+            "Tray5": 0.5
+          },
+          "aggregator_calls": 11,
+          "total_aggregator_calls": 44
+        }
+      ],
+      "aggregator_calls": 44
+    }
+  },
+  "config": {
+    "seeds": 1,
+    "aggregators": [
+      "cluster",
+      "hybrid",
+      "llm",
+      "expel",
+      "reasoningbank",
+      "expelbank"
+    ],
+    "eval_examples": 16,
+    "rounds": 4,
+    "concurrency": 8,
+    "client_model": "llama-3.1-8b-instruct",
+    "aggregator_model": "gpt-oss-120b",
+    "resume": true,
+    "fewshot": false,
+    "fewshot_k": 4,
+    "cot": true,
+    "cot_k": 4,
+    "client_max_tokens": 384,
+    "skip_preflight": true
+  }
+}

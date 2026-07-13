@@ -1,0 +1,1191 @@
+{
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "K": 6,
+    "step": 18.0,
+    "learners": [
+      "rulefit_treeonly",
+      "dense_logistic"
+    ],
+    "arms": [
+      "A0_raw",
+      "Rn_random",
+      "Br_brute",
+      "L_llm",
+      "L_llm_fair",
+      "E_expert",
+      "E_expert_ablate"
+    ],
+    "gates": [
+      0,
+      1
+    ],
+    "C": 1.0,
+    "threshold_grid": 4,
+    "no_tune": false,
+    "llm_artifact": "00_eda/sdaap_rag_llm_e1.json",
+    "mock": false,
+    "resume": false,
+    "out": "00_eda/feature_source_ab_fair.json"
+  },
+  "pools": {
+    "n_brute": 1890,
+    "n_llm": 6,
+    "llm_dropped": 0,
+    "llm_names": [
+      "mrNDVI",
+      "mrSRI",
+      "CRI1",
+      "RENDVI",
+      "BGR",
+      "GRR"
+    ],
+    "n_llm_fair": 11,
+    "llm_fair_names": [
+      "NDVI",
+      "mrNDVI",
+      "mrSRI",
+      "TCARI",
+      "CRI1",
+      "ARI",
+      "WBI",
+      "RENDVI",
+      "BGR",
+      "GRR",
+      "TCARI2"
+    ],
+    "llm_fair_bad": 0,
+    "ablated_from_expert": [
+      "ARI",
+      "CRI",
+      "WBI",
+      "NDWI970"
+    ]
+  },
+  "cells": {
+    "rulefit_treeonly|A0_raw|g0": {
+      "insample_auc": {
+        "mean": 0.868,
+        "sd": 0.0292,
+        "n": 5
+      },
+      "cold_mean_auc": {
+        "mean": 0.5856,
+        "sd": 0.0138,
+        "n": 5
+      },
+      "cold_mean_ex_t1_auc": {
+        "mean": 0.7494,
+        "sd": 0.0171,
+        "n": 5
+      },
+      "cold_per_tray": {
+        "Tray1": {
+          "mean": 0.0942,
+          "sd": 0.0186,
+          "n": 5
+        },
+        "Tray3": {
+          "mean": 0.3921,
+          "sd": 0.0486,
+          "n": 5
+        },
+        "Tray4": {
+          "mean": 0.9194,
+          "sd": 0.0076,
+          "n": 5
+        },
+        "Tray5": {
+          "mean": 0.9367,
+          "sd": 0.003,
+          "n": 5
+        }
+      },
+      "eff_rank": 3.02,
+      "mean_abs_corr": 0.362,
+      "n_active": 17.3,
+      "drop": 0.282
+    },
+    "rulefit_treeonly|Rn_random|g0": {
+      "insample_auc": {
+        "mean": 0.7273,
+        "sd": 0.0154,
+        "n": 5
+      },
+      "cold_mean_auc": {
+        "mean": 0.6071,
+        "sd": 0.0372,
+        "n": 5
+      },
+      "cold_mean_ex_t1_auc": {
+        "mean": 0.7642,
+        "sd": 0.0438,
+        "n": 5
+      },
+      "cold_per_tray": {
+        "Tray1": {
+          "mean": 0.1359,
+          "sd": 0.0364,
+          "n": 5
+        },
+        "Tray3": {
+          "mean": 0.6527,
+          "sd": 0.1862,
+          "n": 5
+        },
+        "Tray4": {
+          "mean": 0.8396,
+          "sd": 0.0363,
+          "n": 5
+        },
+        "Tray5": {
+          "mean": 0.8003,
+          "sd": 0.1001,
+          "n": 5
+        }
+      },
+      "eff_rank": 3.31,
+      "mean_abs_corr": 0.346,
+      "n_active": 18.7,
+      "drop": 0.12
+    },
+    "rulefit_treeonly|Br_brute|g0": {
+      "insample_auc": {
+        "mean": 0.836,
+        "sd": 0.0132,
+        "n": 5
+      },
+      "cold_mean_auc": {
+        "mean": 0.6766,
+        "sd": 0.0161,
+        "n": 5
+      },
+      "cold_mean_ex_t1_auc": {
+        "mean": 0.8268,
+        "sd": 0.0177,
+        "n": 5
+      },
+      "cold_per_tray": {
+        "Tray1": {
+          "mean": 0.226,
+          "sd": 0.0559,
+          "n": 5
+        },
+        "Tray3": {
+          "mean": 0.7417,
+          "sd": 0.0414,
+          "n": 5
+        },
+        "Tray4": {
+          "mean": 0.8772,
+          "sd": 0.0151,
+          "n": 5
+        },
+        "Tray5": {
+          "mean": 0.8614,
+          "sd": 0.0215,
+          "n": 5
+        }
+      },
+      "eff_rank": 1.38,
+      "mean_abs_corr": 0.807,
+      "n_active": 19.9,
+      "drop": 0.159
+    },
+    "rulefit_treeonly|L_llm|g0": {
+      "insample_auc": {
+        "mean": 0.691,
+        "sd": 0.0331,
+        "n": 5
+      },
+      "cold_mean_auc": {
+        "mean": 0.6215,
+        "sd": 0.0223,
+        "n": 5
+      },
+      "cold_mean_ex_t1_auc": {
+        "mean": 0.7909,
+        "sd": 0.0314,
+        "n": 5
+      },
+      "cold_per_tray": {
+        "Tray1": {
+          "mean": 0.1135,
+          "sd": 0.0118,
+          "n": 5
+        },
+        "Tray3": {
+          "mean": 0.7729,
+          "sd": 0.0729,
+          "n": 5
+        },
+        "Tray4": {
+          "mean": 0.7924,
+          "sd": 0.035,
+          "n": 5
+        },
+        "Tray5": {
+          "mean": 0.8073,
+          "sd": 0.0185,
+          "n": 5
+        }
+      },
+      "eff_rank": 2.56,
+      "mean_abs_corr": 0.441,
+      "n_active": 19.2,
+      "drop": 0.069
+    },
+    "rulefit_treeonly|L_llm_fair|g0": {
+      "insample_auc": {
+        "mean": 0.7491,
+        "sd": 0.0182,
+        "n": 5
+      },
+      "cold_mean_auc": {
+        "mean": 0.6194,
+        "sd": 0.0217,
+        "n": 5
+      },
+      "cold_mean_ex_t1_auc": {
+        "mean": 0.79,
+        "sd": 0.0287,
+        "n": 5
+      },
+      "cold_per_tray": {
+        "Tray1": {
+          "mean": 0.1077,
+          "sd": 0.0108,
+          "n": 5
+        },
+        "Tray3": {
+          "mean": 0.7795,
+          "sd": 0.0258,
+          "n": 5
+        },
+        "Tray4": {
+          "mean": 0.7721,
+          "sd": 0.0507,
+          "n": 5
+        },
+        "Tray5": {
+          "mean": 0.8184,
+          "sd": 0.0474,
+          "n": 5
+        }
+      },
+      "eff_rank": 2.48,
+      "mean_abs_corr": 0.469,
+      "n_active": 19.8,
+      "drop": 0.13
+    },
+    "rulefit_treeonly|E_expert|g0": {
+      "insample_auc": {
+        "mean": 0.855,
+        "sd": 0.0298,
+        "n": 5
+      },
+      "cold_mean_auc": {
+        "mean": 0.6739,
+        "sd": 0.0192,
+        "n": 5
+      },
+      "cold_mean_ex_t1_auc": {
+        "mean": 0.8427,
+        "sd": 0.0073,
+        "n": 5
+      },
+      "cold_per_tray": {
+        "Tray1": {
+          "mean": 0.1675,
+          "sd": 0.0706,
+          "n": 5
+        },
+        "Tray3": {
+          "mean": 0.698,
+          "sd": 0.0259,
+          "n": 5
+        },
+        "Tray4": {
+          "mean": 0.9027,
+          "sd": 0.0112,
+          "n": 5
+        },
+        "Tray5": {
+          "mean": 0.9274,
+          "sd": 0.0076,
+          "n": 5
+        }
+      },
+      "eff_rank": 3.17,
+      "mean_abs_corr": 0.347,
+      "n_active": 18.2,
+      "drop": 0.181
+    },
+    "rulefit_treeonly|E_expert_ablate|g0": {
+      "insample_auc": {
+        "mean": 0.8495,
+        "sd": 0.004,
+        "n": 5
+      },
+      "cold_mean_auc": {
+        "mean": 0.6745,
+        "sd": 0.0167,
+        "n": 5
+      },
+      "cold_mean_ex_t1_auc": {
+        "mean": 0.8455,
+        "sd": 0.018,
+        "n": 5
+      },
+      "cold_per_tray": {
+        "Tray1": {
+          "mean": 0.1613,
+          "sd": 0.0606,
+          "n": 5
+        },
+        "Tray3": {
+          "mean": 0.7616,
+          "sd": 0.0377,
+          "n": 5
+        },
+        "Tray4": {
+          "mean": 0.8666,
+          "sd": 0.0338,
+          "n": 5
+        },
+        "Tray5": {
+          "mean": 0.9082,
+          "sd": 0.029,
+          "n": 5
+        }
+      },
+      "eff_rank": 2.88,
+      "mean_abs_corr": 0.39,
+      "n_active": 17.2,
+      "drop": 0.175
+    },
+    "rulefit_treeonly|A0_raw|g1": {
+      "insample_auc": {
+        "mean": 0.8677,
+        "sd": 0.0298,
+        "n": 5
+      },
+      "cold_mean_auc": {
+        "mean": 0.5819,
+        "sd": 0.0187,
+        "n": 5
+      },
+      "cold_mean_ex_t1_auc": {
+        "mean": 0.7459,
+        "sd": 0.0201,
+        "n": 5
+      },
+      "cold_per_tray": {
+        "Tray1": {
+          "mean": 0.0896,
+          "sd": 0.0256,
+          "n": 5
+        },
+        "Tray3": {
+          "mean": 0.3921,
+          "sd": 0.0486,
+          "n": 5
+        },
+        "Tray4": {
+          "mean": 0.9188,
+          "sd": 0.0073,
+          "n": 5
+        },
+        "Tray5": {
+          "mean": 0.927,
+          "sd": 0.0192,
+          "n": 5
+        }
+      },
+      "eff_rank": 3.02,
+      "mean_abs_corr": 0.363,
+      "n_active": 17.7,
+      "drop": 0.286
+    },
+    "rulefit_treeonly|Br_brute|g1": {
+      "insample_auc": {
+        "mean": 0.836,
+        "sd": 0.0132,
+        "n": 5
+      },
+      "cold_mean_auc": {
+        "mean": 0.6752,
+        "sd": 0.0166,
+        "n": 5
+      },
+      "cold_mean_ex_t1_auc": {
+        "mean": 0.8249,
+        "sd": 0.02,
+        "n": 5
+      },
+      "cold_per_tray": {
+        "Tray1": {
+          "mean": 0.226,
+          "sd": 0.0559,
+          "n": 5
+        },
+        "Tray3": {
+          "mean": 0.7362,
+          "sd": 0.047,
+          "n": 5
+        },
+        "Tray4": {
+          "mean": 0.8772,
+          "sd": 0.0151,
+          "n": 5
+        },
+        "Tray5": {
+          "mean": 0.8614,
+          "sd": 0.0215,
+          "n": 5
+        }
+      },
+      "eff_rank": 1.38,
+      "mean_abs_corr": 0.807,
+      "n_active": 20.1,
+      "drop": 0.161
+    },
+    "rulefit_treeonly|L_llm|g1": {
+      "insample_auc": {
+        "mean": 0.691,
+        "sd": 0.0331,
+        "n": 5
+      },
+      "cold_mean_auc": {
+        "mean": 0.6229,
+        "sd": 0.0228,
+        "n": 5
+      },
+      "cold_mean_ex_t1_auc": {
+        "mean": 0.7926,
+        "sd": 0.0322,
+        "n": 5
+      },
+      "cold_per_tray": {
+        "Tray1": {
+          "mean": 0.1135,
+          "sd": 0.0118,
+          "n": 5
+        },
+        "Tray3": {
+          "mean": 0.7782,
+          "sd": 0.0749,
+          "n": 5
+        },
+        "Tray4": {
+          "mean": 0.7924,
+          "sd": 0.035,
+          "n": 5
+        },
+        "Tray5": {
+          "mean": 0.8073,
+          "sd": 0.0185,
+          "n": 5
+        }
+      },
+      "eff_rank": 2.56,
+      "mean_abs_corr": 0.441,
+      "n_active": 19.1,
+      "drop": 0.068
+    },
+    "rulefit_treeonly|L_llm_fair|g1": {
+      "insample_auc": {
+        "mean": 0.7495,
+        "sd": 0.0178,
+        "n": 5
+      },
+      "cold_mean_auc": {
+        "mean": 0.6211,
+        "sd": 0.0219,
+        "n": 5
+      },
+      "cold_mean_ex_t1_auc": {
+        "mean": 0.7922,
+        "sd": 0.0287,
+        "n": 5
+      },
+      "cold_per_tray": {
+        "Tray1": {
+          "mean": 0.1077,
+          "sd": 0.0108,
+          "n": 5
+        },
+        "Tray3": {
+          "mean": 0.78,
+          "sd": 0.025,
+          "n": 5
+        },
+        "Tray4": {
+          "mean": 0.7721,
+          "sd": 0.0507,
+          "n": 5
+        },
+        "Tray5": {
+          "mean": 0.8244,
+          "sd": 0.0519,
+          "n": 5
+        }
+      },
+      "eff_rank": 2.48,
+      "mean_abs_corr": 0.469,
+      "n_active": 19.7,
+      "drop": 0.128
+    },
+    "rulefit_treeonly|E_expert|g1": {
+      "insample_auc": {
+        "mean": 0.8673,
+        "sd": 0.0162,
+        "n": 5
+      },
+      "cold_mean_auc": {
+        "mean": 0.6763,
+        "sd": 0.0176,
+        "n": 5
+      },
+      "cold_mean_ex_t1_auc": {
+        "mean": 0.8459,
+        "sd": 0.0066,
+        "n": 5
+      },
+      "cold_per_tray": {
+        "Tray1": {
+          "mean": 0.1675,
+          "sd": 0.0706,
+          "n": 5
+        },
+        "Tray3": {
+          "mean": 0.698,
+          "sd": 0.0259,
+          "n": 5
+        },
+        "Tray4": {
+          "mean": 0.9104,
+          "sd": 0.0182,
+          "n": 5
+        },
+        "Tray5": {
+          "mean": 0.9292,
+          "sd": 0.0181,
+          "n": 5
+        }
+      },
+      "eff_rank": 3.43,
+      "mean_abs_corr": 0.309,
+      "n_active": 19.2,
+      "drop": 0.191
+    },
+    "rulefit_treeonly|E_expert_ablate|g1": {
+      "insample_auc": {
+        "mean": 0.856,
+        "sd": 0.0119,
+        "n": 5
+      },
+      "cold_mean_auc": {
+        "mean": 0.6539,
+        "sd": 0.0152,
+        "n": 5
+      },
+      "cold_mean_ex_t1_auc": {
+        "mean": 0.8182,
+        "sd": 0.0081,
+        "n": 5
+      },
+      "cold_per_tray": {
+        "Tray1": {
+          "mean": 0.1613,
+          "sd": 0.0606,
+          "n": 5
+        },
+        "Tray3": {
+          "mean": 0.7045,
+          "sd": 0.0254,
+          "n": 5
+        },
+        "Tray4": {
+          "mean": 0.8523,
+          "sd": 0.0454,
+          "n": 5
+        },
+        "Tray5": {
+          "mean": 0.8976,
+          "sd": 0.0243,
+          "n": 5
+        }
+      },
+      "eff_rank": 3.45,
+      "mean_abs_corr": 0.319,
+      "n_active": 18.6,
+      "drop": 0.202
+    },
+    "dense_logistic|A0_raw|g0": {
+      "insample_auc": {
+        "mean": 0.9419,
+        "sd": 0.0107,
+        "n": 5
+      },
+      "cold_mean_auc": {
+        "mean": 0.6263,
+        "sd": 0.013,
+        "n": 5
+      },
+      "cold_mean_ex_t1_auc": {
+        "mean": 0.7601,
+        "sd": 0.0065,
+        "n": 5
+      },
+      "cold_per_tray": {
+        "Tray1": {
+          "mean": 0.2249,
+          "sd": 0.0345,
+          "n": 5
+        },
+        "Tray3": {
+          "mean": 0.358,
+          "sd": 0.0159,
+          "n": 5
+        },
+        "Tray4": {
+          "mean": 0.9728,
+          "sd": 0.0021,
+          "n": 5
+        },
+        "Tray5": {
+          "mean": 0.9495,
+          "sd": 0.0042,
+          "n": 5
+        }
+      },
+      "eff_rank": 3.02,
+      "mean_abs_corr": 0.362,
+      "n_active": 6.0,
+      "drop": 0.316
+    },
+    "dense_logistic|Rn_random|g0": {
+      "insample_auc": {
+        "mean": 0.7858,
+        "sd": 0.0177,
+        "n": 5
+      },
+      "cold_mean_auc": {
+        "mean": 0.6553,
+        "sd": 0.0251,
+        "n": 5
+      },
+      "cold_mean_ex_t1_auc": {
+        "mean": 0.8171,
+        "sd": 0.0455,
+        "n": 5
+      },
+      "cold_per_tray": {
+        "Tray1": {
+          "mean": 0.1698,
+          "sd": 0.0402,
+          "n": 5
+        },
+        "Tray3": {
+          "mean": 0.764,
+          "sd": 0.1219,
+          "n": 5
+        },
+        "Tray4": {
+          "mean": 0.8413,
+          "sd": 0.0569,
+          "n": 5
+        },
+        "Tray5": {
+          "mean": 0.846,
+          "sd": 0.0467,
+          "n": 5
+        }
+      },
+      "eff_rank": 3.31,
+      "mean_abs_corr": 0.346,
+      "n_active": 6.0,
+      "drop": 0.131
+    },
+    "dense_logistic|Br_brute|g0": {
+      "insample_auc": {
+        "mean": 0.8392,
+        "sd": 0.0199,
+        "n": 5
+      },
+      "cold_mean_auc": {
+        "mean": 0.6789,
+        "sd": 0.0201,
+        "n": 5
+      },
+      "cold_mean_ex_t1_auc": {
+        "mean": 0.8157,
+        "sd": 0.011,
+        "n": 5
+      },
+      "cold_per_tray": {
+        "Tray1": {
+          "mean": 0.2688,
+          "sd": 0.0757,
+          "n": 5
+        },
+        "Tray3": {
+          "mean": 0.6986,
+          "sd": 0.0354,
+          "n": 5
+        },
+        "Tray4": {
+          "mean": 0.8526,
+          "sd": 0.0021,
+          "n": 5
+        },
+        "Tray5": {
+          "mean": 0.8958,
+          "sd": 0.0234,
+          "n": 5
+        }
+      },
+      "eff_rank": 1.38,
+      "mean_abs_corr": 0.807,
+      "n_active": 6.0,
+      "drop": 0.16
+    },
+    "dense_logistic|L_llm|g0": {
+      "insample_auc": {
+        "mean": 0.7224,
+        "sd": 0.0251,
+        "n": 5
+      },
+      "cold_mean_auc": {
+        "mean": 0.6654,
+        "sd": 0.0034,
+        "n": 5
+      },
+      "cold_mean_ex_t1_auc": {
+        "mean": 0.8396,
+        "sd": 0.0053,
+        "n": 5
+      },
+      "cold_per_tray": {
+        "Tray1": {
+          "mean": 0.1426,
+          "sd": 0.0057,
+          "n": 5
+        },
+        "Tray3": {
+          "mean": 0.8899,
+          "sd": 0.0049,
+          "n": 5
+        },
+        "Tray4": {
+          "mean": 0.7954,
+          "sd": 0.0142,
+          "n": 5
+        },
+        "Tray5": {
+          "mean": 0.8336,
+          "sd": 0.0082,
+          "n": 5
+        }
+      },
+      "eff_rank": 2.56,
+      "mean_abs_corr": 0.441,
+      "n_active": 6.0,
+      "drop": 0.057
+    },
+    "dense_logistic|L_llm_fair|g0": {
+      "insample_auc": {
+        "mean": 0.7671,
+        "sd": 0.0296,
+        "n": 5
+      },
+      "cold_mean_auc": {
+        "mean": 0.6685,
+        "sd": 0.0049,
+        "n": 5
+      },
+      "cold_mean_ex_t1_auc": {
+        "mean": 0.8388,
+        "sd": 0.0045,
+        "n": 5
+      },
+      "cold_per_tray": {
+        "Tray1": {
+          "mean": 0.1575,
+          "sd": 0.0081,
+          "n": 5
+        },
+        "Tray3": {
+          "mean": 0.817,
+          "sd": 0.0055,
+          "n": 5
+        },
+        "Tray4": {
+          "mean": 0.8393,
+          "sd": 0.0133,
+          "n": 5
+        },
+        "Tray5": {
+          "mean": 0.8603,
+          "sd": 0.0033,
+          "n": 5
+        }
+      },
+      "eff_rank": 2.48,
+      "mean_abs_corr": 0.469,
+      "n_active": 6.0,
+      "drop": 0.099
+    },
+    "dense_logistic|E_expert|g0": {
+      "insample_auc": {
+        "mean": 0.8792,
+        "sd": 0.0063,
+        "n": 5
+      },
+      "cold_mean_auc": {
+        "mean": 0.7126,
+        "sd": 0.0118,
+        "n": 5
+      },
+      "cold_mean_ex_t1_auc": {
+        "mean": 0.8911,
+        "sd": 0.0046,
+        "n": 5
+      },
+      "cold_per_tray": {
+        "Tray1": {
+          "mean": 0.1774,
+          "sd": 0.0499,
+          "n": 5
+        },
+        "Tray3": {
+          "mean": 0.808,
+          "sd": 0.0128,
+          "n": 5
+        },
+        "Tray4": {
+          "mean": 0.9114,
+          "sd": 0.0034,
+          "n": 5
+        },
+        "Tray5": {
+          "mean": 0.9538,
+          "sd": 0.0049,
+          "n": 5
+        }
+      },
+      "eff_rank": 3.17,
+      "mean_abs_corr": 0.347,
+      "n_active": 6.0,
+      "drop": 0.167
+    },
+    "dense_logistic|E_expert_ablate|g0": {
+      "insample_auc": {
+        "mean": 0.8792,
+        "sd": 0.0115,
+        "n": 5
+      },
+      "cold_mean_auc": {
+        "mean": 0.7182,
+        "sd": 0.011,
+        "n": 5
+      },
+      "cold_mean_ex_t1_auc": {
+        "mean": 0.8946,
+        "sd": 0.0097,
+        "n": 5
+      },
+      "cold_per_tray": {
+        "Tray1": {
+          "mean": 0.189,
+          "sd": 0.0663,
+          "n": 5
+        },
+        "Tray3": {
+          "mean": 0.8144,
+          "sd": 0.0126,
+          "n": 5
+        },
+        "Tray4": {
+          "mean": 0.9144,
+          "sd": 0.02,
+          "n": 5
+        },
+        "Tray5": {
+          "mean": 0.955,
+          "sd": 0.0046,
+          "n": 5
+        }
+      },
+      "eff_rank": 2.88,
+      "mean_abs_corr": 0.39,
+      "n_active": 6.0,
+      "drop": 0.161
+    },
+    "dense_logistic|A0_raw|g1": {
+      "insample_auc": {
+        "mean": 0.9419,
+        "sd": 0.0107,
+        "n": 5
+      },
+      "cold_mean_auc": {
+        "mean": 0.6263,
+        "sd": 0.0129,
+        "n": 5
+      },
+      "cold_mean_ex_t1_auc": {
+        "mean": 0.7609,
+        "sd": 0.007,
+        "n": 5
+      },
+      "cold_per_tray": {
+        "Tray1": {
+          "mean": 0.2224,
+          "sd": 0.0318,
+          "n": 5
+        },
+        "Tray3": {
+          "mean": 0.358,
+          "sd": 0.0159,
+          "n": 5
+        },
+        "Tray4": {
+          "mean": 0.9727,
+          "sd": 0.0021,
+          "n": 5
+        },
+        "Tray5": {
+          "mean": 0.9519,
+          "sd": 0.004,
+          "n": 5
+        }
+      },
+      "eff_rank": 3.02,
+      "mean_abs_corr": 0.363,
+      "n_active": 6.0,
+      "drop": 0.316
+    },
+    "dense_logistic|Br_brute|g1": {
+      "insample_auc": {
+        "mean": 0.8392,
+        "sd": 0.0199,
+        "n": 5
+      },
+      "cold_mean_auc": {
+        "mean": 0.6775,
+        "sd": 0.0203,
+        "n": 5
+      },
+      "cold_mean_ex_t1_auc": {
+        "mean": 0.8138,
+        "sd": 0.0125,
+        "n": 5
+      },
+      "cold_per_tray": {
+        "Tray1": {
+          "mean": 0.2688,
+          "sd": 0.0757,
+          "n": 5
+        },
+        "Tray3": {
+          "mean": 0.6928,
+          "sd": 0.0408,
+          "n": 5
+        },
+        "Tray4": {
+          "mean": 0.8526,
+          "sd": 0.0021,
+          "n": 5
+        },
+        "Tray5": {
+          "mean": 0.8958,
+          "sd": 0.0234,
+          "n": 5
+        }
+      },
+      "eff_rank": 1.38,
+      "mean_abs_corr": 0.807,
+      "n_active": 6.0,
+      "drop": 0.162
+    },
+    "dense_logistic|L_llm|g1": {
+      "insample_auc": {
+        "mean": 0.7224,
+        "sd": 0.0251,
+        "n": 5
+      },
+      "cold_mean_auc": {
+        "mean": 0.6654,
+        "sd": 0.0034,
+        "n": 5
+      },
+      "cold_mean_ex_t1_auc": {
+        "mean": 0.8396,
+        "sd": 0.0053,
+        "n": 5
+      },
+      "cold_per_tray": {
+        "Tray1": {
+          "mean": 0.1426,
+          "sd": 0.0057,
+          "n": 5
+        },
+        "Tray3": {
+          "mean": 0.8899,
+          "sd": 0.0049,
+          "n": 5
+        },
+        "Tray4": {
+          "mean": 0.7954,
+          "sd": 0.0142,
+          "n": 5
+        },
+        "Tray5": {
+          "mean": 0.8336,
+          "sd": 0.0082,
+          "n": 5
+        }
+      },
+      "eff_rank": 2.56,
+      "mean_abs_corr": 0.441,
+      "n_active": 6.0,
+      "drop": 0.057
+    },
+    "dense_logistic|L_llm_fair|g1": {
+      "insample_auc": {
+        "mean": 0.7671,
+        "sd": 0.0296,
+        "n": 5
+      },
+      "cold_mean_auc": {
+        "mean": 0.6685,
+        "sd": 0.0049,
+        "n": 5
+      },
+      "cold_mean_ex_t1_auc": {
+        "mean": 0.8388,
+        "sd": 0.0045,
+        "n": 5
+      },
+      "cold_per_tray": {
+        "Tray1": {
+          "mean": 0.1575,
+          "sd": 0.0081,
+          "n": 5
+        },
+        "Tray3": {
+          "mean": 0.817,
+          "sd": 0.0055,
+          "n": 5
+        },
+        "Tray4": {
+          "mean": 0.8393,
+          "sd": 0.0133,
+          "n": 5
+        },
+        "Tray5": {
+          "mean": 0.8603,
+          "sd": 0.0033,
+          "n": 5
+        }
+      },
+      "eff_rank": 2.48,
+      "mean_abs_corr": 0.469,
+      "n_active": 6.0,
+      "drop": 0.099
+    },
+    "dense_logistic|E_expert|g1": {
+      "insample_auc": {
+        "mean": 0.8812,
+        "sd": 0.0114,
+        "n": 5
+      },
+      "cold_mean_auc": {
+        "mean": 0.7166,
+        "sd": 0.0156,
+        "n": 5
+      },
+      "cold_mean_ex_t1_auc": {
+        "mean": 0.8963,
+        "sd": 0.0043,
+        "n": 5
+      },
+      "cold_per_tray": {
+        "Tray1": {
+          "mean": 0.1774,
+          "sd": 0.0499,
+          "n": 5
+        },
+        "Tray3": {
+          "mean": 0.808,
+          "sd": 0.0128,
+          "n": 5
+        },
+        "Tray4": {
+          "mean": 0.931,
+          "sd": 0.0146,
+          "n": 5
+        },
+        "Tray5": {
+          "mean": 0.9499,
+          "sd": 0.0083,
+          "n": 5
+        }
+      },
+      "eff_rank": 3.43,
+      "mean_abs_corr": 0.309,
+      "n_active": 6.0,
+      "drop": 0.165
+    },
+    "dense_logistic|E_expert_ablate|g1": {
+      "insample_auc": {
+        "mean": 0.8877,
+        "sd": 0.0244,
+        "n": 5
+      },
+      "cold_mean_auc": {
+        "mean": 0.7262,
+        "sd": 0.0166,
+        "n": 5
+      },
+      "cold_mean_ex_t1_auc": {
+        "mean": 0.9053,
+        "sd": 0.0051,
+        "n": 5
+      },
+      "cold_per_tray": {
+        "Tray1": {
+          "mean": 0.189,
+          "sd": 0.0663,
+          "n": 5
+        },
+        "Tray3": {
+          "mean": 0.8144,
+          "sd": 0.0129,
+          "n": 5
+        },
+        "Tray4": {
+          "mean": 0.9441,
+          "sd": 0.015,
+          "n": 5
+        },
+        "Tray5": {
+          "mean": 0.9573,
+          "sd": 0.0035,
+          "n": 5
+        }
+      },
+      "eff_rank": 3.45,
+      "mean_abs_corr": 0.319,
+      "n_active": 6.0,
+      "drop": 0.162
+    }
+  }
+}

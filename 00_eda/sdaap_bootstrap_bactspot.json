@@ -1,0 +1,411 @@
+{
+  "need": "detect bacterial spot of tomato caused by Xanthomonas perforans on seedling leaves from 380-1021 nm VIS/NIR reflectance; early and pre-symptomatic detection. Relevant biology: leaf water-soaking (apoplast water infiltration), pheophytin browning of necrotic lesions, and carotenoid/anthocyanin defense-pigment accumulation. Propose scale-invariant 2-band ratio and normalized-difference indices in range.",
+  "entities": {
+    "research_object": "tomato seedling leaves",
+    "spectral_technique": "VIS/NIR reflectance",
+    "question_type": "method_selection"
+  },
+  "retrieved": [
+    {
+      "index": 1132,
+      "score": 0.1342,
+      "source": "paper_1132",
+      "doc": "1133 Non-Destructive Early Detection and Quantitative Severity Stage Classification of Tomato Chlorosis Virus (ToCV) Infection in Young Tomato Plants Using Vis-NIR Spectroscopy Tomato chlorosis virus (ToCV) is a serious, emerging tomato pathogen that has a significant impact on the quality and quant"
+    },
+    {
+      "index": 1295,
+      "score": 0.1313,
+      "source": "paper_1295",
+      "doc": "1296 Proximal Soil Sensing of Low Salinity in Southern Xinjiang, China Measuring the soil salinity using visible and near-infrared (vis-NIR) reflectance spectra is considered a fast and cost-effective method. For monitoring purposes, estimating soils with low salinity measured as electrical conducti"
+    },
+    {
+      "index": 2233,
+      "score": 0.1203,
+      "source": "paper_2233",
+      "doc": "2234 Using pXRF and vis-NIR spectra for predicting properties of soils developed in loess Visible near-infrared (vis-NIR) and portable X-ray fluorescence (pXRF) spectrometers have been increasingly utilized for predicting soil properties worldwide. However, only a few studies have focused on splitti"
+    },
+    {
+      "index": 3618,
+      "score": 0.119,
+      "source": "paper_3618",
+      "doc": "3619 Machine Learning Regression Analysis for Estimation of Crop Emergence Using Multispectral UAV Imagery Optimal crop emergence is an important trait in crop breeding for genotypic screening and for achieving potential growth and yield. Emergence is conventionally quantified manually by counting t"
+    },
+    {
+      "index": 756,
+      "score": 0.109,
+      "source": "paper_756",
+      "doc": "757 Differentiation of Yeast-Inoculated and Uninoculated Tomatoes Using Fluorescence Spectroscopy Combined with Machine Learning Artificial-intelligence-based analysis methods can provide objective and accurate results. This study aimed to evaluate the performance of machine learning algorithms to c"
+    },
+    {
+      "index": 1294,
+      "score": 0.1086,
+      "source": "paper_1294",
+      "doc": "1295 Rapid Identification of Marine Plastic Debris via Spectroscopic Techniques and Machine Learning Classifiers To advance our understanding of the environmental fate and transport of macro- and micro-plastic debris, robust and reproducible methods, technologies, and analytical approaches are neces"
+    },
+    {
+      "index": 2599,
+      "score": 0.1076,
+      "source": "paper_2599",
+      "doc": "2600 Hyperspectral machine vision as a tool for water stress severity assessment in soilless tomato crop Early detection of water deficit stress is essential for efficient crop management. In this study, hyperspectral machine vision was used as a non-contact technique for detecting changes in spectr"
+    },
+    {
+      "index": 1159,
+      "score": 0.1043,
+      "source": "paper_1159",
+      "doc": "1160 Identification of soil profile classes using depth-weighted visible-near-infrared spectral reflectance Soil visible-near-infrared (Vis-NIR) diffuse reflectance, which can be collected rapidly and cheaply, contains rich information of the properties that are useful for soil taxonomic diagnosis. "
+    },
+    {
+      "index": 278,
+      "score": 0.1042,
+      "source": "paper_278",
+      "doc": "279 Combining multivariate method and spectral variable selection for soil total nitrogen estimation by Vis-NIR spectroscopy Successful estimation of soil total nitrogen (TN) content by visible and near-infrared (Vis-NIR) reflectance spectroscopy depends on selecting appropriate variable selection t"
+    },
+    {
+      "index": 179,
+      "score": 0.104,
+      "source": "paper_179",
+      "doc": "180 Exploring relationship of soil PTE geochemical and ?VIS-NIR spectroscopy? patterns near Cu-Mo mine (Armenia) PTE contamination of soils remains one of the global environmental concerns. The ways of detecting and monitoring PTE concentrations in soils varies including traditional field sampling a"
+    }
+  ],
+  "techniques": [
+    "Handheld point VIS\u2011NIR spectrometer (380\u20131021\u202fnm) \u2013 as used for early virus detection in tomato leaves (source 1133)",
+    "Laboratory benchtop spectroradiometer covering 400\u20131000\u202fnm \u2013 enables high\u2011resolution reflectance for index calculation (source 2600)",
+    "Leaf\u2011level hyperspectral imaging (400\u20131000\u202fnm) \u2013 provides spatial maps of stress signatures (source 2600)",
+    "Multispectral UAV imaging with bands around 660, 730, 800\u202fnm \u2013 allows rapid field scouting of seedlings (source 3619)"
+  ],
+  "candidate_features": [
+    "NDVI",
+    "mrNDVI",
+    "mrSRI",
+    "CTR2",
+    "red_trough_depth",
+    "CIgreen",
+    "Cl_rededge",
+    "NDRE",
+    "CRI1",
+    "PRI",
+    "WBI",
+    "nir_ratio_930_860",
+    "nir_ratio_950_800",
+    "nir_plateau_norm"
+  ],
+  "computable_specs": [
+    {
+      "name": "NDVI",
+      "kind": "existing",
+      "feature": "NDVI",
+      "template": null,
+      "wavelengths_nm": [],
+      "meaning": "(NIR800-Red670)/(NIR800+Red670): canopy greenness/vigor",
+      "rationale": "Sensitive to chlorophyll loss and pheophytin\u2011induced browning; early reduction indicates bacterial spot onset.",
+      "source": "1133"
+    },
+    {
+      "name": "mrNDVI",
+      "kind": "new",
+      "feature": null,
+      "template": "norm_diff",
+      "wavelengths_nm": [
+        800.0,
+        680.0
+      ],
+      "meaning": "(R800-R680)/(R800+R680): literature-recommended normalized difference",
+      "rationale": "Scale\u2011invariant version of NDVI that amplifies subtle chlorophyll changes before visual symptoms appear.",
+      "source": "2600"
+    },
+    {
+      "name": "mrSRI",
+      "kind": "new",
+      "feature": null,
+      "template": "ratio",
+      "wavelengths_nm": [
+        800.0,
+        680.0
+      ],
+      "meaning": "R800/R680: literature-recommended band ratio",
+      "rationale": "Simple two\u2011band ratio that tracks water\u2011soaking in the apoplast; increases with leaf water content from early infection.",
+      "source": "2600"
+    },
+    {
+      "name": "CTR2",
+      "kind": "existing",
+      "feature": "CTR2",
+      "template": null,
+      "wavelengths_nm": [],
+      "meaning": "R695/R760: Carter stress index",
+      "rationale": "mechanism:transformed chlorophyll absorption reflectance index (tcari)",
+      "source": "2600"
+    },
+    {
+      "name": "red_trough_depth",
+      "kind": "existing",
+      "feature": "red_trough_depth",
+      "template": null,
+      "wavelengths_nm": [],
+      "meaning": "continuum-removed depth of the ~670-690 chlorophyll well",
+      "rationale": "mechanism:transformed chlorophyll absorption reflectance index (tcari)",
+      "source": "2600"
+    },
+    {
+      "name": "CIgreen",
+      "kind": "existing",
+      "feature": "CIgreen",
+      "template": null,
+      "wavelengths_nm": [],
+      "meaning": "R750/R550-1: green chlorophyll index",
+      "rationale": "mechanism:transformed chlorophyll absorption reflectance index (tcari)",
+      "source": "2600"
+    },
+    {
+      "name": "Cl_rededge",
+      "kind": "existing",
+      "feature": "Cl_rededge",
+      "template": null,
+      "wavelengths_nm": [],
+      "meaning": "R750/R720-1: red-edge chlorophyll index",
+      "rationale": "mechanism:transformed chlorophyll absorption reflectance index (tcari)",
+      "source": "2600"
+    },
+    {
+      "name": "NDRE",
+      "kind": "existing",
+      "feature": "NDRE",
+      "template": null,
+      "wavelengths_nm": [],
+      "meaning": "(NIR800-RE710)/(NIR800+RE710): red-edge NDVI, chlorophyll",
+      "rationale": "mechanism:transformed chlorophyll absorption reflectance index (tcari)",
+      "source": "2600"
+    },
+    {
+      "name": "CRI1",
+      "kind": "new",
+      "feature": null,
+      "template": "difference",
+      "wavelengths_nm": [
+        510.0,
+        550.0
+      ],
+      "meaning": "R510-R550: literature-recommended band difference",
+      "rationale": "Detects accumulation of carotenoid defense pigments that rise in response to bacterial infection.",
+      "source": "1133"
+    },
+    {
+      "name": "PRI",
+      "kind": "existing",
+      "feature": "PRI",
+      "template": null,
+      "wavelengths_nm": [],
+      "meaning": "(R531-R570)/(R531+R570): photochemical reflectance",
+      "rationale": "mechanism:anthocyanin reflectance index (ari)",
+      "source": "1133"
+    },
+    {
+      "name": "WBI",
+      "kind": "existing",
+      "feature": "WBI",
+      "template": null,
+      "wavelengths_nm": [],
+      "meaning": "R900/R970: water band index (in-range)",
+      "rationale": "Tracks increased leaf water content from apoplastic water\u2011soaking characteristic of bacterial spot lesions.",
+      "source": "2600"
+    },
+    {
+      "name": "nir_ratio_930_860",
+      "kind": "existing",
+      "feature": "nir_ratio_930_860",
+      "template": null,
+      "wavelengths_nm": [],
+      "meaning": "R930/R860: NIR dip vs NIR shoulder",
+      "rationale": "technique:Handheld point VIS\u2011NIR spectrometer (380\u20131021\u202fnm) \u2013 as used for early virus detection in tomato leaves (source 1133)",
+      "source": ""
+    },
+    {
+      "name": "nir_ratio_950_800",
+      "kind": "existing",
+      "feature": "nir_ratio_950_800",
+      "template": null,
+      "wavelengths_nm": [],
+      "meaning": "R950/R800: deep-NIR vs NIR plateau",
+      "rationale": "technique:Handheld point VIS\u2011NIR spectrometer (380\u20131021\u202fnm) \u2013 as used for early virus detection in tomato leaves (source 1133)",
+      "source": ""
+    },
+    {
+      "name": "nir_plateau_norm",
+      "kind": "existing",
+      "feature": "nir_plateau_norm",
+      "template": null,
+      "wavelengths_nm": [],
+      "meaning": "mean R[780-900] / mean(spectrum): self-normalized NIR level",
+      "rationale": "technique:Handheld point VIS\u2011NIR spectrometer (380\u20131021\u202fnm) \u2013 as used for early virus detection in tomato leaves (source 1133)",
+      "source": ""
+    }
+  ],
+  "dropped": [],
+  "gate": {
+    "survivors": [
+      "PRI",
+      "nir_ratio_930_860"
+    ],
+    "thresholds": {
+      "PRI": {
+        "threshold": -0.005163,
+        "diseased_is_high": false
+      },
+      "nir_ratio_930_860": {
+        "threshold": 0.25032,
+        "diseased_is_high": false
+      }
+    },
+    "report": [
+      {
+        "feature": "NDVI",
+        "verdict": "inverted/inconsistent",
+        "per_tray_auc": {
+          "Tray1": 0.81,
+          "Tray3": 0.067,
+          "Tray4": 0.127,
+          "Tray5": 0.278
+        }
+      },
+      {
+        "feature": "mrNDVI",
+        "verdict": "inverted/inconsistent",
+        "per_tray_auc": {
+          "Tray1": 0.819,
+          "Tray3": 0.048,
+          "Tray4": 0.141,
+          "Tray5": 0.23
+        }
+      },
+      {
+        "feature": "mrSRI",
+        "verdict": "inverted/inconsistent",
+        "per_tray_auc": {
+          "Tray1": 0.819,
+          "Tray3": 0.048,
+          "Tray4": 0.141,
+          "Tray5": 0.23
+        }
+      },
+      {
+        "feature": "CTR2",
+        "verdict": "inverted/inconsistent",
+        "per_tray_auc": {
+          "Tray1": 0.174,
+          "Tray3": 0.975,
+          "Tray4": 0.945,
+          "Tray5": 0.853
+        }
+      },
+      {
+        "feature": "red_trough_depth",
+        "verdict": "inverted/inconsistent",
+        "per_tray_auc": {
+          "Tray1": 0.812,
+          "Tray3": 0.051,
+          "Tray4": 0.144,
+          "Tray5": 0.24
+        }
+      },
+      {
+        "feature": "CIgreen",
+        "verdict": "inverted/inconsistent",
+        "per_tray_auc": {
+          "Tray1": 0.947,
+          "Tray3": 0.046,
+          "Tray4": 0.132,
+          "Tray5": 0.571
+        }
+      },
+      {
+        "feature": "Cl_rededge",
+        "verdict": "inverted/inconsistent",
+        "per_tray_auc": {
+          "Tray1": 0.776,
+          "Tray3": 0.261,
+          "Tray4": 0.306,
+          "Tray5": 0.418
+        }
+      },
+      {
+        "feature": "NDRE",
+        "verdict": "inverted/inconsistent",
+        "per_tray_auc": {
+          "Tray1": 0.606,
+          "Tray3": 0.055,
+          "Tray4": 0.103,
+          "Tray5": 0.288
+        }
+      },
+      {
+        "feature": "CRI1",
+        "verdict": "inverted/inconsistent",
+        "per_tray_auc": {
+          "Tray1": 0.344,
+          "Tray3": 0.797,
+          "Tray4": 0.659,
+          "Tray5": 0.751
+        }
+      },
+      {
+        "feature": "PRI",
+        "verdict": "survived",
+        "per_tray_auc": {
+          "Tray1": 0.22,
+          "Tray3": 0.246,
+          "Tray4": 0.171,
+          "Tray5": 0.084
+        }
+      },
+      {
+        "feature": "WBI",
+        "verdict": "inverted/inconsistent",
+        "per_tray_auc": {
+          "Tray1": 0.204,
+          "Tray3": 0.457,
+          "Tray4": 0.314,
+          "Tray5": 0.244
+        }
+      },
+      {
+        "feature": "nir_ratio_930_860",
+        "verdict": "survived",
+        "per_tray_auc": {
+          "Tray1": 0.251,
+          "Tray3": 0.211,
+          "Tray4": 0.183,
+          "Tray5": 0.205
+        }
+      },
+      {
+        "feature": "nir_ratio_950_800",
+        "verdict": "inverted/inconsistent",
+        "per_tray_auc": {
+          "Tray1": 0.165,
+          "Tray3": 0.451,
+          "Tray4": 0.289,
+          "Tray5": 0.275
+        }
+      },
+      {
+        "feature": "nir_plateau_norm",
+        "verdict": "inverted/inconsistent",
+        "per_tray_auc": {
+          "Tray1": 0.745,
+          "Tray3": 0.058,
+          "Tray4": 0.084,
+          "Tray5": 0.192
+        }
+      }
+    ],
+    "min_margin": 0.05
+  },
+  "cot_worked_examples": "WORKED CALCULATION EXAMPLE for PRI (illustrative \u2014 a made-up leaf):\nSuppose this leaf's PRI = -0.0116. PRI = (R531-R570)/(R531+R570): photochemical reflectance. Across the training sites, diseased leaves sit below about -0.00516. So: -0.0116 < -0.00516 => this leaf points toward DISEASED. Written out:\nCALCULATION:\n- PRI = -0.0116 ((R531-R570)/(R531+R570): photochemical reflectance); threshold -0.00516; -0.0116 < -0.00516 => diseased\nLABEL: diseased\nRULES:\n- PRI <= -0.00516 -> diseased\nWHY: PRI -0.0116 is below the ~-0.00516 disease threshold.\n\nWORKED CALCULATION EXAMPLE for nir_ratio_930_860 (illustrative \u2014 a made-up leaf):\nSuppose this leaf's nir_ratio_930_860 = 0.236. nir_ratio_930_860 = R930/R860: NIR dip vs NIR shoulder. Across the training sites, diseased leaves sit below about 0.25. So: 0.236 < 0.25 => this leaf points toward DISEASED. Written out:\nCALCULATION:\n- nir_ratio_930_860 = 0.236 (R930/R860: NIR dip vs NIR shoulder); threshold 0.25; 0.236 < 0.25 => diseased\nLABEL: diseased\nRULES:\n- nir_ratio_930_860 <= 0.25 -> diseased\nWHY: nir_ratio_930_860 0.236 is below the ~0.25 disease threshold.",
+  "provenance": {
+    "n_papers": 4461,
+    "top_k": 10,
+    "mock": false,
+    "synthesis_fallback": null,
+    "n_trays_gated": 5
+  }
+}

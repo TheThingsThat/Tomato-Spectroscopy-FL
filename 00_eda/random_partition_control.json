@@ -1,0 +1,927 @@
+{
+  "cells": {
+    "tray_fedavg_raw_s0": {
+      "partition": "tray",
+      "method": "fedavg_raw",
+      "seed": 0,
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.5,
+          "f1": 0.5909
+        },
+        "Tray3": {
+          "acc": 0.9706,
+          "f1": 0.9767
+        },
+        "Tray4": {
+          "acc": 0.9355,
+          "f1": 0.95
+        },
+        "Tray5": {
+          "acc": 0.9333,
+          "f1": 0.9474
+        }
+      },
+      "general_acc": 0.8349,
+      "general_f1": 0.8662,
+      "_type": "fedavg",
+      "_dur_s": 0.03
+    },
+    "tray_fedavg_bspline_s0": {
+      "partition": "tray",
+      "method": "fedavg_bspline",
+      "seed": 0,
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.75,
+          "f1": 0.7273
+        },
+        "Tray3": {
+          "acc": 0.9412,
+          "f1": 0.9524
+        },
+        "Tray4": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray5": {
+          "acc": 0.8667,
+          "f1": 0.8824
+        }
+      },
+      "general_acc": 0.8895,
+      "general_f1": 0.8905,
+      "_type": "fedavg",
+      "_dur_s": 0.01
+    },
+    "random_fedavg_raw_s0": {
+      "partition": "random",
+      "method": "fedavg_raw",
+      "seed": 0,
+      "per_tray": {
+        "R0": {
+          "acc": 0.9722,
+          "f1": 0.9744
+        },
+        "R1": {
+          "acc": 0.9444,
+          "f1": 0.95
+        },
+        "R2": {
+          "acc": 0.9167,
+          "f1": 0.9189
+        },
+        "R3": {
+          "acc": 0.9444,
+          "f1": 0.95
+        }
+      },
+      "general_acc": 0.9444,
+      "general_f1": 0.9483,
+      "_type": "fedavg",
+      "_dur_s": 0.03
+    },
+    "random_fedavg_bspline_s0": {
+      "partition": "random",
+      "method": "fedavg_bspline",
+      "seed": 0,
+      "per_tray": {
+        "R0": {
+          "acc": 0.9167,
+          "f1": 0.9268
+        },
+        "R1": {
+          "acc": 0.9444,
+          "f1": 0.95
+        },
+        "R2": {
+          "acc": 0.9444,
+          "f1": 0.9474
+        },
+        "R3": {
+          "acc": 0.8889,
+          "f1": 0.9048
+        }
+      },
+      "general_acc": 0.9236,
+      "general_f1": 0.9323,
+      "_type": "fedavg",
+      "_dur_s": 0.01
+    },
+    "tray_fedavg_raw_s1": {
+      "partition": "tray",
+      "method": "fedavg_raw",
+      "seed": 1,
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.6111,
+          "f1": 0.6667
+        },
+        "Tray3": {
+          "acc": 0.9118,
+          "f1": 0.9302
+        },
+        "Tray4": {
+          "acc": 0.9355,
+          "f1": 0.9474
+        },
+        "Tray5": {
+          "acc": 0.8667,
+          "f1": 0.8947
+        }
+      },
+      "general_acc": 0.8313,
+      "general_f1": 0.8598,
+      "_type": "fedavg",
+      "_dur_s": 0.03
+    },
+    "tray_fedavg_bspline_s1": {
+      "partition": "tray",
+      "method": "fedavg_bspline",
+      "seed": 1,
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.8333,
+          "f1": 0.8421
+        },
+        "Tray3": {
+          "acc": 0.8529,
+          "f1": 0.878
+        },
+        "Tray4": {
+          "acc": 0.9677,
+          "f1": 0.9744
+        },
+        "Tray5": {
+          "acc": 0.9333,
+          "f1": 0.9474
+        }
+      },
+      "general_acc": 0.8968,
+      "general_f1": 0.9105,
+      "_type": "fedavg",
+      "_dur_s": 0.01
+    },
+    "random_fedavg_raw_s1": {
+      "partition": "random",
+      "method": "fedavg_raw",
+      "seed": 1,
+      "per_tray": {
+        "R0": {
+          "acc": 0.9444,
+          "f1": 0.9474
+        },
+        "R1": {
+          "acc": 0.8333,
+          "f1": 0.85
+        },
+        "R2": {
+          "acc": 0.8333,
+          "f1": 0.8421
+        },
+        "R3": {
+          "acc": 0.7778,
+          "f1": 0.8095
+        }
+      },
+      "general_acc": 0.8472,
+      "general_f1": 0.8622,
+      "_type": "fedavg",
+      "_dur_s": 0.03
+    },
+    "random_fedavg_bspline_s1": {
+      "partition": "random",
+      "method": "fedavg_bspline",
+      "seed": 1,
+      "per_tray": {
+        "R0": {
+          "acc": 0.9167,
+          "f1": 0.9231
+        },
+        "R1": {
+          "acc": 0.8611,
+          "f1": 0.878
+        },
+        "R2": {
+          "acc": 0.9167,
+          "f1": 0.9231
+        },
+        "R3": {
+          "acc": 0.8611,
+          "f1": 0.878
+        }
+      },
+      "general_acc": 0.8889,
+      "general_f1": 0.9005,
+      "_type": "fedavg",
+      "_dur_s": 0.01
+    },
+    "tray_fedavg_raw_s2": {
+      "partition": "tray",
+      "method": "fedavg_raw",
+      "seed": 2,
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.5278,
+          "f1": 0.6222
+        },
+        "Tray3": {
+          "acc": 0.9412,
+          "f1": 0.9545
+        },
+        "Tray4": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray5": {
+          "acc": 0.9,
+          "f1": 0.9143
+        }
+      },
+      "general_acc": 0.8423,
+      "general_f1": 0.8727,
+      "_type": "fedavg",
+      "_dur_s": 0.02
+    },
+    "tray_fedavg_bspline_s2": {
+      "partition": "tray",
+      "method": "fedavg_bspline",
+      "seed": 2,
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.8333,
+          "f1": 0.8235
+        },
+        "Tray3": {
+          "acc": 0.8529,
+          "f1": 0.8837
+        },
+        "Tray4": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray5": {
+          "acc": 0.9333,
+          "f1": 0.9444
+        }
+      },
+      "general_acc": 0.9049,
+      "general_f1": 0.9129,
+      "_type": "fedavg",
+      "_dur_s": 0.01
+    },
+    "random_fedavg_raw_s2": {
+      "partition": "random",
+      "method": "fedavg_raw",
+      "seed": 2,
+      "per_tray": {
+        "R0": {
+          "acc": 0.9167,
+          "f1": 0.9231
+        },
+        "R1": {
+          "acc": 0.9444,
+          "f1": 0.9474
+        },
+        "R2": {
+          "acc": 0.9167,
+          "f1": 0.9231
+        },
+        "R3": {
+          "acc": 0.9444,
+          "f1": 0.9474
+        }
+      },
+      "general_acc": 0.9305,
+      "general_f1": 0.9353,
+      "_type": "fedavg",
+      "_dur_s": 0.02
+    },
+    "random_fedavg_bspline_s2": {
+      "partition": "random",
+      "method": "fedavg_bspline",
+      "seed": 2,
+      "per_tray": {
+        "R0": {
+          "acc": 0.9167,
+          "f1": 0.9231
+        },
+        "R1": {
+          "acc": 0.9444,
+          "f1": 0.9474
+        },
+        "R2": {
+          "acc": 0.8889,
+          "f1": 0.8947
+        },
+        "R3": {
+          "acc": 0.9444,
+          "f1": 0.9444
+        }
+      },
+      "general_acc": 0.9236,
+      "general_f1": 0.9274,
+      "_type": "fedavg",
+      "_dur_s": 0.01
+    },
+    "tray_llm_cot_s0": {
+      "partition": "tray",
+      "method": "llm_cot",
+      "seed": 0,
+      "per_client": {
+        "Tray1": {
+          "acc": 0.6944,
+          "f1": 0.7556
+        },
+        "Tray3": {
+          "acc": 0.6471,
+          "f1": 0.7273
+        },
+        "Tray4": {
+          "acc": 0.6452,
+          "f1": 0.7442
+        },
+        "Tray5": {
+          "acc": 0.7333,
+          "f1": 0.7778
+        }
+      },
+      "general_acc": 0.68,
+      "general_f1": 0.7512,
+      "rules": [
+        "IF nir_ratio_930_860 > 0.25 THEN healthy",
+        "IF nir_ratio_950_800 <= 0.15 THEN diseased"
+      ],
+      "aggregator_calls": 4,
+      "_type": "llm_cot",
+      "_dur_s": 111.71
+    },
+    "tray_expelbank_s0": {
+      "partition": "tray",
+      "method": "expelbank",
+      "seed": 0,
+      "per_client": {
+        "Tray1": {
+          "acc": 0.6667,
+          "f1": 0.7143
+        },
+        "Tray3": {
+          "acc": 0.7941,
+          "f1": 0.8444
+        },
+        "Tray4": {
+          "acc": 0.7419,
+          "f1": 0.8
+        },
+        "Tray5": {
+          "acc": 0.7,
+          "f1": 0.7097
+        }
+      },
+      "general_acc": 0.7257,
+      "general_f1": 0.7671,
+      "rules": [
+        "IF NDRE > 0 THEN healthy",
+        "IF nir_ratio_950_800 <= 0.14 THEN diseased",
+        "IF CTR2 > 0.8 THEN diseased"
+      ],
+      "aggregator_calls": 46,
+      "_type": "llm_flat",
+      "_dur_s": 450.59
+    },
+    "tray_reasoningbank_s0": {
+      "partition": "tray",
+      "method": "reasoningbank",
+      "seed": 0,
+      "per_client": {
+        "Tray1": {
+          "acc": 0.6389,
+          "f1": 0.6977
+        },
+        "Tray3": {
+          "acc": 0.7647,
+          "f1": 0.8182
+        },
+        "Tray4": {
+          "acc": 0.6774,
+          "f1": 0.7826
+        },
+        "Tray5": {
+          "acc": 0.7333,
+          "f1": 0.8
+        }
+      },
+      "general_acc": 0.7036,
+      "general_f1": 0.7746,
+      "rules": [
+        "IF nir_ratio_930_860 > 0.24 THEN healthy",
+        "IF WBI <= 3.8 THEN diseased"
+      ],
+      "aggregator_calls": 8,
+      "_type": "llm_flat",
+      "_dur_s": 112.68
+    },
+    "random_llm_cot_s0": {
+      "partition": "random",
+      "method": "llm_cot",
+      "seed": 0,
+      "per_client": {
+        "R0": {
+          "acc": 0.7222,
+          "f1": 0.7727
+        },
+        "R1": {
+          "acc": 0.6944,
+          "f1": 0.7442
+        },
+        "R2": {
+          "acc": 0.7222,
+          "f1": 0.7826
+        },
+        "R3": {
+          "acc": 0.6389,
+          "f1": 0.7111
+        }
+      },
+      "general_acc": 0.6944,
+      "general_f1": 0.7527,
+      "rules": [
+        "IF nir_ratio_930_860 > 0.25 THEN healthy",
+        "IF CTR2 > 0.7 THEN diseased"
+      ],
+      "aggregator_calls": 4,
+      "_type": "llm_cot",
+      "_dur_s": 128.49
+    },
+    "random_expelbank_s0": {
+      "partition": "random",
+      "method": "expelbank",
+      "seed": 0,
+      "per_client": {
+        "R0": {
+          "acc": 0.75,
+          "f1": 0.7907
+        },
+        "R1": {
+          "acc": 0.7222,
+          "f1": 0.75
+        },
+        "R2": {
+          "acc": 0.6667,
+          "f1": 0.7273
+        },
+        "R3": {
+          "acc": 0.7222,
+          "f1": 0.75
+        }
+      },
+      "general_acc": 0.7153,
+      "general_f1": 0.7545,
+      "rules": [
+        "IF PRI > 0 THEN healthy",
+        "IF NDRE <= 0 THEN diseased",
+        "IF CTR2 > 0.7 THEN diseased",
+        "IF NDRE > 0.01 THEN healthy"
+      ],
+      "aggregator_calls": 46,
+      "_type": "llm_flat",
+      "_dur_s": 370.05
+    },
+    "random_reasoningbank_s0": {
+      "partition": "random",
+      "method": "reasoningbank",
+      "seed": 0,
+      "per_client": {
+        "R0": {
+          "acc": 0.75,
+          "f1": 0.7568
+        },
+        "R1": {
+          "acc": 0.8611,
+          "f1": 0.8649
+        },
+        "R2": {
+          "acc": 0.6389,
+          "f1": 0.6829
+        },
+        "R3": {
+          "acc": 0.8333,
+          "f1": 0.85
+        }
+      },
+      "general_acc": 0.7708,
+      "general_f1": 0.7887,
+      "rules": [
+        "IF CTR2 <= 0.6 THEN healthy",
+        "IF PRI > 0 THEN healthy"
+      ],
+      "aggregator_calls": 8,
+      "_type": "llm_flat",
+      "_dur_s": 92.33
+    },
+    "tray_llm_cot_s1": {
+      "partition": "tray",
+      "method": "llm_cot",
+      "seed": 1,
+      "per_client": {
+        "Tray1": {
+          "acc": 0.8333,
+          "f1": 0.8125
+        },
+        "Tray3": {
+          "acc": 0.7647,
+          "f1": 0.7778
+        },
+        "Tray4": {
+          "acc": 0.8387,
+          "f1": 0.8649
+        },
+        "Tray5": {
+          "acc": 0.7667,
+          "f1": 0.7879
+        }
+      },
+      "general_acc": 0.8009,
+      "general_f1": 0.8108,
+      "rules": [
+        "IF nir_ratio_930_860 > 0.25 THEN healthy",
+        "IF NDRE <= 0 THEN diseased",
+        "IF PRI > 0 THEN healthy"
+      ],
+      "aggregator_calls": 4,
+      "_type": "llm_cot",
+      "_dur_s": 114.65
+    },
+    "tray_expelbank_s1": {
+      "partition": "tray",
+      "method": "expelbank",
+      "seed": 1,
+      "per_client": {
+        "Tray1": {
+          "acc": 0.75,
+          "f1": 0.7805
+        },
+        "Tray3": {
+          "acc": 0.7647,
+          "f1": 0.8261
+        },
+        "Tray4": {
+          "acc": 0.8065,
+          "f1": 0.8636
+        },
+        "Tray5": {
+          "acc": 0.8,
+          "f1": 0.8571
+        }
+      },
+      "general_acc": 0.7803,
+      "general_f1": 0.8318,
+      "rules": [
+        "IF PRI > 0 THEN healthy",
+        "IF NDRE <= 0.001 THEN diseased"
+      ],
+      "aggregator_calls": 48,
+      "_type": "llm_flat",
+      "_dur_s": 415.66
+    },
+    "tray_reasoningbank_s1": {
+      "partition": "tray",
+      "method": "reasoningbank",
+      "seed": 1,
+      "per_client": {
+        "Tray1": {
+          "acc": 0.6944,
+          "f1": 0.7179
+        },
+        "Tray3": {
+          "acc": 0.7647,
+          "f1": 0.8261
+        },
+        "Tray4": {
+          "acc": 0.8065,
+          "f1": 0.8571
+        },
+        "Tray5": {
+          "acc": 0.7667,
+          "f1": 0.8293
+        }
+      },
+      "general_acc": 0.7581,
+      "general_f1": 0.8076,
+      "rules": [
+        "IF PRI > 0 THEN healthy"
+      ],
+      "aggregator_calls": 8,
+      "_type": "llm_flat",
+      "_dur_s": 106.18
+    },
+    "random_llm_cot_s1": {
+      "partition": "random",
+      "method": "llm_cot",
+      "seed": 1,
+      "per_client": {
+        "R0": {
+          "acc": 0.7222,
+          "f1": 0.7368
+        },
+        "R1": {
+          "acc": 0.7778,
+          "f1": 0.8095
+        },
+        "R2": {
+          "acc": 0.75,
+          "f1": 0.7907
+        },
+        "R3": {
+          "acc": 0.75,
+          "f1": 0.7907
+        }
+      },
+      "general_acc": 0.75,
+      "general_f1": 0.7819,
+      "rules": [
+        "IF nir_ratio_930_860 > 0.25 THEN healthy",
+        "IF PRI <= 0 THEN diseased",
+        "IF CTR2 <= 0.7 THEN healthy",
+        "IF NDRE <= 0 THEN diseased"
+      ],
+      "aggregator_calls": 4,
+      "_type": "llm_cot",
+      "_dur_s": 101.54
+    },
+    "random_expelbank_s1": {
+      "partition": "random",
+      "method": "expelbank",
+      "seed": 1,
+      "per_client": {
+        "R0": {
+          "acc": 0.8056,
+          "f1": 0.8205
+        },
+        "R1": {
+          "acc": 0.75,
+          "f1": 0.7692
+        },
+        "R2": {
+          "acc": 0.6944,
+          "f1": 0.7317
+        },
+        "R3": {
+          "acc": 0.6667,
+          "f1": 0.7391
+        }
+      },
+      "general_acc": 0.7292,
+      "general_f1": 0.7651,
+      "rules": [
+        "IF PRI > 0 THEN healthy"
+      ],
+      "aggregator_calls": 45,
+      "_type": "llm_flat",
+      "_dur_s": 455.17
+    },
+    "random_reasoningbank_s1": {
+      "partition": "random",
+      "method": "reasoningbank",
+      "seed": 1,
+      "per_client": {
+        "R0": {
+          "acc": 0.6389,
+          "f1": 0.6829
+        },
+        "R1": {
+          "acc": 0.6111,
+          "f1": 0.6316
+        },
+        "R2": {
+          "acc": 0.6111,
+          "f1": 0.65
+        },
+        "R3": {
+          "acc": 0.5556,
+          "f1": 0.5789
+        }
+      },
+      "general_acc": 0.6042,
+      "general_f1": 0.6359,
+      "rules": [
+        "IF CTR2 <= 0.7 THEN healthy"
+      ],
+      "aggregator_calls": 8,
+      "_type": "llm_flat",
+      "_dur_s": 99.32
+    },
+    "tray_llm_cot_s2": {
+      "partition": "tray",
+      "method": "llm_cot",
+      "seed": 2,
+      "per_client": {
+        "Tray1": {
+          "acc": 0.6667,
+          "f1": 0.7
+        },
+        "Tray3": {
+          "acc": 0.7353,
+          "f1": 0.7907
+        },
+        "Tray4": {
+          "acc": 0.8065,
+          "f1": 0.8571
+        },
+        "Tray5": {
+          "acc": 0.5667,
+          "f1": 0.5517
+        }
+      },
+      "general_acc": 0.6938,
+      "general_f1": 0.7249,
+      "rules": [
+        "IF nir_ratio_930_860 > 0.25 THEN healthy",
+        "IF NDRE <= 0 THEN diseased"
+      ],
+      "aggregator_calls": 4,
+      "_type": "llm_cot",
+      "_dur_s": 106.82
+    },
+    "tray_expelbank_s2": {
+      "partition": "tray",
+      "method": "expelbank",
+      "seed": 2,
+      "per_client": {
+        "Tray1": {
+          "acc": 0.7222,
+          "f1": 0.7619
+        },
+        "Tray3": {
+          "acc": 0.7647,
+          "f1": 0.8261
+        },
+        "Tray4": {
+          "acc": 0.7742,
+          "f1": 0.8444
+        },
+        "Tray5": {
+          "acc": 0.8,
+          "f1": 0.8571
+        }
+      },
+      "general_acc": 0.7653,
+      "general_f1": 0.8224,
+      "rules": [
+        "IF PRI > 0 THEN healthy",
+        "IF NDRE <= 0 THEN diseased"
+      ],
+      "aggregator_calls": 47,
+      "_type": "llm_flat",
+      "_dur_s": 424.97
+    },
+    "tray_reasoningbank_s2": {
+      "partition": "tray",
+      "method": "reasoningbank",
+      "seed": 2,
+      "per_client": {
+        "Tray1": {
+          "acc": 0.7222,
+          "f1": 0.7368
+        },
+        "Tray3": {
+          "acc": 0.7353,
+          "f1": 0.8
+        },
+        "Tray4": {
+          "acc": 0.7097,
+          "f1": 0.7907
+        },
+        "Tray5": {
+          "acc": 0.8,
+          "f1": 0.85
+        }
+      },
+      "general_acc": 0.7418,
+      "general_f1": 0.7944,
+      "rules": [
+        "IF PRI > 0 THEN healthy"
+      ],
+      "aggregator_calls": 8,
+      "_type": "llm_flat",
+      "_dur_s": 95.42
+    },
+    "random_llm_cot_s2": {
+      "partition": "random",
+      "method": "llm_cot",
+      "seed": 2,
+      "per_client": {
+        "R0": {
+          "acc": 0.75,
+          "f1": 0.7568
+        },
+        "R1": {
+          "acc": 0.7778,
+          "f1": 0.8
+        },
+        "R2": {
+          "acc": 0.8056,
+          "f1": 0.8205
+        },
+        "R3": {
+          "acc": 0.75,
+          "f1": 0.7568
+        }
+      },
+      "general_acc": 0.7709,
+      "general_f1": 0.7835,
+      "rules": [
+        "IF nir_ratio_930_860 > 0.25 THEN healthy",
+        "IF PRI <= 0 THEN diseased",
+        "IF CTR2 <= 0.7 THEN healthy",
+        "IF NDRE <= 0 THEN diseased"
+      ],
+      "aggregator_calls": 4,
+      "_type": "llm_cot",
+      "_dur_s": 96.35
+    },
+    "random_expelbank_s2": {
+      "partition": "random",
+      "method": "expelbank",
+      "seed": 2,
+      "per_client": {
+        "R0": {
+          "acc": 0.8056,
+          "f1": 0.8372
+        },
+        "R1": {
+          "acc": 0.75,
+          "f1": 0.7805
+        },
+        "R2": {
+          "acc": 0.5833,
+          "f1": 0.6341
+        },
+        "R3": {
+          "acc": 0.75,
+          "f1": 0.7568
+        }
+      },
+      "general_acc": 0.7222,
+      "general_f1": 0.7522,
+      "rules": [
+        "IF PRI > 0 THEN healthy"
+      ],
+      "aggregator_calls": 45,
+      "_type": "llm_flat",
+      "_dur_s": 420.55
+    },
+    "random_reasoningbank_s2": {
+      "partition": "random",
+      "method": "reasoningbank",
+      "seed": 2,
+      "per_client": {
+        "R0": {
+          "acc": 0.6667,
+          "f1": 0.75
+        },
+        "R1": {
+          "acc": 0.7778,
+          "f1": 0.8095
+        },
+        "R2": {
+          "acc": 0.7222,
+          "f1": 0.7727
+        },
+        "R3": {
+          "acc": 0.7222,
+          "f1": 0.7917
+        }
+      },
+      "general_acc": 0.7222,
+      "general_f1": 0.781,
+      "rules": [
+        "IF CTR2 <= 0.6 THEN healthy"
+      ],
+      "aggregator_calls": 8,
+      "_type": "llm_flat",
+      "_dur_s": 103.79
+    }
+  },
+  "config": {
+    "seeds": 3,
+    "n_clients": 4,
+    "eval_examples": 16,
+    "rounds": 4,
+    "concurrency": 8,
+    "client_model": "llama-3.1-8b-instruct",
+    "aggregator_model": "gpt-oss-120b",
+    "fedavg_only": true,
+    "resume": false,
+    "skip_preflight": false,
+    "out": null
+  },
+  "progress": {
+    "cells_done": 30,
+    "cells_total": 30,
+    "pct_time": 100.0,
+    "elapsed_s": 3806,
+    "est_remaining_s": 0,
+    "est_total_s": 3806
+  }
+}

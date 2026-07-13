@@ -1,0 +1,103 @@
+{
+  "cells": {
+    "fedavg_logistic": {
+      "in_fed": {
+        "acc": {
+          "mean": 0.7935,
+          "sd": 0.0033
+        },
+        "recall": {
+          "mean": 0.0067,
+          "sd": 0.0094
+        },
+        "specificity": {
+          "mean": 0.9932,
+          "sd": 0.0063
+        },
+        "precision": {
+          "mean": 0.125,
+          "sd": 0.125
+        },
+        "auc": {
+          "mean": 0.6711,
+          "sd": 0.0085
+        },
+        "sel_acc": {
+          "mean": 0.7123,
+          "sd": 0.0282
+        }
+      },
+      "in_fed_seeds": [
+        {
+          "acc": 0.7935,
+          "recall": 0.0,
+          "specificity": 0.9949,
+          "precision": 0.0,
+          "auc": 0.6817,
+          "sel_acc": 0.7158,
+          "tp": 0,
+          "fp": 1,
+          "tn": 196,
+          "fn": 50
+        },
+        {
+          "acc": 0.7976,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "auc": 0.6706,
+          "sel_acc": 0.7449,
+          "tp": 0,
+          "fp": 0,
+          "tn": 197,
+          "fn": 50
+        },
+        {
+          "acc": 0.7895,
+          "recall": 0.02,
+          "specificity": 0.9848,
+          "precision": 0.25,
+          "auc": 0.661,
+          "sel_acc": 0.6761,
+          "tp": 1,
+          "fp": 3,
+          "tn": 194,
+          "fn": 49
+        }
+      ],
+      "cross_client": {
+        "acc": 0.7794,
+        "recall": 0.0121,
+        "specificity": 0.9744,
+        "precision": 0.1071,
+        "auc": 0.6237,
+        "sel_acc": 0.7301,
+        "tp": 3,
+        "fp": 25,
+        "tn": 951,
+        "fn": 245
+      }
+    }
+  },
+  "config": {
+    "csv": "C:\\Users\\ziyou.tian\\Desktop\\Milk Near Infared Data\\data_table.csv",
+    "group": "Cow_ID",
+    "cow_clients": 5,
+    "scc_thresh": 200.0,
+    "n_basis": 10,
+    "methods": [
+      "fedavg_logistic"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "out": "00_eda/milk_nir_cow5.json"
+  },
+  "meta": {
+    "n": 1224,
+    "mastitis_frac": 0.203,
+    "n_clients": 5
+  }
+}

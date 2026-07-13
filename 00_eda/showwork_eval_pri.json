@@ -1,0 +1,92 @@
+{
+  "cells": {
+    "llm_showwork": {
+      "infed": {
+        "per": {
+          "Tray1": 0.6667,
+          "Tray3": 0.7391,
+          "Tray4": 0.8571,
+          "Tray5": 0.8
+        },
+        "general": 0.7657,
+        "rules": [
+          "IF PRI > -0.005 THEN healthy"
+        ]
+      },
+      "cold": {
+        "held": {
+          "Tray1": {
+            "all_acc": 0.7417,
+            "n_all": 2
+          },
+          "Tray3": {
+            "all_acc": 0.7748,
+            "n_all": 2
+          },
+          "Tray4": {
+            "all_acc": 0.8235,
+            "n_all": 1
+          },
+          "Tray5": {
+            "all_acc": 0.8586,
+            "n_all": 1
+          }
+        },
+        "MEAN_all": 0.7997
+      },
+      "_dur_s": 305.8
+    },
+    "rb_showwork": {
+      "infed": {
+        "per": {
+          "Tray1": 0.6667,
+          "Tray3": 0.7391,
+          "Tray4": 0.8571,
+          "Tray5": 0.8
+        },
+        "general": 0.7657,
+        "rules": [
+          "IF PRI > -0.005 THEN healthy"
+        ]
+      },
+      "cold": {
+        "held": {
+          "Tray1": {
+            "all_acc": 0.475,
+            "n_all": 2
+          },
+          "Tray3": {
+            "all_acc": 0.7207,
+            "n_all": 1
+          },
+          "Tray4": {
+            "all_acc": 0.8235,
+            "n_all": 1
+          },
+          "Tray5": {
+            "all_acc": 0.8687,
+            "n_all": 2
+          }
+        },
+        "MEAN_all": 0.722
+      },
+      "_dur_s": 1347.2
+    }
+  },
+  "config": {
+    "seed": 0,
+    "methods": [
+      "llm_showwork",
+      "rb_showwork"
+    ],
+    "eval_examples": 16,
+    "rounds": 4,
+    "concurrency": 8,
+    "client_model": "llama-3.1-8b-instruct",
+    "aggregator_model": "gpt-oss-120b",
+    "mock": false,
+    "resume": false,
+    "skip_preflight": true,
+    "out": "00_eda/showwork_eval_pri.json"
+  }
+}

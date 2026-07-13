@@ -1,0 +1,124 @@
+{
+  "folds_meta": {
+    "Tray1": 36,
+    "Tray3": 34,
+    "Tray4": 31,
+    "Tray5": 30
+  },
+  "results": {
+    "cluster": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.3889,
+          "f1": 0.4211
+        },
+        "Tray3": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray4": {
+          "acc": 0.8387,
+          "f1": 0.8718
+        },
+        "Tray5": {
+          "acc": 0.5667,
+          "f1": 0.48
+        }
+      },
+      "general_acc": 0.6986,
+      "general_f1": 0.6932,
+      "K": 2,
+      "rules": [
+        "IF CTR2 <= 0.7 THEN healthy",
+        "IF nir_ratio_930_860 <= 0.209 THEN diseased"
+      ],
+      "client_calls": 256,
+      "aggregator_calls": 0
+    },
+    "hybrid": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.3889,
+          "f1": 0.4211
+        },
+        "Tray3": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray4": {
+          "acc": 0.8387,
+          "f1": 0.8718
+        },
+        "Tray5": {
+          "acc": 0.5667,
+          "f1": 0.48
+        }
+      },
+      "general_acc": 0.6986,
+      "general_f1": 0.6932,
+      "K": 2,
+      "rules": [
+        "IF CTR2 <= 0.7 THEN healthy",
+        "IF nir_ratio_930_860 <= 0.209 THEN diseased"
+      ],
+      "client_calls": 256,
+      "aggregator_calls": 6
+    },
+    "llm": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.4722,
+          "f1": 0.6415
+        },
+        "Tray3": {
+          "acc": 0.7941,
+          "f1": 0.8571
+        },
+        "Tray4": {
+          "acc": 0.8065,
+          "f1": 0.8696
+        },
+        "Tray5": {
+          "acc": 0.7333,
+          "f1": 0.8095
+        }
+      },
+      "general_acc": 0.7015,
+      "general_f1": 0.7944,
+      "K": 1,
+      "rules": [
+        "IF CTR2 <= 0.573 THEN healthy"
+      ],
+      "client_calls": 256,
+      "aggregator_calls": 4
+    },
+    "expel": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.5833,
+          "f1": 0.5714
+        },
+        "Tray3": {
+          "acc": 0.8235,
+          "f1": 0.8571
+        },
+        "Tray4": {
+          "acc": 0.7097,
+          "f1": 0.7907
+        },
+        "Tray5": {
+          "acc": 0.8,
+          "f1": 0.8421
+        }
+      },
+      "general_acc": 0.7291,
+      "general_f1": 0.7653,
+      "K": 1,
+      "rules": [
+        "IF PRI > 0 THEN healthy"
+      ],
+      "client_calls": 256,
+      "aggregator_calls": 45
+    }
+  }
+}

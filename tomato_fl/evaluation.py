@@ -19,6 +19,7 @@ from sklearn.preprocessing import StandardScaler
 
 from tomato_fl import features as featmod
 from tomato_fl.domain import DataDomain
+from tomato_fl.regime import compute_regime_descriptor
 from tomato_fl.rules import RuleSet, fit_rule_oracle
 from tomato_fl.round_loop import RoundConfig, run_insight_refinement, _build_validation_fold
 from tomato_fl.server_semantic import personalize
@@ -30,6 +31,27 @@ def _core_matrix(domain: DataDomain):
     subset = domain.feature_subset()
     ci = [names.index(n) for n in subset]
     return F, names, subset, F[:, ci], y, groups, ci
+
+
+def confusion_metrics(pred, y_true, positive: int = 1) -> dict:
+    """Binary confusion counts + derived rates. positive = the 'diseased' class (default 1).
+
+    Returns tp/fp/tn/fn (ints) and recall (sensitivity), specificity, precision, accuracy
+    (rounded; None when their denominator is 0). Derived FROM the given predictions, so it is
+    consistent by construction with any accuracy scored on the SAME predictions.
+    FN = missed disease (predicted healthy, is diseased); FP = false alarm (predicted diseased, is healthy)."""
+    pred = np.asarray(pred).astype(int)
+    y_true = np.asarray(y_true).astype(int)
+    pos, neg = int(positive), 1 - int(positive)
+    tp = int(np.sum((pred == pos) & (y_true == pos)))
+    fp = int(np.sum((pred == pos) & (y_true == neg)))
+    tn = int(np.sum((pred == neg) & (y_true == neg)))
+    fn = int(np.sum((pred == neg) & (y_true == pos)))
+    n = tp + fp + tn + fn
+    rate = lambda a, b: round(a / (a + b), 4) if (a + b) else None
+    return {"tp": tp, "fp": fp, "tn": tn, "fn": fn, "n": n,
+            "recall": rate(tp, fn), "specificity": rate(tn, fp),
+            "precision": rate(tp, fp), "accuracy": round((tp + tn) / n, 4) if n else None}
 
 
 def compare_aggregators(domain: DataDomain, base: RoundConfig,
@@ -164,6 +186,87 @@ def loto_cold_transfer(domain: DataDomain, base: RoundConfig,
     base_rows["MEAN"] = {k: round(float(np.mean([base_rows[t][k] for t in dual])), 3)
                          for k in ("tree_core", "raw_logistic")}
     return {"aggregators": agg, "baselines": base_rows, "trays": dual}
+
+
+def apply_regime_conditional(res, Fc_te, *, return_telemetry: bool = False):
+    """Cold transfer for the regime-conditional path. The held-out tray is UNLABELED:
+    we compute its label-free descriptor, match it to the NEAREST training regime, and
+    return that regime's branch + the cross-tray anchors. (No novelty gate — the live
+    ablation showed a label-free covariate descriptor can't identify the concept-shifted
+    tray and the gate mis-fired on normal trays.) No test labels are touched."""
+    desc = compute_regime_descriptor(Fc_te, res.subset, robust=res.robust_descriptor)
+    regime, dist = res.matcher.match(desc)
+    rules = [i.rule for i in res.branches.get(regime, [])] + list(res.anchors.rules)
+    rs = RuleSet(rules, res.default_cls)
+    if return_telemetry:
+        return rs, {"regime": regime, "distance": round(float(dist), 3),
+                    "n_branch": len(res.branches.get(regime, [])),
+                    "n_anchors": len(res.anchors.rules), "n_rules": len(rules)}
+    return rs
+
+
+def conformal_evaluate(*, ruleset: RuleSet = None, subset: Sequence[str] = None,
+                       client_vals: Dict = None, Fc_te: np.ndarray = None,
+                       logistic=None, X_cal: np.ndarray = None, y_cal: np.ndarray = None,
+                       X_te: np.ndarray = None, y_te: np.ndarray = None,
+                       alpha: float = 0.1, mondrian: bool = True) -> dict:
+    """Split-conformal report for ONE base (thin bridge to tomato_fl.conformal). Pass EITHER the
+    rule base (`ruleset` + `subset` + `client_vals` + `Fc_te`) OR the probabilistic base
+    (`logistic` + `X_cal` + `y_cal` + `X_te`). `y_te` optional — coverage/selective-acc are
+    reported only when the test tray is labeled. `client_vals={client:(Fc,y)}` are the per-client
+    calibration folds that never entered rule-fitting (round_loop._build_per_client_val)."""
+    from tomato_fl import conformal as CF
+    if ruleset is not None:
+        cal_S = np.concatenate([ruleset.predict_scores_batch(Fc, subset)
+                                for Fc, _yc in client_vals.values()], axis=0)
+        cal_y = np.concatenate([np.asarray(_yc) for _Fc, _yc in client_vals.values()])
+        cal_N = CF.rule_nonconformity_matrix(cal_S)
+        test_N = CF.rule_nonconformity_matrix(ruleset.predict_scores_batch(Fc_te, subset))
+        hard, scorer = ruleset.predict(Fc_te, subset), "rule"
+    else:
+        cal_N = CF.prob_nonconformity_matrix(logistic.predict_proba(X_cal))
+        cal_y = np.asarray(y_cal)
+        test_N = CF.prob_nonconformity_matrix(logistic.predict_proba(X_te))
+        hard, scorer = logistic.predict(X_te), "prob"
+    return CF.conformal_report(cal_N, cal_y, test_N, y_te, alpha=alpha, mondrian=mondrian,
+                               scorer_name=scorer, hard_pred=hard)
+
+
+def loto_cold_transfer_regime(domain: DataDomain, base: RoundConfig,
+                              strategies=("cluster", "hybrid", "llm", "expel"),
+                              also_flat: bool = True) -> dict:
+    """Regime-conditional arm of the cold-transfer headline: per held-out tray, derive
+    regime branches + anchors from the OTHER trays, then route the held-out tray to its
+    NEAREST regime and score it cold with that branch + anchors. With `also_flat`, the
+    plain (non-regime) loop is run on the same folds for a head-to-head ablation. Records
+    per-fold telemetry (matched regime, descriptor distance, branch/anchor counts)."""
+    F, names, subset, Fc, y, groups, ci = _core_matrix(domain)
+    client_indices = {g: np.where(groups == g)[0] for g in sorted(set(groups.tolist()))}
+    dual = [t for t, idx in client_indices.items() if len(set(y[idx].tolist())) == 2]
+    all_groups = sorted(set(groups.tolist()))
+
+    out = {s: {"regime": {}, "flat": {}, "telemetry": {}} for s in strategies}
+    for held in dual:
+        te = client_indices[held]
+        train_groups = [g for g in all_groups if g != held]
+        tr = np.concatenate([client_indices[g] for g in train_groups])
+        default = 1 if (y[tr] == 1).mean() >= 0.5 else 0
+        for s in strategies:
+            cfg_r = RoundConfig(**{**base.__dict__, "strategy": s, "regime_conditional": True})
+            res = run_insight_refinement(domain, cfg_r, include_groups=train_groups)
+            grs, tel = apply_regime_conditional(res, Fc[te], return_telemetry=True)
+            out[s]["regime"][held] = round(float(grs.accuracy(Fc[te], y[te], subset)), 3)
+            out[s]["telemetry"][held] = tel
+            if also_flat:
+                cfg_f = RoundConfig(**{**base.__dict__, "strategy": s, "regime_conditional": False})
+                resf = run_insight_refinement(domain, cfg_f, include_groups=train_groups)
+                gf = RuleSet([i.rule for i in resf.best_selected], default)
+                out[s]["flat"][held] = round(float(gf.accuracy(Fc[te], y[te], subset)), 3)
+    for s in strategies:
+        out[s]["regime"]["MEAN"] = round(float(np.mean([out[s]["regime"][t] for t in dual])), 3)
+        if also_flat:
+            out[s]["flat"]["MEAN"] = round(float(np.mean([out[s]["flat"][t] for t in dual])), 3)
+    return {"results": out, "trays": dual}
 
 
 def loto_personalized_eval(domain: DataDomain, global_ruleset: RuleSet) -> dict:

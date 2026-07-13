@@ -78,6 +78,22 @@ class RuleSet:
             return self.default_cls
         return 1 if score[1] > score[0] else 0
 
+    def predict_scores(self, feats: Dict[str, float]) -> Dict[int, float]:
+        """Per-class weighted vote sums — the raw margin predict_one() collapses to a label.
+        Exposed for conformal nonconformity ONLY; predict_one/predict/accuracy are unchanged,
+        so argmax(predict_scores) with the default_cls tie-break == predict_one."""
+        score = {0: 0.0, 1: 0.0}
+        for r in self.rules:
+            if r.fires(feats):
+                score[r.cls] += r.weight
+        return score
+
+    def predict_scores_batch(self, F: np.ndarray, feature_names: Sequence[str]) -> np.ndarray:
+        """(n, 2) array of [score0, score1] per row — conformal convenience."""
+        dicts = [dict(zip(feature_names, row)) for row in F]
+        s = [self.predict_scores(d) for d in dicts]
+        return np.array([[d[0], d[1]] for d in s], dtype=float)
+
     def predict(self, F: np.ndarray, feature_names: Sequence[str]) -> np.ndarray:
         dicts = [dict(zip(feature_names, row)) for row in F]
         return np.array([self.predict_one(d) for d in dicts], dtype=int)

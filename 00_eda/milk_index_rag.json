@@ -1,0 +1,358 @@
+{
+  "Fat": [
+    {
+      "name": "ratio_fat1210_water1450",
+      "kind": "ratio",
+      "bands_nm": [
+        1210.0,
+        1450.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Relative strength of the fat C\u2011H band at 1210\u202fnm to the water O\u2011H band at 1450\u202fnm.",
+      "relevance": "fat"
+    },
+    {
+      "name": "nd_fat1150_water970",
+      "kind": "normalized_difference",
+      "bands_nm": [
+        1150.0,
+        970.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Normalized difference emphasizing fat C\u2011H absorption (1150\u202fnm) against water O\u2011H absorption (970\u202fnm).",
+      "relevance": "fat"
+    },
+    {
+      "name": "continuum_fat1210_1150_1300",
+      "kind": "continuum_depth",
+      "bands_nm": [
+        1210.0,
+        1150.0,
+        1300.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Continuum\u2011removed depth of the 1210\u202fnm fat band using flanking points at 1150\u202fnm and 1300\u202fnm.",
+      "relevance": "fat"
+    },
+    {
+      "name": "ratio_fat1150_protein1500",
+      "kind": "ratio",
+      "bands_nm": [
+        1150.0,
+        1500.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Ratio of fat C\u2011H absorption (1150\u202fnm) to protein N\u2011H absorption (1500\u202fnm).",
+      "relevance": "fat"
+    },
+    {
+      "name": "nd_fat1210_lactose1060",
+      "kind": "normalized_difference",
+      "bands_nm": [
+        1210.0,
+        1060.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Normalized difference contrasting fat C\u2011H (1210\u202fnm) with lactose O\u2011H (1060\u202fnm).",
+      "relevance": "fat"
+    },
+    {
+      "name": "continuum_water1450_1412_1472",
+      "kind": "continuum_depth",
+      "bands_nm": [
+        1450.0,
+        1412.0,
+        1472.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Continuum\u2011removed depth of the water O\u2011H band at 1450\u202fnm using bound\u2011water side bands.",
+      "relevance": "fat"
+    },
+    {
+      "name": "ratio_fat1210_baseline1300",
+      "kind": "ratio",
+      "bands_nm": [
+        1210.0,
+        1300.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Ratio of the fat C\u2011H band (1210\u202fnm) to the scatter\u2011baseline window (1300\u202fnm).",
+      "relevance": "fat"
+    },
+    {
+      "name": "nd_fat1150_protein1020",
+      "kind": "normalized_difference",
+      "bands_nm": [
+        1150.0,
+        1020.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Normalized difference between fat C\u2011H (1150\u202fnm) and protein N\u2011H (1020\u202fnm) overtone.",
+      "relevance": "fat"
+    }
+  ],
+  "Prot": [
+    {
+      "name": "protein_water_ratio_1020_1450",
+      "kind": "ratio",
+      "bands_nm": [
+        1020.0,
+        1450.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "relative strength of the protein N\u2011H overtone (1020\u202fnm) to the water O\u2011H band (1450\u202fnm)",
+      "relevance": "protein"
+    },
+    {
+      "name": "protein_fat_ratio_1500_1210",
+      "kind": "ratio",
+      "bands_nm": [
+        1500.0,
+        1210.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "protein amide band (1500\u202fnm) normalised by the fat C\u2011H band (1210\u202fnm)",
+      "relevance": "protein"
+    },
+    {
+      "name": "nd_protein_scatter_1020_1300",
+      "kind": "normalized_difference",
+      "bands_nm": [
+        1020.0,
+        1300.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "normalized difference between protein N\u2011H (1020\u202fnm) and the scatter/baseline window (1300\u202fnm)",
+      "relevance": "protein"
+    },
+    {
+      "name": "nd_fat_protein_1210_1500",
+      "kind": "normalized_difference",
+      "bands_nm": [
+        1210.0,
+        1500.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "contrast of fat CH band (1210\u202fnm) against protein amide band (1500\u202fnm)",
+      "relevance": "protein"
+    },
+    {
+      "name": "continuum_depth_protein_1020_970_1450",
+      "kind": "continuum_depth",
+      "bands_nm": [
+        1020.0,
+        970.0,
+        1450.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "depth of the protein 1020\u202fnm absorption relative to water shoulders at 970\u202fnm and 1450\u202fnm",
+      "relevance": "protein"
+    },
+    {
+      "name": "continuum_depth_fat_1210_1150_1300",
+      "kind": "continuum_depth",
+      "bands_nm": [
+        1210.0,
+        1150.0,
+        1300.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "fat CH band (1210\u202fnm) depth measured against neighboring CH (1150\u202fnm) and scatter baseline (1300\u202fnm)",
+      "relevance": "fat"
+    },
+    {
+      "name": "nd_water_protein_970_1500",
+      "kind": "normalized_difference",
+      "bands_nm": [
+        970.0,
+        1500.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "normalized difference highlighting water O\u2011H (970\u202fnm) versus protein amide (1500\u202fnm)",
+      "relevance": "water"
+    },
+    {
+      "name": "lactose_protein_ratio_1060_1500",
+      "kind": "ratio",
+      "bands_nm": [
+        1060.0,
+        1500.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "ratio of lactose O\u2011H band (1060\u202fnm) to protein amide band (1500\u202fnm) to control for carbohydrate interference",
+      "relevance": "lactose"
+    }
+  ],
+  "Lact": [
+    {
+      "name": "lact_ratio_water970",
+      "kind": "ratio",
+      "bands_nm": [
+        1060.0,
+        970.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "ratio of lactose band to water band at 970\u202fnm",
+      "relevance": "lactose"
+    },
+    {
+      "name": "lact_normdiff_fat1150",
+      "kind": "normalized_difference",
+      "bands_nm": [
+        1060.0,
+        1150.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "normalized difference emphasizing lactose vs fat at 1150\u202fnm",
+      "relevance": "lactose"
+    },
+    {
+      "name": "lact_continuum_1300",
+      "kind": "continuum_depth",
+      "bands_nm": [
+        1060.0,
+        970.0,
+        1300.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "continuum\u2011depth of lactose band using water 970\u202fnm and baseline 1300\u202fnm",
+      "relevance": "lactose"
+    },
+    {
+      "name": "lact_ratio_protein1020",
+      "kind": "ratio",
+      "bands_nm": [
+        1060.0,
+        1020.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "ratio of lactose to protein N\u2011H band at 1020\u202fnm",
+      "relevance": "lactose"
+    },
+    {
+      "name": "lact_normdiff_water1450",
+      "kind": "normalized_difference",
+      "bands_nm": [
+        1060.0,
+        1450.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "normalized difference contrasting lactose with water at 1450\u202fnm",
+      "relevance": "lactose"
+    },
+    {
+      "name": "lact_continuum_1412",
+      "kind": "continuum_depth",
+      "bands_nm": [
+        1060.0,
+        970.0,
+        1412.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "continuum\u2011depth of lactose using water 970\u202fnm and bound\u2011water 1412\u202fnm",
+      "relevance": "lactose"
+    },
+    {
+      "name": "lact_ratio_fat1210",
+      "kind": "ratio",
+      "bands_nm": [
+        1060.0,
+        1210.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "ratio of lactose to fat band at 1210\u202fnm",
+      "relevance": "lactose"
+    },
+    {
+      "name": "lact_normdiff_scatter1300",
+      "kind": "normalized_difference",
+      "bands_nm": [
+        1060.0,
+        1300.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "normalized difference of lactose against scatter baseline at 1300\u202fnm",
+      "relevance": "general"
+    }
+  ],
+  "SCC": [
+    {
+      "name": "nd_protein1500_water1450",
+      "kind": "normalized_difference",
+      "bands_nm": [
+        1500.0,
+        1450.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Contrast protein N\u2011H absorbance at 1500\u202fnm with water O\u2011H at 1450\u202fnm to highlight SCC\u2011related protein changes.",
+      "relevance": "protein"
+    },
+    {
+      "name": "ratio_protein1500_scatter1300",
+      "kind": "ratio",
+      "bands_nm": [
+        1500.0,
+        1300.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Normalize protein band intensity by the baseline scatter window at 1300\u202fnm to reduce scattering effects.",
+      "relevance": "protein"
+    },
+    {
+      "name": "nd_water1440_water970",
+      "kind": "normalized_difference",
+      "bands_nm": [
+        1440.0,
+        970.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Emphasize mastitis\u2011sensitive water absorbance (1440\u202fnm) against bulk water (970\u202fnm).",
+      "relevance": "water"
+    },
+    {
+      "name": "ratio_fat1150_protein1020",
+      "kind": "ratio",
+      "bands_nm": [
+        1150.0,
+        1020.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Compare fat C\u2011H absorbance to protein N\u2011H (2nd overtone) to capture compositional shifts linked to SCC.",
+      "relevance": "fat"
+    },
+    {
+      "name": "cd_scatter1300_1150_1412",
+      "kind": "continuum_depth",
+      "bands_nm": [
+        1300.0,
+        1150.0,
+        1412.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Depth of the clear\u2011scatter window at 1300\u202fnm relative to adjacent fat and water bands.",
+      "relevance": "general"
+    },
+    {
+      "name": "nd_lactose1060_water970",
+      "kind": "normalized_difference",
+      "bands_nm": [
+        1060.0,
+        970.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Contrast lactose O\u2011H absorbance with bulk water to detect changes in lactose that co\u2011vary with SCC.",
+      "relevance": "lactose"
+    },
+    {
+      "name": "ratio_water1450_scatter1300",
+      "kind": "ratio",
+      "bands_nm": [
+        1450.0,
+        1300.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Normalize water O\u2011H absorbance at 1450\u202fnm by the scatter baseline to reduce path\u2011length variability.",
+      "relevance": "water"
+    }
+  ]
+}

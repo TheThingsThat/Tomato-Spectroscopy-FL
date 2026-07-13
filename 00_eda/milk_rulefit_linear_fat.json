@@ -1,0 +1,93 @@
+{
+  "target": "Fat",
+  "thresh": 3.54,
+  "pos_frac": 0.497,
+  "cells": {
+    "rulefit_linear": {
+      "in_fed": {
+        "auc": 0.9527,
+        "f1": 0.8784,
+        "recall": 0.9032,
+        "precision": 0.8553,
+        "acc": 0.875
+      },
+      "cross": {
+        "auc": 0.9558,
+        "f1": 0.8831,
+        "recall": 0.8969,
+        "precision": 0.8699,
+        "acc": 0.8821
+      }
+    },
+    "rulefit_treeonly": {
+      "in_fed": {
+        "auc": 0.9218,
+        "f1": 0.8416,
+        "recall": 0.879,
+        "precision": 0.8074,
+        "acc": 0.8347
+      },
+      "cross": {
+        "auc": 0.9226,
+        "f1": 0.8503,
+        "recall": 0.8646,
+        "precision": 0.8366,
+        "acc": 0.8489
+      }
+    },
+    "dense_bspline": {
+      "in_fed": {
+        "auc": 0.9497,
+        "f1": 0.866,
+        "recall": 0.8952,
+        "precision": 0.839,
+        "acc": 0.8616
+      },
+      "cross": {
+        "auc": 0.9585,
+        "f1": 0.8874,
+        "recall": 0.9013,
+        "precision": 0.874,
+        "acc": 0.8864
+      }
+    },
+    "dense_named": {
+      "in_fed": {
+        "auc": 0.9224,
+        "f1": 0.8361,
+        "recall": 0.8575,
+        "precision": 0.8159,
+        "acc": 0.832
+      },
+      "cross": {
+        "auc": 0.933,
+        "f1": 0.8569,
+        "recall": 0.8717,
+        "precision": 0.8427,
+        "acc": 0.8554
+      }
+    }
+  },
+  "readout": {
+    "rulefit_linear": [
+      "IF scatter_baseline_1300 > -0.224 AND protein_water_ratio_1500_1450 <= 0.573 AND mastitis_water_1440 > 2.68 THEN healthy (w=-0.507)",
+      "IF protein_nh_1500 <= 1.4 AND protein_nh_1500 > 1.31 AND water_oh_1450 <= 2.31 THEN diseased (w=+0.498)",
+      "IF water_oh_1450 <= 2.35 THEN diseased (w=+0.488)",
+      "IF protein_nh_1500 > 1.4 AND mastitis_protein_lactose_nd > 3.79 AND mastitis_protein_lactose_nd <= 3.86 THEN healthy (w=-0.412)",
+      "IF protein_nh_1500 <= 1.4 AND protein_nh_1500 <= 1.31 AND protein_water_ratio_1500_1450 <= 0.537 THEN healthy (w=-0.329)",
+      "IF protein_nh_1500 > 1.38 AND protein_water_ratio_1500_1450 <= 0.585 AND water_oh_970 > -0.661 THEN healthy (w=-0.317)",
+      "IF mastitis_water_1440 <= 2.6 THEN diseased (w=+0.315)",
+      "IF protein_nh_1500 <= 1.36 AND protein_water_ratio_1500_1450 <= 0.562 THEN healthy (w=-0.299)"
+    ],
+    "rulefit_treeonly": [
+      "IF protein_nh_1500 > 1.4 AND mastitis_protein_lactose_nd <= 3.79 AND mastitis_lactose_depletion_nd > -1.9 THEN diseased (w=+0.824)",
+      "IF protein_nh_1500 <= 1.4 AND protein_nh_1500 <= 1.31 AND protein_water_ratio_1500_1450 <= 0.537 THEN healthy (w=-0.741)",
+      "IF protein_nh_1500 > 1.36 AND scatter_baseline_1300 > -0.199 AND protein_nh_1500 > 1.4 THEN diseased (w=+0.617)",
+      "IF protein_nh_1500 <= 1.4 AND protein_nh_1500 > 1.31 AND water_oh_1450 <= 2.31 THEN diseased (w=+0.596)",
+      "IF protein_nh_1500 > 1.38 AND fat_water_nd_1210_1450 > -1.45 THEN diseased (w=+0.497)",
+      "IF protein_nh_1500 > 1.36 AND scatter_baseline_1300 <= -0.199 AND lactose_oh_1060 <= -0.762 THEN diseased (w=+0.459)",
+      "IF protein_nh_1500 > 1.4 AND mastitis_protein_lactose_nd > 3.79 AND mastitis_protein_lactose_nd > 3.86 THEN diseased (w=+0.451)",
+      "IF protein_nh_1500 > 1.38 AND protein_water_ratio_1500_1450 <= 0.585 AND water_oh_970 > -0.661 THEN healthy (w=-0.450)"
+    ]
+  }
+}

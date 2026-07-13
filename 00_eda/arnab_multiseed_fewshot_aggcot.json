@@ -1,0 +1,218 @@
+{
+  "cells": {
+    "fedavg_logistic_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.5,
+          "f1": 0.5909
+        },
+        "Tray3": {
+          "acc": 0.9706,
+          "f1": 0.9767
+        },
+        "Tray4": {
+          "acc": 0.9355,
+          "f1": 0.95
+        },
+        "Tray5": {
+          "acc": 0.9333,
+          "f1": 0.9474
+        }
+      },
+      "general_acc": 0.8349,
+      "general_f1": 0.8662
+    },
+    "hybrid_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.5,
+          "f1": 0.6667
+        },
+        "Tray3": {
+          "acc": 0.6176,
+          "f1": 0.7636
+        },
+        "Tray4": {
+          "acc": 0.6452,
+          "f1": 0.7843
+        },
+        "Tray5": {
+          "acc": 0.6,
+          "f1": 0.75
+        }
+      },
+      "general_acc": 0.5907,
+      "general_f1": 0.7411,
+      "rules": [],
+      "history": [
+        {
+          "round": 1,
+          "k": 0,
+          "val_acc": 0.587,
+          "client_llm_acc": {
+            "Tray1": 0.5,
+            "Tray3": 0.5,
+            "Tray4": 0.5,
+            "Tray5": 0.5
+          },
+          "aggregator_calls": 1,
+          "total_aggregator_calls": 1
+        },
+        {
+          "round": 2,
+          "k": 0,
+          "val_acc": 0.587,
+          "client_llm_acc": {
+            "Tray1": 0.5,
+            "Tray3": 0.5,
+            "Tray4": 0.5,
+            "Tray5": 0.5
+          },
+          "aggregator_calls": 1,
+          "total_aggregator_calls": 2
+        },
+        {
+          "round": 3,
+          "k": 0,
+          "val_acc": 0.587,
+          "client_llm_acc": {
+            "Tray1": 0.5,
+            "Tray3": 0.5,
+            "Tray4": 0.5,
+            "Tray5": 0.5
+          },
+          "aggregator_calls": 1,
+          "total_aggregator_calls": 3
+        },
+        {
+          "round": 4,
+          "k": 0,
+          "val_acc": 0.587,
+          "client_llm_acc": {
+            "Tray1": 0.5,
+            "Tray3": 0.562,
+            "Tray4": 0.5,
+            "Tray5": 0.5
+          },
+          "aggregator_calls": 1,
+          "total_aggregator_calls": 4
+        }
+      ],
+      "demos": {
+        "Tray1": "LEAF FEATURES: PRI=-0.00202, CTR2=0.807, nir_ratio_930_860=0.299, NDRE=0.00265, nir_plateau_norm=1.52, WBI=3.99, nir_ratio_950_800=0.185, red_trough_depth=0.622 => LABEL: healthy\nLEAF FEATURES: PRI=0.000763, CTR2=0.62, nir_ratio_930_860=0.243, NDRE=0.00897, nir_plateau_norm=1.66, WBI=3.03, nir_ratio_950_800=0.155, red_trough_depth=0.737 => LABEL: diseased\nLEAF FEATURES: PRI=0.00244, CTR2=0.778, nir_ratio_930_860=0.246, NDRE=0.0133, nir_plateau_norm=1.5, WBI=3.77, nir_ratio_950_800=0.167, red_trough_depth=0.595 => LABEL: healthy\nLEAF FEATURES: PRI=-0.0644, CTR2=0.749, nir_ratio_930_860=0.282, NDRE=-0.00659, nir_plateau_norm=1.42, WBI=2.91, nir_ratio_950_800=0.15, red_trough_depth=0.577 => LABEL: diseased",
+        "Tray3": "LEAF FEATURES: PRI=-0.000132, CTR2=0.553, nir_ratio_930_860=0.239, NDRE=0.0185, nir_plateau_norm=1.61, WBI=3.54, nir_ratio_950_800=0.129, red_trough_depth=0.704 => LABEL: healthy\nLEAF FEATURES: PRI=0.00435, CTR2=0.552, nir_ratio_930_860=0.295, NDRE=0.0111, nir_plateau_norm=1.64, WBI=3.57, nir_ratio_950_800=0.154, red_trough_depth=0.746 => LABEL: healthy\nLEAF FEATURES: PRI=-0.00858, CTR2=0.825, nir_ratio_930_860=0.228, NDRE=0.000392, nir_plateau_norm=1.49, WBI=3.93, nir_ratio_950_800=0.136, red_trough_depth=0.634 => LABEL: diseased\nLEAF FEATURES: PRI=0.00349, CTR2=0.826, nir_ratio_930_860=0.264, NDRE=0.00266, nir_plateau_norm=1.52, WBI=4.0, nir_ratio_950_800=0.159, red_trough_depth=0.633 => LABEL: diseased",
+        "Tray4": "LEAF FEATURES: PRI=-0.0102, CTR2=0.876, nir_ratio_930_860=0.28, NDRE=-0.0077, nir_plateau_norm=1.46, WBI=3.87, nir_ratio_950_800=0.165, red_trough_depth=0.593 => LABEL: diseased\nLEAF FEATURES: PRI=0.0049, CTR2=0.609, nir_ratio_930_860=0.208, NDRE=0.000874, nir_plateau_norm=1.57, WBI=3.16, nir_ratio_950_800=0.121, red_trough_depth=0.734 => LABEL: diseased\nLEAF FEATURES: PRI=-0.0154, CTR2=0.842, nir_ratio_930_860=0.264, NDRE=-0.0281, nir_plateau_norm=1.39, WBI=2.93, nir_ratio_950_800=0.155, red_trough_depth=0.556 => LABEL: healthy\nLEAF FEATURES: PRI=0.00883, CTR2=0.565, nir_ratio_930_860=0.267, NDRE=0.0246, nir_plateau_norm=1.65, WBI=3.73, nir_ratio_950_800=0.146, red_trough_depth=0.728 => LABEL: healthy",
+        "Tray5": "LEAF FEATURES: PRI=-0.03, CTR2=0.72, nir_ratio_930_860=0.226, NDRE=0.0119, nir_plateau_norm=1.51, WBI=3.64, nir_ratio_950_800=0.146, red_trough_depth=0.623 => LABEL: diseased\nLEAF FEATURES: PRI=0.00524, CTR2=0.537, nir_ratio_930_860=0.271, NDRE=0.00642, nir_plateau_norm=1.68, WBI=4.15, nir_ratio_950_800=0.139, red_trough_depth=0.748 => LABEL: healthy\nLEAF FEATURES: PRI=-0.00651, CTR2=0.613, nir_ratio_930_860=0.259, NDRE=0.0271, nir_plateau_norm=1.61, WBI=4.14, nir_ratio_950_800=0.145, red_trough_depth=0.739 => LABEL: diseased\nLEAF FEATURES: PRI=0.00595, CTR2=0.57, nir_ratio_930_860=0.255, NDRE=0.0166, nir_plateau_norm=1.56, WBI=3.5, nir_ratio_950_800=0.14, red_trough_depth=0.719 => LABEL: healthy"
+      },
+      "aggregator_calls": 4
+    },
+    "llm_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.3333,
+          "f1": 0.3333
+        },
+        "Tray3": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray4": {
+          "acc": 0.871,
+          "f1": 0.8947
+        },
+        "Tray5": {
+          "acc": 0.5333,
+          "f1": 0.4167
+        }
+      },
+      "general_acc": 0.6844,
+      "general_f1": 0.6612,
+      "rules": [
+        "IF CTR2 <= 0.7 THEN healthy"
+      ],
+      "history": [
+        {
+          "round": 1,
+          "k": 1,
+          "val_acc": 0.6304,
+          "client_llm_acc": {
+            "Tray1": 0.5,
+            "Tray3": 0.5,
+            "Tray4": 0.5,
+            "Tray5": 0.5
+          },
+          "aggregator_calls": 1,
+          "total_aggregator_calls": 1
+        },
+        {
+          "round": 2,
+          "k": 1,
+          "val_acc": 0.6304,
+          "client_llm_acc": {
+            "Tray1": 0.5,
+            "Tray3": 0.5,
+            "Tray4": 0.5,
+            "Tray5": 0.5
+          },
+          "aggregator_calls": 1,
+          "total_aggregator_calls": 2
+        },
+        {
+          "round": 3,
+          "k": 1,
+          "val_acc": 0.6304,
+          "client_llm_acc": {
+            "Tray1": 0.5,
+            "Tray3": 0.5,
+            "Tray4": 0.5,
+            "Tray5": 0.562
+          },
+          "aggregator_calls": 1,
+          "total_aggregator_calls": 3
+        },
+        {
+          "round": 4,
+          "k": 1,
+          "val_acc": 0.6304,
+          "client_llm_acc": {
+            "Tray1": 0.5,
+            "Tray3": 0.5,
+            "Tray4": 0.5,
+            "Tray5": 0.562
+          },
+          "aggregator_calls": 1,
+          "total_aggregator_calls": 4
+        }
+      ],
+      "demos": {
+        "Tray1": "LEAF FEATURES: PRI=-0.00202, CTR2=0.807, nir_ratio_930_860=0.299, NDRE=0.00265, nir_plateau_norm=1.52, WBI=3.99, nir_ratio_950_800=0.185, red_trough_depth=0.622 => LABEL: healthy\nLEAF FEATURES: PRI=0.000763, CTR2=0.62, nir_ratio_930_860=0.243, NDRE=0.00897, nir_plateau_norm=1.66, WBI=3.03, nir_ratio_950_800=0.155, red_trough_depth=0.737 => LABEL: diseased\nLEAF FEATURES: PRI=0.00244, CTR2=0.778, nir_ratio_930_860=0.246, NDRE=0.0133, nir_plateau_norm=1.5, WBI=3.77, nir_ratio_950_800=0.167, red_trough_depth=0.595 => LABEL: healthy\nLEAF FEATURES: PRI=-0.0644, CTR2=0.749, nir_ratio_930_860=0.282, NDRE=-0.00659, nir_plateau_norm=1.42, WBI=2.91, nir_ratio_950_800=0.15, red_trough_depth=0.577 => LABEL: diseased",
+        "Tray3": "LEAF FEATURES: PRI=-0.000132, CTR2=0.553, nir_ratio_930_860=0.239, NDRE=0.0185, nir_plateau_norm=1.61, WBI=3.54, nir_ratio_950_800=0.129, red_trough_depth=0.704 => LABEL: healthy\nLEAF FEATURES: PRI=0.00435, CTR2=0.552, nir_ratio_930_860=0.295, NDRE=0.0111, nir_plateau_norm=1.64, WBI=3.57, nir_ratio_950_800=0.154, red_trough_depth=0.746 => LABEL: healthy\nLEAF FEATURES: PRI=-0.00858, CTR2=0.825, nir_ratio_930_860=0.228, NDRE=0.000392, nir_plateau_norm=1.49, WBI=3.93, nir_ratio_950_800=0.136, red_trough_depth=0.634 => LABEL: diseased\nLEAF FEATURES: PRI=0.00349, CTR2=0.826, nir_ratio_930_860=0.264, NDRE=0.00266, nir_plateau_norm=1.52, WBI=4.0, nir_ratio_950_800=0.159, red_trough_depth=0.633 => LABEL: diseased",
+        "Tray4": "LEAF FEATURES: PRI=-0.0102, CTR2=0.876, nir_ratio_930_860=0.28, NDRE=-0.0077, nir_plateau_norm=1.46, WBI=3.87, nir_ratio_950_800=0.165, red_trough_depth=0.593 => LABEL: diseased\nLEAF FEATURES: PRI=0.0049, CTR2=0.609, nir_ratio_930_860=0.208, NDRE=0.000874, nir_plateau_norm=1.57, WBI=3.16, nir_ratio_950_800=0.121, red_trough_depth=0.734 => LABEL: diseased\nLEAF FEATURES: PRI=-0.0154, CTR2=0.842, nir_ratio_930_860=0.264, NDRE=-0.0281, nir_plateau_norm=1.39, WBI=2.93, nir_ratio_950_800=0.155, red_trough_depth=0.556 => LABEL: healthy\nLEAF FEATURES: PRI=0.00883, CTR2=0.565, nir_ratio_930_860=0.267, NDRE=0.0246, nir_plateau_norm=1.65, WBI=3.73, nir_ratio_950_800=0.146, red_trough_depth=0.728 => LABEL: healthy",
+        "Tray5": "LEAF FEATURES: PRI=-0.03, CTR2=0.72, nir_ratio_930_860=0.226, NDRE=0.0119, nir_plateau_norm=1.51, WBI=3.64, nir_ratio_950_800=0.146, red_trough_depth=0.623 => LABEL: diseased\nLEAF FEATURES: PRI=0.00524, CTR2=0.537, nir_ratio_930_860=0.271, NDRE=0.00642, nir_plateau_norm=1.68, WBI=4.15, nir_ratio_950_800=0.139, red_trough_depth=0.748 => LABEL: healthy\nLEAF FEATURES: PRI=-0.00651, CTR2=0.613, nir_ratio_930_860=0.259, NDRE=0.0271, nir_plateau_norm=1.61, WBI=4.14, nir_ratio_950_800=0.145, red_trough_depth=0.739 => LABEL: diseased\nLEAF FEATURES: PRI=0.00595, CTR2=0.57, nir_ratio_930_860=0.255, NDRE=0.0166, nir_plateau_norm=1.56, WBI=3.5, nir_ratio_950_800=0.14, red_trough_depth=0.719 => LABEL: healthy"
+      },
+      "aggregator_calls": 4
+    }
+  },
+  "config": {
+    "seeds": 1,
+    "aggregators": [
+      "hybrid",
+      "llm"
+    ],
+    "eval_examples": 16,
+    "rounds": 4,
+    "concurrency": 8,
+    "client_model": "llama-3.1-8b-instruct",
+    "aggregator_model": "gpt-oss-120b",
+    "resume": true,
+    "fewshot": true,
+    "fewshot_k": 4,
+    "cot": false,
+    "cot_k": 4,
+    "client_max_tokens": 128,
+    "agg_cot": true,
+    "agg_fewshot": false,
+    "agg_fewshot_k": 2,
+    "skip_preflight": true
+  }
+}

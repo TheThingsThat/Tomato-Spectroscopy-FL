@@ -1,0 +1,206 @@
+{
+  "folds_meta": {
+    "Tray1": 36,
+    "Tray3": 34,
+    "Tray4": 31,
+    "Tray5": 30
+  },
+  "results": {
+    "fedavg_logistic": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.5,
+          "f1": 0.5909
+        },
+        "Tray3": {
+          "acc": 0.9706,
+          "f1": 0.9767
+        },
+        "Tray4": {
+          "acc": 0.9355,
+          "f1": 0.95
+        },
+        "Tray5": {
+          "acc": 0.9333,
+          "f1": 0.9474
+        }
+      },
+      "general_acc": 0.8349,
+      "general_f1": 0.8662
+    },
+    "cluster": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.3889,
+          "f1": 0.4211
+        },
+        "Tray3": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray4": {
+          "acc": 0.8387,
+          "f1": 0.8718
+        },
+        "Tray5": {
+          "acc": 0.5667,
+          "f1": 0.48
+        }
+      },
+      "general_acc": 0.6986,
+      "general_f1": 0.6932,
+      "K": 2,
+      "rules": [
+        "IF CTR2 <= 0.7 THEN healthy",
+        "IF nir_ratio_930_860 <= 0.209 THEN diseased"
+      ],
+      "client_calls": 256,
+      "aggregator_calls": 0
+    },
+    "hybrid": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.5556,
+          "f1": 0.6667
+        },
+        "Tray3": {
+          "acc": 0.8824,
+          "f1": 0.913
+        },
+        "Tray4": {
+          "acc": 0.8387,
+          "f1": 0.8837
+        },
+        "Tray5": {
+          "acc": 0.8,
+          "f1": 0.8235
+        }
+      },
+      "general_acc": 0.7692,
+      "general_f1": 0.8217,
+      "K": 2,
+      "rules": [
+        "IF CTR2 <= 0.7 THEN healthy",
+        "IF nir_ratio_930_860 <= 0.25 THEN diseased"
+      ],
+      "client_calls": 256,
+      "aggregator_calls": 9
+    },
+    "llm": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.5,
+          "f1": 0.6667
+        },
+        "Tray3": {
+          "acc": 0.7941,
+          "f1": 0.8571
+        },
+        "Tray4": {
+          "acc": 0.7742,
+          "f1": 0.8511
+        },
+        "Tray5": {
+          "acc": 0.7333,
+          "f1": 0.8095
+        }
+      },
+      "general_acc": 0.7004,
+      "general_f1": 0.7961,
+      "K": 2,
+      "rules": [
+        "IF CTR2 <= 0.569 THEN healthy",
+        "IF nir_ratio_930_860 <= 0.22 THEN diseased"
+      ],
+      "client_calls": 256,
+      "aggregator_calls": 4
+    },
+    "expel": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.4167,
+          "f1": 0.4
+        },
+        "Tray3": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray4": {
+          "acc": 0.7742,
+          "f1": 0.8108
+        },
+        "Tray5": {
+          "acc": 0.6667,
+          "f1": 0.6429
+        }
+      },
+      "general_acc": 0.7144,
+      "general_f1": 0.7134,
+      "K": 2,
+      "rules": [
+        "IF NDRE > 0 THEN healthy",
+        "IF CTR2 > 0.75 THEN diseased"
+      ],
+      "client_calls": 256,
+      "aggregator_calls": 44
+    },
+    "reasoningbank": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.5833,
+          "f1": 0.5455
+        },
+        "Tray3": {
+          "acc": 0.8824,
+          "f1": 0.9
+        },
+        "Tray4": {
+          "acc": 0.8387,
+          "f1": 0.878
+        },
+        "Tray5": {
+          "acc": 0.8333,
+          "f1": 0.8571
+        }
+      },
+      "general_acc": 0.7844,
+      "general_f1": 0.7952,
+      "K": 2,
+      "rules": [
+        "IF PRI > -0.01 THEN healthy",
+        "IF NDRE <= 0 THEN diseased"
+      ],
+      "client_calls": 256,
+      "aggregator_calls": 8
+    },
+    "expelbank": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.4722,
+          "f1": 0.5778
+        },
+        "Tray3": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray4": {
+          "acc": 0.9032,
+          "f1": 0.9268
+        },
+        "Tray5": {
+          "acc": 0.7667,
+          "f1": 0.7742
+        }
+      },
+      "general_acc": 0.7855,
+      "general_f1": 0.8197,
+      "K": 2,
+      "rules": [
+        "IF CTR2 <= 0.7 THEN healthy",
+        "IF NDRE <= 0.005 THEN diseased"
+      ],
+      "client_calls": 256,
+      "aggregator_calls": 45
+    }
+  }
+}

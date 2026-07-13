@@ -1,0 +1,256 @@
+{
+  "matrices": {
+    "tree_oracle": {
+      "Tray1": {
+        "rules": [
+          "IF red_trough_depth <= 0.688 AND PRI <= -0.0185 THEN diseased",
+          "IF red_trough_depth <= 0.688 AND PRI > -0.0185 AND nir_ratio_930_860 > 0.198 THEN healthy",
+          "IF red_trough_depth > 0.688 AND nir_ratio_950_800 <= 0.16 AND PRI <= 0.00431 THEN diseased",
+          "IF red_trough_depth > 0.688 AND nir_ratio_950_800 <= 0.16 AND PRI > 0.00431 THEN diseased"
+        ],
+        "row": {
+          "Tray1": 0.75,
+          "Tray3": 0.147,
+          "Tray4": 0.484,
+          "Tray5": 0.633
+        }
+      },
+      "Tray3": {
+        "rules": [
+          "IF CTR2 <= 0.734 THEN healthy",
+          "IF CTR2 > 0.734 AND NDRE > -0.0218 AND nir_ratio_930_860 <= 0.286 THEN diseased"
+        ],
+        "row": {
+          "Tray1": 0.278,
+          "Tray3": 0.971,
+          "Tray4": 0.613,
+          "Tray5": 0.5
+        }
+      },
+      "Tray4": {
+        "rules": [
+          "IF CTR2 <= 0.631 AND nir_ratio_950_800 > 0.124 AND PRI > -0.0169 THEN healthy",
+          "IF CTR2 > 0.631 AND NDRE > -0.0274 AND NDRE <= 0.00576 THEN diseased"
+        ],
+        "row": {
+          "Tray1": 0.472,
+          "Tray3": 0.941,
+          "Tray4": 0.935,
+          "Tray5": 0.833
+        }
+      },
+      "Tray5": {
+        "rules": [
+          "IF PRI <= -0.00888 AND NDRE > -0.0218 AND WBI <= 4.12 THEN diseased",
+          "IF PRI > -0.00888 AND nir_ratio_930_860 <= 0.231 AND NDRE > -0.00992 THEN diseased",
+          "IF PRI > -0.00888 AND nir_ratio_930_860 > 0.231 AND PRI <= -0.00619 THEN healthy",
+          "IF PRI > -0.00888 AND nir_ratio_930_860 > 0.231 AND PRI > -0.00619 THEN healthy"
+        ],
+        "row": {
+          "Tray1": 0.667,
+          "Tray3": 0.794,
+          "Tray4": 0.774,
+          "Tray5": 0.833
+        }
+      }
+    },
+    "cluster": {
+      "Tray1": {
+        "rules": [],
+        "row": {
+          "Tray1": 0.5,
+          "Tray3": 0.618,
+          "Tray4": 0.645,
+          "Tray5": 0.6
+        },
+        "agg_calls": 0
+      },
+      "Tray3": {
+        "rules": [
+          "IF CTR2 <= 0.7 THEN healthy"
+        ],
+        "row": {
+          "Tray1": 0.333,
+          "Tray3": 1.0,
+          "Tray4": 0.871,
+          "Tray5": 0.533
+        },
+        "agg_calls": 0
+      },
+      "Tray4": {
+        "rules": [
+          "IF CTR2 <= 0.7 THEN healthy"
+        ],
+        "row": {
+          "Tray1": 0.333,
+          "Tray3": 1.0,
+          "Tray4": 0.871,
+          "Tray5": 0.533
+        },
+        "agg_calls": 0
+      },
+      "Tray5": {
+        "rules": [
+          "IF red_trough_depth > 0.7 THEN healthy"
+        ],
+        "row": {
+          "Tray1": 0.389,
+          "Tray3": 0.971,
+          "Tray4": 0.806,
+          "Tray5": 0.767
+        },
+        "agg_calls": 0
+      }
+    },
+    "hybrid": {
+      "Tray1": {
+        "rules": [],
+        "row": {
+          "Tray1": 0.5,
+          "Tray3": 0.618,
+          "Tray4": 0.645,
+          "Tray5": 0.6
+        },
+        "agg_calls": 4
+      },
+      "Tray3": {
+        "rules": [
+          "IF red_trough_depth > 0.7 THEN healthy"
+        ],
+        "row": {
+          "Tray1": 0.389,
+          "Tray3": 0.971,
+          "Tray4": 0.806,
+          "Tray5": 0.767
+        },
+        "agg_calls": 3
+      },
+      "Tray4": {
+        "rules": [
+          "IF nir_ratio_930_860 > 0.25 THEN healthy",
+          "IF CTR2 > 0.7 THEN diseased"
+        ],
+        "row": {
+          "Tray1": 0.556,
+          "Tray3": 0.882,
+          "Tray4": 0.839,
+          "Tray5": 0.8
+        },
+        "agg_calls": 4
+      },
+      "Tray5": {
+        "rules": [
+          "IF red_trough_depth > 0.7 THEN healthy"
+        ],
+        "row": {
+          "Tray1": 0.389,
+          "Tray3": 0.971,
+          "Tray4": 0.806,
+          "Tray5": 0.767
+        },
+        "agg_calls": 2
+      }
+    },
+    "llm": {
+      "Tray1": {
+        "rules": [
+          "IF red_trough_depth <= 0.68 THEN healthy"
+        ],
+        "row": {
+          "Tray1": 0.722,
+          "Tray3": 0.0,
+          "Tray4": 0.258,
+          "Tray5": 0.433
+        },
+        "agg_calls": 4
+      },
+      "Tray3": {
+        "rules": [
+          "IF CTR2 <= 0.7 THEN healthy"
+        ],
+        "row": {
+          "Tray1": 0.333,
+          "Tray3": 1.0,
+          "Tray4": 0.871,
+          "Tray5": 0.533
+        },
+        "agg_calls": 4
+      },
+      "Tray4": {
+        "rules": [
+          "IF CTR2 <= 0.576 THEN healthy",
+          "IF red_trough_depth > 0.7 THEN healthy",
+          "IF nir_ratio_930_860 <= 0.24 THEN diseased"
+        ],
+        "row": {
+          "Tray1": 0.5,
+          "Tray3": 0.971,
+          "Tray4": 0.839,
+          "Tray5": 0.867
+        },
+        "agg_calls": 4
+      },
+      "Tray5": {
+        "rules": [
+          "IF red_trough_depth > 0.7 THEN healthy"
+        ],
+        "row": {
+          "Tray1": 0.389,
+          "Tray3": 0.971,
+          "Tray4": 0.806,
+          "Tray5": 0.767
+        },
+        "agg_calls": 4
+      }
+    },
+    "expel": {
+      "Tray1": {
+        "rules": [
+          "IF nir_ratio_950_800 > 0.15 THEN healthy"
+        ],
+        "row": {
+          "Tray1": 0.75,
+          "Tray3": 0.529,
+          "Tray4": 0.613,
+          "Tray5": 0.7
+        },
+        "agg_calls": 18
+      },
+      "Tray3": {
+        "rules": [
+          "IF CTR2 <= 0.7 THEN healthy"
+        ],
+        "row": {
+          "Tray1": 0.333,
+          "Tray3": 1.0,
+          "Tray4": 0.871,
+          "Tray5": 0.533
+        },
+        "agg_calls": 19
+      },
+      "Tray4": {
+        "rules": [
+          "IF CTR2 <= 0.7 THEN healthy",
+          "IF NDRE <= 0 THEN diseased"
+        ],
+        "row": {
+          "Tray1": 0.444,
+          "Tray3": 1.0,
+          "Tray4": 0.871,
+          "Tray5": 0.667
+        },
+        "agg_calls": 27
+      },
+      "Tray5": {
+        "rules": [],
+        "row": {
+          "Tray1": 0.5,
+          "Tray3": 0.618,
+          "Tray4": 0.645,
+          "Tray5": 0.6
+        },
+        "agg_calls": 30
+      }
+    }
+  }
+}

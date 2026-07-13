@@ -219,6 +219,72 @@
       "client_calls": 768,
       "agg_calls": 162,
       "mean": 0.6468
+    },
+    "reasoningbank_s0": {
+      "folds": {
+        "Tray1": 0.5,
+        "Tray3": 0.7207,
+        "Tray4": 0.6373,
+        "Tray5": 0.6869
+      },
+      "client_calls": 768,
+      "agg_calls": 32,
+      "mean": 0.6362
+    },
+    "expelbank_s0": {
+      "folds": {
+        "Tray1": 0.2917,
+        "Tray3": 0.7658,
+        "Tray4": 0.7549,
+        "Tray5": 0.7677
+      },
+      "client_calls": 768,
+      "agg_calls": 140,
+      "mean": 0.645
+    },
+    "reasoningbank_s1": {
+      "folds": {
+        "Tray1": 0.4083,
+        "Tray3": 0.8108,
+        "Tray4": 0.7941,
+        "Tray5": 0.8687
+      },
+      "client_calls": 768,
+      "agg_calls": 32,
+      "mean": 0.7205
+    },
+    "expelbank_s1": {
+      "folds": {
+        "Tray1": 0.4,
+        "Tray3": 0.7117,
+        "Tray4": 0.7549,
+        "Tray5": 0.8283
+      },
+      "client_calls": 768,
+      "agg_calls": 158,
+      "mean": 0.6737
+    },
+    "reasoningbank_s2": {
+      "folds": {
+        "Tray1": 0.4917,
+        "Tray3": 0.8198,
+        "Tray4": 0.7941,
+        "Tray5": 0.6768
+      },
+      "client_calls": 768,
+      "agg_calls": 32,
+      "mean": 0.6956
+    },
+    "expelbank_s2": {
+      "folds": {
+        "Tray1": 0.425,
+        "Tray3": 0.7658,
+        "Tray4": 0.7549,
+        "Tray5": 0.6667
+      },
+      "client_calls": 768,
+      "agg_calls": 160,
+      "mean": 0.6531
     }
   },
   "config": {

@@ -1,0 +1,2784 @@
+{
+  "cells": {
+    "fedavg_logistic_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.5,
+          "f1": 0.5909
+        },
+        "Tray3": {
+          "acc": 0.9706,
+          "f1": 0.9767
+        },
+        "Tray4": {
+          "acc": 0.9355,
+          "f1": 0.95
+        },
+        "Tray5": {
+          "acc": 0.9333,
+          "f1": 0.9474
+        }
+      },
+      "general_acc": 0.8349,
+      "general_f1": 0.8662
+    },
+    "cluster_baseline_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.3889,
+          "f1": 0.4211
+        },
+        "Tray3": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray4": {
+          "acc": 0.8387,
+          "f1": 0.8718
+        },
+        "Tray5": {
+          "acc": 0.5667,
+          "f1": 0.48
+        }
+      },
+      "general_acc": 0.6986,
+      "general_f1": 0.6932,
+      "agg": "cluster",
+      "proposer": null,
+      "target": null,
+      "baseline": true,
+      "rules": [
+        "IF CTR2 <= 0.7 THEN healthy",
+        "IF nir_ratio_930_860 <= 0.209 THEN diseased"
+      ],
+      "history": [
+        {
+          "round": 1,
+          "k": 2,
+          "val_acc": 0.6522,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.75,
+            "Tray4": 0.75,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 0,
+          "total_aggregator_calls": 0
+        },
+        {
+          "round": 2,
+          "k": 2,
+          "val_acc": 0.6522,
+          "client_llm_acc": {
+            "Tray1": 0.75,
+            "Tray3": 0.438,
+            "Tray4": 0.25,
+            "Tray5": 0.75
+          },
+          "aggregator_calls": 0,
+          "total_aggregator_calls": 0
+        },
+        {
+          "round": 3,
+          "k": 2,
+          "val_acc": 0.6522,
+          "client_llm_acc": {
+            "Tray1": 0.562,
+            "Tray3": 0.5,
+            "Tray4": 0.312,
+            "Tray5": 0.5
+          },
+          "aggregator_calls": 0,
+          "total_aggregator_calls": 0
+        },
+        {
+          "round": 4,
+          "k": 2,
+          "val_acc": 0.6522,
+          "client_llm_acc": {
+            "Tray1": 0.562,
+            "Tray3": 0.562,
+            "Tray4": 0.438,
+            "Tray5": 0.438
+          },
+          "aggregator_calls": 0,
+          "total_aggregator_calls": 0
+        }
+      ],
+      "final_prompt_opt": null,
+      "client_calls": 256,
+      "aggregator_calls": 0
+    },
+    "hybrid_baseline_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.5556,
+          "f1": 0.6667
+        },
+        "Tray3": {
+          "acc": 0.8824,
+          "f1": 0.913
+        },
+        "Tray4": {
+          "acc": 0.8387,
+          "f1": 0.8837
+        },
+        "Tray5": {
+          "acc": 0.8,
+          "f1": 0.8235
+        }
+      },
+      "general_acc": 0.7692,
+      "general_f1": 0.8217,
+      "agg": "hybrid",
+      "proposer": null,
+      "target": null,
+      "baseline": true,
+      "rules": [
+        "IF CTR2 <= 0.7 THEN healthy",
+        "IF nir_ratio_930_860 <= 0.25 THEN diseased"
+      ],
+      "history": [
+        {
+          "round": 1,
+          "k": 2,
+          "val_acc": 0.6957,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.75,
+            "Tray4": 0.75,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 3,
+          "total_aggregator_calls": 3
+        },
+        {
+          "round": 2,
+          "k": 2,
+          "val_acc": 0.6957,
+          "client_llm_acc": {
+            "Tray1": 0.625,
+            "Tray3": 0.562,
+            "Tray4": 0.438,
+            "Tray5": 0.688
+          },
+          "aggregator_calls": 2,
+          "total_aggregator_calls": 5
+        },
+        {
+          "round": 3,
+          "k": 2,
+          "val_acc": 0.6957,
+          "client_llm_acc": {
+            "Tray1": 0.688,
+            "Tray3": 0.438,
+            "Tray4": 0.438,
+            "Tray5": 0.5
+          },
+          "aggregator_calls": 2,
+          "total_aggregator_calls": 7
+        },
+        {
+          "round": 4,
+          "k": 2,
+          "val_acc": 0.6957,
+          "client_llm_acc": {
+            "Tray1": 0.375,
+            "Tray3": 0.375,
+            "Tray4": 0.438,
+            "Tray5": 0.375
+          },
+          "aggregator_calls": 2,
+          "total_aggregator_calls": 9
+        }
+      ],
+      "final_prompt_opt": null,
+      "client_calls": 256,
+      "aggregator_calls": 9
+    },
+    "llm_baseline_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.4722,
+          "f1": 0.6415
+        },
+        "Tray3": {
+          "acc": 0.7941,
+          "f1": 0.8571
+        },
+        "Tray4": {
+          "acc": 0.8065,
+          "f1": 0.8696
+        },
+        "Tray5": {
+          "acc": 0.7333,
+          "f1": 0.8095
+        }
+      },
+      "general_acc": 0.7015,
+      "general_f1": 0.7944,
+      "agg": "llm",
+      "proposer": null,
+      "target": null,
+      "baseline": true,
+      "rules": [
+        "IF CTR2 <= 0.573 THEN healthy"
+      ],
+      "history": [
+        {
+          "round": 1,
+          "k": 1,
+          "val_acc": 0.6413,
+          "client_llm_acc": {
+            "Tray1": 0.5,
+            "Tray3": 0.75,
+            "Tray4": 0.75,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 1,
+          "total_aggregator_calls": 1
+        },
+        {
+          "round": 2,
+          "k": 1,
+          "val_acc": 0.6413,
+          "client_llm_acc": {
+            "Tray1": 0.25,
+            "Tray3": 0.875,
+            "Tray4": 0.75,
+            "Tray5": 0.75
+          },
+          "aggregator_calls": 1,
+          "total_aggregator_calls": 2
+        },
+        {
+          "round": 3,
+          "k": 1,
+          "val_acc": 0.6413,
+          "client_llm_acc": {
+            "Tray1": 0.125,
+            "Tray3": 0.938,
+            "Tray4": 0.938,
+            "Tray5": 0.688
+          },
+          "aggregator_calls": 1,
+          "total_aggregator_calls": 3
+        },
+        {
+          "round": 4,
+          "k": 1,
+          "val_acc": 0.6413,
+          "client_llm_acc": {
+            "Tray1": 0.312,
+            "Tray3": 1.0,
+            "Tray4": 0.875,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 1,
+          "total_aggregator_calls": 4
+        }
+      ],
+      "final_prompt_opt": null,
+      "client_calls": 256,
+      "aggregator_calls": 4
+    },
+    "expel_baseline_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.5833,
+          "f1": 0.5714
+        },
+        "Tray3": {
+          "acc": 0.8235,
+          "f1": 0.8571
+        },
+        "Tray4": {
+          "acc": 0.7097,
+          "f1": 0.7907
+        },
+        "Tray5": {
+          "acc": 0.8,
+          "f1": 0.8421
+        }
+      },
+      "general_acc": 0.7291,
+      "general_f1": 0.7653,
+      "agg": "expel",
+      "proposer": null,
+      "target": null,
+      "baseline": true,
+      "rules": [
+        "IF PRI > 0 THEN healthy"
+      ],
+      "history": [
+        {
+          "round": 1,
+          "k": 1,
+          "val_acc": 0.8043,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.75,
+            "Tray4": 0.75,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 12,
+          "total_aggregator_calls": 12
+        },
+        {
+          "round": 2,
+          "k": 1,
+          "val_acc": 0.8043,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.5,
+            "Tray4": 0.625,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 11,
+          "total_aggregator_calls": 23
+        },
+        {
+          "round": 3,
+          "k": 1,
+          "val_acc": 0.8043,
+          "client_llm_acc": {
+            "Tray1": 0.5,
+            "Tray3": 0.5,
+            "Tray4": 0.688,
+            "Tray5": 0.688
+          },
+          "aggregator_calls": 11,
+          "total_aggregator_calls": 34
+        },
+        {
+          "round": 4,
+          "k": 1,
+          "val_acc": 0.8043,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.5,
+            "Tray4": 0.75,
+            "Tray5": 0.562
+          },
+          "aggregator_calls": 11,
+          "total_aggregator_calls": 45
+        }
+      ],
+      "final_prompt_opt": null,
+      "client_calls": 256,
+      "aggregator_calls": 45
+    },
+    "reasoningbank_baseline_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.6111,
+          "f1": 0.6667
+        },
+        "Tray3": {
+          "acc": 0.9412,
+          "f1": 0.9524
+        },
+        "Tray4": {
+          "acc": 0.871,
+          "f1": 0.9048
+        },
+        "Tray5": {
+          "acc": 0.8667,
+          "f1": 0.8947
+        }
+      },
+      "general_acc": 0.8225,
+      "general_f1": 0.8547,
+      "agg": "reasoningbank",
+      "proposer": null,
+      "target": null,
+      "baseline": true,
+      "rules": [
+        "IF NDRE > 0.005 THEN healthy",
+        "IF PRI <= -0.005 THEN diseased"
+      ],
+      "history": [
+        {
+          "round": 1,
+          "k": 0,
+          "val_acc": 0.587,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.75,
+            "Tray4": 0.75,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 2,
+          "total_aggregator_calls": 2
+        },
+        {
+          "round": 2,
+          "k": 3,
+          "val_acc": 0.6739,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.75,
+            "Tray4": 0.812,
+            "Tray5": 0.875
+          },
+          "aggregator_calls": 2,
+          "total_aggregator_calls": 4
+        },
+        {
+          "round": 3,
+          "k": 3,
+          "val_acc": 0.6739,
+          "client_llm_acc": {
+            "Tray1": 0.188,
+            "Tray3": 0.875,
+            "Tray4": 0.875,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 2,
+          "total_aggregator_calls": 6
+        },
+        {
+          "round": 4,
+          "k": 2,
+          "val_acc": 0.7609,
+          "client_llm_acc": {
+            "Tray1": 0.375,
+            "Tray3": 0.938,
+            "Tray4": 0.875,
+            "Tray5": 0.5
+          },
+          "aggregator_calls": 2,
+          "total_aggregator_calls": 8
+        }
+      ],
+      "final_prompt_opt": null,
+      "client_calls": 256,
+      "aggregator_calls": 8
+    },
+    "expelbank_baseline_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.6667,
+          "f1": 0.6
+        },
+        "Tray3": {
+          "acc": 0.7353,
+          "f1": 0.7429
+        },
+        "Tray4": {
+          "acc": 0.8065,
+          "f1": 0.85
+        },
+        "Tray5": {
+          "acc": 0.8333,
+          "f1": 0.8649
+        }
+      },
+      "general_acc": 0.7604,
+      "general_f1": 0.7644,
+      "agg": "expelbank",
+      "proposer": null,
+      "target": null,
+      "baseline": true,
+      "rules": [
+        "IF PRI > -0.005 THEN healthy",
+        "IF NDRE <= -0.005 THEN diseased"
+      ],
+      "history": [
+        {
+          "round": 1,
+          "k": 1,
+          "val_acc": 0.8587,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.75,
+            "Tray4": 0.875,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 12,
+          "total_aggregator_calls": 12
+        },
+        {
+          "round": 2,
+          "k": 1,
+          "val_acc": 0.8587,
+          "client_llm_acc": {
+            "Tray1": 0.75,
+            "Tray3": 0.5,
+            "Tray4": 0.875,
+            "Tray5": 0.875
+          },
+          "aggregator_calls": 12,
+          "total_aggregator_calls": 24
+        },
+        {
+          "round": 3,
+          "k": 2,
+          "val_acc": 0.8804,
+          "client_llm_acc": {
+            "Tray1": 0.938,
+            "Tray3": 0.625,
+            "Tray4": 1.0,
+            "Tray5": 0.875
+          },
+          "aggregator_calls": 13,
+          "total_aggregator_calls": 37
+        },
+        {
+          "round": 4,
+          "k": 2,
+          "val_acc": 0.8804,
+          "client_llm_acc": {
+            "Tray1": 0.812,
+            "Tray3": 0.688,
+            "Tray4": 0.875,
+            "Tray5": 0.688
+          },
+          "aggregator_calls": 13,
+          "total_aggregator_calls": 50
+        }
+      ],
+      "final_prompt_opt": null,
+      "client_calls": 256,
+      "aggregator_calls": 50
+    },
+    "cluster_opro_client_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.3889,
+          "f1": 0.4211
+        },
+        "Tray3": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray4": {
+          "acc": 0.8387,
+          "f1": 0.8718
+        },
+        "Tray5": {
+          "acc": 0.5667,
+          "f1": 0.48
+        }
+      },
+      "general_acc": 0.6986,
+      "general_f1": 0.6932,
+      "agg": "cluster",
+      "proposer": "opro",
+      "target": "client",
+      "baseline": false,
+      "rules": [
+        "IF CTR2 <= 0.7 THEN healthy",
+        "IF nir_ratio_930_860 <= 0.209 THEN diseased"
+      ],
+      "history": [
+        {
+          "round": 1,
+          "k": 2,
+          "val_acc": 0.6522,
+          "client_llm_acc": {
+            "Tray1": 0.5,
+            "Tray3": 0.75,
+            "Tray4": 0.75,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 3,
+          "total_aggregator_calls": 3,
+          "prompt_opt": {
+            "instruction": "You are an expert plant pathologist. Using only the listed, physically meaningful, scale\u2011invariant spectral feature values for a tomato leaf, determine whether the leaf is healthy or diseased. Consider characteristic patterns, relative magnitudes, and known spectral signatures of common tomato leaf diseases versus healthy tissue, and output a single label: \u201cHealthy\u201d or \u201cDiseased\u201d.",
+            "instr_score": 0.5,
+            "synth_score": null
+          }
+        },
+        {
+          "round": 2,
+          "k": 2,
+          "val_acc": 0.6522,
+          "client_llm_acc": {
+            "Tray1": 0.5,
+            "Tray3": 0.5,
+            "Tray4": 0.5,
+            "Tray5": 0.5
+          },
+          "aggregator_calls": 3,
+          "total_aggregator_calls": 6,
+          "prompt_opt": {
+            "instruction": "You are an expert plant pathologist. Using only the listed, physically meaningful, scale\u2011invariant spectral feature values for a tomato leaf, determine whether the leaf is healthy or diseased. Consider characteristic patterns, relative magnitudes, and known spectral signatures of common tomato leaf diseases versus healthy tissue, and output a single label: \u201cHealthy\u201d or \u201cDiseased\u201d.",
+            "instr_score": 0.5,
+            "synth_score": null
+          }
+        },
+        {
+          "round": 3,
+          "k": 2,
+          "val_acc": 0.6522,
+          "client_llm_acc": {
+            "Tray1": 0.5,
+            "Tray3": 0.5,
+            "Tray4": 0.5,
+            "Tray5": 0.5
+          },
+          "aggregator_calls": 3,
+          "total_aggregator_calls": 9,
+          "prompt_opt": {
+            "instruction": "You are a plant pathologist. Using **only** the named, scale\u2011invariant spectral feature values provided for a tomato leaf, compute a health score as follows:\n\n1. **Chlorophyll/greenness indices (add):** NDVI, EVI, GNDVI, RECI, MCARI, MCARI2, OSAVI, VARI.  \n2. **Stress/pigment\u2011degradation indices (subtract):** ARI, SIPI, PRI, WBI, WI, NDWI, NBR, NBR2, BSI.\n\nHealth\u202fScore\u202f=\u202f(sum of all \u201cadd\u201d indices)\u202f\u2212\u202f(sum of all \u201csubtract\u201d indices).  \nIf the Health\u202fScore\u202f>\u202f0, output **Healthy**; otherwise output **Diseased**.  \nOutput exactly one word, no additional text.",
+            "instr_score": 0.5312,
+            "synth_score": null
+          }
+        },
+        {
+          "round": 4,
+          "k": 2,
+          "val_acc": 0.6522,
+          "client_llm_acc": {
+            "Tray1": 0.5,
+            "Tray3": 0.5,
+            "Tray4": 0.5,
+            "Tray5": 0.5
+          },
+          "aggregator_calls": 3,
+          "total_aggregator_calls": 12,
+          "prompt_opt": {
+            "instruction": "You are a plant pathologist. Using **only** the named, scale\u2011invariant spectral feature values provided for a tomato leaf, compute a health score as follows:\n\n1. **Chlorophyll/greenness indices (add):** NDVI, EVI, GNDVI, RECI, MCARI, MCARI2, OSAVI, VARI.  \n2. **Stress/pigment\u2011degradation indices (subtract):** ARI, SIPI, PRI, WBI, WI, NDWI, NBR, NBR2, BSI.\n\nHealth\u202fScore\u202f=\u202f(sum of all \u201cadd\u201d indices)\u202f\u2212\u202f(sum of all \u201csubtract\u201d indices).  \nIf the Health\u202fScore\u202f>\u202f0, output **Healthy**; otherwise output **Diseased**.  \nOutput exactly one word, no additional text.",
+            "instr_score": 0.5312,
+            "synth_score": null
+          }
+        }
+      ],
+      "final_prompt_opt": {
+        "instruction": "You are a plant pathologist. Using **only** the named, scale\u2011invariant spectral feature values provided for a tomato leaf, compute a health score as follows:\n\n1. **Chlorophyll/greenness indices (add):** NDVI, EVI, GNDVI, RECI, MCARI, MCARI2, OSAVI, VARI.  \n2. **Stress/pigment\u2011degradation indices (subtract):** ARI, SIPI, PRI, WBI, WI, NDWI, NBR, NBR2, BSI.\n\nHealth\u202fScore\u202f=\u202f(sum of all \u201cadd\u201d indices)\u202f\u2212\u202f(sum of all \u201csubtract\u201d indices).  \nIf the Health\u202fScore\u202f>\u202f0, output **Healthy**; otherwise output **Diseased**.  \nOutput exactly one word, no additional text.",
+        "instr_score": 0.5312,
+        "synth_score": null
+      },
+      "client_calls": 544,
+      "aggregator_calls": 12
+    },
+    "cluster_token_client_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.5,
+          "f1": 0.6667
+        },
+        "Tray3": {
+          "acc": 0.7941,
+          "f1": 0.8571
+        },
+        "Tray4": {
+          "acc": 0.7742,
+          "f1": 0.8511
+        },
+        "Tray5": {
+          "acc": 0.7333,
+          "f1": 0.8095
+        }
+      },
+      "general_acc": 0.7004,
+      "general_f1": 0.7961,
+      "agg": "cluster",
+      "proposer": "token",
+      "target": "client",
+      "baseline": false,
+      "rules": [
+        "IF CTR2 <= 0.573 THEN healthy",
+        "IF nir_ratio_930_860 <= 0.209 THEN diseased"
+      ],
+      "history": [
+        {
+          "round": 1,
+          "k": 2,
+          "val_acc": 0.6522,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.75,
+            "Tray4": 0.812,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 0,
+          "total_aggregator_calls": 0,
+          "prompt_opt": {
+            "instruction": "You are an expert plant pathologist analyzing a tomato leaf described ONLY by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.7812,
+            "synth_score": null
+          }
+        },
+        {
+          "round": 2,
+          "k": 2,
+          "val_acc": 0.6522,
+          "client_llm_acc": {
+            "Tray1": 0.375,
+            "Tray3": 0.875,
+            "Tray4": 0.75,
+            "Tray5": 0.938
+          },
+          "aggregator_calls": 0,
+          "total_aggregator_calls": 0,
+          "prompt_opt": {
+            "instruction": "You are an expert plant pathologist analyzing a tomato leaf described ONLY by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.7812,
+            "synth_score": null
+          }
+        },
+        {
+          "round": 3,
+          "k": 2,
+          "val_acc": 0.6522,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.875,
+            "Tray4": 0.938,
+            "Tray5": 0.812
+          },
+          "aggregator_calls": 0,
+          "total_aggregator_calls": 0,
+          "prompt_opt": {
+            "instruction": "You are an expert plant pathologist analyzing a tomato leaf described ONLY by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.7812,
+            "synth_score": null
+          }
+        },
+        {
+          "round": 4,
+          "k": 2,
+          "val_acc": 0.6522,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.938,
+            "Tray4": 1.0,
+            "Tray5": 0.75
+          },
+          "aggregator_calls": 0,
+          "total_aggregator_calls": 0,
+          "prompt_opt": {
+            "instruction": "You are an expert plant pathologist analyzing a tomato leaf described ONLY by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.7812,
+            "synth_score": null
+          }
+        }
+      ],
+      "final_prompt_opt": {
+        "instruction": "You are an expert plant pathologist analyzing a tomato leaf described ONLY by the named spectral features below (physically meaningful, scale-invariant scalars).",
+        "instr_score": 0.7812,
+        "synth_score": null
+      },
+      "client_calls": 672,
+      "aggregator_calls": 0
+    },
+    "hybrid_opro_client_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.5556,
+          "f1": 0.6667
+        },
+        "Tray3": {
+          "acc": 0.8824,
+          "f1": 0.913
+        },
+        "Tray4": {
+          "acc": 0.8387,
+          "f1": 0.8837
+        },
+        "Tray5": {
+          "acc": 0.8,
+          "f1": 0.8235
+        }
+      },
+      "general_acc": 0.7692,
+      "general_f1": 0.8217,
+      "agg": "hybrid",
+      "proposer": "opro",
+      "target": "client",
+      "baseline": false,
+      "rules": [
+        "IF CTR2 <= 0.7 THEN healthy",
+        "IF nir_ratio_930_860 <= 0.25 THEN diseased"
+      ],
+      "history": [
+        {
+          "round": 1,
+          "k": 2,
+          "val_acc": 0.6957,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.75,
+            "Tray4": 0.75,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 6,
+          "total_aggregator_calls": 6,
+          "prompt_opt": {
+            "instruction": "Act as a plant pathologist: given only the named, scale\u2011invariant spectral feature values for a tomato leaf, decide if it is healthy or diseased and briefly cite the feature patterns that support your classification.",
+            "instr_score": 0.5,
+            "synth_score": null
+          }
+        },
+        {
+          "round": 2,
+          "k": 2,
+          "val_acc": 0.6957,
+          "client_llm_acc": {
+            "Tray1": 0.5,
+            "Tray3": 0.5,
+            "Tray4": 0.5,
+            "Tray5": 0.5
+          },
+          "aggregator_calls": 5,
+          "total_aggregator_calls": 11,
+          "prompt_opt": {
+            "instruction": "You are a plant pathologist. Given only the named, scale\u2011invariant spectral feature values for a tomato leaf, decide if it is **Healthy** or **Diseased**. Compare each feature to its typical healthy range (e.g., high NDVI, low WI, normal PRI) and base your decision on deviations. Output the class label followed by up to two brief feature\u2011based reasons for the choice. Keep the response concise.",
+            "instr_score": 0.5312,
+            "synth_score": null
+          }
+        },
+        {
+          "round": 3,
+          "k": 2,
+          "val_acc": 0.6957,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.5,
+            "Tray4": 0.562,
+            "Tray5": 0.562
+          },
+          "aggregator_calls": 4,
+          "total_aggregator_calls": 15,
+          "prompt_opt": {
+            "instruction": "You are a plant pathologist. Given only the named, scale\u2011invariant spectral feature values for a tomato leaf, decide if it is **Healthy** or **Diseased**. Compare each feature to its typical healthy range (e.g., high NDVI, low WI, normal PRI) and base your decision on deviations. Output the class label followed by up to two brief feature\u2011based reasons for the choice. Keep the response concise.",
+            "instr_score": 0.5312,
+            "synth_score": null
+          }
+        },
+        {
+          "round": 4,
+          "k": 2,
+          "val_acc": 0.6957,
+          "client_llm_acc": {
+            "Tray1": 0.5,
+            "Tray3": 0.5,
+            "Tray4": 0.562,
+            "Tray5": 0.562
+          },
+          "aggregator_calls": 5,
+          "total_aggregator_calls": 20,
+          "prompt_opt": {
+            "instruction": "You are a plant pathologist. Given only the named, scale\u2011invariant spectral feature values for a tomato leaf, decide if it is **Healthy** or **Diseased**. Compare each feature to its typical healthy range (e.g., high NDVI, low WI, normal PRI) and base your decision on deviations. Output the class label followed by up to two brief feature\u2011based reasons for the choice. Keep the response concise.",
+            "instr_score": 0.5312,
+            "synth_score": null
+          }
+        }
+      ],
+      "final_prompt_opt": {
+        "instruction": "You are a plant pathologist. Given only the named, scale\u2011invariant spectral feature values for a tomato leaf, decide if it is **Healthy** or **Diseased**. Compare each feature to its typical healthy range (e.g., high NDVI, low WI, normal PRI) and base your decision on deviations. Output the class label followed by up to two brief feature\u2011based reasons for the choice. Keep the response concise.",
+        "instr_score": 0.5312,
+        "synth_score": null
+      },
+      "client_calls": 512,
+      "aggregator_calls": 20
+    },
+    "hybrid_token_client_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.5556,
+          "f1": 0.6667
+        },
+        "Tray3": {
+          "acc": 0.8824,
+          "f1": 0.913
+        },
+        "Tray4": {
+          "acc": 0.8387,
+          "f1": 0.8837
+        },
+        "Tray5": {
+          "acc": 0.8,
+          "f1": 0.8235
+        }
+      },
+      "general_acc": 0.7692,
+      "general_f1": 0.8217,
+      "agg": "hybrid",
+      "proposer": "token",
+      "target": "client",
+      "baseline": false,
+      "rules": [
+        "IF CTR2 <= 0.7 THEN healthy",
+        "IF nir_ratio_930_860 <= 0.25 THEN diseased"
+      ],
+      "history": [
+        {
+          "round": 1,
+          "k": 2,
+          "val_acc": 0.6957,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.75,
+            "Tray4": 0.75,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 3,
+          "total_aggregator_calls": 3,
+          "prompt_opt": {
+            "instruction": "You are an expert plant pathologist analyzing a tomato leaf described above by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.5625,
+            "synth_score": null
+          }
+        },
+        {
+          "round": 2,
+          "k": 2,
+          "val_acc": 0.6957,
+          "client_llm_acc": {
+            "Tray1": 0.688,
+            "Tray3": 0.5,
+            "Tray4": 0.5,
+            "Tray5": 0.438
+          },
+          "aggregator_calls": 2,
+          "total_aggregator_calls": 5,
+          "prompt_opt": {
+            "instruction": "You are an expert plant pathologist analyzing a tomato leaf described above by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.5625,
+            "synth_score": null
+          }
+        },
+        {
+          "round": 3,
+          "k": 2,
+          "val_acc": 0.6957,
+          "client_llm_acc": {
+            "Tray1": 0.75,
+            "Tray3": 0.562,
+            "Tray4": 0.5,
+            "Tray5": 0.438
+          },
+          "aggregator_calls": 2,
+          "total_aggregator_calls": 7,
+          "prompt_opt": {
+            "instruction": "You are an expert plant pathologist analyzing a tomato leaf described above by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.5625,
+            "synth_score": null
+          }
+        },
+        {
+          "round": 4,
+          "k": 2,
+          "val_acc": 0.6957,
+          "client_llm_acc": {
+            "Tray1": 0.625,
+            "Tray3": 0.438,
+            "Tray4": 0.5,
+            "Tray5": 0.438
+          },
+          "aggregator_calls": 2,
+          "total_aggregator_calls": 9,
+          "prompt_opt": {
+            "instruction": "You are an expert plant pathologist analyzing a tomato leaf described above by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.5625,
+            "synth_score": null
+          }
+        }
+      ],
+      "final_prompt_opt": {
+        "instruction": "You are an expert plant pathologist analyzing a tomato leaf described above by the named spectral features below (physically meaningful, scale-invariant scalars).",
+        "instr_score": 0.5625,
+        "synth_score": null
+      },
+      "client_calls": 672,
+      "aggregator_calls": 9
+    },
+    "hybrid_opro_aggregator_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.5556,
+          "f1": 0.6667
+        },
+        "Tray3": {
+          "acc": 0.8824,
+          "f1": 0.913
+        },
+        "Tray4": {
+          "acc": 0.8387,
+          "f1": 0.8837
+        },
+        "Tray5": {
+          "acc": 0.8,
+          "f1": 0.8235
+        }
+      },
+      "general_acc": 0.7692,
+      "general_f1": 0.8217,
+      "agg": "hybrid",
+      "proposer": "opro",
+      "target": "aggregator",
+      "baseline": false,
+      "rules": [
+        "IF CTR2 <= 0.7 THEN healthy",
+        "IF nir_ratio_930_860 <= 0.25 THEN diseased"
+      ],
+      "history": [
+        {
+          "round": 1,
+          "k": 2,
+          "val_acc": 0.6957,
+          "client_llm_acc": {
+            "Tray1": 0.5,
+            "Tray3": 0.75,
+            "Tray4": 0.75,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 18,
+          "total_aggregator_calls": 18,
+          "prompt_opt": {
+            "instruction": null,
+            "instr_score": null,
+            "synth_score": 0.6957
+          }
+        },
+        {
+          "round": 2,
+          "k": 2,
+          "val_acc": 0.6957,
+          "client_llm_acc": {
+            "Tray1": 0.625,
+            "Tray3": 0.562,
+            "Tray4": 0.438,
+            "Tray5": 0.688
+          },
+          "aggregator_calls": 11,
+          "total_aggregator_calls": 29,
+          "prompt_opt": {
+            "instruction": null,
+            "instr_score": null,
+            "synth_score": 0.6957
+          }
+        },
+        {
+          "round": 3,
+          "k": 2,
+          "val_acc": 0.6957,
+          "client_llm_acc": {
+            "Tray1": 0.688,
+            "Tray3": 0.438,
+            "Tray4": 0.438,
+            "Tray5": 0.438
+          },
+          "aggregator_calls": 11,
+          "total_aggregator_calls": 40,
+          "prompt_opt": {
+            "instruction": null,
+            "instr_score": null,
+            "synth_score": 0.6957
+          }
+        },
+        {
+          "round": 4,
+          "k": 2,
+          "val_acc": 0.6957,
+          "client_llm_acc": {
+            "Tray1": 0.375,
+            "Tray3": 0.312,
+            "Tray4": 0.438,
+            "Tray5": 0.312
+          },
+          "aggregator_calls": 11,
+          "total_aggregator_calls": 51,
+          "prompt_opt": {
+            "instruction": null,
+            "instr_score": null,
+            "synth_score": 0.6957
+          }
+        }
+      ],
+      "final_prompt_opt": {
+        "instruction": null,
+        "instr_score": null,
+        "synth_score": 0.6957
+      },
+      "client_calls": 256,
+      "aggregator_calls": 51
+    },
+    "hybrid_token_aggregator_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.5556,
+          "f1": 0.6667
+        },
+        "Tray3": {
+          "acc": 0.8824,
+          "f1": 0.913
+        },
+        "Tray4": {
+          "acc": 0.8387,
+          "f1": 0.8837
+        },
+        "Tray5": {
+          "acc": 0.8,
+          "f1": 0.8235
+        }
+      },
+      "general_acc": 0.7692,
+      "general_f1": 0.8217,
+      "agg": "hybrid",
+      "proposer": "token",
+      "target": "aggregator",
+      "baseline": false,
+      "rules": [
+        "IF CTR2 <= 0.7 THEN healthy",
+        "IF nir_ratio_930_860 <= 0.25 THEN diseased"
+      ],
+      "history": [
+        {
+          "round": 1,
+          "k": 2,
+          "val_acc": 0.6957,
+          "client_llm_acc": {
+            "Tray1": 0.5,
+            "Tray3": 0.75,
+            "Tray4": 0.812,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 15,
+          "total_aggregator_calls": 15,
+          "prompt_opt": {
+            "instruction": null,
+            "instr_score": null,
+            "synth_score": 0.6957
+          }
+        },
+        {
+          "round": 2,
+          "k": 2,
+          "val_acc": 0.6957,
+          "client_llm_acc": {
+            "Tray1": 0.562,
+            "Tray3": 0.562,
+            "Tray4": 0.438,
+            "Tray5": 0.688
+          },
+          "aggregator_calls": 8,
+          "total_aggregator_calls": 23,
+          "prompt_opt": {
+            "instruction": null,
+            "instr_score": null,
+            "synth_score": 0.7065
+          }
+        },
+        {
+          "round": 3,
+          "k": 2,
+          "val_acc": 0.6957,
+          "client_llm_acc": {
+            "Tray1": 0.688,
+            "Tray3": 0.438,
+            "Tray4": 0.438,
+            "Tray5": 0.438
+          },
+          "aggregator_calls": 8,
+          "total_aggregator_calls": 31,
+          "prompt_opt": {
+            "instruction": null,
+            "instr_score": null,
+            "synth_score": 0.7065
+          }
+        },
+        {
+          "round": 4,
+          "k": 2,
+          "val_acc": 0.6957,
+          "client_llm_acc": {
+            "Tray1": 0.375,
+            "Tray3": 0.312,
+            "Tray4": 0.438,
+            "Tray5": 0.312
+          },
+          "aggregator_calls": 8,
+          "total_aggregator_calls": 39,
+          "prompt_opt": {
+            "instruction": null,
+            "instr_score": null,
+            "synth_score": 0.7065
+          }
+        }
+      ],
+      "final_prompt_opt": {
+        "instruction": null,
+        "instr_score": null,
+        "synth_score": 0.7065
+      },
+      "client_calls": 256,
+      "aggregator_calls": 39
+    },
+    "hybrid_opro_both_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.5556,
+          "f1": 0.6667
+        },
+        "Tray3": {
+          "acc": 0.8824,
+          "f1": 0.913
+        },
+        "Tray4": {
+          "acc": 0.8387,
+          "f1": 0.8837
+        },
+        "Tray5": {
+          "acc": 0.8,
+          "f1": 0.8235
+        }
+      },
+      "general_acc": 0.7692,
+      "general_f1": 0.8217,
+      "agg": "hybrid",
+      "proposer": "opro",
+      "target": "both",
+      "baseline": false,
+      "rules": [
+        "IF CTR2 <= 0.7 THEN healthy",
+        "IF nir_ratio_930_860 <= 0.25 THEN diseased"
+      ],
+      "history": [
+        {
+          "round": 1,
+          "k": 2,
+          "val_acc": 0.6957,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.75,
+            "Tray4": 0.75,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 18,
+          "total_aggregator_calls": 18,
+          "prompt_opt": {
+            "instruction": "Act as a plant pathologist: given only the named, scale\u2011invariant spectral feature values for a tomato leaf, decide if it is healthy or diseased and briefly cite the feature patterns that support your classification.",
+            "instr_score": 0.5,
+            "synth_score": 0.6957
+          }
+        },
+        {
+          "round": 2,
+          "k": 2,
+          "val_acc": 0.6957,
+          "client_llm_acc": {
+            "Tray1": 0.5,
+            "Tray3": 0.5,
+            "Tray4": 0.5,
+            "Tray5": 0.5
+          },
+          "aggregator_calls": 12,
+          "total_aggregator_calls": 30,
+          "prompt_opt": {
+            "instruction": "Act as a plant pathologist: given only the named, scale\u2011invariant spectral feature values for a tomato leaf, decide \u201chealthy\u201d or \u201cdiseased\u201d. Use the following decision logic (based on typical healthy ranges):  \n\n- Chlorophyll\u2011related indices (e.g., CI, MCARI)\u202f<\u202f0.45 \u2192 disease cue.  \n- Water\u2011stress indices (e.g., WBI, NDWI)\u202f<\u202f0.30 \u2192 disease cue.  \n- Red\u2011edge position or related ratios (e.g., REIP, Red/Green) deviating >\u202f10\u202f% from the healthy mean (\u22480.60 for REIP, \u22480.8 for Red/Green) \u2192 disease cue.  \n- Any pigment\u2011ratio anomaly (e.g., (NIR\u2011Red)/(Red\u2011Blue)\u202f>\u202f1.2) \u2192 disease cue.  \n\nIf two or more cues are present, output **diseased**; otherwise output **healthy**. Return the predicted class followed by a brief justification naming the specific feature(s) that triggered the decision.",
+            "instr_score": 0.5312,
+            "synth_score": 0.6957
+          }
+        },
+        {
+          "round": 3,
+          "k": 2,
+          "val_acc": 0.6957,
+          "client_llm_acc": {
+            "Tray1": 0.5,
+            "Tray3": 0.562,
+            "Tray4": 0.5,
+            "Tray5": 0.562
+          },
+          "aggregator_calls": 10,
+          "total_aggregator_calls": 40,
+          "prompt_opt": {
+            "instruction": "Act as a plant pathologist: given only the named, scale\u2011invariant spectral feature values for a tomato leaf, decide \u201chealthy\u201d or \u201cdiseased\u201d. Use the following decision logic (based on typical healthy ranges):  \n\n- Chlorophyll\u2011related indices (e.g., CI, MCARI)\u202f<\u202f0.45 \u2192 disease cue.  \n- Water\u2011stress indices (e.g., WBI, NDWI)\u202f<\u202f0.30 \u2192 disease cue.  \n- Red\u2011edge position or related ratios (e.g., REIP, Red/Green) deviating >\u202f10\u202f% from the healthy mean (\u22480.60 for REIP, \u22480.8 for Red/Green) \u2192 disease cue.  \n- Any pigment\u2011ratio anomaly (e.g., (NIR\u2011Red)/(Red\u2011Blue)\u202f>\u202f1.2) \u2192 disease cue.  \n\nIf two or more cues are present, output **diseased**; otherwise output **healthy**. Return the predicted class followed by a brief justification naming the specific feature(s) that triggered the decision.",
+            "instr_score": 0.5312,
+            "synth_score": 0.6957
+          }
+        },
+        {
+          "round": 4,
+          "k": 2,
+          "val_acc": 0.6957,
+          "client_llm_acc": {
+            "Tray1": 0.375,
+            "Tray3": 0.438,
+            "Tray4": 0.562,
+            "Tray5": 0.438
+          },
+          "aggregator_calls": 9,
+          "total_aggregator_calls": 49,
+          "prompt_opt": {
+            "instruction": "Act as a plant pathologist: given only the named, scale\u2011invariant spectral feature values for a tomato leaf, decide \u201chealthy\u201d or \u201cdiseased\u201d. Use the following decision logic (based on typical healthy ranges):  \n\n- Chlorophyll\u2011related indices (e.g., CI, MCARI)\u202f<\u202f0.45 \u2192 disease cue.  \n- Water\u2011stress indices (e.g., WBI, NDWI)\u202f<\u202f0.30 \u2192 disease cue.  \n- Red\u2011edge position or related ratios (e.g., REIP, Red/Green) deviating >\u202f10\u202f% from the healthy mean (\u22480.60 for REIP, \u22480.8 for Red/Green) \u2192 disease cue.  \n- Any pigment\u2011ratio anomaly (e.g., (NIR\u2011Red)/(Red\u2011Blue)\u202f>\u202f1.2) \u2192 disease cue.  \n\nIf two or more cues are present, output **diseased**; otherwise output **healthy**. Return the predicted class followed by a brief justification naming the specific feature(s) that triggered the decision.",
+            "instr_score": 0.5312,
+            "synth_score": 0.6957
+          }
+        }
+      ],
+      "final_prompt_opt": {
+        "instruction": "Act as a plant pathologist: given only the named, scale\u2011invariant spectral feature values for a tomato leaf, decide \u201chealthy\u201d or \u201cdiseased\u201d. Use the following decision logic (based on typical healthy ranges):  \n\n- Chlorophyll\u2011related indices (e.g., CI, MCARI)\u202f<\u202f0.45 \u2192 disease cue.  \n- Water\u2011stress indices (e.g., WBI, NDWI)\u202f<\u202f0.30 \u2192 disease cue.  \n- Red\u2011edge position or related ratios (e.g., REIP, Red/Green) deviating >\u202f10\u202f% from the healthy mean (\u22480.60 for REIP, \u22480.8 for Red/Green) \u2192 disease cue.  \n- Any pigment\u2011ratio anomaly (e.g., (NIR\u2011Red)/(Red\u2011Blue)\u202f>\u202f1.2) \u2192 disease cue.  \n\nIf two or more cues are present, output **diseased**; otherwise output **healthy**. Return the predicted class followed by a brief justification naming the specific feature(s) that triggered the decision.",
+        "instr_score": 0.5312,
+        "synth_score": 0.6957
+      },
+      "client_calls": 608,
+      "aggregator_calls": 49
+    },
+    "hybrid_token_both_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.5556,
+          "f1": 0.6667
+        },
+        "Tray3": {
+          "acc": 0.8824,
+          "f1": 0.913
+        },
+        "Tray4": {
+          "acc": 0.8387,
+          "f1": 0.8837
+        },
+        "Tray5": {
+          "acc": 0.8,
+          "f1": 0.8235
+        }
+      },
+      "general_acc": 0.7692,
+      "general_f1": 0.8217,
+      "agg": "hybrid",
+      "proposer": "token",
+      "target": "both",
+      "baseline": false,
+      "rules": [
+        "IF CTR2 <= 0.7 THEN healthy",
+        "IF nir_ratio_930_860 <= 0.25 THEN diseased"
+      ],
+      "history": [
+        {
+          "round": 1,
+          "k": 2,
+          "val_acc": 0.6957,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.75,
+            "Tray4": 0.875,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 15,
+          "total_aggregator_calls": 15,
+          "prompt_opt": {
+            "instruction": "You are an expert plant pathologist analyzing a tomato leaf described above by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.5625,
+            "synth_score": 0.6957
+          }
+        },
+        {
+          "round": 2,
+          "k": 2,
+          "val_acc": 0.6957,
+          "client_llm_acc": {
+            "Tray1": 0.688,
+            "Tray3": 0.5,
+            "Tray4": 0.5,
+            "Tray5": 0.438
+          },
+          "aggregator_calls": 8,
+          "total_aggregator_calls": 23,
+          "prompt_opt": {
+            "instruction": "You are an expert plant pathologist analyzing a tomato leaf described above by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.5625,
+            "synth_score": 0.6957
+          }
+        },
+        {
+          "round": 3,
+          "k": 2,
+          "val_acc": 0.6957,
+          "client_llm_acc": {
+            "Tray1": 0.688,
+            "Tray3": 0.562,
+            "Tray4": 0.5,
+            "Tray5": 0.438
+          },
+          "aggregator_calls": 4,
+          "total_aggregator_calls": 27,
+          "prompt_opt": {
+            "instruction": "You are an expert plant pathologist analyzing a tomato leaf described above by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.5625,
+            "synth_score": 0.6957
+          }
+        },
+        {
+          "round": 4,
+          "k": 2,
+          "val_acc": 0.6957,
+          "client_llm_acc": {
+            "Tray1": 0.625,
+            "Tray3": 0.438,
+            "Tray4": 0.438,
+            "Tray5": 0.438
+          },
+          "aggregator_calls": 8,
+          "total_aggregator_calls": 35,
+          "prompt_opt": {
+            "instruction": "You are an expert plant pathologist analyzing a tomato leaf described above by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.5625,
+            "synth_score": 0.6957
+          }
+        }
+      ],
+      "final_prompt_opt": {
+        "instruction": "You are an expert plant pathologist analyzing a tomato leaf described above by the named spectral features below (physically meaningful, scale-invariant scalars).",
+        "instr_score": 0.5625,
+        "synth_score": 0.6957
+      },
+      "client_calls": 672,
+      "aggregator_calls": 35
+    },
+    "llm_opro_client_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.6667,
+          "f1": 0.7
+        },
+        "Tray3": {
+          "acc": 0.6765,
+          "f1": 0.7179
+        },
+        "Tray4": {
+          "acc": 0.7097,
+          "f1": 0.7692
+        },
+        "Tray5": {
+          "acc": 0.8,
+          "f1": 0.8125
+        }
+      },
+      "general_acc": 0.7132,
+      "general_f1": 0.7499,
+      "agg": "llm",
+      "proposer": "opro",
+      "target": "client",
+      "baseline": false,
+      "rules": [
+        "IF nir_ratio_930_860 > 0.25 THEN healthy"
+      ],
+      "history": [
+        {
+          "round": 1,
+          "k": 2,
+          "val_acc": 0.6957,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.75,
+            "Tray4": 0.812,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 4,
+          "total_aggregator_calls": 4,
+          "prompt_opt": {
+            "instruction": "Given only the listed scale\u2011invariant spectral feature values for a tomato leaf, determine whether the leaf is HEALTHY or DISEASED by comparing the feature patterns to known characteristic ranges and relative differences that distinguish disease states. Output a single label: HEALTHY or DISEASED.",
+            "instr_score": 0.5938,
+            "synth_score": null
+          }
+        },
+        {
+          "round": 2,
+          "k": 1,
+          "val_acc": 0.7065,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.625,
+            "Tray4": 0.75,
+            "Tray5": 0.688
+          },
+          "aggregator_calls": 4,
+          "total_aggregator_calls": 8,
+          "prompt_opt": {
+            "instruction": "Given only the listed scale\u2011invariant spectral feature values for a tomato leaf, determine whether the leaf is HEALTHY or DISEASED by comparing the feature patterns to known characteristic ranges and relative differences that distinguish disease states. Output a single label: HEALTHY or DISEASED.",
+            "instr_score": 0.5938,
+            "synth_score": null
+          }
+        },
+        {
+          "round": 3,
+          "k": 1,
+          "val_acc": 0.7065,
+          "client_llm_acc": {
+            "Tray1": 0.5,
+            "Tray3": 0.5,
+            "Tray4": 0.5,
+            "Tray5": 0.5
+          },
+          "aggregator_calls": 4,
+          "total_aggregator_calls": 12,
+          "prompt_opt": {
+            "instruction": "Given only the listed scale\u2011invariant spectral feature values for a tomato leaf, determine whether the leaf is HEALTHY or DISEASED by comparing the feature patterns to known characteristic ranges and relative differences that distinguish disease states. Output a single label: HEALTHY or DISEASED.",
+            "instr_score": 0.5938,
+            "synth_score": null
+          }
+        },
+        {
+          "round": 4,
+          "k": 1,
+          "val_acc": 0.7065,
+          "client_llm_acc": {
+            "Tray1": 0.5,
+            "Tray3": 0.5,
+            "Tray4": 0.5,
+            "Tray5": 0.5
+          },
+          "aggregator_calls": 4,
+          "total_aggregator_calls": 16,
+          "prompt_opt": {
+            "instruction": "Given only the listed scale\u2011invariant spectral feature values for a tomato leaf, determine whether the leaf is HEALTHY or DISEASED by comparing the feature patterns to known characteristic ranges and relative differences that distinguish disease states. Output a single label: HEALTHY or DISEASED.",
+            "instr_score": 0.5938,
+            "synth_score": null
+          }
+        }
+      ],
+      "final_prompt_opt": {
+        "instruction": "Given only the listed scale\u2011invariant spectral feature values for a tomato leaf, determine whether the leaf is HEALTHY or DISEASED by comparing the feature patterns to known characteristic ranges and relative differences that distinguish disease states. Output a single label: HEALTHY or DISEASED.",
+        "instr_score": 0.5938,
+        "synth_score": null
+      },
+      "client_calls": 640,
+      "aggregator_calls": 16
+    },
+    "llm_token_client_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.6667,
+          "f1": 0.7
+        },
+        "Tray3": {
+          "acc": 0.6765,
+          "f1": 0.7179
+        },
+        "Tray4": {
+          "acc": 0.7097,
+          "f1": 0.7692
+        },
+        "Tray5": {
+          "acc": 0.8,
+          "f1": 0.8125
+        }
+      },
+      "general_acc": 0.7132,
+      "general_f1": 0.7499,
+      "agg": "llm",
+      "proposer": "token",
+      "target": "client",
+      "baseline": false,
+      "rules": [
+        "IF nir_ratio_930_860 > 0.25 THEN healthy"
+      ],
+      "history": [
+        {
+          "round": 1,
+          "k": 2,
+          "val_acc": 0.6957,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.75,
+            "Tray4": 0.75,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 1,
+          "total_aggregator_calls": 1,
+          "prompt_opt": {
+            "instruction": "You are an expert plant pathologist analyzing a tomato leaf described above by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.5625,
+            "synth_score": null
+          }
+        },
+        {
+          "round": 2,
+          "k": 1,
+          "val_acc": 0.7065,
+          "client_llm_acc": {
+            "Tray1": 0.688,
+            "Tray3": 0.5,
+            "Tray4": 0.438,
+            "Tray5": 0.438
+          },
+          "aggregator_calls": 1,
+          "total_aggregator_calls": 2,
+          "prompt_opt": {
+            "instruction": "here are an expert plant pathologist analyzing a tomato leaf described above by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.625,
+            "synth_score": null
+          }
+        },
+        {
+          "round": 3,
+          "k": 1,
+          "val_acc": 0.7065,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.688,
+            "Tray4": 0.562,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 1,
+          "total_aggregator_calls": 3,
+          "prompt_opt": {
+            "instruction": "here are an expert plant pathologist analyzing a tomato leaf described above by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.625,
+            "synth_score": null
+          }
+        },
+        {
+          "round": 4,
+          "k": 1,
+          "val_acc": 0.7065,
+          "client_llm_acc": {
+            "Tray1": 0.562,
+            "Tray3": 0.625,
+            "Tray4": 0.562,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 1,
+          "total_aggregator_calls": 4,
+          "prompt_opt": {
+            "instruction": "here are an expert plant pathologist analyzing a tomato leaf described above by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.625,
+            "synth_score": null
+          }
+        }
+      ],
+      "final_prompt_opt": {
+        "instruction": "here are an expert plant pathologist analyzing a tomato leaf described above by the named spectral features below (physically meaningful, scale-invariant scalars).",
+        "instr_score": 0.625,
+        "synth_score": null
+      },
+      "client_calls": 672,
+      "aggregator_calls": 4
+    },
+    "llm_opro_aggregator_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.6667,
+          "f1": 0.7
+        },
+        "Tray3": {
+          "acc": 0.6765,
+          "f1": 0.7179
+        },
+        "Tray4": {
+          "acc": 0.7097,
+          "f1": 0.7692
+        },
+        "Tray5": {
+          "acc": 0.8,
+          "f1": 0.8125
+        }
+      },
+      "general_acc": 0.7132,
+      "general_f1": 0.7499,
+      "agg": "llm",
+      "proposer": "opro",
+      "target": "aggregator",
+      "baseline": false,
+      "rules": [
+        "IF nir_ratio_930_860 > 0.25 THEN healthy"
+      ],
+      "history": [
+        {
+          "round": 1,
+          "k": 2,
+          "val_acc": 0.6957,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.75,
+            "Tray4": 0.812,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 8,
+          "total_aggregator_calls": 8,
+          "prompt_opt": {
+            "instruction": null,
+            "instr_score": null,
+            "synth_score": 0.6957
+          }
+        },
+        {
+          "round": 2,
+          "k": 1,
+          "val_acc": 0.7065,
+          "client_llm_acc": {
+            "Tray1": 0.625,
+            "Tray3": 0.562,
+            "Tray4": 0.438,
+            "Tray5": 0.688
+          },
+          "aggregator_calls": 7,
+          "total_aggregator_calls": 15,
+          "prompt_opt": {
+            "instruction": null,
+            "instr_score": null,
+            "synth_score": 0.7065
+          }
+        },
+        {
+          "round": 3,
+          "k": 1,
+          "val_acc": 0.7065,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.812,
+            "Tray4": 0.562,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 7,
+          "total_aggregator_calls": 22,
+          "prompt_opt": {
+            "instruction": null,
+            "instr_score": null,
+            "synth_score": 0.7065
+          }
+        },
+        {
+          "round": 4,
+          "k": 1,
+          "val_acc": 0.7065,
+          "client_llm_acc": {
+            "Tray1": 0.562,
+            "Tray3": 0.75,
+            "Tray4": 0.625,
+            "Tray5": 0.688
+          },
+          "aggregator_calls": 6,
+          "total_aggregator_calls": 28,
+          "prompt_opt": {
+            "instruction": null,
+            "instr_score": null,
+            "synth_score": 0.7065
+          }
+        }
+      ],
+      "final_prompt_opt": {
+        "instruction": null,
+        "instr_score": null,
+        "synth_score": 0.7065
+      },
+      "client_calls": 256,
+      "aggregator_calls": 28
+    },
+    "llm_token_aggregator_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.6111,
+          "f1": 0.6818
+        },
+        "Tray3": {
+          "acc": 0.8529,
+          "f1": 0.878
+        },
+        "Tray4": {
+          "acc": 0.8065,
+          "f1": 0.8571
+        },
+        "Tray5": {
+          "acc": 0.8333,
+          "f1": 0.8571
+        }
+      },
+      "general_acc": 0.776,
+      "general_f1": 0.8185,
+      "agg": "llm",
+      "proposer": "token",
+      "target": "aggregator",
+      "baseline": false,
+      "rules": [
+        "IF nir_ratio_930_860 > 0.263 THEN healthy",
+        "IF CTR2 <= 0.569 THEN healthy"
+      ],
+      "history": [
+        {
+          "round": 1,
+          "k": 0,
+          "val_acc": 0.587,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.75,
+            "Tray4": 0.812,
+            "Tray5": 0.562
+          },
+          "aggregator_calls": 5,
+          "total_aggregator_calls": 5,
+          "prompt_opt": {
+            "instruction": null,
+            "instr_score": null,
+            "synth_score": 0.6957
+          }
+        },
+        {
+          "round": 2,
+          "k": 1,
+          "val_acc": 0.6304,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.75,
+            "Tray4": 0.75,
+            "Tray5": 0.875
+          },
+          "aggregator_calls": 4,
+          "total_aggregator_calls": 9,
+          "prompt_opt": {
+            "instruction": null,
+            "instr_score": null,
+            "synth_score": 0.6957
+          }
+        },
+        {
+          "round": 3,
+          "k": 2,
+          "val_acc": 0.7717,
+          "client_llm_acc": {
+            "Tray1": 0.062,
+            "Tray3": 0.938,
+            "Tray4": 0.938,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 4,
+          "total_aggregator_calls": 13,
+          "prompt_opt": {
+            "instruction": null,
+            "instr_score": null,
+            "synth_score": 0.7717
+          }
+        },
+        {
+          "round": 4,
+          "k": 2,
+          "val_acc": 0.7717,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 1.0,
+            "Tray4": 0.875,
+            "Tray5": 0.75
+          },
+          "aggregator_calls": 4,
+          "total_aggregator_calls": 17,
+          "prompt_opt": {
+            "instruction": null,
+            "instr_score": null,
+            "synth_score": 0.7717
+          }
+        }
+      ],
+      "final_prompt_opt": {
+        "instruction": null,
+        "instr_score": null,
+        "synth_score": 0.7717
+      },
+      "client_calls": 256,
+      "aggregator_calls": 17
+    },
+    "llm_opro_both_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.6667,
+          "f1": 0.7
+        },
+        "Tray3": {
+          "acc": 0.6765,
+          "f1": 0.7179
+        },
+        "Tray4": {
+          "acc": 0.7097,
+          "f1": 0.7692
+        },
+        "Tray5": {
+          "acc": 0.8,
+          "f1": 0.8125
+        }
+      },
+      "general_acc": 0.7132,
+      "general_f1": 0.7499,
+      "agg": "llm",
+      "proposer": "opro",
+      "target": "both",
+      "baseline": false,
+      "rules": [
+        "IF nir_ratio_930_860 > 0.25 THEN healthy"
+      ],
+      "history": [
+        {
+          "round": 1,
+          "k": 2,
+          "val_acc": 0.6957,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.75,
+            "Tray4": 0.75,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 11,
+          "total_aggregator_calls": 11,
+          "prompt_opt": {
+            "instruction": "You are a plant pathologist diagnosing a tomato leaf using only the provided scale\u2011invariant spectral feature values; compare these patterns to known healthy and disease signatures and output \u201cHealthy\u201d or \u201cDiseased\u201d with a brief justification.",
+            "instr_score": 0.5,
+            "synth_score": 0.6957
+          }
+        },
+        {
+          "round": 2,
+          "k": 1,
+          "val_acc": 0.7065,
+          "client_llm_acc": {
+            "Tray1": 0.5,
+            "Tray3": 0.5,
+            "Tray4": 0.5,
+            "Tray5": 0.562
+          },
+          "aggregator_calls": 10,
+          "total_aggregator_calls": 21,
+          "prompt_opt": {
+            "instruction": "You are a plant pathologist diagnosing a tomato leaf using only the provided scale\u2011invariant spectral feature values; compare these patterns to known healthy and disease signatures and output \u201cHealthy\u201d or \u201cDiseased\u201d with a brief justification.",
+            "instr_score": 0.5,
+            "synth_score": 0.7065
+          }
+        },
+        {
+          "round": 3,
+          "k": 1,
+          "val_acc": 0.7065,
+          "client_llm_acc": {
+            "Tray1": 0.5,
+            "Tray3": 0.5,
+            "Tray4": 0.5,
+            "Tray5": 0.5
+          },
+          "aggregator_calls": 9,
+          "total_aggregator_calls": 30,
+          "prompt_opt": {
+            "instruction": "You are a plant pathologist diagnosing a tomato leaf using only the provided scale\u2011invariant spectral feature values; compare these patterns to known healthy and disease signatures and output \u201cHealthy\u201d or \u201cDiseased\u201d with a brief justification.",
+            "instr_score": 0.5,
+            "synth_score": 0.7065
+          }
+        },
+        {
+          "round": 4,
+          "k": 1,
+          "val_acc": 0.7065,
+          "client_llm_acc": {
+            "Tray1": 0.5,
+            "Tray3": 0.5,
+            "Tray4": 0.5,
+            "Tray5": 0.5
+          },
+          "aggregator_calls": 9,
+          "total_aggregator_calls": 39,
+          "prompt_opt": {
+            "instruction": "You are a plant pathologist diagnosing a tomato leaf using only the provided scale\u2011invariant spectral feature values; compare these patterns to known healthy and disease signatures and output \u201cHealthy\u201d or \u201cDiseased\u201d with a brief justification.",
+            "instr_score": 0.5,
+            "synth_score": 0.7065
+          }
+        }
+      ],
+      "final_prompt_opt": {
+        "instruction": "You are a plant pathologist diagnosing a tomato leaf using only the provided scale\u2011invariant spectral feature values; compare these patterns to known healthy and disease signatures and output \u201cHealthy\u201d or \u201cDiseased\u201d with a brief justification.",
+        "instr_score": 0.5,
+        "synth_score": 0.7065
+      },
+      "client_calls": 640,
+      "aggregator_calls": 39
+    },
+    "llm_token_both_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.6667,
+          "f1": 0.7
+        },
+        "Tray3": {
+          "acc": 0.6765,
+          "f1": 0.7179
+        },
+        "Tray4": {
+          "acc": 0.7097,
+          "f1": 0.7692
+        },
+        "Tray5": {
+          "acc": 0.8,
+          "f1": 0.8125
+        }
+      },
+      "general_acc": 0.7132,
+      "general_f1": 0.7499,
+      "agg": "llm",
+      "proposer": "token",
+      "target": "both",
+      "baseline": false,
+      "rules": [
+        "IF nir_ratio_930_860 > 0.25 THEN healthy"
+      ],
+      "history": [
+        {
+          "round": 1,
+          "k": 2,
+          "val_acc": 0.6957,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.75,
+            "Tray4": 0.75,
+            "Tray5": 0.562
+          },
+          "aggregator_calls": 5,
+          "total_aggregator_calls": 5,
+          "prompt_opt": {
+            "instruction": "You are an expert plant pathologist analyzing a tomato leaf described above by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.5625,
+            "synth_score": 0.6957
+          }
+        },
+        {
+          "round": 2,
+          "k": 1,
+          "val_acc": 0.7065,
+          "client_llm_acc": {
+            "Tray1": 0.688,
+            "Tray3": 0.5,
+            "Tray4": 0.5,
+            "Tray5": 0.438
+          },
+          "aggregator_calls": 4,
+          "total_aggregator_calls": 9,
+          "prompt_opt": {
+            "instruction": "here are an expert plant pathologist analyzing a tomato leaf described above by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.5938,
+            "synth_score": 0.7065
+          }
+        },
+        {
+          "round": 3,
+          "k": 1,
+          "val_acc": 0.7065,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.625,
+            "Tray4": 0.562,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 4,
+          "total_aggregator_calls": 13,
+          "prompt_opt": {
+            "instruction": "here are an expert plant pathologist analyzing a tomato leaf described above by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.5938,
+            "synth_score": 0.7065
+          }
+        },
+        {
+          "round": 4,
+          "k": 1,
+          "val_acc": 0.7065,
+          "client_llm_acc": {
+            "Tray1": 0.562,
+            "Tray3": 0.625,
+            "Tray4": 0.562,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 4,
+          "total_aggregator_calls": 17,
+          "prompt_opt": {
+            "instruction": "here are an expert plant pathologist analyzing a tomato leaf described above by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.5938,
+            "synth_score": 0.7065
+          }
+        }
+      ],
+      "final_prompt_opt": {
+        "instruction": "here are an expert plant pathologist analyzing a tomato leaf described above by the named spectral features below (physically meaningful, scale-invariant scalars).",
+        "instr_score": 0.5938,
+        "synth_score": 0.7065
+      },
+      "client_calls": 672,
+      "aggregator_calls": 17
+    },
+    "expel_opro_client_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.7222,
+          "f1": 0.7059
+        },
+        "Tray3": {
+          "acc": 0.7059,
+          "f1": 0.7222
+        },
+        "Tray4": {
+          "acc": 0.6452,
+          "f1": 0.7179
+        },
+        "Tray5": {
+          "acc": 0.7667,
+          "f1": 0.7742
+        }
+      },
+      "general_acc": 0.71,
+      "general_f1": 0.73,
+      "agg": "expel",
+      "proposer": "opro",
+      "target": "client",
+      "baseline": false,
+      "rules": [
+        "IF nir_ratio_950_800 > 0.15 THEN healthy",
+        "IF PRI > 0.005 THEN healthy",
+        "IF NDRE <= -0.005 THEN diseased"
+      ],
+      "history": [
+        {
+          "round": 1,
+          "k": 3,
+          "val_acc": 0.7609,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.75,
+            "Tray4": 0.812,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 15,
+          "total_aggregator_calls": 15,
+          "prompt_opt": {
+            "instruction": "You are an expert plant pathologist analyzing a tomato leaf described ONLY by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.7188,
+            "synth_score": null
+          }
+        },
+        {
+          "round": 2,
+          "k": 3,
+          "val_acc": 0.7609,
+          "client_llm_acc": {
+            "Tray1": 0.562,
+            "Tray3": 0.5,
+            "Tray4": 0.688,
+            "Tray5": 0.75
+          },
+          "aggregator_calls": 11,
+          "total_aggregator_calls": 26,
+          "prompt_opt": {
+            "instruction": "You are an expert plant pathologist analyzing a tomato leaf described ONLY by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.7188,
+            "synth_score": null
+          }
+        },
+        {
+          "round": 3,
+          "k": 3,
+          "val_acc": 0.7609,
+          "client_llm_acc": {
+            "Tray1": 0.625,
+            "Tray3": 0.438,
+            "Tray4": 0.75,
+            "Tray5": 0.812
+          },
+          "aggregator_calls": 12,
+          "total_aggregator_calls": 38,
+          "prompt_opt": {
+            "instruction": "You are an expert plant pathologist analyzing a tomato leaf described ONLY by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.7188,
+            "synth_score": null
+          }
+        },
+        {
+          "round": 4,
+          "k": 3,
+          "val_acc": 0.8152,
+          "client_llm_acc": {
+            "Tray1": 0.688,
+            "Tray3": 0.625,
+            "Tray4": 0.938,
+            "Tray5": 0.688
+          },
+          "aggregator_calls": 12,
+          "total_aggregator_calls": 50,
+          "prompt_opt": {
+            "instruction": "You are an expert plant pathologist analyzing a tomato leaf described ONLY by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.7188,
+            "synth_score": null
+          }
+        }
+      ],
+      "final_prompt_opt": {
+        "instruction": "You are an expert plant pathologist analyzing a tomato leaf described ONLY by the named spectral features below (physically meaningful, scale-invariant scalars).",
+        "instr_score": 0.7188,
+        "synth_score": null
+      },
+      "client_calls": 352,
+      "aggregator_calls": 50
+    },
+    "expel_token_client_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.5,
+          "f1": 0.6087
+        },
+        "Tray3": {
+          "acc": 0.7353,
+          "f1": 0.8235
+        },
+        "Tray4": {
+          "acc": 0.7097,
+          "f1": 0.8085
+        },
+        "Tray5": {
+          "acc": 0.7333,
+          "f1": 0.8095
+        }
+      },
+      "general_acc": 0.6696,
+      "general_f1": 0.7625,
+      "agg": "expel",
+      "proposer": "token",
+      "target": "client",
+      "baseline": false,
+      "rules": [
+        "IF PRI > 0.01 THEN healthy"
+      ],
+      "history": [
+        {
+          "round": 1,
+          "k": 1,
+          "val_acc": 0.6522,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.75,
+            "Tray4": 0.75,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 12,
+          "total_aggregator_calls": 12,
+          "prompt_opt": {
+            "instruction": "You are an expert plant pathologist analyzing a tomato leaf described ONLY by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.5625,
+            "synth_score": null
+          }
+        },
+        {
+          "round": 2,
+          "k": 1,
+          "val_acc": 0.6522,
+          "client_llm_acc": {
+            "Tray1": 0.375,
+            "Tray3": 0.5,
+            "Tray4": 0.688,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 11,
+          "total_aggregator_calls": 23,
+          "prompt_opt": {
+            "instruction": "You are an expert plant pathologist analyzing a tomato leaf described ONLY by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.5625,
+            "synth_score": null
+          }
+        },
+        {
+          "round": 3,
+          "k": 1,
+          "val_acc": 0.6522,
+          "client_llm_acc": {
+            "Tray1": 0.5,
+            "Tray3": 0.562,
+            "Tray4": 0.688,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 11,
+          "total_aggregator_calls": 34,
+          "prompt_opt": {
+            "instruction": "You are an expert plant pathologist analyzing a tomato leaf described ONLY by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.5625,
+            "synth_score": null
+          }
+        },
+        {
+          "round": 4,
+          "k": 1,
+          "val_acc": 0.6522,
+          "client_llm_acc": {
+            "Tray1": 0.375,
+            "Tray3": 0.625,
+            "Tray4": 0.75,
+            "Tray5": 0.562
+          },
+          "aggregator_calls": 11,
+          "total_aggregator_calls": 45,
+          "prompt_opt": {
+            "instruction": "You are an expert plant pathologist analyzing a tomato leaf described ONLY by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.5625,
+            "synth_score": null
+          }
+        }
+      ],
+      "final_prompt_opt": {
+        "instruction": "You are an expert plant pathologist analyzing a tomato leaf described ONLY by the named spectral features below (physically meaningful, scale-invariant scalars).",
+        "instr_score": 0.5625,
+        "synth_score": null
+      },
+      "client_calls": 384,
+      "aggregator_calls": 45
+    },
+    "reasoningbank_opro_client_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.4722,
+          "f1": 0.6415
+        },
+        "Tray3": {
+          "acc": 0.7941,
+          "f1": 0.8571
+        },
+        "Tray4": {
+          "acc": 0.8065,
+          "f1": 0.8696
+        },
+        "Tray5": {
+          "acc": 0.7333,
+          "f1": 0.8095
+        }
+      },
+      "general_acc": 0.7015,
+      "general_f1": 0.7944,
+      "agg": "reasoningbank",
+      "proposer": "opro",
+      "target": "client",
+      "baseline": false,
+      "rules": [
+        "IF CTR2 <= 0.569 THEN healthy"
+      ],
+      "history": [
+        {
+          "round": 1,
+          "k": 0,
+          "val_acc": 0.587,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.75,
+            "Tray4": 0.75,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 5,
+          "total_aggregator_calls": 5,
+          "prompt_opt": {
+            "instruction": "You are an expert plant pathologist analyzing a tomato leaf described ONLY by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.6875,
+            "synth_score": null
+          }
+        },
+        {
+          "round": 2,
+          "k": 1,
+          "val_acc": 0.6304,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.75,
+            "Tray4": 0.75,
+            "Tray5": 0.875
+          },
+          "aggregator_calls": 5,
+          "total_aggregator_calls": 10,
+          "prompt_opt": {
+            "instruction": "You are an expert plant pathologist analyzing a tomato leaf described ONLY by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.6875,
+            "synth_score": null
+          }
+        },
+        {
+          "round": 3,
+          "k": 1,
+          "val_acc": 0.6304,
+          "client_llm_acc": {
+            "Tray1": 0.125,
+            "Tray3": 0.938,
+            "Tray4": 0.938,
+            "Tray5": 0.688
+          },
+          "aggregator_calls": 5,
+          "total_aggregator_calls": 15,
+          "prompt_opt": {
+            "instruction": "You are an expert plant pathologist analyzing a tomato leaf described ONLY by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.6875,
+            "synth_score": null
+          }
+        },
+        {
+          "round": 4,
+          "k": 1,
+          "val_acc": 0.6304,
+          "client_llm_acc": {
+            "Tray1": 0.312,
+            "Tray3": 1.0,
+            "Tray4": 0.875,
+            "Tray5": 0.688
+          },
+          "aggregator_calls": 5,
+          "total_aggregator_calls": 20,
+          "prompt_opt": {
+            "instruction": "You are an expert plant pathologist analyzing a tomato leaf described ONLY by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.6875,
+            "synth_score": null
+          }
+        }
+      ],
+      "final_prompt_opt": {
+        "instruction": "You are an expert plant pathologist analyzing a tomato leaf described ONLY by the named spectral features below (physically meaningful, scale-invariant scalars).",
+        "instr_score": 0.6875,
+        "synth_score": null
+      },
+      "client_calls": 576,
+      "aggregator_calls": 20
+    },
+    "reasoningbank_token_client_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.5556,
+          "f1": 0.5556
+        },
+        "Tray3": {
+          "acc": 0.9412,
+          "f1": 0.95
+        },
+        "Tray4": {
+          "acc": 0.7419,
+          "f1": 0.7895
+        },
+        "Tray5": {
+          "acc": 0.6667,
+          "f1": 0.6154
+        }
+      },
+      "general_acc": 0.7263,
+      "general_f1": 0.7276,
+      "agg": "reasoningbank",
+      "proposer": "token",
+      "target": "client",
+      "baseline": false,
+      "rules": [
+        "IF NDRE > 0.001 THEN healthy",
+        "IF nir_ratio_930_860 <= 0.23 THEN diseased",
+        "IF CTR2 > 0.8 THEN diseased"
+      ],
+      "history": [
+        {
+          "round": 1,
+          "k": 0,
+          "val_acc": 0.587,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.75,
+            "Tray4": 0.75,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 2,
+          "total_aggregator_calls": 2,
+          "prompt_opt": {
+            "instruction": "You are an expert plant pathologist analyzing a tomato leaf described ONLY by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.6875,
+            "synth_score": null
+          }
+        },
+        {
+          "round": 2,
+          "k": 0,
+          "val_acc": 0.587,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.75,
+            "Tray4": 0.75,
+            "Tray5": 0.875
+          },
+          "aggregator_calls": 2,
+          "total_aggregator_calls": 4,
+          "prompt_opt": {
+            "instruction": "You are an expert plant pathologist analyzing a tomato leaf described ONLY by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.6875,
+            "synth_score": null
+          }
+        },
+        {
+          "round": 3,
+          "k": 0,
+          "val_acc": 0.587,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.688,
+            "Tray4": 0.75,
+            "Tray5": 0.75
+          },
+          "aggregator_calls": 2,
+          "total_aggregator_calls": 6,
+          "prompt_opt": {
+            "instruction": "You are an expert garden pathologist analyzing a tomato leaf described ONLY by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.75,
+            "synth_score": null
+          }
+        },
+        {
+          "round": 4,
+          "k": 3,
+          "val_acc": 0.7391,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.875,
+            "Tray4": 0.938,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 2,
+          "total_aggregator_calls": 8,
+          "prompt_opt": {
+            "instruction": "You are an expert garden pathologist analyzing a tomato leaf described ONLY by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.75,
+            "synth_score": null
+          }
+        }
+      ],
+      "final_prompt_opt": {
+        "instruction": "You are an expert garden pathologist analyzing a tomato leaf described ONLY by the named spectral features below (physically meaningful, scale-invariant scalars).",
+        "instr_score": 0.75,
+        "synth_score": null
+      },
+      "client_calls": 672,
+      "aggregator_calls": 8
+    },
+    "expelbank_opro_client_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.5833,
+          "f1": 0.5714
+        },
+        "Tray3": {
+          "acc": 0.8824,
+          "f1": 0.9
+        },
+        "Tray4": {
+          "acc": 0.8387,
+          "f1": 0.8718
+        },
+        "Tray5": {
+          "acc": 0.8,
+          "f1": 0.8333
+        }
+      },
+      "general_acc": 0.7761,
+      "general_f1": 0.7941,
+      "agg": "expelbank",
+      "proposer": "opro",
+      "target": "client",
+      "baseline": false,
+      "rules": [
+        "IF PRI > 0 THEN healthy",
+        "IF CTR2 <= 0.6 THEN healthy"
+      ],
+      "history": [
+        {
+          "round": 1,
+          "k": 1,
+          "val_acc": 0.8043,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.75,
+            "Tray4": 0.812,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 15,
+          "total_aggregator_calls": 15,
+          "prompt_opt": {
+            "instruction": "You are an expert plant pathologist analyzing a tomato leaf described ONLY by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.5938,
+            "synth_score": null
+          }
+        },
+        {
+          "round": 2,
+          "k": 1,
+          "val_acc": 0.8043,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.5,
+            "Tray4": 0.625,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 11,
+          "total_aggregator_calls": 26,
+          "prompt_opt": {
+            "instruction": "You are an expert plant pathologist analyzing a tomato leaf described ONLY by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.5938,
+            "synth_score": null
+          }
+        },
+        {
+          "round": 3,
+          "k": 2,
+          "val_acc": 0.8261,
+          "client_llm_acc": {
+            "Tray1": 0.5,
+            "Tray3": 0.5,
+            "Tray4": 0.688,
+            "Tray5": 0.688
+          },
+          "aggregator_calls": 11,
+          "total_aggregator_calls": 37,
+          "prompt_opt": {
+            "instruction": "You are an expert plant pathologist analyzing a tomato leaf described ONLY by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.5938,
+            "synth_score": null
+          }
+        },
+        {
+          "round": 4,
+          "k": 2,
+          "val_acc": 0.8261,
+          "client_llm_acc": {
+            "Tray1": 0.375,
+            "Tray3": 1.0,
+            "Tray4": 0.875,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 12,
+          "total_aggregator_calls": 49,
+          "prompt_opt": {
+            "instruction": "You are an expert plant pathologist analyzing a tomato leaf described ONLY by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.5938,
+            "synth_score": null
+          }
+        }
+      ],
+      "final_prompt_opt": {
+        "instruction": "You are an expert plant pathologist analyzing a tomato leaf described ONLY by the named spectral features below (physically meaningful, scale-invariant scalars).",
+        "instr_score": 0.5938,
+        "synth_score": null
+      },
+      "client_calls": 320,
+      "aggregator_calls": 49
+    },
+    "expelbank_token_client_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.5833,
+          "f1": 0.5714
+        },
+        "Tray3": {
+          "acc": 0.8235,
+          "f1": 0.8571
+        },
+        "Tray4": {
+          "acc": 0.7097,
+          "f1": 0.7907
+        },
+        "Tray5": {
+          "acc": 0.8,
+          "f1": 0.8421
+        }
+      },
+      "general_acc": 0.7291,
+      "general_f1": 0.7653,
+      "agg": "expelbank",
+      "proposer": "token",
+      "target": "client",
+      "baseline": false,
+      "rules": [
+        "IF PRI > 0 THEN healthy"
+      ],
+      "history": [
+        {
+          "round": 1,
+          "k": 1,
+          "val_acc": 0.6304,
+          "client_llm_acc": {
+            "Tray1": 0.438,
+            "Tray3": 0.75,
+            "Tray4": 0.75,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 12,
+          "total_aggregator_calls": 12,
+          "prompt_opt": {
+            "instruction": "You are an expert plant pathologist analyzing a tomato leaf described ONLY by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.625,
+            "synth_score": null
+          }
+        },
+        {
+          "round": 2,
+          "k": 1,
+          "val_acc": 0.6304,
+          "client_llm_acc": {
+            "Tray1": 0.375,
+            "Tray3": 0.812,
+            "Tray4": 0.438,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 11,
+          "total_aggregator_calls": 23,
+          "prompt_opt": {
+            "instruction": "You are an expert plant pathologist analyzing a tomato leaf described ONLY by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.625,
+            "synth_score": null
+          }
+        },
+        {
+          "round": 3,
+          "k": 1,
+          "val_acc": 0.8043,
+          "client_llm_acc": {
+            "Tray1": 0.188,
+            "Tray3": 1.0,
+            "Tray4": 0.75,
+            "Tray5": 0.5
+          },
+          "aggregator_calls": 11,
+          "total_aggregator_calls": 34,
+          "prompt_opt": {
+            "instruction": "You are an expert plant pathologist analyzing a tomato leaf described ONLY by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.625,
+            "synth_score": null
+          }
+        },
+        {
+          "round": 4,
+          "k": 1,
+          "val_acc": 0.8043,
+          "client_llm_acc": {
+            "Tray1": 0.562,
+            "Tray3": 0.875,
+            "Tray4": 0.875,
+            "Tray5": 0.812
+          },
+          "aggregator_calls": 13,
+          "total_aggregator_calls": 47,
+          "prompt_opt": {
+            "instruction": "You are an expert plant pathologist analyzing a tomato leaf described ONLY by the named spectral features below (physically meaningful, scale-invariant scalars).",
+            "instr_score": 0.625,
+            "synth_score": null
+          }
+        }
+      ],
+      "final_prompt_opt": {
+        "instruction": "You are an expert plant pathologist analyzing a tomato leaf described ONLY by the named spectral features below (physically meaningful, scale-invariant scalars).",
+        "instr_score": 0.625,
+        "synth_score": null
+      },
+      "client_calls": 384,
+      "aggregator_calls": 47
+    }
+  },
+  "config": {
+    "seeds": 1,
+    "eval_examples": 16,
+    "rounds": 4,
+    "concurrency": 8,
+    "client_model": "llama-3.1-8b-instruct",
+    "aggregator_model": "gpt-oss-120b",
+    "resume": true,
+    "mock": false,
+    "no_baselines": false,
+    "aggregators": [
+      "cluster",
+      "hybrid",
+      "llm",
+      "expel",
+      "reasoningbank",
+      "expelbank"
+    ],
+    "proposers": [
+      "opro",
+      "token"
+    ],
+    "skip_preflight": true
+  }
+}

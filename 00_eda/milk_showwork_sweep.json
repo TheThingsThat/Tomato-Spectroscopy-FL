@@ -1,0 +1,6192 @@
+{
+  "cells": {
+    "rb_showwork|core4|0": {
+      "infed": {
+        "per": {
+          "W1": 0.8125,
+          "W2": 0.7895,
+          "W3": 0.875,
+          "W4": 0.9167,
+          "W5": 0.8235,
+          "W6": 0.6471,
+          "W7": 0.7353,
+          "W8": 0.7273
+        },
+        "general": 0.7909,
+        "rules": [
+          "IF protein_nh_1500 > 1.6 THEN diseased"
+        ],
+        "confusion": {
+          "tp": 9,
+          "fp": 12,
+          "tn": 186,
+          "fn": 41,
+          "n": 248,
+          "recall": 0.18,
+          "specificity": 0.9394,
+          "precision": 0.4286,
+          "accuracy": 0.7863,
+          "per_tray": {
+            "W1": {
+              "tp": 2,
+              "fp": 3,
+              "tn": 50,
+              "fn": 9,
+              "n": 64,
+              "recall": 0.1818,
+              "specificity": 0.9434,
+              "precision": 0.4,
+              "accuracy": 0.8125
+            },
+            "W2": {
+              "tp": 1,
+              "fp": 3,
+              "tn": 29,
+              "fn": 5,
+              "n": 38,
+              "recall": 0.1667,
+              "specificity": 0.9062,
+              "precision": 0.25,
+              "accuracy": 0.7895
+            },
+            "W3": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 14,
+              "fn": 2,
+              "n": 16,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.875
+            },
+            "W4": {
+              "tp": 1,
+              "fp": 0,
+              "tn": 10,
+              "fn": 1,
+              "n": 12,
+              "recall": 0.5,
+              "specificity": 1.0,
+              "precision": 1.0,
+              "accuracy": 0.9167
+            },
+            "W5": {
+              "tp": 2,
+              "fp": 0,
+              "tn": 26,
+              "fn": 6,
+              "n": 34,
+              "recall": 0.25,
+              "specificity": 1.0,
+              "precision": 1.0,
+              "accuracy": 0.8235
+            },
+            "W6": {
+              "tp": 0,
+              "fp": 2,
+              "tn": 11,
+              "fn": 4,
+              "n": 17,
+              "recall": 0.0,
+              "specificity": 0.8462,
+              "precision": 0.0,
+              "accuracy": 0.6471
+            },
+            "W7": {
+              "tp": 1,
+              "fp": 2,
+              "tn": 24,
+              "fn": 7,
+              "n": 34,
+              "recall": 0.125,
+              "specificity": 0.9231,
+              "precision": 0.3333,
+              "accuracy": 0.7353
+            },
+            "W8": {
+              "tp": 2,
+              "fp": 2,
+              "tn": 22,
+              "fn": 7,
+              "n": 33,
+              "recall": 0.2222,
+              "specificity": 0.9167,
+              "precision": 0.5,
+              "accuracy": 0.7273
+            }
+          }
+        }
+      },
+      "cold": {
+        "held": {
+          "W1": {
+            "all_acc": 0.8291,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 262,
+              "fn": 54,
+              "n": 316,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8291
+            }
+          },
+          "W2": {
+            "all_acc": 0.8526,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 162,
+              "fn": 28,
+              "n": 190,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8526
+            }
+          },
+          "W3": {
+            "all_acc": 0.8481,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 67,
+              "fn": 12,
+              "n": 79,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8481
+            }
+          },
+          "W4": {
+            "all_acc": 0.8305,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 49,
+              "fn": 10,
+              "n": 59,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8305
+            }
+          },
+          "W5": {
+            "all_acc": 0.7651,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 39,
+              "n": 166,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7651
+            }
+          },
+          "W6": {
+            "all_acc": 0.7619,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 64,
+              "fn": 20,
+              "n": 84,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7619
+            }
+          },
+          "W7": {
+            "all_acc": 0.756,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 41,
+              "n": 168,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.756
+            }
+          },
+          "W8": {
+            "all_acc": 0.7284,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 118,
+              "fn": 44,
+              "n": 162,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7284
+            }
+          }
+        },
+        "MEAN_all": 0.7965,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 976,
+          "fn": 248,
+          "n": 1224,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7974
+        }
+      },
+      "_dur_s": 2253.1
+    },
+    "rb_showwork|core4|1": {
+      "infed": {
+        "per": {
+          "W1": 0.8281,
+          "W2": 0.8421,
+          "W3": 0.875,
+          "W4": 0.8333,
+          "W5": 0.7647,
+          "W6": 0.7647,
+          "W7": 0.7647,
+          "W8": 0.7273
+        },
+        "general": 0.8,
+        "rules": [],
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 198,
+          "fn": 50,
+          "n": 248,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7984,
+          "per_tray": {
+            "W1": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 53,
+              "fn": 11,
+              "n": 64,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8281
+            },
+            "W2": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 32,
+              "fn": 6,
+              "n": 38,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8421
+            },
+            "W3": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 14,
+              "fn": 2,
+              "n": 16,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.875
+            },
+            "W4": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 10,
+              "fn": 2,
+              "n": 12,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8333
+            },
+            "W5": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W6": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 13,
+              "fn": 4,
+              "n": 17,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W7": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W8": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 24,
+              "fn": 9,
+              "n": 33,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7273
+            }
+          }
+        }
+      },
+      "cold": {
+        "held": {
+          "W1": {
+            "all_acc": 0.8291,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 262,
+              "fn": 54,
+              "n": 316,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8291
+            }
+          },
+          "W2": {
+            "all_acc": 0.8526,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 162,
+              "fn": 28,
+              "n": 190,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8526
+            }
+          },
+          "W3": {
+            "all_acc": 0.8481,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 67,
+              "fn": 12,
+              "n": 79,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8481
+            }
+          },
+          "W4": {
+            "all_acc": 0.8305,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 49,
+              "fn": 10,
+              "n": 59,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8305
+            }
+          },
+          "W5": {
+            "all_acc": 0.7651,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 39,
+              "n": 166,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7651
+            }
+          },
+          "W6": {
+            "all_acc": 0.7619,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 64,
+              "fn": 20,
+              "n": 84,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7619
+            }
+          },
+          "W7": {
+            "all_acc": 0.756,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 41,
+              "n": 168,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.756
+            }
+          },
+          "W8": {
+            "all_acc": 0.7284,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 118,
+              "fn": 44,
+              "n": 162,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7284
+            }
+          }
+        },
+        "MEAN_all": 0.7965,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 976,
+          "fn": 248,
+          "n": 1224,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7974
+        }
+      },
+      "_dur_s": 2473.1
+    },
+    "rb_showwork|core4|2": {
+      "infed": {
+        "per": {
+          "W1": 0.8281,
+          "W2": 0.8421,
+          "W3": 0.875,
+          "W4": 0.8333,
+          "W5": 0.7647,
+          "W6": 0.7647,
+          "W7": 0.7647,
+          "W8": 0.7273
+        },
+        "general": 0.8,
+        "rules": [],
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 198,
+          "fn": 50,
+          "n": 248,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7984,
+          "per_tray": {
+            "W1": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 53,
+              "fn": 11,
+              "n": 64,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8281
+            },
+            "W2": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 32,
+              "fn": 6,
+              "n": 38,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8421
+            },
+            "W3": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 14,
+              "fn": 2,
+              "n": 16,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.875
+            },
+            "W4": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 10,
+              "fn": 2,
+              "n": 12,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8333
+            },
+            "W5": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W6": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 13,
+              "fn": 4,
+              "n": 17,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W7": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W8": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 24,
+              "fn": 9,
+              "n": 33,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7273
+            }
+          }
+        }
+      },
+      "cold": {
+        "held": {
+          "W1": {
+            "all_acc": 0.8291,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 262,
+              "fn": 54,
+              "n": 316,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8291
+            }
+          },
+          "W2": {
+            "all_acc": 0.8526,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 162,
+              "fn": 28,
+              "n": 190,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8526
+            }
+          },
+          "W3": {
+            "all_acc": 0.8481,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 67,
+              "fn": 12,
+              "n": 79,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8481
+            }
+          },
+          "W4": {
+            "all_acc": 0.8305,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 49,
+              "fn": 10,
+              "n": 59,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8305
+            }
+          },
+          "W5": {
+            "all_acc": 0.7651,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 39,
+              "n": 166,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7651
+            }
+          },
+          "W6": {
+            "all_acc": 0.7619,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 64,
+              "fn": 20,
+              "n": 84,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7619
+            }
+          },
+          "W7": {
+            "all_acc": 0.7738,
+            "n_all": 1,
+            "confusion": {
+              "tp": 11,
+              "fp": 8,
+              "tn": 119,
+              "fn": 30,
+              "n": 168,
+              "recall": 0.2683,
+              "specificity": 0.937,
+              "precision": 0.5789,
+              "accuracy": 0.7738
+            }
+          },
+          "W8": {
+            "all_acc": 0.7284,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 118,
+              "fn": 44,
+              "n": 162,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7284
+            }
+          }
+        },
+        "MEAN_all": 0.7987,
+        "confusion": {
+          "tp": 11,
+          "fp": 8,
+          "tn": 968,
+          "fn": 237,
+          "n": 1224,
+          "recall": 0.0444,
+          "specificity": 0.9918,
+          "precision": 0.5789,
+          "accuracy": 0.7998
+        }
+      },
+      "_dur_s": 2364.5
+    },
+    "llm_showwork|core4|0": {
+      "infed": {
+        "per": {
+          "W1": 0.8281,
+          "W2": 0.8421,
+          "W3": 0.875,
+          "W4": 0.8333,
+          "W5": 0.7647,
+          "W6": 0.7647,
+          "W7": 0.7647,
+          "W8": 0.7273
+        },
+        "general": 0.8,
+        "rules": [],
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 198,
+          "fn": 50,
+          "n": 248,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7984,
+          "per_tray": {
+            "W1": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 53,
+              "fn": 11,
+              "n": 64,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8281
+            },
+            "W2": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 32,
+              "fn": 6,
+              "n": 38,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8421
+            },
+            "W3": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 14,
+              "fn": 2,
+              "n": 16,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.875
+            },
+            "W4": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 10,
+              "fn": 2,
+              "n": 12,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8333
+            },
+            "W5": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W6": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 13,
+              "fn": 4,
+              "n": 17,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W7": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W8": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 24,
+              "fn": 9,
+              "n": 33,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7273
+            }
+          }
+        }
+      },
+      "cold": {
+        "held": {
+          "W1": {
+            "all_acc": 0.8291,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 262,
+              "fn": 54,
+              "n": 316,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8291
+            }
+          },
+          "W2": {
+            "all_acc": 0.8526,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 162,
+              "fn": 28,
+              "n": 190,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8526
+            }
+          },
+          "W3": {
+            "all_acc": 0.8481,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 67,
+              "fn": 12,
+              "n": 79,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8481
+            }
+          },
+          "W4": {
+            "all_acc": 0.8305,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 49,
+              "fn": 10,
+              "n": 59,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8305
+            }
+          },
+          "W5": {
+            "all_acc": 0.7651,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 39,
+              "n": 166,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7651
+            }
+          },
+          "W6": {
+            "all_acc": 0.7619,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 64,
+              "fn": 20,
+              "n": 84,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7619
+            }
+          },
+          "W7": {
+            "all_acc": 0.756,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 41,
+              "n": 168,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.756
+            }
+          },
+          "W8": {
+            "all_acc": 0.7284,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 118,
+              "fn": 44,
+              "n": 162,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7284
+            }
+          }
+        },
+        "MEAN_all": 0.7965,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 976,
+          "fn": 248,
+          "n": 1224,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7974
+        }
+      },
+      "_dur_s": 2285.6
+    },
+    "llm_showwork|core4|1": {
+      "infed": {
+        "per": {
+          "W1": 0.8281,
+          "W2": 0.8421,
+          "W3": 0.875,
+          "W4": 0.8333,
+          "W5": 0.7647,
+          "W6": 0.7647,
+          "W7": 0.7647,
+          "W8": 0.7273
+        },
+        "general": 0.8,
+        "rules": [],
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 198,
+          "fn": 50,
+          "n": 248,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7984,
+          "per_tray": {
+            "W1": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 53,
+              "fn": 11,
+              "n": 64,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8281
+            },
+            "W2": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 32,
+              "fn": 6,
+              "n": 38,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8421
+            },
+            "W3": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 14,
+              "fn": 2,
+              "n": 16,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.875
+            },
+            "W4": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 10,
+              "fn": 2,
+              "n": 12,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8333
+            },
+            "W5": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W6": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 13,
+              "fn": 4,
+              "n": 17,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W7": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W8": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 24,
+              "fn": 9,
+              "n": 33,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7273
+            }
+          }
+        }
+      },
+      "cold": {
+        "held": {
+          "W1": {
+            "all_acc": 0.8291,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 262,
+              "fn": 54,
+              "n": 316,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8291
+            }
+          },
+          "W2": {
+            "all_acc": 0.8526,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 162,
+              "fn": 28,
+              "n": 190,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8526
+            }
+          },
+          "W3": {
+            "all_acc": 0.8481,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 67,
+              "fn": 12,
+              "n": 79,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8481
+            }
+          },
+          "W4": {
+            "all_acc": 0.8305,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 49,
+              "fn": 10,
+              "n": 59,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8305
+            }
+          },
+          "W5": {
+            "all_acc": 0.7651,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 39,
+              "n": 166,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7651
+            }
+          },
+          "W6": {
+            "all_acc": 0.7619,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 64,
+              "fn": 20,
+              "n": 84,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7619
+            }
+          },
+          "W7": {
+            "all_acc": 0.756,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 41,
+              "n": 168,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.756
+            }
+          },
+          "W8": {
+            "all_acc": 0.7284,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 118,
+              "fn": 44,
+              "n": 162,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7284
+            }
+          }
+        },
+        "MEAN_all": 0.7965,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 976,
+          "fn": 248,
+          "n": 1224,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7974
+        }
+      },
+      "_dur_s": 2266.7
+    },
+    "llm_showwork|core4|2": {
+      "infed": {
+        "per": {
+          "W1": 0.8281,
+          "W2": 0.8421,
+          "W3": 0.875,
+          "W4": 0.8333,
+          "W5": 0.7647,
+          "W6": 0.7647,
+          "W7": 0.7647,
+          "W8": 0.7273
+        },
+        "general": 0.8,
+        "rules": [],
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 198,
+          "fn": 50,
+          "n": 248,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7984,
+          "per_tray": {
+            "W1": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 53,
+              "fn": 11,
+              "n": 64,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8281
+            },
+            "W2": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 32,
+              "fn": 6,
+              "n": 38,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8421
+            },
+            "W3": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 14,
+              "fn": 2,
+              "n": 16,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.875
+            },
+            "W4": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 10,
+              "fn": 2,
+              "n": 12,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8333
+            },
+            "W5": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W6": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 13,
+              "fn": 4,
+              "n": 17,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W7": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W8": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 24,
+              "fn": 9,
+              "n": 33,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7273
+            }
+          }
+        }
+      },
+      "cold": {
+        "held": {
+          "W1": {
+            "all_acc": 0.8291,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 262,
+              "fn": 54,
+              "n": 316,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8291
+            }
+          },
+          "W2": {
+            "all_acc": 0.8526,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 162,
+              "fn": 28,
+              "n": 190,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8526
+            }
+          },
+          "W3": {
+            "all_acc": 0.8481,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 67,
+              "fn": 12,
+              "n": 79,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8481
+            }
+          },
+          "W4": {
+            "all_acc": 0.8305,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 49,
+              "fn": 10,
+              "n": 59,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8305
+            }
+          },
+          "W5": {
+            "all_acc": 0.7651,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 39,
+              "n": 166,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7651
+            }
+          },
+          "W6": {
+            "all_acc": 0.7619,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 64,
+              "fn": 20,
+              "n": 84,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7619
+            }
+          },
+          "W7": {
+            "all_acc": 0.756,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 41,
+              "n": 168,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.756
+            }
+          },
+          "W8": {
+            "all_acc": 0.7284,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 118,
+              "fn": 44,
+              "n": 162,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7284
+            }
+          }
+        },
+        "MEAN_all": 0.7965,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 976,
+          "fn": 248,
+          "n": 1224,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7974
+        }
+      },
+      "_dur_s": 2026.3
+    },
+    "rb_showwork|core8|0": {
+      "infed": {
+        "per": {
+          "W1": 0.8281,
+          "W2": 0.8421,
+          "W3": 0.875,
+          "W4": 0.8333,
+          "W5": 0.7647,
+          "W6": 0.7647,
+          "W7": 0.7647,
+          "W8": 0.7273
+        },
+        "general": 0.8,
+        "rules": [],
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 198,
+          "fn": 50,
+          "n": 248,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7984,
+          "per_tray": {
+            "W1": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 53,
+              "fn": 11,
+              "n": 64,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8281
+            },
+            "W2": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 32,
+              "fn": 6,
+              "n": 38,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8421
+            },
+            "W3": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 14,
+              "fn": 2,
+              "n": 16,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.875
+            },
+            "W4": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 10,
+              "fn": 2,
+              "n": 12,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8333
+            },
+            "W5": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W6": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 13,
+              "fn": 4,
+              "n": 17,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W7": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W8": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 24,
+              "fn": 9,
+              "n": 33,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7273
+            }
+          }
+        }
+      },
+      "cold": {
+        "held": {
+          "W1": {
+            "all_acc": 0.7848,
+            "n_all": 1,
+            "confusion": {
+              "tp": 9,
+              "fp": 23,
+              "tn": 239,
+              "fn": 45,
+              "n": 316,
+              "recall": 0.1667,
+              "specificity": 0.9122,
+              "precision": 0.2812,
+              "accuracy": 0.7848
+            }
+          },
+          "W2": {
+            "all_acc": 0.8526,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 162,
+              "fn": 28,
+              "n": 190,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8526
+            }
+          },
+          "W3": {
+            "all_acc": 0.8481,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 67,
+              "fn": 12,
+              "n": 79,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8481
+            }
+          },
+          "W4": {
+            "all_acc": 0.8305,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 49,
+              "fn": 10,
+              "n": 59,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8305
+            }
+          },
+          "W5": {
+            "all_acc": 0.7651,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 39,
+              "n": 166,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7651
+            }
+          },
+          "W6": {
+            "all_acc": 0.7619,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 64,
+              "fn": 20,
+              "n": 84,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7619
+            }
+          },
+          "W7": {
+            "all_acc": 0.756,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 41,
+              "n": 168,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.756
+            }
+          },
+          "W8": {
+            "all_acc": 0.7284,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 118,
+              "fn": 44,
+              "n": 162,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7284
+            }
+          }
+        },
+        "MEAN_all": 0.7909,
+        "confusion": {
+          "tp": 9,
+          "fp": 23,
+          "tn": 953,
+          "fn": 239,
+          "n": 1224,
+          "recall": 0.0363,
+          "specificity": 0.9764,
+          "precision": 0.2812,
+          "accuracy": 0.7859
+        }
+      },
+      "_dur_s": 2736.8
+    },
+    "rb_showwork|core8|1": {
+      "infed": {
+        "per": {
+          "W1": 0.8281,
+          "W2": 0.8421,
+          "W3": 0.875,
+          "W4": 0.8333,
+          "W5": 0.7647,
+          "W6": 0.7647,
+          "W7": 0.7647,
+          "W8": 0.7273
+        },
+        "general": 0.8,
+        "rules": [],
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 198,
+          "fn": 50,
+          "n": 248,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7984,
+          "per_tray": {
+            "W1": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 53,
+              "fn": 11,
+              "n": 64,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8281
+            },
+            "W2": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 32,
+              "fn": 6,
+              "n": 38,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8421
+            },
+            "W3": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 14,
+              "fn": 2,
+              "n": 16,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.875
+            },
+            "W4": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 10,
+              "fn": 2,
+              "n": 12,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8333
+            },
+            "W5": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W6": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 13,
+              "fn": 4,
+              "n": 17,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W7": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W8": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 24,
+              "fn": 9,
+              "n": 33,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7273
+            }
+          }
+        }
+      },
+      "cold": {
+        "held": {
+          "W1": {
+            "all_acc": 0.8291,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 262,
+              "fn": 54,
+              "n": 316,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8291
+            }
+          },
+          "W2": {
+            "all_acc": 0.8526,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 162,
+              "fn": 28,
+              "n": 190,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8526
+            }
+          },
+          "W3": {
+            "all_acc": 0.8481,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 67,
+              "fn": 12,
+              "n": 79,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8481
+            }
+          },
+          "W4": {
+            "all_acc": 0.8305,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 49,
+              "fn": 10,
+              "n": 59,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8305
+            }
+          },
+          "W5": {
+            "all_acc": 0.7651,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 39,
+              "n": 166,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7651
+            }
+          },
+          "W6": {
+            "all_acc": 0.7619,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 64,
+              "fn": 20,
+              "n": 84,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7619
+            }
+          },
+          "W7": {
+            "all_acc": 0.756,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 41,
+              "n": 168,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.756
+            }
+          },
+          "W8": {
+            "all_acc": 0.7284,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 118,
+              "fn": 44,
+              "n": 162,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7284
+            }
+          }
+        },
+        "MEAN_all": 0.7965,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 976,
+          "fn": 248,
+          "n": 1224,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7974
+        }
+      },
+      "_dur_s": 2928.6
+    },
+    "rb_showwork|core8|2": {
+      "infed": {
+        "per": {
+          "W1": 0.8281,
+          "W2": 0.8421,
+          "W3": 0.875,
+          "W4": 0.8333,
+          "W5": 0.7647,
+          "W6": 0.7647,
+          "W7": 0.7647,
+          "W8": 0.7273
+        },
+        "general": 0.8,
+        "rules": [],
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 198,
+          "fn": 50,
+          "n": 248,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7984,
+          "per_tray": {
+            "W1": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 53,
+              "fn": 11,
+              "n": 64,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8281
+            },
+            "W2": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 32,
+              "fn": 6,
+              "n": 38,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8421
+            },
+            "W3": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 14,
+              "fn": 2,
+              "n": 16,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.875
+            },
+            "W4": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 10,
+              "fn": 2,
+              "n": 12,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8333
+            },
+            "W5": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W6": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 13,
+              "fn": 4,
+              "n": 17,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W7": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W8": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 24,
+              "fn": 9,
+              "n": 33,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7273
+            }
+          }
+        }
+      },
+      "cold": {
+        "held": {
+          "W1": {
+            "all_acc": 0.8291,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 262,
+              "fn": 54,
+              "n": 316,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8291
+            }
+          },
+          "W2": {
+            "all_acc": 0.8526,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 162,
+              "fn": 28,
+              "n": 190,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8526
+            }
+          },
+          "W3": {
+            "all_acc": 0.8481,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 67,
+              "fn": 12,
+              "n": 79,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8481
+            }
+          },
+          "W4": {
+            "all_acc": 0.8305,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 49,
+              "fn": 10,
+              "n": 59,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8305
+            }
+          },
+          "W5": {
+            "all_acc": 0.7651,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 39,
+              "n": 166,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7651
+            }
+          },
+          "W6": {
+            "all_acc": 0.7619,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 64,
+              "fn": 20,
+              "n": 84,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7619
+            }
+          },
+          "W7": {
+            "all_acc": 0.756,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 41,
+              "n": 168,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.756
+            }
+          },
+          "W8": {
+            "all_acc": 0.7284,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 118,
+              "fn": 44,
+              "n": 162,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7284
+            }
+          }
+        },
+        "MEAN_all": 0.7965,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 976,
+          "fn": 248,
+          "n": 1224,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7974
+        }
+      },
+      "_dur_s": 2750.8
+    },
+    "llm_showwork|core8|0": {
+      "infed": {
+        "per": {
+          "W1": 0.8281,
+          "W2": 0.8421,
+          "W3": 0.875,
+          "W4": 0.8333,
+          "W5": 0.7647,
+          "W6": 0.7647,
+          "W7": 0.7647,
+          "W8": 0.7273
+        },
+        "general": 0.8,
+        "rules": [],
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 198,
+          "fn": 50,
+          "n": 248,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7984,
+          "per_tray": {
+            "W1": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 53,
+              "fn": 11,
+              "n": 64,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8281
+            },
+            "W2": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 32,
+              "fn": 6,
+              "n": 38,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8421
+            },
+            "W3": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 14,
+              "fn": 2,
+              "n": 16,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.875
+            },
+            "W4": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 10,
+              "fn": 2,
+              "n": 12,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8333
+            },
+            "W5": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W6": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 13,
+              "fn": 4,
+              "n": 17,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W7": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W8": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 24,
+              "fn": 9,
+              "n": 33,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7273
+            }
+          }
+        }
+      },
+      "cold": {
+        "held": {
+          "W1": {
+            "all_acc": 0.8291,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 262,
+              "fn": 54,
+              "n": 316,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8291
+            }
+          },
+          "W2": {
+            "all_acc": 0.8526,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 162,
+              "fn": 28,
+              "n": 190,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8526
+            }
+          },
+          "W3": {
+            "all_acc": 0.8481,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 67,
+              "fn": 12,
+              "n": 79,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8481
+            }
+          },
+          "W4": {
+            "all_acc": 0.8305,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 49,
+              "fn": 10,
+              "n": 59,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8305
+            }
+          },
+          "W5": {
+            "all_acc": 0.7651,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 39,
+              "n": 166,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7651
+            }
+          },
+          "W6": {
+            "all_acc": 0.7619,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 64,
+              "fn": 20,
+              "n": 84,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7619
+            }
+          },
+          "W7": {
+            "all_acc": 0.756,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 41,
+              "n": 168,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.756
+            }
+          },
+          "W8": {
+            "all_acc": 0.7284,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 118,
+              "fn": 44,
+              "n": 162,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7284
+            }
+          }
+        },
+        "MEAN_all": 0.7965,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 976,
+          "fn": 248,
+          "n": 1224,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7974
+        }
+      },
+      "_dur_s": 2066.8
+    },
+    "llm_showwork|core8|1": {
+      "infed": {
+        "per": {
+          "W1": 0.8281,
+          "W2": 0.8421,
+          "W3": 0.875,
+          "W4": 0.8333,
+          "W5": 0.7647,
+          "W6": 0.7647,
+          "W7": 0.7647,
+          "W8": 0.7273
+        },
+        "general": 0.8,
+        "rules": [],
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 198,
+          "fn": 50,
+          "n": 248,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7984,
+          "per_tray": {
+            "W1": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 53,
+              "fn": 11,
+              "n": 64,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8281
+            },
+            "W2": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 32,
+              "fn": 6,
+              "n": 38,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8421
+            },
+            "W3": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 14,
+              "fn": 2,
+              "n": 16,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.875
+            },
+            "W4": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 10,
+              "fn": 2,
+              "n": 12,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8333
+            },
+            "W5": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W6": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 13,
+              "fn": 4,
+              "n": 17,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W7": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W8": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 24,
+              "fn": 9,
+              "n": 33,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7273
+            }
+          }
+        }
+      },
+      "cold": {
+        "held": {
+          "W1": {
+            "all_acc": 0.8291,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 262,
+              "fn": 54,
+              "n": 316,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8291
+            }
+          },
+          "W2": {
+            "all_acc": 0.8526,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 162,
+              "fn": 28,
+              "n": 190,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8526
+            }
+          },
+          "W3": {
+            "all_acc": 0.8481,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 67,
+              "fn": 12,
+              "n": 79,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8481
+            }
+          },
+          "W4": {
+            "all_acc": 0.8305,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 49,
+              "fn": 10,
+              "n": 59,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8305
+            }
+          },
+          "W5": {
+            "all_acc": 0.7651,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 39,
+              "n": 166,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7651
+            }
+          },
+          "W6": {
+            "all_acc": 0.7619,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 64,
+              "fn": 20,
+              "n": 84,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7619
+            }
+          },
+          "W7": {
+            "all_acc": 0.756,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 41,
+              "n": 168,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.756
+            }
+          },
+          "W8": {
+            "all_acc": 0.7284,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 118,
+              "fn": 44,
+              "n": 162,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7284
+            }
+          }
+        },
+        "MEAN_all": 0.7965,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 976,
+          "fn": 248,
+          "n": 1224,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7974
+        }
+      },
+      "_dur_s": 1692.0
+    },
+    "llm_showwork|core8|2": {
+      "infed": {
+        "per": {
+          "W1": 0.8281,
+          "W2": 0.8421,
+          "W3": 0.875,
+          "W4": 0.8333,
+          "W5": 0.7647,
+          "W6": 0.7647,
+          "W7": 0.7647,
+          "W8": 0.7273
+        },
+        "general": 0.8,
+        "rules": [],
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 198,
+          "fn": 50,
+          "n": 248,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7984,
+          "per_tray": {
+            "W1": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 53,
+              "fn": 11,
+              "n": 64,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8281
+            },
+            "W2": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 32,
+              "fn": 6,
+              "n": 38,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8421
+            },
+            "W3": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 14,
+              "fn": 2,
+              "n": 16,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.875
+            },
+            "W4": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 10,
+              "fn": 2,
+              "n": 12,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8333
+            },
+            "W5": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W6": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 13,
+              "fn": 4,
+              "n": 17,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W7": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W8": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 24,
+              "fn": 9,
+              "n": 33,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7273
+            }
+          }
+        }
+      },
+      "cold": {
+        "held": {
+          "W1": {
+            "all_acc": 0.8291,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 262,
+              "fn": 54,
+              "n": 316,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8291
+            }
+          },
+          "W2": {
+            "all_acc": 0.8526,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 162,
+              "fn": 28,
+              "n": 190,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8526
+            }
+          },
+          "W3": {
+            "all_acc": 0.8481,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 67,
+              "fn": 12,
+              "n": 79,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8481
+            }
+          },
+          "W4": {
+            "all_acc": 0.8305,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 49,
+              "fn": 10,
+              "n": 59,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8305
+            }
+          },
+          "W5": {
+            "all_acc": 0.7651,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 39,
+              "n": 166,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7651
+            }
+          },
+          "W6": {
+            "all_acc": 0.7619,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 64,
+              "fn": 20,
+              "n": 84,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7619
+            }
+          },
+          "W7": {
+            "all_acc": 0.756,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 41,
+              "n": 168,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.756
+            }
+          },
+          "W8": {
+            "all_acc": 0.7284,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 118,
+              "fn": 44,
+              "n": 162,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7284
+            }
+          }
+        },
+        "MEAN_all": 0.7965,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 976,
+          "fn": 248,
+          "n": 1224,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7974
+        }
+      },
+      "_dur_s": 1712.8
+    },
+    "rb_showwork|core12|0": {
+      "infed": {
+        "per": {
+          "W1": 0.8281,
+          "W2": 0.8421,
+          "W3": 0.875,
+          "W4": 0.8333,
+          "W5": 0.7647,
+          "W6": 0.7647,
+          "W7": 0.7647,
+          "W8": 0.7273
+        },
+        "general": 0.8,
+        "rules": [],
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 198,
+          "fn": 50,
+          "n": 248,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7984,
+          "per_tray": {
+            "W1": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 53,
+              "fn": 11,
+              "n": 64,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8281
+            },
+            "W2": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 32,
+              "fn": 6,
+              "n": 38,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8421
+            },
+            "W3": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 14,
+              "fn": 2,
+              "n": 16,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.875
+            },
+            "W4": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 10,
+              "fn": 2,
+              "n": 12,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8333
+            },
+            "W5": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W6": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 13,
+              "fn": 4,
+              "n": 17,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W7": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W8": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 24,
+              "fn": 9,
+              "n": 33,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7273
+            }
+          }
+        }
+      },
+      "cold": {
+        "held": {
+          "W1": {
+            "all_acc": 0.8291,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 262,
+              "fn": 54,
+              "n": 316,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8291
+            }
+          },
+          "W2": {
+            "all_acc": 0.8526,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 162,
+              "fn": 28,
+              "n": 190,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8526
+            }
+          },
+          "W3": {
+            "all_acc": 0.8481,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 67,
+              "fn": 12,
+              "n": 79,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8481
+            }
+          },
+          "W4": {
+            "all_acc": 0.8305,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 49,
+              "fn": 10,
+              "n": 59,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8305
+            }
+          },
+          "W5": {
+            "all_acc": 0.7651,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 39,
+              "n": 166,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7651
+            }
+          },
+          "W6": {
+            "all_acc": 0.7619,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 64,
+              "fn": 20,
+              "n": 84,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7619
+            }
+          },
+          "W7": {
+            "all_acc": 0.756,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 41,
+              "n": 168,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.756
+            }
+          },
+          "W8": {
+            "all_acc": 0.7284,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 118,
+              "fn": 44,
+              "n": 162,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7284
+            }
+          }
+        },
+        "MEAN_all": 0.7965,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 976,
+          "fn": 248,
+          "n": 1224,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7974
+        }
+      },
+      "_dur_s": 2099.2
+    },
+    "rb_showwork|core12|1": {
+      "infed": {
+        "per": {
+          "W1": 0.8281,
+          "W2": 0.8421,
+          "W3": 0.875,
+          "W4": 0.8333,
+          "W5": 0.7647,
+          "W6": 0.7647,
+          "W7": 0.7647,
+          "W8": 0.7273
+        },
+        "general": 0.8,
+        "rules": [],
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 198,
+          "fn": 50,
+          "n": 248,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7984,
+          "per_tray": {
+            "W1": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 53,
+              "fn": 11,
+              "n": 64,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8281
+            },
+            "W2": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 32,
+              "fn": 6,
+              "n": 38,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8421
+            },
+            "W3": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 14,
+              "fn": 2,
+              "n": 16,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.875
+            },
+            "W4": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 10,
+              "fn": 2,
+              "n": 12,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8333
+            },
+            "W5": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W6": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 13,
+              "fn": 4,
+              "n": 17,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W7": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W8": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 24,
+              "fn": 9,
+              "n": 33,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7273
+            }
+          }
+        }
+      },
+      "cold": {
+        "held": {
+          "W1": {
+            "all_acc": 0.8291,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 262,
+              "fn": 54,
+              "n": 316,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8291
+            }
+          },
+          "W2": {
+            "all_acc": 0.8526,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 162,
+              "fn": 28,
+              "n": 190,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8526
+            }
+          },
+          "W3": {
+            "all_acc": 0.8481,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 67,
+              "fn": 12,
+              "n": 79,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8481
+            }
+          },
+          "W4": {
+            "all_acc": 0.8305,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 49,
+              "fn": 10,
+              "n": 59,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8305
+            }
+          },
+          "W5": {
+            "all_acc": 0.7651,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 39,
+              "n": 166,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7651
+            }
+          },
+          "W6": {
+            "all_acc": 0.7619,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 64,
+              "fn": 20,
+              "n": 84,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7619
+            }
+          },
+          "W7": {
+            "all_acc": 0.756,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 41,
+              "n": 168,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.756
+            }
+          },
+          "W8": {
+            "all_acc": 0.7284,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 118,
+              "fn": 44,
+              "n": 162,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7284
+            }
+          }
+        },
+        "MEAN_all": 0.7965,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 976,
+          "fn": 248,
+          "n": 1224,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7974
+        }
+      },
+      "_dur_s": 2180.2
+    },
+    "rb_showwork|core12|2": {
+      "infed": {
+        "per": {
+          "W1": 0.8281,
+          "W2": 0.8421,
+          "W3": 0.875,
+          "W4": 0.8333,
+          "W5": 0.7647,
+          "W6": 0.7647,
+          "W7": 0.7647,
+          "W8": 0.7273
+        },
+        "general": 0.8,
+        "rules": [],
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 198,
+          "fn": 50,
+          "n": 248,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7984,
+          "per_tray": {
+            "W1": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 53,
+              "fn": 11,
+              "n": 64,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8281
+            },
+            "W2": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 32,
+              "fn": 6,
+              "n": 38,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8421
+            },
+            "W3": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 14,
+              "fn": 2,
+              "n": 16,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.875
+            },
+            "W4": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 10,
+              "fn": 2,
+              "n": 12,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8333
+            },
+            "W5": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W6": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 13,
+              "fn": 4,
+              "n": 17,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W7": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W8": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 24,
+              "fn": 9,
+              "n": 33,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7273
+            }
+          }
+        }
+      },
+      "cold": {
+        "held": {
+          "W1": {
+            "all_acc": 0.8291,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 262,
+              "fn": 54,
+              "n": 316,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8291
+            }
+          },
+          "W2": {
+            "all_acc": 0.8526,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 162,
+              "fn": 28,
+              "n": 190,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8526
+            }
+          },
+          "W3": {
+            "all_acc": 0.8481,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 67,
+              "fn": 12,
+              "n": 79,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8481
+            }
+          },
+          "W4": {
+            "all_acc": 0.8305,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 49,
+              "fn": 10,
+              "n": 59,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8305
+            }
+          },
+          "W5": {
+            "all_acc": 0.7651,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 39,
+              "n": 166,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7651
+            }
+          },
+          "W6": {
+            "all_acc": 0.7619,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 64,
+              "fn": 20,
+              "n": 84,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7619
+            }
+          },
+          "W7": {
+            "all_acc": 0.756,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 41,
+              "n": 168,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.756
+            }
+          },
+          "W8": {
+            "all_acc": 0.7284,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 118,
+              "fn": 44,
+              "n": 162,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7284
+            }
+          }
+        },
+        "MEAN_all": 0.7965,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 976,
+          "fn": 248,
+          "n": 1224,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7974
+        }
+      },
+      "_dur_s": 2138.5
+    },
+    "llm_showwork|core12|0": {
+      "infed": {
+        "per": {
+          "W1": 0.8281,
+          "W2": 0.8421,
+          "W3": 0.875,
+          "W4": 0.8333,
+          "W5": 0.7647,
+          "W6": 0.7647,
+          "W7": 0.7647,
+          "W8": 0.7273
+        },
+        "general": 0.8,
+        "rules": [],
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 198,
+          "fn": 50,
+          "n": 248,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7984,
+          "per_tray": {
+            "W1": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 53,
+              "fn": 11,
+              "n": 64,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8281
+            },
+            "W2": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 32,
+              "fn": 6,
+              "n": 38,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8421
+            },
+            "W3": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 14,
+              "fn": 2,
+              "n": 16,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.875
+            },
+            "W4": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 10,
+              "fn": 2,
+              "n": 12,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8333
+            },
+            "W5": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W6": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 13,
+              "fn": 4,
+              "n": 17,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W7": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W8": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 24,
+              "fn": 9,
+              "n": 33,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7273
+            }
+          }
+        }
+      },
+      "cold": {
+        "held": {
+          "W1": {
+            "all_acc": 0.8291,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 262,
+              "fn": 54,
+              "n": 316,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8291
+            }
+          },
+          "W2": {
+            "all_acc": 0.8526,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 162,
+              "fn": 28,
+              "n": 190,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8526
+            }
+          },
+          "W3": {
+            "all_acc": 0.8481,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 67,
+              "fn": 12,
+              "n": 79,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8481
+            }
+          },
+          "W4": {
+            "all_acc": 0.8305,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 49,
+              "fn": 10,
+              "n": 59,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8305
+            }
+          },
+          "W5": {
+            "all_acc": 0.7651,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 39,
+              "n": 166,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7651
+            }
+          },
+          "W6": {
+            "all_acc": 0.7619,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 64,
+              "fn": 20,
+              "n": 84,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7619
+            }
+          },
+          "W7": {
+            "all_acc": 0.756,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 41,
+              "n": 168,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.756
+            }
+          },
+          "W8": {
+            "all_acc": 0.7284,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 118,
+              "fn": 44,
+              "n": 162,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7284
+            }
+          }
+        },
+        "MEAN_all": 0.7965,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 976,
+          "fn": 248,
+          "n": 1224,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7974
+        }
+      },
+      "_dur_s": 1913.4
+    },
+    "llm_showwork|core12|1": {
+      "infed": {
+        "per": {
+          "W1": 0.8281,
+          "W2": 0.8421,
+          "W3": 0.875,
+          "W4": 0.8333,
+          "W5": 0.7647,
+          "W6": 0.7647,
+          "W7": 0.7647,
+          "W8": 0.7273
+        },
+        "general": 0.8,
+        "rules": [],
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 198,
+          "fn": 50,
+          "n": 248,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7984,
+          "per_tray": {
+            "W1": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 53,
+              "fn": 11,
+              "n": 64,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8281
+            },
+            "W2": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 32,
+              "fn": 6,
+              "n": 38,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8421
+            },
+            "W3": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 14,
+              "fn": 2,
+              "n": 16,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.875
+            },
+            "W4": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 10,
+              "fn": 2,
+              "n": 12,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8333
+            },
+            "W5": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W6": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 13,
+              "fn": 4,
+              "n": 17,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W7": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W8": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 24,
+              "fn": 9,
+              "n": 33,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7273
+            }
+          }
+        }
+      },
+      "cold": {
+        "held": {
+          "W1": {
+            "all_acc": 0.8291,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 262,
+              "fn": 54,
+              "n": 316,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8291
+            }
+          },
+          "W2": {
+            "all_acc": 0.8526,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 162,
+              "fn": 28,
+              "n": 190,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8526
+            }
+          },
+          "W3": {
+            "all_acc": 0.8481,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 67,
+              "fn": 12,
+              "n": 79,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8481
+            }
+          },
+          "W4": {
+            "all_acc": 0.8305,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 49,
+              "fn": 10,
+              "n": 59,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8305
+            }
+          },
+          "W5": {
+            "all_acc": 0.7651,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 39,
+              "n": 166,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7651
+            }
+          },
+          "W6": {
+            "all_acc": 0.7619,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 64,
+              "fn": 20,
+              "n": 84,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7619
+            }
+          },
+          "W7": {
+            "all_acc": 0.756,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 41,
+              "n": 168,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.756
+            }
+          },
+          "W8": {
+            "all_acc": 0.7284,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 118,
+              "fn": 44,
+              "n": 162,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7284
+            }
+          }
+        },
+        "MEAN_all": 0.7965,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 976,
+          "fn": 248,
+          "n": 1224,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7974
+        }
+      },
+      "_dur_s": 2049.8
+    },
+    "llm_showwork|core12|2": {
+      "infed": {
+        "per": {
+          "W1": 0.8281,
+          "W2": 0.8421,
+          "W3": 0.875,
+          "W4": 0.8333,
+          "W5": 0.7647,
+          "W6": 0.7647,
+          "W7": 0.7647,
+          "W8": 0.7273
+        },
+        "general": 0.8,
+        "rules": [],
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 198,
+          "fn": 50,
+          "n": 248,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7984,
+          "per_tray": {
+            "W1": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 53,
+              "fn": 11,
+              "n": 64,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8281
+            },
+            "W2": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 32,
+              "fn": 6,
+              "n": 38,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8421
+            },
+            "W3": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 14,
+              "fn": 2,
+              "n": 16,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.875
+            },
+            "W4": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 10,
+              "fn": 2,
+              "n": 12,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8333
+            },
+            "W5": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W6": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 13,
+              "fn": 4,
+              "n": 17,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W7": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W8": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 24,
+              "fn": 9,
+              "n": 33,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7273
+            }
+          }
+        }
+      },
+      "cold": {
+        "held": {
+          "W1": {
+            "all_acc": 0.8291,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 262,
+              "fn": 54,
+              "n": 316,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8291
+            }
+          },
+          "W2": {
+            "all_acc": 0.8526,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 162,
+              "fn": 28,
+              "n": 190,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8526
+            }
+          },
+          "W3": {
+            "all_acc": 0.8481,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 67,
+              "fn": 12,
+              "n": 79,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8481
+            }
+          },
+          "W4": {
+            "all_acc": 0.8305,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 49,
+              "fn": 10,
+              "n": 59,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8305
+            }
+          },
+          "W5": {
+            "all_acc": 0.7651,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 39,
+              "n": 166,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7651
+            }
+          },
+          "W6": {
+            "all_acc": 0.7619,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 64,
+              "fn": 20,
+              "n": 84,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7619
+            }
+          },
+          "W7": {
+            "all_acc": 0.756,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 41,
+              "n": 168,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.756
+            }
+          },
+          "W8": {
+            "all_acc": 0.7284,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 118,
+              "fn": 44,
+              "n": 162,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7284
+            }
+          }
+        },
+        "MEAN_all": 0.7965,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 976,
+          "fn": 248,
+          "n": 1224,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7974
+        }
+      },
+      "_dur_s": 2155.7
+    },
+    "rb_showwork|all15|0": {
+      "infed": {
+        "per": {
+          "W1": 0.8281,
+          "W2": 0.8421,
+          "W3": 0.875,
+          "W4": 0.8333,
+          "W5": 0.7647,
+          "W6": 0.7647,
+          "W7": 0.7647,
+          "W8": 0.7273
+        },
+        "general": 0.8,
+        "rules": [],
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 198,
+          "fn": 50,
+          "n": 248,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7984,
+          "per_tray": {
+            "W1": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 53,
+              "fn": 11,
+              "n": 64,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8281
+            },
+            "W2": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 32,
+              "fn": 6,
+              "n": 38,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8421
+            },
+            "W3": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 14,
+              "fn": 2,
+              "n": 16,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.875
+            },
+            "W4": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 10,
+              "fn": 2,
+              "n": 12,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8333
+            },
+            "W5": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W6": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 13,
+              "fn": 4,
+              "n": 17,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W7": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W8": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 24,
+              "fn": 9,
+              "n": 33,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7273
+            }
+          }
+        }
+      },
+      "cold": {
+        "held": {
+          "W1": {
+            "all_acc": 0.8291,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 262,
+              "fn": 54,
+              "n": 316,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8291
+            }
+          },
+          "W2": {
+            "all_acc": 0.8526,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 162,
+              "fn": 28,
+              "n": 190,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8526
+            }
+          },
+          "W3": {
+            "all_acc": 0.8481,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 67,
+              "fn": 12,
+              "n": 79,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8481
+            }
+          },
+          "W4": {
+            "all_acc": 0.8305,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 49,
+              "fn": 10,
+              "n": 59,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8305
+            }
+          },
+          "W5": {
+            "all_acc": 0.7651,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 39,
+              "n": 166,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7651
+            }
+          },
+          "W6": {
+            "all_acc": 0.7619,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 64,
+              "fn": 20,
+              "n": 84,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7619
+            }
+          },
+          "W7": {
+            "all_acc": 0.756,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 41,
+              "n": 168,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.756
+            }
+          },
+          "W8": {
+            "all_acc": 0.7284,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 118,
+              "fn": 44,
+              "n": 162,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7284
+            }
+          }
+        },
+        "MEAN_all": 0.7965,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 976,
+          "fn": 248,
+          "n": 1224,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7974
+        }
+      },
+      "_dur_s": 1905.3
+    },
+    "rb_showwork|all15|1": {
+      "infed": {
+        "per": {
+          "W1": 0.8281,
+          "W2": 0.8421,
+          "W3": 0.875,
+          "W4": 0.8333,
+          "W5": 0.7647,
+          "W6": 0.7647,
+          "W7": 0.7647,
+          "W8": 0.7273
+        },
+        "general": 0.8,
+        "rules": [],
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 198,
+          "fn": 50,
+          "n": 248,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7984,
+          "per_tray": {
+            "W1": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 53,
+              "fn": 11,
+              "n": 64,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8281
+            },
+            "W2": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 32,
+              "fn": 6,
+              "n": 38,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8421
+            },
+            "W3": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 14,
+              "fn": 2,
+              "n": 16,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.875
+            },
+            "W4": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 10,
+              "fn": 2,
+              "n": 12,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8333
+            },
+            "W5": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W6": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 13,
+              "fn": 4,
+              "n": 17,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W7": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W8": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 24,
+              "fn": 9,
+              "n": 33,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7273
+            }
+          }
+        }
+      },
+      "cold": {
+        "held": {
+          "W1": {
+            "all_acc": 0.8291,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 262,
+              "fn": 54,
+              "n": 316,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8291
+            }
+          },
+          "W2": {
+            "all_acc": 0.8526,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 162,
+              "fn": 28,
+              "n": 190,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8526
+            }
+          },
+          "W3": {
+            "all_acc": 0.8481,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 67,
+              "fn": 12,
+              "n": 79,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8481
+            }
+          },
+          "W4": {
+            "all_acc": 0.8305,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 49,
+              "fn": 10,
+              "n": 59,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8305
+            }
+          },
+          "W5": {
+            "all_acc": 0.7651,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 39,
+              "n": 166,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7651
+            }
+          },
+          "W6": {
+            "all_acc": 0.7024,
+            "n_all": 1,
+            "confusion": {
+              "tp": 1,
+              "fp": 6,
+              "tn": 58,
+              "fn": 19,
+              "n": 84,
+              "recall": 0.05,
+              "specificity": 0.9062,
+              "precision": 0.1429,
+              "accuracy": 0.7024
+            }
+          },
+          "W7": {
+            "all_acc": 0.756,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 41,
+              "n": 168,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.756
+            }
+          },
+          "W8": {
+            "all_acc": 0.7284,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 118,
+              "fn": 44,
+              "n": 162,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7284
+            }
+          }
+        },
+        "MEAN_all": 0.789,
+        "confusion": {
+          "tp": 1,
+          "fp": 6,
+          "tn": 970,
+          "fn": 247,
+          "n": 1224,
+          "recall": 0.004,
+          "specificity": 0.9939,
+          "precision": 0.1429,
+          "accuracy": 0.7933
+        }
+      },
+      "_dur_s": 1281.1
+    },
+    "rb_showwork|all15|2": {
+      "infed": {
+        "per": {
+          "W1": 0.8281,
+          "W2": 0.8421,
+          "W3": 0.875,
+          "W4": 0.8333,
+          "W5": 0.7647,
+          "W6": 0.7647,
+          "W7": 0.7647,
+          "W8": 0.7273
+        },
+        "general": 0.8,
+        "rules": [],
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 198,
+          "fn": 50,
+          "n": 248,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7984,
+          "per_tray": {
+            "W1": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 53,
+              "fn": 11,
+              "n": 64,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8281
+            },
+            "W2": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 32,
+              "fn": 6,
+              "n": 38,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8421
+            },
+            "W3": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 14,
+              "fn": 2,
+              "n": 16,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.875
+            },
+            "W4": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 10,
+              "fn": 2,
+              "n": 12,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8333
+            },
+            "W5": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W6": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 13,
+              "fn": 4,
+              "n": 17,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W7": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W8": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 24,
+              "fn": 9,
+              "n": 33,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7273
+            }
+          }
+        }
+      },
+      "cold": {
+        "held": {
+          "W1": {
+            "all_acc": 0.8291,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 262,
+              "fn": 54,
+              "n": 316,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8291
+            }
+          },
+          "W2": {
+            "all_acc": 0.8474,
+            "n_all": 1,
+            "confusion": {
+              "tp": 0,
+              "fp": 1,
+              "tn": 161,
+              "fn": 28,
+              "n": 190,
+              "recall": 0.0,
+              "specificity": 0.9938,
+              "precision": 0.0,
+              "accuracy": 0.8474
+            }
+          },
+          "W3": {
+            "all_acc": 0.8481,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 67,
+              "fn": 12,
+              "n": 79,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8481
+            }
+          },
+          "W4": {
+            "all_acc": 0.8305,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 49,
+              "fn": 10,
+              "n": 59,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8305
+            }
+          },
+          "W5": {
+            "all_acc": 0.7651,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 39,
+              "n": 166,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7651
+            }
+          },
+          "W6": {
+            "all_acc": 0.7619,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 64,
+              "fn": 20,
+              "n": 84,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7619
+            }
+          },
+          "W7": {
+            "all_acc": 0.756,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 41,
+              "n": 168,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.756
+            }
+          },
+          "W8": {
+            "all_acc": 0.7284,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 118,
+              "fn": 44,
+              "n": 162,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7284
+            }
+          }
+        },
+        "MEAN_all": 0.7958,
+        "confusion": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 975,
+          "fn": 248,
+          "n": 1224,
+          "recall": 0.0,
+          "specificity": 0.999,
+          "precision": 0.0,
+          "accuracy": 0.7966
+        }
+      },
+      "_dur_s": 1287.3
+    },
+    "llm_showwork|all15|0": {
+      "infed": {
+        "per": {
+          "W1": 0.8281,
+          "W2": 0.8421,
+          "W3": 0.875,
+          "W4": 0.8333,
+          "W5": 0.7647,
+          "W6": 0.7647,
+          "W7": 0.7647,
+          "W8": 0.7273
+        },
+        "general": 0.8,
+        "rules": [],
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 198,
+          "fn": 50,
+          "n": 248,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7984,
+          "per_tray": {
+            "W1": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 53,
+              "fn": 11,
+              "n": 64,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8281
+            },
+            "W2": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 32,
+              "fn": 6,
+              "n": 38,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8421
+            },
+            "W3": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 14,
+              "fn": 2,
+              "n": 16,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.875
+            },
+            "W4": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 10,
+              "fn": 2,
+              "n": 12,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8333
+            },
+            "W5": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W6": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 13,
+              "fn": 4,
+              "n": 17,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W7": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W8": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 24,
+              "fn": 9,
+              "n": 33,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7273
+            }
+          }
+        }
+      },
+      "cold": {
+        "held": {
+          "W1": {
+            "all_acc": 0.8291,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 262,
+              "fn": 54,
+              "n": 316,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8291
+            }
+          },
+          "W2": {
+            "all_acc": 0.8526,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 162,
+              "fn": 28,
+              "n": 190,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8526
+            }
+          },
+          "W3": {
+            "all_acc": 0.8481,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 67,
+              "fn": 12,
+              "n": 79,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8481
+            }
+          },
+          "W4": {
+            "all_acc": 0.8305,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 49,
+              "fn": 10,
+              "n": 59,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8305
+            }
+          },
+          "W5": {
+            "all_acc": 0.7651,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 39,
+              "n": 166,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7651
+            }
+          },
+          "W6": {
+            "all_acc": 0.7619,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 64,
+              "fn": 20,
+              "n": 84,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7619
+            }
+          },
+          "W7": {
+            "all_acc": 0.756,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 41,
+              "n": 168,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.756
+            }
+          },
+          "W8": {
+            "all_acc": 0.7284,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 118,
+              "fn": 44,
+              "n": 162,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7284
+            }
+          }
+        },
+        "MEAN_all": 0.7965,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 976,
+          "fn": 248,
+          "n": 1224,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7974
+        }
+      },
+      "_dur_s": 1042.5
+    },
+    "llm_showwork|all15|1": {
+      "infed": {
+        "per": {
+          "W1": 0.8281,
+          "W2": 0.8421,
+          "W3": 0.875,
+          "W4": 0.8333,
+          "W5": 0.7647,
+          "W6": 0.7647,
+          "W7": 0.7647,
+          "W8": 0.7273
+        },
+        "general": 0.8,
+        "rules": [],
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 198,
+          "fn": 50,
+          "n": 248,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7984,
+          "per_tray": {
+            "W1": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 53,
+              "fn": 11,
+              "n": 64,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8281
+            },
+            "W2": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 32,
+              "fn": 6,
+              "n": 38,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8421
+            },
+            "W3": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 14,
+              "fn": 2,
+              "n": 16,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.875
+            },
+            "W4": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 10,
+              "fn": 2,
+              "n": 12,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8333
+            },
+            "W5": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W6": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 13,
+              "fn": 4,
+              "n": 17,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W7": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W8": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 24,
+              "fn": 9,
+              "n": 33,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7273
+            }
+          }
+        }
+      },
+      "cold": {
+        "held": {
+          "W1": {
+            "all_acc": 0.8291,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 262,
+              "fn": 54,
+              "n": 316,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8291
+            }
+          },
+          "W2": {
+            "all_acc": 0.8526,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 162,
+              "fn": 28,
+              "n": 190,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8526
+            }
+          },
+          "W3": {
+            "all_acc": 0.8481,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 67,
+              "fn": 12,
+              "n": 79,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8481
+            }
+          },
+          "W4": {
+            "all_acc": 0.8305,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 49,
+              "fn": 10,
+              "n": 59,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8305
+            }
+          },
+          "W5": {
+            "all_acc": 0.7651,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 39,
+              "n": 166,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7651
+            }
+          },
+          "W6": {
+            "all_acc": 0.7619,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 64,
+              "fn": 20,
+              "n": 84,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7619
+            }
+          },
+          "W7": {
+            "all_acc": 0.756,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 41,
+              "n": 168,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.756
+            }
+          },
+          "W8": {
+            "all_acc": 0.7284,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 118,
+              "fn": 44,
+              "n": 162,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7284
+            }
+          }
+        },
+        "MEAN_all": 0.7965,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 976,
+          "fn": 248,
+          "n": 1224,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7974
+        }
+      },
+      "_dur_s": 1037.0
+    },
+    "llm_showwork|all15|2": {
+      "infed": {
+        "per": {
+          "W1": 0.8281,
+          "W2": 0.8421,
+          "W3": 0.875,
+          "W4": 0.8333,
+          "W5": 0.7647,
+          "W6": 0.7647,
+          "W7": 0.7647,
+          "W8": 0.7273
+        },
+        "general": 0.8,
+        "rules": [],
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 198,
+          "fn": 50,
+          "n": 248,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7984,
+          "per_tray": {
+            "W1": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 53,
+              "fn": 11,
+              "n": 64,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8281
+            },
+            "W2": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 32,
+              "fn": 6,
+              "n": 38,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8421
+            },
+            "W3": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 14,
+              "fn": 2,
+              "n": 16,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.875
+            },
+            "W4": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 10,
+              "fn": 2,
+              "n": 12,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8333
+            },
+            "W5": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W6": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 13,
+              "fn": 4,
+              "n": 17,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W7": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W8": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 24,
+              "fn": 9,
+              "n": 33,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7273
+            }
+          }
+        }
+      },
+      "cold": {
+        "held": {
+          "W1": {
+            "all_acc": 0.8291,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 262,
+              "fn": 54,
+              "n": 316,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8291
+            }
+          },
+          "W2": {
+            "all_acc": 0.8526,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 162,
+              "fn": 28,
+              "n": 190,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8526
+            }
+          },
+          "W3": {
+            "all_acc": 0.8481,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 67,
+              "fn": 12,
+              "n": 79,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8481
+            }
+          },
+          "W4": {
+            "all_acc": 0.8305,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 49,
+              "fn": 10,
+              "n": 59,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8305
+            }
+          },
+          "W5": {
+            "all_acc": 0.7651,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 39,
+              "n": 166,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7651
+            }
+          },
+          "W6": {
+            "all_acc": 0.7619,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 64,
+              "fn": 20,
+              "n": 84,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7619
+            }
+          },
+          "W7": {
+            "all_acc": 0.756,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 41,
+              "n": 168,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.756
+            }
+          },
+          "W8": {
+            "all_acc": 0.7284,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 118,
+              "fn": 44,
+              "n": 162,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7284
+            }
+          }
+        },
+        "MEAN_all": 0.7965,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 976,
+          "fn": 248,
+          "n": 1224,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7974
+        }
+      },
+      "_dur_s": 1018.7
+    }
+  },
+  "config": {
+    "csv": "C:\\Users\\ziyou.tian\\Desktop\\Milk Near Infared Data\\data_table.csv",
+    "group": "SET",
+    "cow_clients": 0,
+    "methods": [
+      "rb_showwork",
+      "llm_showwork"
+    ],
+    "subsets": [
+      "core4",
+      "core8",
+      "core12",
+      "all15"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "eval_examples": 16,
+    "rounds": 4,
+    "concurrency": 8,
+    "client_model": "llama-3.1-8b-instruct",
+    "aggregator_model": "gpt-oss-120b",
+    "capture_prompts": 20,
+    "hide_values": false,
+    "attach_ranges": true,
+    "mock": false,
+    "resume": true,
+    "skip_preflight": false,
+    "out": "00_eda/milk_showwork_sweep.json"
+  },
+  "agg": {
+    "rb_showwork|core4": {
+      "n_shown": 4,
+      "infed_acc": 0.797,
+      "cross_acc": 0.7972,
+      "cross_recall": 0.0148,
+      "cross_precision": 0.5789
+    },
+    "rb_showwork|core8": {
+      "n_shown": 8,
+      "infed_acc": 0.8,
+      "cross_acc": 0.7946,
+      "cross_recall": 0.0121,
+      "cross_precision": 0.2812
+    },
+    "rb_showwork|core12": {
+      "n_shown": 12,
+      "infed_acc": 0.8,
+      "cross_acc": 0.7965,
+      "cross_recall": 0.0,
+      "cross_precision": null
+    },
+    "rb_showwork|all15": {
+      "n_shown": 15,
+      "infed_acc": 0.8,
+      "cross_acc": 0.7938,
+      "cross_recall": 0.0013,
+      "cross_precision": 0.0714
+    },
+    "llm_showwork|core4": {
+      "n_shown": 4,
+      "infed_acc": 0.8,
+      "cross_acc": 0.7965,
+      "cross_recall": 0.0,
+      "cross_precision": null
+    },
+    "llm_showwork|core8": {
+      "n_shown": 8,
+      "infed_acc": 0.8,
+      "cross_acc": 0.7965,
+      "cross_recall": 0.0,
+      "cross_precision": null
+    },
+    "llm_showwork|core12": {
+      "n_shown": 12,
+      "infed_acc": 0.8,
+      "cross_acc": 0.7965,
+      "cross_recall": 0.0,
+      "cross_precision": null
+    },
+    "llm_showwork|all15": {
+      "n_shown": 15,
+      "infed_acc": 0.8,
+      "cross_acc": 0.7965,
+      "cross_recall": 0.0,
+      "cross_precision": null
+    }
+  }
+}

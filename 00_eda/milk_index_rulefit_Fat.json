@@ -1,0 +1,273 @@
+{
+  "target": "Fat",
+  "thresh": 3.54,
+  "pos_frac": 0.497,
+  "obs_seed": [
+    "fat_ch2_1210",
+    "fat_ch_1150",
+    "protein_nh_1500",
+    "water_oh_1450"
+  ],
+  "composites": [
+    {
+      "name": "ratio_fat1210_water1450",
+      "kind": "ratio",
+      "bands_nm": [
+        1210.0,
+        1450.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Relative strength of the fat C\u2011H band at 1210\u202fnm to the water O\u2011H band at 1450\u202fnm.",
+      "relevance": "fat"
+    },
+    {
+      "name": "nd_fat1150_water970",
+      "kind": "normalized_difference",
+      "bands_nm": [
+        1150.0,
+        970.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Normalized difference emphasizing fat C\u2011H absorption (1150\u202fnm) against water O\u2011H absorption (970\u202fnm).",
+      "relevance": "fat"
+    },
+    {
+      "name": "continuum_fat1210_1150_1300",
+      "kind": "continuum_depth",
+      "bands_nm": [
+        1210.0,
+        1150.0,
+        1300.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Continuum\u2011removed depth of the 1210\u202fnm fat band using flanking points at 1150\u202fnm and 1300\u202fnm.",
+      "relevance": "fat"
+    },
+    {
+      "name": "ratio_fat1150_protein1500",
+      "kind": "ratio",
+      "bands_nm": [
+        1150.0,
+        1500.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Ratio of fat C\u2011H absorption (1150\u202fnm) to protein N\u2011H absorption (1500\u202fnm).",
+      "relevance": "fat"
+    },
+    {
+      "name": "nd_fat1210_lactose1060",
+      "kind": "normalized_difference",
+      "bands_nm": [
+        1210.0,
+        1060.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Normalized difference contrasting fat C\u2011H (1210\u202fnm) with lactose O\u2011H (1060\u202fnm).",
+      "relevance": "fat"
+    },
+    {
+      "name": "continuum_water1450_1412_1472",
+      "kind": "continuum_depth",
+      "bands_nm": [
+        1450.0,
+        1412.0,
+        1472.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Continuum\u2011removed depth of the water O\u2011H band at 1450\u202fnm using bound\u2011water side bands.",
+      "relevance": "fat"
+    },
+    {
+      "name": "ratio_fat1210_baseline1300",
+      "kind": "ratio",
+      "bands_nm": [
+        1210.0,
+        1300.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Ratio of the fat C\u2011H band (1210\u202fnm) to the scatter\u2011baseline window (1300\u202fnm).",
+      "relevance": "fat"
+    },
+    {
+      "name": "nd_fat1150_protein1020",
+      "kind": "normalized_difference",
+      "bands_nm": [
+        1150.0,
+        1020.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Normalized difference between fat C\u2011H (1150\u202fnm) and protein N\u2011H (1020\u202fnm) overtone.",
+      "relevance": "fat"
+    }
+  ],
+  "cells": {
+    "composite|rulefit_linear": {
+      "basis": "composite",
+      "n_feat": 8,
+      "in_fed": {
+        "auc": 0.9518,
+        "f1_0.5": 0.8713,
+        "recall_0.5": 0.9006
+      },
+      "cross": {
+        "auc": 0.9577,
+        "f1_0.5": 0.8901,
+        "recall_0.5": 0.9035,
+        "f1_tuned": 0.8769,
+        "recall_tuned": 0.8904,
+        "precision_tuned": 0.8668,
+        "thr_mean": 0.5013
+      }
+    },
+    "composite|rulefit_treeonly": {
+      "basis": "composite",
+      "n_feat": 8,
+      "in_fed": {
+        "auc": 0.9166,
+        "f1_0.5": 0.8502,
+        "recall_0.5": 0.8709
+      },
+      "cross": {
+        "auc": 0.9232,
+        "f1_0.5": 0.857,
+        "recall_0.5": 0.8728,
+        "f1_tuned": 0.8557,
+        "recall_tuned": 0.8843,
+        "precision_tuned": 0.8301,
+        "thr_mean": 0.4817
+      }
+    },
+    "composite|dense_named": {
+      "basis": "composite",
+      "n_feat": 8,
+      "in_fed": {
+        "auc": 0.922,
+        "f1_0.5": 0.8469,
+        "recall_0.5": 0.8629
+      },
+      "cross": {
+        "auc": 0.9303,
+        "f1_0.5": 0.8537,
+        "recall_0.5": 0.8624,
+        "f1_tuned": 0.8534,
+        "recall_tuned": 0.881,
+        "precision_tuned": 0.8281,
+        "thr_mean": 0.4577
+      }
+    },
+    "bank|rulefit_linear": {
+      "basis": "bank",
+      "n_feat": 15,
+      "in_fed": {
+        "auc": 0.9527,
+        "f1_0.5": 0.8784,
+        "recall_0.5": 0.9032
+      },
+      "cross": {
+        "auc": 0.9558,
+        "f1_0.5": 0.8831,
+        "recall_0.5": 0.8969,
+        "f1_tuned": 0.8778,
+        "recall_tuned": 0.8706,
+        "precision_tuned": 0.8856,
+        "thr_mean": 0.5517
+      }
+    },
+    "bank|rulefit_treeonly": {
+      "basis": "bank",
+      "n_feat": 15,
+      "in_fed": {
+        "auc": 0.9218,
+        "f1_0.5": 0.8416,
+        "recall_0.5": 0.879
+      },
+      "cross": {
+        "auc": 0.9226,
+        "f1_0.5": 0.8503,
+        "recall_0.5": 0.8646,
+        "f1_tuned": 0.8496,
+        "recall_tuned": 0.8657,
+        "precision_tuned": 0.8344,
+        "thr_mean": 0.511
+      }
+    },
+    "bank|dense_named": {
+      "basis": "bank",
+      "n_feat": 15,
+      "in_fed": {
+        "auc": 0.9224,
+        "f1_0.5": 0.8361,
+        "recall_0.5": 0.8575
+      },
+      "cross": {
+        "auc": 0.933,
+        "f1_0.5": 0.8569,
+        "recall_0.5": 0.8717,
+        "f1_tuned": 0.8495,
+        "recall_tuned": 0.8739,
+        "precision_tuned": 0.8294,
+        "thr_mean": 0.474
+      }
+    },
+    "bspline|dense_bspline": {
+      "basis": "bspline",
+      "n_feat": 10,
+      "in_fed": {
+        "auc": 0.9497,
+        "f1_0.5": 0.866,
+        "recall_0.5": 0.8952
+      },
+      "cross": {
+        "auc": 0.9585,
+        "f1_0.5": 0.8874,
+        "recall_0.5": 0.9013,
+        "f1_tuned": 0.8832,
+        "recall_tuned": 0.8991,
+        "precision_tuned": 0.8697,
+        "thr_mean": 0.488
+      }
+    }
+  },
+  "readout": {
+    "composite|rulefit_linear": [
+      "IF nd_fat1150_water970 <= -0.174 AND nd_fat1150_water970 > -0.203 AND ratio_fat1210_baseline1300 > 2.87 THEN healthy (w=-0.410)",
+      "IF continuum_water1450_1412_1472 <= 0.219 THEN diseased (w=+0.407)",
+      "IF nd_fat1150_water970 <= -0.184 AND ratio_fat1210_water1450 <= -0.187 AND ratio_fat1210_baseline1300 > 2.61 THEN healthy (w=-0.357)",
+      "IF nd_fat1150_water970 > -0.181 AND nd_fat1210_lactose1060 > -0.184 AND continuum_water1450_1412_1472 > 0.212 THEN healthy (w=-0.339)",
+      "IF nd_fat1150_water970 > -0.184 AND nd_fat1150_water970 <= -0.165 AND ratio_fat1210_baseline1300 > 2.17 THEN healthy (w=-0.289)",
+      "IF nd_fat1150_water970 > -0.181 AND nd_fat1210_lactose1060 <= -0.184 AND continuum_fat1210_1150_1300 <= -0.136 THEN healthy (w=-0.284)",
+      "IF nd_fat1150_water970 <= -0.177 AND nd_fat1150_water970 > -0.216 AND ratio_fat1210_baseline1300 <= 2.72 THEN diseased (w=+0.241)",
+      "IF nd_fat1150_water970 > -0.184 AND nd_fat1150_water970 <= -0.165 AND ratio_fat1210_baseline1300 <= 2.17 THEN diseased (w=+0.195)"
+    ],
+    "composite|rulefit_treeonly": [
+      "IF nd_fat1150_water970 > -0.184 AND nd_fat1150_water970 > -0.165 AND continuum_water1450_1412_1472 > 0.214 THEN healthy (w=-0.635)",
+      "IF nd_fat1150_water970 <= -0.176 AND ratio_fat1210_baseline1300 > 2.64 THEN diseased (w=+0.617)",
+      "IF nd_fat1150_water970 <= -0.184 AND ratio_fat1210_water1450 <= -0.187 AND ratio_fat1210_baseline1300 > 2.61 THEN healthy (w=-0.563)",
+      "IF nd_fat1150_water970 > -0.175 AND nd_fat1150_water970 > -0.168 THEN healthy (w=-0.494)",
+      "IF nd_fat1150_water970 > -0.181 AND nd_fat1210_lactose1060 > -0.184 AND continuum_water1450_1412_1472 > 0.212 THEN healthy (w=-0.452)",
+      "IF nd_fat1150_water970 > -0.184 AND nd_fat1150_water970 <= -0.165 AND ratio_fat1210_baseline1300 <= 2.17 THEN diseased (w=+0.435)",
+      "IF nd_fat1150_water970 > -0.177 AND ratio_fat1210_water1450 <= -0.219 THEN healthy (w=-0.415)",
+      "IF nd_fat1150_water970 <= -0.177 AND nd_fat1150_water970 > -0.216 AND ratio_fat1210_baseline1300 <= 2.72 THEN diseased (w=+0.385)"
+    ],
+    "bank|rulefit_linear": [
+      "IF scatter_baseline_1300 > -0.224 AND protein_water_ratio_1500_1450 <= 0.573 AND mastitis_water_1440 > 2.68 THEN healthy (w=-0.507)",
+      "IF protein_nh_1500 <= 1.4 AND protein_nh_1500 > 1.31 AND water_oh_1450 <= 2.31 THEN diseased (w=+0.498)",
+      "IF water_oh_1450 <= 2.35 THEN diseased (w=+0.488)",
+      "IF protein_nh_1500 > 1.4 AND mastitis_protein_lactose_nd > 3.79 AND mastitis_protein_lactose_nd <= 3.86 THEN healthy (w=-0.412)",
+      "IF protein_nh_1500 <= 1.4 AND protein_nh_1500 <= 1.31 AND protein_water_ratio_1500_1450 <= 0.537 THEN healthy (w=-0.329)",
+      "IF protein_nh_1500 > 1.38 AND protein_water_ratio_1500_1450 <= 0.585 AND water_oh_970 > -0.661 THEN healthy (w=-0.317)",
+      "IF mastitis_water_1440 <= 2.6 THEN diseased (w=+0.315)",
+      "IF protein_nh_1500 <= 1.36 AND protein_water_ratio_1500_1450 <= 0.562 THEN healthy (w=-0.299)"
+    ],
+    "bank|rulefit_treeonly": [
+      "IF protein_nh_1500 > 1.4 AND mastitis_protein_lactose_nd <= 3.79 AND mastitis_lactose_depletion_nd > -1.9 THEN diseased (w=+0.824)",
+      "IF protein_nh_1500 <= 1.4 AND protein_nh_1500 <= 1.31 AND protein_water_ratio_1500_1450 <= 0.537 THEN healthy (w=-0.741)",
+      "IF protein_nh_1500 > 1.36 AND scatter_baseline_1300 > -0.199 AND protein_nh_1500 > 1.4 THEN diseased (w=+0.617)",
+      "IF protein_nh_1500 <= 1.4 AND protein_nh_1500 > 1.31 AND water_oh_1450 <= 2.31 THEN diseased (w=+0.596)",
+      "IF protein_nh_1500 > 1.38 AND fat_water_nd_1210_1450 > -1.45 THEN diseased (w=+0.497)",
+      "IF protein_nh_1500 > 1.36 AND scatter_baseline_1300 <= -0.199 AND lactose_oh_1060 <= -0.762 THEN diseased (w=+0.459)",
+      "IF protein_nh_1500 > 1.4 AND mastitis_protein_lactose_nd > 3.79 AND mastitis_protein_lactose_nd > 3.86 THEN diseased (w=+0.451)",
+      "IF protein_nh_1500 > 1.38 AND protein_water_ratio_1500_1450 <= 0.585 AND water_oh_970 > -0.661 THEN healthy (w=-0.450)"
+    ]
+  }
+}

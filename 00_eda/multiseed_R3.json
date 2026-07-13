@@ -1,0 +1,264 @@
+{
+  "cells": {
+    "cluster_s0": {
+      "folds": {
+        "Tray1": 0.2333,
+        "Tray3": 0.6036,
+        "Tray4": 0.6373,
+        "Tray5": 0.6061
+      },
+      "client_calls": 768,
+      "agg_calls": 0,
+      "mean": 0.5201
+    },
+    "hybrid_s0": {
+      "folds": {
+        "Tray1": 0.2333,
+        "Tray3": 0.6036,
+        "Tray4": 0.6373,
+        "Tray5": 0.6061
+      },
+      "client_calls": 768,
+      "agg_calls": 20,
+      "mean": 0.5201
+    },
+    "llm_s0": {
+      "folds": {
+        "Tray1": 0.2333,
+        "Tray3": 0.9459,
+        "Tray4": 0.7941,
+        "Tray5": 0.8283
+      },
+      "client_calls": 768,
+      "agg_calls": 16,
+      "mean": 0.7004
+    },
+    "expel_s0": {
+      "folds": {
+        "Tray1": 0.3833,
+        "Tray3": 0.6216,
+        "Tray4": 0.7549,
+        "Tray5": 0.8384
+      },
+      "client_calls": 768,
+      "agg_calls": 134,
+      "mean": 0.6496
+    },
+    "cluster_s1": {
+      "folds": {
+        "Tray1": 0.4667,
+        "Tray3": 0.6036,
+        "Tray4": 0.6373,
+        "Tray5": 0.6061
+      },
+      "client_calls": 768,
+      "agg_calls": 0,
+      "mean": 0.5784
+    },
+    "hybrid_s1": {
+      "folds": {
+        "Tray1": 0.225,
+        "Tray3": 0.8919,
+        "Tray4": 0.6373,
+        "Tray5": 0.6061
+      },
+      "client_calls": 768,
+      "agg_calls": 18,
+      "mean": 0.5901
+    },
+    "llm_s1": {
+      "folds": {
+        "Tray1": 0.225,
+        "Tray3": 0.7838,
+        "Tray4": 0.8529,
+        "Tray5": 0.7273
+      },
+      "client_calls": 768,
+      "agg_calls": 16,
+      "mean": 0.6472
+    },
+    "expel_s1": {
+      "folds": {
+        "Tray1": 0.3167,
+        "Tray3": 0.7928,
+        "Tray4": 0.902,
+        "Tray5": 0.5354
+      },
+      "client_calls": 768,
+      "agg_calls": 147,
+      "mean": 0.6367
+    },
+    "cluster_s2": {
+      "folds": {
+        "Tray1": 0.5,
+        "Tray3": 0.6036,
+        "Tray4": 0.6373,
+        "Tray5": 0.6061
+      },
+      "client_calls": 768,
+      "agg_calls": 0,
+      "mean": 0.5867
+    },
+    "hybrid_s2": {
+      "folds": {
+        "Tray1": 0.2333,
+        "Tray3": 0.9009,
+        "Tray4": 0.6373,
+        "Tray5": 0.7172
+      },
+      "client_calls": 768,
+      "agg_calls": 18,
+      "mean": 0.6222
+    },
+    "llm_s2": {
+      "folds": {
+        "Tray1": 0.2333,
+        "Tray3": 0.8378,
+        "Tray4": 0.8137,
+        "Tray5": 0.5354
+      },
+      "client_calls": 768,
+      "agg_calls": 16,
+      "mean": 0.605
+    },
+    "expel_s2": {
+      "folds": {
+        "Tray1": 0.4,
+        "Tray3": 0.6937,
+        "Tray4": 0.902,
+        "Tray5": 0.8283
+      },
+      "client_calls": 768,
+      "agg_calls": 152,
+      "mean": 0.706
+    },
+    "cluster_s3": {
+      "folds": {
+        "Tray1": 0.225,
+        "Tray3": 0.6036,
+        "Tray4": 0.6373,
+        "Tray5": 0.6061
+      },
+      "client_calls": 768,
+      "agg_calls": 0,
+      "mean": 0.518
+    },
+    "hybrid_s3": {
+      "folds": {
+        "Tray1": 0.2417,
+        "Tray3": 0.9009,
+        "Tray4": 0.8137,
+        "Tray5": 0.7172
+      },
+      "client_calls": 768,
+      "agg_calls": 24,
+      "mean": 0.6684
+    },
+    "llm_s3": {
+      "folds": {
+        "Tray1": 0.2417,
+        "Tray3": 0.7748,
+        "Tray4": 0.7059,
+        "Tray5": 0.5354
+      },
+      "client_calls": 768,
+      "agg_calls": 16,
+      "mean": 0.5645
+    },
+    "expel_s3": {
+      "folds": {
+        "Tray1": 0.2917,
+        "Tray3": 0.7117,
+        "Tray4": 0.7549,
+        "Tray5": 0.6465
+      },
+      "client_calls": 768,
+      "agg_calls": 139,
+      "mean": 0.6012
+    },
+    "cluster_s4": {
+      "folds": {
+        "Tray1": 0.225,
+        "Tray3": 0.6036,
+        "Tray4": 0.6373,
+        "Tray5": 0.6061
+      },
+      "client_calls": 768,
+      "agg_calls": 0,
+      "mean": 0.518
+    },
+    "hybrid_s4": {
+      "folds": {
+        "Tray1": 0.2333,
+        "Tray3": 0.9009,
+        "Tray4": 0.6373,
+        "Tray5": 0.7172
+      },
+      "client_calls": 768,
+      "agg_calls": 20,
+      "mean": 0.6222
+    },
+    "llm_s4": {
+      "folds": {
+        "Tray1": 0.2333,
+        "Tray3": 0.7748,
+        "Tray4": 0.8235,
+        "Tray5": 0.7172
+      },
+      "client_calls": 768,
+      "agg_calls": 16,
+      "mean": 0.6372
+    },
+    "expel_s4": {
+      "folds": {
+        "Tray1": 0.4333,
+        "Tray3": 0.6937,
+        "Tray4": 0.8137,
+        "Tray5": 0.6465
+      },
+      "client_calls": 768,
+      "agg_calls": 162,
+      "mean": 0.6468
+    }
+  },
+  "config": {
+    "seeds": 5,
+    "aggregators": [
+      "cluster",
+      "hybrid",
+      "llm",
+      "expel"
+    ],
+    "eval_examples": 16,
+    "rounds": 4,
+    "concurrency": 8,
+    "client_model": "llama-3.1-8b-instruct",
+    "aggregator_model": "gpt-oss-120b",
+    "out": null,
+    "resume": false,
+    "skip_preflight": true
+  },
+  "baselines": {
+    "pooled_tree": {
+      "Tray1": 0.35,
+      "Tray3": 0.7297,
+      "Tray4": 0.8529,
+      "Tray5": 0.8384,
+      "MEAN": 0.6927
+    },
+    "pooled_logistic": {
+      "Tray1": 0.6,
+      "Tray3": 0.8739,
+      "Tray4": 0.9118,
+      "Tray5": 0.8788,
+      "MEAN": 0.8161
+    },
+    "fedavg_logistic": {
+      "Tray1": 0.292,
+      "Tray3": 0.919,
+      "Tray4": 0.912,
+      "Tray5": 0.828,
+      "MEAN": 0.738
+    }
+  }
+}

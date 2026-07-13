@@ -1,0 +1,1545 @@
+{
+  "cells": {
+    "Fat|fedavg_logistic": {
+      "target": "Fat",
+      "col": "Fat",
+      "thresh": 3.54,
+      "pos_frac": 0.4967,
+      "n_clients": 8,
+      "dur_s": 0.3,
+      "in_fed": {
+        "acc": {
+          "mean": 0.8656,
+          "sd": 0.0163
+        },
+        "recall": {
+          "mean": 0.8898,
+          "sd": 0.0212
+        },
+        "specificity": {
+          "mean": 0.8414,
+          "sd": 0.0297
+        },
+        "precision": {
+          "mean": 0.8494,
+          "sd": 0.0239
+        },
+        "auc": {
+          "mean": 0.9467,
+          "sd": 0.0096
+        },
+        "sel_acc": {
+          "mean": 0.8859,
+          "sd": 0.0177
+        }
+      },
+      "in_fed_seeds": [
+        {
+          "acc": 0.879,
+          "recall": 0.9194,
+          "specificity": 0.8387,
+          "precision": 0.8507,
+          "auc": 0.9579,
+          "sel_acc": 0.878,
+          "tp": 114,
+          "fp": 20,
+          "tn": 104,
+          "fn": 10
+        },
+        {
+          "acc": 0.8427,
+          "recall": 0.879,
+          "specificity": 0.8065,
+          "precision": 0.8195,
+          "auc": 0.9345,
+          "sel_acc": 0.9104,
+          "tp": 109,
+          "fp": 24,
+          "tn": 100,
+          "fn": 15
+        },
+        {
+          "acc": 0.875,
+          "recall": 0.871,
+          "specificity": 0.879,
+          "precision": 0.878,
+          "auc": 0.9477,
+          "sel_acc": 0.8694,
+          "tp": 108,
+          "fp": 15,
+          "tn": 109,
+          "fn": 16
+        }
+      ],
+      "cross_client": {
+        "acc": 0.8864,
+        "recall": 0.9046,
+        "specificity": 0.8685,
+        "precision": 0.8716,
+        "auc": 0.9583,
+        "sel_acc": 0.905,
+        "tp": 550,
+        "fp": 81,
+        "tn": 535,
+        "fn": 58
+      }
+    },
+    "Fat|rulefit": {
+      "target": "Fat",
+      "col": "Fat",
+      "thresh": 3.54,
+      "pos_frac": 0.4967,
+      "n_clients": 8,
+      "dur_s": 3.0,
+      "in_fed": {
+        "acc": {
+          "mean": 0.8696,
+          "sd": 0.0083
+        },
+        "recall": {
+          "mean": 0.879,
+          "sd": 0.0342
+        },
+        "specificity": {
+          "mean": 0.8602,
+          "sd": 0.0201
+        },
+        "precision": {
+          "mean": 0.8634,
+          "sd": 0.0131
+        },
+        "auc": {
+          "mean": 0.9453,
+          "sd": 0.0091
+        },
+        "sel_acc": {
+          "mean": 0.8979,
+          "sd": 0.011
+        }
+      },
+      "in_fed_seeds": [
+        {
+          "acc": 0.879,
+          "recall": 0.9032,
+          "specificity": 0.8548,
+          "precision": 0.8615,
+          "auc": 0.9573,
+          "sel_acc": 0.8843,
+          "tp": 112,
+          "fp": 18,
+          "tn": 106,
+          "fn": 12
+        },
+        {
+          "acc": 0.871,
+          "recall": 0.9032,
+          "specificity": 0.8387,
+          "precision": 0.8485,
+          "auc": 0.9352,
+          "sel_acc": 0.9112,
+          "tp": 112,
+          "fp": 20,
+          "tn": 104,
+          "fn": 12
+        },
+        {
+          "acc": 0.8589,
+          "recall": 0.8306,
+          "specificity": 0.8871,
+          "precision": 0.8803,
+          "auc": 0.9435,
+          "sel_acc": 0.8982,
+          "tp": 103,
+          "fp": 14,
+          "tn": 110,
+          "fn": 21
+        }
+      ],
+      "cross_client": {
+        "acc": 0.8905,
+        "recall": 0.9046,
+        "specificity": 0.8766,
+        "precision": 0.8786,
+        "auc": 0.9596,
+        "sel_acc": 0.9231,
+        "tp": 550,
+        "fp": 76,
+        "tn": 540,
+        "fn": 58
+      }
+    },
+    "Fat|nn_fedprox": {
+      "target": "Fat",
+      "col": "Fat",
+      "thresh": 3.54,
+      "pos_frac": 0.4967,
+      "n_clients": 8,
+      "dur_s": 155.9,
+      "in_fed": {
+        "acc": {
+          "mean": 0.9355,
+          "sd": 0.0119
+        },
+        "recall": {
+          "mean": 0.9489,
+          "sd": 0.0101
+        },
+        "specificity": {
+          "mean": 0.922,
+          "sd": 0.0137
+        },
+        "precision": {
+          "mean": 0.9241,
+          "sd": 0.0131
+        },
+        "auc": {
+          "mean": 0.9819,
+          "sd": 0.0076
+        },
+        "sel_acc": {
+          "mean": 0.9553,
+          "sd": 0.0228
+        }
+      },
+      "in_fed_seeds": [
+        {
+          "acc": 0.9395,
+          "recall": 0.9516,
+          "specificity": 0.9274,
+          "precision": 0.9291,
+          "auc": 0.9891,
+          "sel_acc": 0.9738,
+          "tp": 118,
+          "fp": 9,
+          "tn": 115,
+          "fn": 6
+        },
+        {
+          "acc": 0.9194,
+          "recall": 0.9355,
+          "specificity": 0.9032,
+          "precision": 0.9062,
+          "auc": 0.9714,
+          "sel_acc": 0.9231,
+          "tp": 116,
+          "fp": 12,
+          "tn": 112,
+          "fn": 8
+        },
+        {
+          "acc": 0.9476,
+          "recall": 0.9597,
+          "specificity": 0.9355,
+          "precision": 0.937,
+          "auc": 0.9852,
+          "sel_acc": 0.9689,
+          "tp": 119,
+          "fp": 8,
+          "tn": 116,
+          "fn": 5
+        }
+      ],
+      "cross_client": {
+        "acc": 0.9493,
+        "recall": 0.9622,
+        "specificity": 0.9367,
+        "precision": 0.9375,
+        "auc": 0.9864,
+        "sel_acc": 0.9744,
+        "tp": 585,
+        "fp": 39,
+        "tn": 577,
+        "fn": 23
+      }
+    },
+    "Prot|fedavg_logistic": {
+      "target": "Prot",
+      "col": "Prot",
+      "thresh": 3.37,
+      "pos_frac": 0.4869,
+      "n_clients": 8,
+      "dur_s": 0.5,
+      "in_fed": {
+        "acc": {
+          "mean": 0.711,
+          "sd": 0.0198
+        },
+        "recall": {
+          "mean": 0.7194,
+          "sd": 0.0617
+        },
+        "specificity": {
+          "mean": 0.7032,
+          "sd": 0.0221
+        },
+        "precision": {
+          "mean": 0.6941,
+          "sd": 0.0076
+        },
+        "auc": {
+          "mean": 0.7722,
+          "sd": 0.0207
+        },
+        "sel_acc": {
+          "mean": 0.7988,
+          "sd": 0.0195
+        }
+      },
+      "in_fed_seeds": [
+        {
+          "acc": 0.7339,
+          "recall": 0.8,
+          "specificity": 0.6719,
+          "precision": 0.6957,
+          "auc": 0.7979,
+          "sel_acc": 0.8182,
+          "tp": 96,
+          "fp": 42,
+          "tn": 86,
+          "fn": 24
+        },
+        {
+          "acc": 0.7137,
+          "recall": 0.7083,
+          "specificity": 0.7188,
+          "precision": 0.7025,
+          "auc": 0.7713,
+          "sel_acc": 0.8062,
+          "tp": 85,
+          "fp": 36,
+          "tn": 92,
+          "fn": 35
+        },
+        {
+          "acc": 0.6855,
+          "recall": 0.65,
+          "specificity": 0.7188,
+          "precision": 0.6842,
+          "auc": 0.7473,
+          "sel_acc": 0.7721,
+          "tp": 78,
+          "fp": 36,
+          "tn": 92,
+          "fn": 42
+        }
+      ],
+      "cross_client": {
+        "acc": 0.7206,
+        "recall": 0.7248,
+        "specificity": 0.7166,
+        "precision": 0.7082,
+        "auc": 0.7739,
+        "sel_acc": 0.7866,
+        "tp": 432,
+        "fp": 178,
+        "tn": 450,
+        "fn": 164
+      }
+    },
+    "Prot|rulefit": {
+      "target": "Prot",
+      "col": "Prot",
+      "thresh": 3.37,
+      "pos_frac": 0.4869,
+      "n_clients": 8,
+      "dur_s": 3.7,
+      "in_fed": {
+        "acc": {
+          "mean": 0.7164,
+          "sd": 0.0137
+        },
+        "recall": {
+          "mean": 0.6778,
+          "sd": 0.041
+        },
+        "specificity": {
+          "mean": 0.7526,
+          "sd": 0.0241
+        },
+        "precision": {
+          "mean": 0.7201,
+          "sd": 0.0135
+        },
+        "auc": {
+          "mean": 0.7621,
+          "sd": 0.0211
+        },
+        "sel_acc": {
+          "mean": 0.7773,
+          "sd": 0.0265
+        }
+      },
+      "in_fed_seeds": [
+        {
+          "acc": 0.7218,
+          "recall": 0.725,
+          "specificity": 0.7188,
+          "precision": 0.7073,
+          "auc": 0.7883,
+          "sel_acc": 0.8108,
+          "tp": 87,
+          "fp": 36,
+          "tn": 92,
+          "fn": 33
+        },
+        {
+          "acc": 0.7298,
+          "recall": 0.6833,
+          "specificity": 0.7734,
+          "precision": 0.7387,
+          "auc": 0.7615,
+          "sel_acc": 0.775,
+          "tp": 82,
+          "fp": 29,
+          "tn": 99,
+          "fn": 38
+        },
+        {
+          "acc": 0.6976,
+          "recall": 0.625,
+          "specificity": 0.7656,
+          "precision": 0.7143,
+          "auc": 0.7366,
+          "sel_acc": 0.746,
+          "tp": 75,
+          "fp": 30,
+          "tn": 98,
+          "fn": 45
+        }
+      ],
+      "cross_client": {
+        "acc": 0.7255,
+        "recall": 0.6695,
+        "specificity": 0.7787,
+        "precision": 0.7416,
+        "auc": 0.7718,
+        "sel_acc": 0.7986,
+        "tp": 399,
+        "fp": 139,
+        "tn": 489,
+        "fn": 197
+      }
+    },
+    "Prot|nn_fedprox": {
+      "target": "Prot",
+      "col": "Prot",
+      "thresh": 3.37,
+      "pos_frac": 0.4869,
+      "n_clients": 8,
+      "dur_s": 147.8,
+      "in_fed": {
+        "acc": {
+          "mean": 0.7366,
+          "sd": 0.0256
+        },
+        "recall": {
+          "mean": 0.6889,
+          "sd": 0.0795
+        },
+        "specificity": {
+          "mean": 0.7812,
+          "sd": 0.0255
+        },
+        "precision": {
+          "mean": 0.747,
+          "sd": 0.0037
+        },
+        "auc": {
+          "mean": 0.7921,
+          "sd": 0.0163
+        },
+        "sel_acc": {
+          "mean": 0.8239,
+          "sd": 0.0199
+        }
+      },
+      "in_fed_seeds": [
+        {
+          "acc": 0.7621,
+          "recall": 0.775,
+          "specificity": 0.75,
+          "precision": 0.744,
+          "auc": 0.8007,
+          "sel_acc": 0.84,
+          "tp": 93,
+          "fp": 32,
+          "tn": 96,
+          "fn": 27
+        },
+        {
+          "acc": 0.746,
+          "recall": 0.7083,
+          "specificity": 0.7812,
+          "precision": 0.7522,
+          "auc": 0.8063,
+          "sel_acc": 0.8357,
+          "tp": 85,
+          "fp": 28,
+          "tn": 100,
+          "fn": 35
+        },
+        {
+          "acc": 0.7016,
+          "recall": 0.5833,
+          "specificity": 0.8125,
+          "precision": 0.7447,
+          "auc": 0.7693,
+          "sel_acc": 0.7959,
+          "tp": 70,
+          "fp": 24,
+          "tn": 104,
+          "fn": 50
+        }
+      ],
+      "cross_client": {
+        "acc": 0.7337,
+        "recall": 0.6745,
+        "specificity": 0.7898,
+        "precision": 0.7528,
+        "auc": 0.7892,
+        "sel_acc": 0.8112,
+        "tp": 402,
+        "fp": 132,
+        "tn": 496,
+        "fn": 194
+      }
+    },
+    "Lact|fedavg_logistic": {
+      "target": "Lact",
+      "col": "Lact",
+      "thresh": 4.7,
+      "pos_frac": 0.4894,
+      "n_clients": 8,
+      "dur_s": 0.4,
+      "in_fed": {
+        "acc": {
+          "mean": 0.6707,
+          "sd": 0.0068
+        },
+        "recall": {
+          "mean": 0.653,
+          "sd": 0.0316
+        },
+        "specificity": {
+          "mean": 0.6878,
+          "sd": 0.0326
+        },
+        "precision": {
+          "mean": 0.6703,
+          "sd": 0.0146
+        },
+        "auc": {
+          "mean": 0.7286,
+          "sd": 0.0185
+        },
+        "sel_acc": {
+          "mean": 0.795,
+          "sd": 0.0369
+        }
+      },
+      "in_fed_seeds": [
+        {
+          "acc": 0.6734,
+          "recall": 0.6967,
+          "specificity": 0.6508,
+          "precision": 0.6589,
+          "auc": 0.7248,
+          "sel_acc": 0.77,
+          "tp": 85,
+          "fp": 44,
+          "tn": 82,
+          "fn": 37
+        },
+        {
+          "acc": 0.6774,
+          "recall": 0.623,
+          "specificity": 0.7302,
+          "precision": 0.6909,
+          "auc": 0.7529,
+          "sel_acc": 0.8472,
+          "tp": 76,
+          "fp": 34,
+          "tn": 92,
+          "fn": 46
+        },
+        {
+          "acc": 0.6613,
+          "recall": 0.6393,
+          "specificity": 0.6825,
+          "precision": 0.661,
+          "auc": 0.708,
+          "sel_acc": 0.7677,
+          "tp": 78,
+          "fp": 40,
+          "tn": 86,
+          "fn": 44
+        }
+      ],
+      "cross_client": {
+        "acc": 0.6585,
+        "recall": 0.6544,
+        "specificity": 0.6624,
+        "precision": 0.6501,
+        "auc": 0.6985,
+        "sel_acc": 0.76,
+        "tp": 392,
+        "fp": 211,
+        "tn": 414,
+        "fn": 207
+      }
+    },
+    "Lact|rulefit": {
+      "target": "Lact",
+      "col": "Lact",
+      "thresh": 4.7,
+      "pos_frac": 0.4894,
+      "n_clients": 8,
+      "dur_s": 3.6,
+      "in_fed": {
+        "acc": {
+          "mean": 0.6626,
+          "sd": 0.0398
+        },
+        "recall": {
+          "mean": 0.6421,
+          "sd": 0.0607
+        },
+        "specificity": {
+          "mean": 0.6826,
+          "sd": 0.073
+        },
+        "precision": {
+          "mean": 0.6648,
+          "sd": 0.0461
+        },
+        "auc": {
+          "mean": 0.7305,
+          "sd": 0.0268
+        },
+        "sel_acc": {
+          "mean": 0.772,
+          "sd": 0.0311
+        }
+      },
+      "in_fed_seeds": [
+        {
+          "acc": 0.625,
+          "recall": 0.6721,
+          "specificity": 0.5794,
+          "precision": 0.6074,
+          "auc": 0.7189,
+          "sel_acc": 0.7623,
+          "tp": 82,
+          "fp": 53,
+          "tn": 73,
+          "fn": 40
+        },
+        {
+          "acc": 0.7177,
+          "recall": 0.6967,
+          "specificity": 0.7381,
+          "precision": 0.7203,
+          "auc": 0.7675,
+          "sel_acc": 0.814,
+          "tp": 85,
+          "fp": 33,
+          "tn": 93,
+          "fn": 37
+        },
+        {
+          "acc": 0.6452,
+          "recall": 0.5574,
+          "specificity": 0.7302,
+          "precision": 0.6667,
+          "auc": 0.705,
+          "sel_acc": 0.7396,
+          "tp": 68,
+          "fp": 34,
+          "tn": 92,
+          "fn": 54
+        }
+      ],
+      "cross_client": {
+        "acc": 0.6291,
+        "recall": 0.626,
+        "specificity": 0.632,
+        "precision": 0.6198,
+        "auc": 0.6849,
+        "sel_acc": 0.7724,
+        "tp": 375,
+        "fp": 230,
+        "tn": 395,
+        "fn": 224
+      }
+    },
+    "Lact|nn_fedprox": {
+      "target": "Lact",
+      "col": "Lact",
+      "thresh": 4.7,
+      "pos_frac": 0.4894,
+      "n_clients": 8,
+      "dur_s": 171.4,
+      "in_fed": {
+        "acc": {
+          "mean": 0.6841,
+          "sd": 0.0137
+        },
+        "recall": {
+          "mean": 0.7077,
+          "sd": 0.0715
+        },
+        "specificity": {
+          "mean": 0.6614,
+          "sd": 0.082
+        },
+        "precision": {
+          "mean": 0.6742,
+          "sd": 0.035
+        },
+        "auc": {
+          "mean": 0.7439,
+          "sd": 0.0327
+        },
+        "sel_acc": {
+          "mean": 0.7631,
+          "sd": 0.044
+        }
+      },
+      "in_fed_seeds": [
+        {
+          "acc": 0.6653,
+          "recall": 0.7623,
+          "specificity": 0.5714,
+          "precision": 0.6327,
+          "auc": 0.706,
+          "sel_acc": 0.74,
+          "tp": 93,
+          "fp": 54,
+          "tn": 72,
+          "fn": 29
+        },
+        {
+          "acc": 0.6976,
+          "recall": 0.7541,
+          "specificity": 0.6429,
+          "precision": 0.6715,
+          "auc": 0.7857,
+          "sel_acc": 0.8247,
+          "tp": 92,
+          "fp": 45,
+          "tn": 81,
+          "fn": 30
+        },
+        {
+          "acc": 0.6895,
+          "recall": 0.6066,
+          "specificity": 0.7698,
+          "precision": 0.7184,
+          "auc": 0.74,
+          "sel_acc": 0.7245,
+          "tp": 74,
+          "fp": 29,
+          "tn": 97,
+          "fn": 48
+        }
+      ],
+      "cross_client": {
+        "acc": 0.6618,
+        "recall": 0.6845,
+        "specificity": 0.64,
+        "precision": 0.6457,
+        "auc": 0.6891,
+        "sel_acc": 0.7474,
+        "tp": 410,
+        "fp": 225,
+        "tn": 400,
+        "fn": 189
+      }
+    },
+    "Urea|fedavg_logistic": {
+      "target": "Urea",
+      "col": "Urea",
+      "thresh": 28.0,
+      "pos_frac": 0.4346,
+      "n_clients": 8,
+      "dur_s": 0.4,
+      "in_fed": {
+        "acc": {
+          "mean": 0.586,
+          "sd": 0.0133
+        },
+        "recall": {
+          "mean": 0.081,
+          "sd": 0.0245
+        },
+        "specificity": {
+          "mean": 0.9693,
+          "sd": 0.0339
+        },
+        "precision": {
+          "mean": 0.7778,
+          "sd": 0.2079
+        },
+        "auc": {
+          "mean": 0.5656,
+          "sd": 0.0146
+        },
+        "sel_acc": {
+          "mean": 0.6175,
+          "sd": 0.0147
+        }
+      },
+      "in_fed_seeds": [
+        {
+          "acc": 0.6008,
+          "recall": 0.0935,
+          "specificity": 0.9858,
+          "precision": 0.8333,
+          "auc": 0.5832,
+          "sel_acc": 0.6081,
+          "tp": 10,
+          "fp": 2,
+          "tn": 139,
+          "fn": 97
+        },
+        {
+          "acc": 0.5685,
+          "recall": 0.1028,
+          "specificity": 0.922,
+          "precision": 0.5,
+          "auc": 0.5474,
+          "sel_acc": 0.6383,
+          "tp": 11,
+          "fp": 11,
+          "tn": 130,
+          "fn": 96
+        },
+        {
+          "acc": 0.5887,
+          "recall": 0.0467,
+          "specificity": 1.0,
+          "precision": 1.0,
+          "auc": 0.5661,
+          "sel_acc": 0.6061,
+          "tp": 5,
+          "fp": 0,
+          "tn": 141,
+          "fn": 102
+        }
+      ],
+      "cross_client": {
+        "acc": 0.5286,
+        "recall": 0.0414,
+        "specificity": 0.9032,
+        "precision": 0.2472,
+        "auc": 0.4481,
+        "sel_acc": 0.699,
+        "tp": 22,
+        "fp": 67,
+        "tn": 625,
+        "fn": 510
+      }
+    },
+    "Urea|rulefit": {
+      "target": "Urea",
+      "col": "Urea",
+      "thresh": 28.0,
+      "pos_frac": 0.4346,
+      "n_clients": 8,
+      "dur_s": 3.0,
+      "in_fed": {
+        "acc": {
+          "mean": 0.5524,
+          "sd": 0.0174
+        },
+        "recall": {
+          "mean": 0.2056,
+          "sd": 0.0404
+        },
+        "specificity": {
+          "mean": 0.8156,
+          "sd": 0.0531
+        },
+        "precision": {
+          "mean": 0.4633,
+          "sd": 0.0333
+        },
+        "auc": {
+          "mean": 0.5449,
+          "sd": 0.0211
+        },
+        "sel_acc": {
+          "mean": 0.6009,
+          "sd": 0.0369
+        }
+      },
+      "in_fed_seeds": [
+        {
+          "acc": 0.5685,
+          "recall": 0.2243,
+          "specificity": 0.8298,
+          "precision": 0.5,
+          "auc": 0.5566,
+          "sel_acc": 0.6164,
+          "tp": 24,
+          "fp": 24,
+          "tn": 117,
+          "fn": 83
+        },
+        {
+          "acc": 0.5282,
+          "recall": 0.243,
+          "specificity": 0.7447,
+          "precision": 0.4194,
+          "auc": 0.5153,
+          "sel_acc": 0.55,
+          "tp": 26,
+          "fp": 36,
+          "tn": 105,
+          "fn": 81
+        },
+        {
+          "acc": 0.5605,
+          "recall": 0.1495,
+          "specificity": 0.8723,
+          "precision": 0.4706,
+          "auc": 0.5628,
+          "sel_acc": 0.6364,
+          "tp": 16,
+          "fp": 18,
+          "tn": 123,
+          "fn": 91
+        }
+      ],
+      "cross_client": {
+        "acc": 0.4926,
+        "recall": 0.1316,
+        "specificity": 0.7702,
+        "precision": 0.3057,
+        "auc": 0.4602,
+        "sel_acc": 0.6296,
+        "tp": 70,
+        "fp": 159,
+        "tn": 533,
+        "fn": 462
+      }
+    },
+    "Urea|nn_fedprox": {
+      "target": "Urea",
+      "col": "Urea",
+      "thresh": 28.0,
+      "pos_frac": 0.4346,
+      "n_clients": 8,
+      "dur_s": 156.5,
+      "in_fed": {
+        "acc": {
+          "mean": 0.5927,
+          "sd": 0.0296
+        },
+        "recall": {
+          "mean": 0.4548,
+          "sd": 0.0384
+        },
+        "specificity": {
+          "mean": 0.6974,
+          "sd": 0.0486
+        },
+        "precision": {
+          "mean": 0.5352,
+          "sd": 0.0447
+        },
+        "auc": {
+          "mean": 0.5991,
+          "sd": 0.0252
+        },
+        "sel_acc": {
+          "mean": 0.6387,
+          "sd": 0.012
+        }
+      },
+      "in_fed_seeds": [
+        {
+          "acc": 0.5927,
+          "recall": 0.5047,
+          "specificity": 0.6596,
+          "precision": 0.5294,
+          "auc": 0.6063,
+          "sel_acc": 0.6557,
+          "tp": 54,
+          "fp": 48,
+          "tn": 93,
+          "fn": 53
+        },
+        {
+          "acc": 0.629,
+          "recall": 0.4486,
+          "specificity": 0.766,
+          "precision": 0.5926,
+          "auc": 0.6258,
+          "sel_acc": 0.6296,
+          "tp": 48,
+          "fp": 33,
+          "tn": 108,
+          "fn": 59
+        },
+        {
+          "acc": 0.5565,
+          "recall": 0.4112,
+          "specificity": 0.6667,
+          "precision": 0.4835,
+          "auc": 0.5653,
+          "sel_acc": 0.6308,
+          "tp": 44,
+          "fp": 47,
+          "tn": 94,
+          "fn": 63
+        }
+      ],
+      "cross_client": {
+        "acc": 0.5278,
+        "recall": 0.3891,
+        "specificity": 0.6344,
+        "precision": 0.45,
+        "auc": 0.5049,
+        "sel_acc": 0.6597,
+        "tp": 207,
+        "fp": 253,
+        "tn": 439,
+        "fn": 325
+      }
+    },
+    "SCC_med|fedavg_logistic": {
+      "target": "SCC_med",
+      "col": "SCC",
+      "thresh": 61.0,
+      "pos_frac": 0.4984,
+      "n_clients": 8,
+      "dur_s": 0.4,
+      "in_fed": {
+        "acc": {
+          "mean": 0.5645,
+          "sd": 0.0356
+        },
+        "recall": {
+          "mean": 0.5014,
+          "sd": 0.0665
+        },
+        "specificity": {
+          "mean": 0.6267,
+          "sd": 0.0136
+        },
+        "precision": {
+          "mean": 0.5668,
+          "sd": 0.0357
+        },
+        "auc": {
+          "mean": 0.5637,
+          "sd": 0.0366
+        },
+        "sel_acc": {
+          "mean": 0.6114,
+          "sd": 0.037
+        }
+      },
+      "in_fed_seeds": [
+        {
+          "acc": 0.5282,
+          "recall": 0.4228,
+          "specificity": 0.632,
+          "precision": 0.5306,
+          "auc": 0.5338,
+          "sel_acc": 0.5618,
+          "tp": 52,
+          "fp": 46,
+          "tn": 79,
+          "fn": 71
+        },
+        {
+          "acc": 0.5524,
+          "recall": 0.4959,
+          "specificity": 0.608,
+          "precision": 0.5545,
+          "auc": 0.542,
+          "sel_acc": 0.6508,
+          "tp": 61,
+          "fp": 49,
+          "tn": 76,
+          "fn": 62
+        },
+        {
+          "acc": 0.6129,
+          "recall": 0.5854,
+          "specificity": 0.64,
+          "precision": 0.6154,
+          "auc": 0.6152,
+          "sel_acc": 0.6216,
+          "tp": 72,
+          "fp": 45,
+          "tn": 80,
+          "fn": 51
+        }
+      ],
+      "cross_client": {
+        "acc": 0.5776,
+        "recall": 0.4557,
+        "specificity": 0.6987,
+        "precision": 0.6004,
+        "auc": 0.5725,
+        "sel_acc": 0.601,
+        "tp": 278,
+        "fp": 185,
+        "tn": 429,
+        "fn": 332
+      }
+    },
+    "SCC_med|rulefit": {
+      "target": "SCC_med",
+      "col": "SCC",
+      "thresh": 61.0,
+      "pos_frac": 0.4984,
+      "n_clients": 8,
+      "dur_s": 3.5,
+      "in_fed": {
+        "acc": {
+          "mean": 0.5981,
+          "sd": 0.0101
+        },
+        "recall": {
+          "mean": 0.5501,
+          "sd": 0.0276
+        },
+        "specificity": {
+          "mean": 0.6453,
+          "sd": 0.0075
+        },
+        "precision": {
+          "mean": 0.6039,
+          "sd": 0.0073
+        },
+        "auc": {
+          "mean": 0.6256,
+          "sd": 0.0221
+        },
+        "sel_acc": {
+          "mean": 0.65,
+          "sd": 0.043
+        }
+      },
+      "in_fed_seeds": [
+        {
+          "acc": 0.5847,
+          "recall": 0.5122,
+          "specificity": 0.656,
+          "precision": 0.5943,
+          "auc": 0.6062,
+          "sel_acc": 0.6222,
+          "tp": 63,
+          "fp": 43,
+          "tn": 82,
+          "fn": 60
+        },
+        {
+          "acc": 0.6089,
+          "recall": 0.5772,
+          "specificity": 0.64,
+          "precision": 0.6121,
+          "auc": 0.6141,
+          "sel_acc": 0.617,
+          "tp": 71,
+          "fp": 45,
+          "tn": 80,
+          "fn": 52
+        },
+        {
+          "acc": 0.6008,
+          "recall": 0.561,
+          "specificity": 0.64,
+          "precision": 0.6053,
+          "auc": 0.6566,
+          "sel_acc": 0.7108,
+          "tp": 69,
+          "fp": 45,
+          "tn": 80,
+          "fn": 54
+        }
+      ],
+      "cross_client": {
+        "acc": 0.6348,
+        "recall": 0.5557,
+        "specificity": 0.7134,
+        "precision": 0.6583,
+        "auc": 0.6539,
+        "sel_acc": 0.711,
+        "tp": 339,
+        "fp": 176,
+        "tn": 438,
+        "fn": 271
+      }
+    },
+    "SCC_med|nn_fedprox": {
+      "target": "SCC_med",
+      "col": "SCC",
+      "thresh": 61.0,
+      "pos_frac": 0.4984,
+      "n_clients": 8,
+      "dur_s": 161.9,
+      "in_fed": {
+        "acc": {
+          "mean": 0.6478,
+          "sd": 0.0266
+        },
+        "recall": {
+          "mean": 0.6152,
+          "sd": 0.0638
+        },
+        "specificity": {
+          "mean": 0.68,
+          "sd": 0.0236
+        },
+        "precision": {
+          "mean": 0.6534,
+          "sd": 0.0184
+        },
+        "auc": {
+          "mean": 0.6792,
+          "sd": 0.0465
+        },
+        "sel_acc": {
+          "mean": 0.7187,
+          "sd": 0.0589
+        }
+      },
+      "in_fed_seeds": [
+        {
+          "acc": 0.629,
+          "recall": 0.5447,
+          "specificity": 0.712,
+          "precision": 0.6505,
+          "auc": 0.6372,
+          "sel_acc": 0.6842,
+          "tp": 67,
+          "fp": 36,
+          "tn": 89,
+          "fn": 56
+        },
+        {
+          "acc": 0.629,
+          "recall": 0.6016,
+          "specificity": 0.656,
+          "precision": 0.6325,
+          "auc": 0.6564,
+          "sel_acc": 0.6703,
+          "tp": 74,
+          "fp": 43,
+          "tn": 82,
+          "fn": 49
+        },
+        {
+          "acc": 0.6855,
+          "recall": 0.6992,
+          "specificity": 0.672,
+          "precision": 0.6772,
+          "auc": 0.7441,
+          "sel_acc": 0.8017,
+          "tp": 86,
+          "fp": 41,
+          "tn": 84,
+          "fn": 37
+        }
+      ],
+      "cross_client": {
+        "acc": 0.6569,
+        "recall": 0.5869,
+        "specificity": 0.7264,
+        "precision": 0.6806,
+        "auc": 0.6834,
+        "sel_acc": 0.7373,
+        "tp": 358,
+        "fp": 168,
+        "tn": 446,
+        "fn": 252
+      }
+    },
+    "SCC>200|fedavg_logistic": {
+      "target": "SCC>200",
+      "col": "SCC",
+      "thresh": 200.0,
+      "pos_frac": 0.2026,
+      "n_clients": 8,
+      "dur_s": 0.3,
+      "in_fed": {
+        "acc": {
+          "mean": 0.7971,
+          "sd": 0.0019
+        },
+        "recall": {
+          "mean": 0.0133,
+          "sd": 0.0189
+        },
+        "specificity": {
+          "mean": 0.9949,
+          "sd": 0.0041
+        },
+        "precision": {
+          "mean": 0.25,
+          "sd": 0.25
+        },
+        "auc": {
+          "mean": 0.6217,
+          "sd": 0.0502
+        },
+        "sel_acc": {
+          "mean": 0.6448,
+          "sd": 0.0836
+        }
+      },
+      "in_fed_seeds": [
+        {
+          "acc": 0.7984,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "auc": 0.6533,
+          "sel_acc": 0.7438,
+          "tp": 0,
+          "fp": 0,
+          "tn": 198,
+          "fn": 50
+        },
+        {
+          "acc": 0.7944,
+          "recall": 0.0,
+          "specificity": 0.9949,
+          "precision": 0.0,
+          "auc": 0.5509,
+          "sel_acc": 0.5393,
+          "tp": 0,
+          "fp": 1,
+          "tn": 197,
+          "fn": 50
+        },
+        {
+          "acc": 0.7984,
+          "recall": 0.04,
+          "specificity": 0.9899,
+          "precision": 0.5,
+          "auc": 0.661,
+          "sel_acc": 0.6512,
+          "tp": 2,
+          "fp": 2,
+          "tn": 196,
+          "fn": 48
+        }
+      ],
+      "cross_client": {
+        "acc": 0.7933,
+        "recall": 0.0121,
+        "specificity": 0.9918,
+        "precision": 0.2727,
+        "auc": 0.6597,
+        "sel_acc": 0.6897,
+        "tp": 3,
+        "fp": 8,
+        "tn": 968,
+        "fn": 245
+      }
+    },
+    "SCC>200|rulefit": {
+      "target": "SCC>200",
+      "col": "SCC",
+      "thresh": 200.0,
+      "pos_frac": 0.2026,
+      "n_clients": 8,
+      "dur_s": 3.0,
+      "in_fed": {
+        "acc": {
+          "mean": 0.7943,
+          "sd": 0.0057
+        },
+        "recall": {
+          "mean": 0.1733,
+          "sd": 0.0957
+        },
+        "specificity": {
+          "mean": 0.9511,
+          "sd": 0.0312
+        },
+        "precision": {
+          "mean": 0.5298,
+          "sd": 0.0969
+        },
+        "auc": {
+          "mean": 0.6774,
+          "sd": 0.0384
+        },
+        "sel_acc": {
+          "mean": 0.6548,
+          "sd": 0.0429
+        }
+      },
+      "in_fed_seeds": [
+        {
+          "acc": 0.8024,
+          "recall": 0.04,
+          "specificity": 0.9949,
+          "precision": 0.6667,
+          "auc": 0.7259,
+          "sel_acc": 0.7154,
+          "tp": 2,
+          "fp": 1,
+          "tn": 197,
+          "fn": 48
+        },
+        {
+          "acc": 0.7903,
+          "recall": 0.22,
+          "specificity": 0.9343,
+          "precision": 0.4583,
+          "auc": 0.6321,
+          "sel_acc": 0.6239,
+          "tp": 11,
+          "fp": 13,
+          "tn": 185,
+          "fn": 39
+        },
+        {
+          "acc": 0.7903,
+          "recall": 0.26,
+          "specificity": 0.9242,
+          "precision": 0.4643,
+          "auc": 0.6743,
+          "sel_acc": 0.625,
+          "tp": 13,
+          "fp": 15,
+          "tn": 183,
+          "fn": 37
+        }
+      ],
+      "cross_client": {
+        "acc": 0.7835,
+        "recall": 0.1008,
+        "specificity": 0.957,
+        "precision": 0.3731,
+        "auc": 0.6707,
+        "sel_acc": 0.6915,
+        "tp": 25,
+        "fp": 42,
+        "tn": 934,
+        "fn": 223
+      }
+    },
+    "SCC>200|nn_fedprox": {
+      "target": "SCC>200",
+      "col": "SCC",
+      "thresh": 200.0,
+      "pos_frac": 0.2026,
+      "n_clients": 8,
+      "dur_s": 154.2,
+      "in_fed": {
+        "acc": {
+          "mean": 0.7997,
+          "sd": 0.0019
+        },
+        "recall": {
+          "mean": 0.0133,
+          "sd": 0.0189
+        },
+        "specificity": {
+          "mean": 0.9983,
+          "sd": 0.0024
+        },
+        "precision": {
+          "mean": 0.6667,
+          "sd": 0.0
+        },
+        "auc": {
+          "mean": 0.6859,
+          "sd": 0.0389
+        },
+        "sel_acc": {
+          "mean": 0.6901,
+          "sd": 0.0794
+        }
+      },
+      "in_fed_seeds": [
+        {
+          "acc": 0.7984,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "auc": 0.7294,
+          "sel_acc": 0.7424,
+          "tp": 0,
+          "fp": 0,
+          "tn": 198,
+          "fn": 50
+        },
+        {
+          "acc": 0.7984,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "auc": 0.6349,
+          "sel_acc": 0.578,
+          "tp": 0,
+          "fp": 0,
+          "tn": 198,
+          "fn": 50
+        },
+        {
+          "acc": 0.8024,
+          "recall": 0.04,
+          "specificity": 0.9949,
+          "precision": 0.6667,
+          "auc": 0.6935,
+          "sel_acc": 0.75,
+          "tp": 2,
+          "fp": 1,
+          "tn": 197,
+          "fn": 48
+        }
+      ],
+      "cross_client": {
+        "acc": 0.7974,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "precision": null,
+        "auc": 0.6837,
+        "sel_acc": 0.7637,
+        "tp": 0,
+        "fp": 0,
+        "tn": 976,
+        "fn": 248
+      }
+    }
+  },
+  "config": {
+    "csv": "C:\\Users\\ziyou.tian\\Desktop\\Milk Near Infared Data\\data_table.csv",
+    "group": "SET",
+    "cow_clients": 0,
+    "n_basis": 10,
+    "methods": [
+      "fedavg_logistic",
+      "rulefit",
+      "nn_fedprox"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "targets": [
+      "Fat",
+      "Prot",
+      "Lact",
+      "Urea",
+      "SCC_med",
+      "SCC>200"
+    ],
+    "out": "00_eda/milk_gradient.json"
+  },
+  "meta": {
+    "n": 1224,
+    "group": "SET"
+  }
+}

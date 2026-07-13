@@ -1,0 +1,239 @@
+{
+  "config": {
+    "K": 8,
+    "margin": 0.03,
+    "aggregator_model": "gpt-oss-120b",
+    "mock": false,
+    "skip_preflight": false,
+    "out": null
+  },
+  "K": 8,
+  "llm_order": [
+    "NDVI",
+    "NDRE",
+    "GNDVI",
+    "PSRI",
+    "SR",
+    "GI",
+    "Cl_rededge",
+    "CIgreen",
+    "PRI",
+    "BRI2",
+    "CTR2",
+    "mNDVI705",
+    "REP_nm",
+    "rededge_slope",
+    "red_trough_depth",
+    "water970_depth",
+    "nir_plateau_norm",
+    "green_peak_norm",
+    "nir940_depth",
+    "nir_ratio_930_860",
+    "nir_ratio_950_800",
+    "WBI",
+    "nir_slope_900_1000",
+    "NPQI",
+    "SIPI",
+    "NPCI",
+    "NDWI970",
+    "PSSRb",
+    "CRI",
+    "ARI"
+  ],
+  "folds": {
+    "Tray1": {
+      "LLM": {
+        "spearman": -0.31,
+        "precision_at_K": 0.125,
+        "topK": [
+          "NDVI",
+          "NDRE",
+          "GNDVI",
+          "PSRI",
+          "SR",
+          "GI",
+          "Cl_rededge",
+          "CIgreen"
+        ]
+      },
+      "reg": {
+        "spearman": 0.126,
+        "precision_at_K": 0.625,
+        "topK": [
+          "mNDVI705",
+          "nir_ratio_930_860",
+          "PSRI",
+          "PRI",
+          "CTR2",
+          "PSSRb",
+          "SIPI",
+          "ARI"
+        ]
+      },
+      "train_auc": {
+        "spearman": -0.452,
+        "precision_at_K": 0.125,
+        "topK": [
+          "CTR2",
+          "PSSRb",
+          "nir_plateau_norm",
+          "CRI",
+          "ARI",
+          "mNDVI705",
+          "red_trough_depth",
+          "NDRE"
+        ]
+      },
+      "_n_noninv": 12
+    },
+    "Tray3": {
+      "LLM": {
+        "spearman": 0.001,
+        "precision_at_K": 0.625,
+        "topK": [
+          "NDVI",
+          "NDRE",
+          "GNDVI",
+          "PSRI",
+          "SR",
+          "GI",
+          "Cl_rededge",
+          "CIgreen"
+        ]
+      },
+      "reg": {
+        "spearman": 0.191,
+        "precision_at_K": 0.875,
+        "topK": [
+          "nir_ratio_930_860",
+          "PRI",
+          "PSRI",
+          "mNDVI705",
+          "CTR2",
+          "nir_ratio_950_800",
+          "ARI",
+          "NPCI"
+        ]
+      },
+      "train_auc": {
+        "spearman": 0.504,
+        "precision_at_K": 1.0,
+        "topK": [
+          "CTR2",
+          "PSSRb",
+          "CRI",
+          "PRI",
+          "mNDVI705",
+          "nir_plateau_norm",
+          "red_trough_depth",
+          "NDVI"
+        ]
+      },
+      "_n_noninv": 23
+    },
+    "Tray4": {
+      "LLM": {
+        "spearman": -0.012,
+        "precision_at_K": 0.75,
+        "topK": [
+          "NDVI",
+          "NDRE",
+          "GNDVI",
+          "PSRI",
+          "SR",
+          "GI",
+          "Cl_rededge",
+          "CIgreen"
+        ]
+      },
+      "reg": {
+        "spearman": 0.239,
+        "precision_at_K": 1.0,
+        "topK": [
+          "nir_ratio_930_860",
+          "PRI",
+          "ARI",
+          "CTR2",
+          "nir_ratio_950_800",
+          "mNDVI705",
+          "PSRI",
+          "NPCI"
+        ]
+      },
+      "train_auc": {
+        "spearman": 0.679,
+        "precision_at_K": 0.875,
+        "topK": [
+          "CTR2",
+          "PSSRb",
+          "CRI",
+          "mNDVI705",
+          "red_trough_depth",
+          "nir_plateau_norm",
+          "CIgreen",
+          "NDVI"
+        ]
+      },
+      "_n_noninv": 25
+    },
+    "Tray5": {
+      "LLM": {
+        "spearman": -0.227,
+        "precision_at_K": 0.75,
+        "topK": [
+          "NDVI",
+          "NDRE",
+          "GNDVI",
+          "PSRI",
+          "SR",
+          "GI",
+          "Cl_rededge",
+          "CIgreen"
+        ]
+      },
+      "reg": {
+        "spearman": 0.594,
+        "precision_at_K": 1.0,
+        "topK": [
+          "nir_ratio_930_860",
+          "CTR2",
+          "PRI",
+          "ARI",
+          "mNDVI705",
+          "PSRI",
+          "nir_slope_900_1000",
+          "nir_ratio_950_800"
+        ]
+      },
+      "train_auc": {
+        "spearman": 0.296,
+        "precision_at_K": 0.75,
+        "topK": [
+          "CRI",
+          "mNDVI705",
+          "CIgreen",
+          "PSSRb",
+          "CTR2",
+          "GNDVI",
+          "red_trough_depth",
+          "NDVI"
+        ]
+      },
+      "_n_noninv": 26
+    }
+  },
+  "agg": {
+    "LLM": {
+      "spearman": -0.137,
+      "precision_at_K": 0.562
+    },
+    "reg": {
+      "spearman": 0.287,
+      "precision_at_K": 0.875
+    },
+    "train_auc": {
+      "spearman": 0.257,
+      "precision_at_K": 0.688
+    }
+  }
+}

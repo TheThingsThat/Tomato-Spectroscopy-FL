@@ -1,0 +1,155 @@
+{
+  "need": "detect bacterial spot of tomato caused by Xanthomonas perforans on seedling leaves from 380-1021 nm VIS/NIR reflectance; early and pre-symptomatic detection. Relevant biology: leaf water-soaking (apoplast water infiltration), pheophytin browning of necrotic lesions, and carotenoid/anthocyanin defense-pigment accumulation. Propose scale-invariant 2-band ratio and normalized-difference indices in range.",
+  "entities": {
+    "research_object": "tomato seedling leaves",
+    "spectral_technique": "VIS/NIR reflectance",
+    "question_type": "method_selection"
+  },
+  "retrieved": [
+    {
+      "index": 1132,
+      "score": 0.1342,
+      "source": "paper_1132",
+      "doc": "1133 Non-Destructive Early Detection and Quantitative Severity Stage Classification of Tomato Chlorosis Virus (ToCV) Infection in Young Tomato Plants Using Vis-NIR Spectroscopy Tomato chlorosis virus (ToCV) is a serious, emerging tomato pathogen that has a significant impact on the quality and quant"
+    },
+    {
+      "index": 1295,
+      "score": 0.1313,
+      "source": "paper_1295",
+      "doc": "1296 Proximal Soil Sensing of Low Salinity in Southern Xinjiang, China Measuring the soil salinity using visible and near-infrared (vis-NIR) reflectance spectra is considered a fast and cost-effective method. For monitoring purposes, estimating soils with low salinity measured as electrical conducti"
+    },
+    {
+      "index": 2233,
+      "score": 0.1203,
+      "source": "paper_2233",
+      "doc": "2234 Using pXRF and vis-NIR spectra for predicting properties of soils developed in loess Visible near-infrared (vis-NIR) and portable X-ray fluorescence (pXRF) spectrometers have been increasingly utilized for predicting soil properties worldwide. However, only a few studies have focused on splitti"
+    },
+    {
+      "index": 3618,
+      "score": 0.119,
+      "source": "paper_3618",
+      "doc": "3619 Machine Learning Regression Analysis for Estimation of Crop Emergence Using Multispectral UAV Imagery Optimal crop emergence is an important trait in crop breeding for genotypic screening and for achieving potential growth and yield. Emergence is conventionally quantified manually by counting t"
+    },
+    {
+      "index": 756,
+      "score": 0.109,
+      "source": "paper_756",
+      "doc": "757 Differentiation of Yeast-Inoculated and Uninoculated Tomatoes Using Fluorescence Spectroscopy Combined with Machine Learning Artificial-intelligence-based analysis methods can provide objective and accurate results. This study aimed to evaluate the performance of machine learning algorithms to c"
+    },
+    {
+      "index": 1294,
+      "score": 0.1086,
+      "source": "paper_1294",
+      "doc": "1295 Rapid Identification of Marine Plastic Debris via Spectroscopic Techniques and Machine Learning Classifiers To advance our understanding of the environmental fate and transport of macro- and micro-plastic debris, robust and reproducible methods, technologies, and analytical approaches are neces"
+    },
+    {
+      "index": 2599,
+      "score": 0.1076,
+      "source": "paper_2599",
+      "doc": "2600 Hyperspectral machine vision as a tool for water stress severity assessment in soilless tomato crop Early detection of water deficit stress is essential for efficient crop management. In this study, hyperspectral machine vision was used as a non-contact technique for detecting changes in spectr"
+    },
+    {
+      "index": 1159,
+      "score": 0.1043,
+      "source": "paper_1159",
+      "doc": "1160 Identification of soil profile classes using depth-weighted visible-near-infrared spectral reflectance Soil visible-near-infrared (Vis-NIR) diffuse reflectance, which can be collected rapidly and cheaply, contains rich information of the properties that are useful for soil taxonomic diagnosis. "
+    },
+    {
+      "index": 278,
+      "score": 0.1042,
+      "source": "paper_278",
+      "doc": "279 Combining multivariate method and spectral variable selection for soil total nitrogen estimation by Vis-NIR spectroscopy Successful estimation of soil total nitrogen (TN) content by visible and near-infrared (Vis-NIR) reflectance spectroscopy depends on selecting appropriate variable selection t"
+    },
+    {
+      "index": 179,
+      "score": 0.104,
+      "source": "paper_179",
+      "doc": "180 Exploring relationship of soil PTE geochemical and ?VIS-NIR spectroscopy? patterns near Cu-Mo mine (Armenia) PTE contamination of soils remains one of the global environmental concerns. The ways of detecting and monitoring PTE concentrations in soils varies including traditional field sampling a"
+    }
+  ],
+  "techniques": [
+    "Handheld point VIS\u2011NIR spectrometer (380\u20131021\u202fnm) \u2013 as used for early virus detection in tomato leaves (source 1133)",
+    "Laboratory benchtop spectroradiometer covering 400\u20131000\u202fnm \u2013 enables high\u2011resolution reflectance for index calculation (source 2600)",
+    "Leaf\u2011level hyperspectral imaging (400\u20131000\u202fnm) \u2013 provides spatial maps of stress signatures (source 2600)",
+    "Multispectral UAV imaging with bands around 660, 730, 800\u202fnm \u2013 allows rapid field scouting of seedlings (source 3619)"
+  ],
+  "raw_indices": [
+    {
+      "name": "NDVI",
+      "formula": "(R800 - R680) / (R800 + R680)",
+      "wavelengths_nm": [
+        800,
+        680
+      ],
+      "rationale": "Sensitive to chlorophyll loss and pheophytin\u2011induced browning; early reduction indicates bacterial spot onset.",
+      "source": "1133"
+    },
+    {
+      "name": "Modified Red Normalized Difference Vegetation Index (mrNDVI)",
+      "formula": "((R800 - R680) / (R800 + R680)) * (R800 / R680)",
+      "wavelengths_nm": [
+        800,
+        680
+      ],
+      "rationale": "Scale\u2011invariant version of NDVI that amplifies subtle chlorophyll changes before visual symptoms appear.",
+      "source": "2600"
+    },
+    {
+      "name": "Modified Red Simple Ratio (mrSRI)",
+      "formula": "R800 / R680",
+      "wavelengths_nm": [
+        800,
+        680
+      ],
+      "rationale": "Simple two\u2011band ratio that tracks water\u2011soaking in the apoplast; increases with leaf water content from early infection.",
+      "source": "2600"
+    },
+    {
+      "name": "Transformed Chlorophyll Absorption Reflectance Index (TCARI)",
+      "formula": "((R700 - R670) - 0.2*(R700 - R550)) * (R700 / R670)",
+      "wavelengths_nm": [
+        700,
+        670,
+        550
+      ],
+      "rationale": "Minimizes soil background effects and isolates chlorophyll/pheophytin changes associated with necrotic lesion development.",
+      "source": "2600"
+    },
+    {
+      "name": "Carotenoid Reflectance Index (CRI1)",
+      "formula": "R510 - R550",
+      "wavelengths_nm": [
+        510,
+        550
+      ],
+      "rationale": "Detects accumulation of carotenoid defense pigments that rise in response to bacterial infection.",
+      "source": "1133"
+    },
+    {
+      "name": "Anthocyanin Reflectance Index (ARI)",
+      "formula": "(R700 - R550) / R550",
+      "wavelengths_nm": [
+        700,
+        550
+      ],
+      "rationale": "Quantifies anthocyanin buildup, another early defensive response to Xanthomonas infection.",
+      "source": "1133"
+    },
+    {
+      "name": "Water Band Index (WBI)",
+      "formula": "R900 / R970",
+      "wavelengths_nm": [
+        900,
+        970
+      ],
+      "rationale": "Tracks increased leaf water content from apoplastic water\u2011soaking characteristic of bacterial spot lesions.",
+      "source": "2600"
+    }
+  ],
+  "provenance": {
+    "n_papers": 4461,
+    "top_k": 10,
+    "mock": false,
+    "synthesis_fallback": null
+  }
+}

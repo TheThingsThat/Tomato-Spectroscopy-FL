@@ -5,3 +5,9 @@ __pycache__/
 .DS_Store
 .ipynb_checkpoints/
 00_eda/*.log
+
+# vendored SDAAP corpus (third-party data — re-fetch via scripts/fetch_sdaap.py; PROVENANCE.md/Instruction.md kept)
+tomato_fl/sdaap/data/*.csv
+tomato_fl/sdaap/data/*.xlsx
+# nested third-party git repo (auto-cot) — not committed here
+third_party/auto-cot/

@@ -1,0 +1,247 @@
+{
+  "cells": {
+    "verification": {
+      "infed": {
+        "unverified": {
+          "per": {
+            "Tray1": 0.4167,
+            "Tray3": 0.8696,
+            "Tray4": 0.9524,
+            "Tray5": 0.75
+          },
+          "general": 0.7472
+        },
+        "verified": {
+          "per": {
+            "Tray1": 0.4167,
+            "Tray3": 0.8696,
+            "Tray4": 0.9524,
+            "Tray5": 0.75
+          },
+          "general": 0.7472
+        },
+        "verdicts": [
+          {
+            "rule": "IF CTR2 <= 0.6 THEN healthy",
+            "features": [
+              "CTR2"
+            ],
+            "verdict": "infed_only",
+            "consistent": false,
+            "direction_match": true,
+            "consensus_signs": {
+              "CTR2": 1.0
+            }
+          }
+        ],
+        "n_all": 1,
+        "n_infed": 1
+      },
+      "cold": {
+        "held": {
+          "Tray1": {
+            "all_acc": 0.4667,
+            "n_all": 2,
+            "verified_safe_acc": 0.4667,
+            "n_safe": 2,
+            "verdicts": [
+              {
+                "rule": "IF PRI > -0.005 THEN healthy",
+                "features": [
+                  "PRI"
+                ],
+                "verdict": "transfer_safe",
+                "consistent": true,
+                "direction_match": true,
+                "consensus_signs": {
+                  "PRI": -1.0
+                }
+              },
+              {
+                "rule": "IF CTR2 > 0.7 THEN diseased",
+                "features": [
+                  "CTR2"
+                ],
+                "verdict": "transfer_safe",
+                "consistent": true,
+                "direction_match": true,
+                "consensus_signs": {
+                  "CTR2": 1.0
+                }
+              }
+            ]
+          },
+          "Tray3": {
+            "all_acc": 0.8739,
+            "n_all": 1,
+            "verified_safe_acc": 0.6036,
+            "n_safe": 0,
+            "verdicts": [
+              {
+                "rule": "IF CTR2 <= 0.6 THEN healthy",
+                "features": [
+                  "CTR2"
+                ],
+                "verdict": "infed_only",
+                "consistent": false,
+                "direction_match": true,
+                "consensus_signs": {
+                  "CTR2": 1.0
+                }
+              }
+            ]
+          },
+          "Tray4": {
+            "all_acc": 0.6863,
+            "n_all": 2,
+            "verified_safe_acc": 0.6863,
+            "n_safe": 2,
+            "verdicts": [
+              {
+                "rule": "IF nir_ratio_930_860 > 0.28 THEN healthy",
+                "features": [
+                  "nir_ratio_930_860"
+                ],
+                "verdict": "transfer_safe",
+                "consistent": true,
+                "direction_match": true,
+                "consensus_signs": {
+                  "nir_ratio_930_860": -1.0
+                }
+              },
+              {
+                "rule": "IF PRI <= 0 THEN diseased",
+                "features": [
+                  "PRI"
+                ],
+                "verdict": "transfer_safe",
+                "consistent": true,
+                "direction_match": true,
+                "consensus_signs": {
+                  "PRI": -1.0
+                }
+              }
+            ]
+          },
+          "Tray5": {
+            "all_acc": 0.6768,
+            "n_all": 2,
+            "verified_safe_acc": 0.6061,
+            "n_safe": 0,
+            "verdicts": [
+              {
+                "rule": "IF NDRE > 0.01 THEN healthy",
+                "features": [
+                  "NDRE"
+                ],
+                "verdict": "infed_only",
+                "consistent": false,
+                "direction_match": false,
+                "consensus_signs": {
+                  "NDRE": 1.0
+                }
+              },
+              {
+                "rule": "IF CTR2 > 0.8 THEN diseased",
+                "features": [
+                  "CTR2"
+                ],
+                "verdict": "infed_only",
+                "consistent": false,
+                "direction_match": true,
+                "consensus_signs": {
+                  "CTR2": 1.0
+                }
+              }
+            ]
+          }
+        },
+        "MEAN_all": 0.6759,
+        "MEAN_verified_safe": 0.5907
+      },
+      "_dur_s": 276.9
+    },
+    "llm_showwork": {
+      "infed": {
+        "per": {
+          "Tray1": 0.7083,
+          "Tray3": 0.6087,
+          "Tray4": 0.7619,
+          "Tray5": 0.75
+        },
+        "general": 0.7072,
+        "rules": [
+          "IF nir_ratio_930_860 > 0.25 THEN healthy"
+        ]
+      },
+      "cold": {
+        "held": {
+          "Tray1": {
+            "all_acc": 0.2333,
+            "n_all": 1
+          },
+          "Tray3": {
+            "all_acc": 0.6847,
+            "n_all": 1
+          },
+          "Tray4": {
+            "all_acc": 0.7059,
+            "n_all": 1
+          },
+          "Tray5": {
+            "all_acc": 0.6768,
+            "n_all": 3
+          }
+        },
+        "MEAN_all": 0.5752
+      },
+      "_dur_s": 203.6
+    },
+    "rb_showwork": {
+      "infed": {
+        "per": {
+          "Tray1": 0.5,
+          "Tray3": 0.6087,
+          "Tray4": 0.619,
+          "Tray5": 0.6
+        },
+        "general": 0.5819,
+        "rules": []
+      },
+      "cold": {
+        "held": {
+          "Tray1": {
+            "all_acc": 0.45,
+            "n_all": 3
+          },
+          "Tray3": {
+            "all_acc": 0.7117,
+            "n_all": 2
+          },
+          "Tray4": {
+            "all_acc": 0.7549,
+            "n_all": 2
+          },
+          "Tray5": {
+            "all_acc": 0.6061,
+            "n_all": 0
+          }
+        },
+        "MEAN_all": 0.6307
+      },
+      "_dur_s": 375.0
+    }
+  },
+  "config": {
+    "seed": 0,
+    "eval_examples": 16,
+    "rounds": 4,
+    "concurrency": 8,
+    "client_model": "llama-3.1-8b-instruct",
+    "aggregator_model": "gpt-oss-120b",
+    "mock": false,
+    "resume": false,
+    "skip_preflight": true,
+    "out": null
+  }
+}

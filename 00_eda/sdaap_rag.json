@@ -1,0 +1,147 @@
+{
+  "need": "detect disease on tomato leaves from visible and near-infrared reflectance spectroscopy, no specific disease",
+  "entities": {
+    "research_object": "tomato leaves",
+    "spectral_technique": "visible and near-infrared reflectance",
+    "question_type": "method_selection"
+  },
+  "retrieved": [
+    {
+      "index": 2840,
+      "score": 0.2117,
+      "source": "paper_2840",
+      "doc": "2841 Detection of early blight and late blight diseases on tomato leaves using hyperspectral imaging This study investigated the potential of using hyperspectral imaging for detecting different diseases on tomato leaves. One hundred and twenty healthy, one hundred and twenty early blight and seventy"
+    },
+    {
+      "index": 1885,
+      "score": 0.1606,
+      "source": "paper_1885",
+      "doc": "1886 Fast detection of peroxidase (POD) activity in tomato leaves which infected with Botrytis cinerea using hyperspectral imaging Tomatoes are cultivated around the world and gray mold is one of its most prominent and destructive diseases. An early disease detection method can decrease losses cause"
+    },
+    {
+      "index": 1132,
+      "score": 0.1485,
+      "source": "paper_1132",
+      "doc": "1133 Non-Destructive Early Detection and Quantitative Severity Stage Classification of Tomato Chlorosis Virus (ToCV) Infection in Young Tomato Plants Using Vis-NIR Spectroscopy Tomato chlorosis virus (ToCV) is a serious, emerging tomato pathogen that has a significant impact on the quality and quant"
+    },
+    {
+      "index": 2708,
+      "score": 0.132,
+      "source": "paper_2708",
+      "doc": "2709 Comparison of Classic Classifiers, Metaheuristic Algorithms and Convolutional Neural Networks in Hyperspectral Classification of Nitrogen Treatment in Tomato Leaves Tomato is an agricultural product of great economic importance because it is one of the most consumed vegetables in the world. The"
+    },
+    {
+      "index": 2540,
+      "score": 0.13,
+      "source": "paper_2540",
+      "doc": "2541 NONDESTRUCTIVE QUANTITATIVE ANALYSIS OF WATER POTENTIAL OF TOMATO LEAVES USING ONLINE HYPERSPECTRAL IMAGING SYSTEM Tomatoes have different water requirements in each growing period. Excessive water use or insufficient water supply will affect the growth and yield of tomato plants. Therefore, pr"
+    },
+    {
+      "index": 1795,
+      "score": 0.1249,
+      "source": "paper_1795",
+      "doc": "1796 Leaf-based species classification of hybrid cherry tomato plants by using hyperspectral imaging Approaches based on near infrared hyperspectral imaging (NIR-HSI) technology combined with machine learning have been developed to classify the leaves of hybrid cherry tomatoes and then identify the "
+    },
+    {
+      "index": 254,
+      "score": 0.1172,
+      "source": "paper_254",
+      "doc": "255 Visible and near-infrared spectroscopy and deep learning application for the qualitative and quantitative investigation of nitrogen status in cotton leaves Leaf nitrogen concentration (LNC) is a critical indicator of crop nutrient status. In this study, the feasibility of using visible and near-"
+    },
+    {
+      "index": 756,
+      "score": 0.1153,
+      "source": "paper_756",
+      "doc": "757 Differentiation of Yeast-Inoculated and Uninoculated Tomatoes Using Fluorescence Spectroscopy Combined with Machine Learning Artificial-intelligence-based analysis methods can provide objective and accurate results. This study aimed to evaluate the performance of machine learning algorithms to c"
+    },
+    {
+      "index": 1420,
+      "score": 0.1148,
+      "source": "paper_1420",
+      "doc": "1421 A cloud computing-based approach using the visible near-infrared spectrum to classify greenhouse tomato plants under water stress The objective of this study was to evaluate the potential of cloud computing technology for classifying protected tomato plants under different watering treatments. "
+    },
+    {
+      "index": 2599,
+      "score": 0.1139,
+      "source": "paper_2599",
+      "doc": "2600 Hyperspectral machine vision as a tool for water stress severity assessment in soilless tomato crop Early detection of water deficit stress is essential for efficient crop management. In this study, hyperspectral machine vision was used as a non-contact technique for detecting changes in spectr"
+    }
+  ],
+  "techniques": [
+    "Visible\u2013Near Infrared (Vis\u2011NIR) reflectance spectroscopy (380\u20131023\u202fnm)",
+    "Hyperspectral imaging (pixel\u2011wise Vis\u2011NIR spectra)",
+    "Extreme Learning Machine (ELM) classifier",
+    "Support Vector Machine (SVM) classifier",
+    "Convolutional Neural Network (CNN) classifier",
+    "Partial Least Squares Discriminant Analysis (PLS\u2011DA)"
+  ],
+  "raw_indices": [
+    {
+      "name": "NDVI",
+      "formula": "(R800 - R680) / (R800 + R680)",
+      "wavelengths_nm": [
+        800,
+        680
+      ],
+      "rationale": "General vegetation vigor index; sensitive to chlorophyll loss caused by many foliar diseases.",
+      "source": "2600 \u2013 water\u2011stress study that employed NDVI\u2011type indices for tomato leaves"
+    },
+    {
+      "name": "Modified Red\u2011Edge NDVI (RENDVI)",
+      "formula": "(R715 - R696) / (R715 + R696)",
+      "wavelengths_nm": [
+        715,
+        696
+      ],
+      "rationale": "Uses the red\u2011edge region where disease\u2011induced pigment and structural changes are pronounced; the 696\u202fnm and 715\u202fnm bands were identified as most discriminative for early\u2011blight detection.",
+      "source": "2841 \u2013 early\u2011blight/late\u2011blight hyperspectral study (selected wavelengths 696\u202fnm, 715\u202fnm)"
+    },
+    {
+      "name": "Blue/Green Ratio (BGR)",
+      "formula": "R442 / R508",
+      "wavelengths_nm": [
+        442,
+        508
+      ],
+      "rationale": "Blue and green reflectance respond to leaf surface scattering and pigment alterations; the 442\u202fnm and 508\u202fnm bands were among the five optimal wavelengths for disease classification.",
+      "source": "2841 \u2013 early\u2011blight/late\u2011blight hyperspectral study (selected wavelengths 442\u202fnm, 508\u202fnm)"
+    },
+    {
+      "name": "Green/Red Ratio (GRR)",
+      "formula": "R573 / R696",
+      "wavelengths_nm": [
+        573,
+        696
+      ],
+      "rationale": "Captures changes in chlorophyll absorption (green) relative to red\u2011edge reflectance; both wavelengths were highlighted as disease\u2011sensitive in the tomato blight work.",
+      "source": "2841 \u2013 early\u2011blight/late\u2011blight hyperspectral study (selected wavelengths 573\u202fnm, 696\u202fnm)"
+    },
+    {
+      "name": "Modified Red Simple Ratio (mRSR)",
+      "formula": "(R800 - R680) / (R800 + R680)",
+      "wavelengths_nm": [
+        800,
+        680
+      ],
+      "rationale": "A variant of NDVI that emphasizes the NIR\u2011red contrast; shown to increase with water\u2011stress and can also reflect disease\u2011related canopy thinning.",
+      "source": "2600 \u2013 water\u2011stress study reporting mrSRI/mrNDVI using 800\u202fnm and 680\u202fnm"
+    },
+    {
+      "name": "Transformed Chlorophyll Absorption Reflectance Index (TCARI)",
+      "formula": "(R700 - R670) - 0.2 * (R700 - R550) * (R700 / R670)",
+      "wavelengths_nm": [
+        700,
+        670,
+        550
+      ],
+      "rationale": "Specifically designed to isolate chlorophyll absorption while minimizing soil background; chlorophyll degradation is a common early symptom of many tomato diseases.",
+      "source": "2600 \u2013 water\u2011stress study that evaluated TCARI for tomato leaf chlorophyll changes"
+    }
+  ],
+  "provenance": {
+    "n_papers": 4461,
+    "top_k": 10,
+    "mock": false,
+    "synthesis_fallback": null
+  }
+}

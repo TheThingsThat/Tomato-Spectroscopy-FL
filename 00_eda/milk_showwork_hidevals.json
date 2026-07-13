@@ -1,0 +1,280 @@
+{
+  "cells": {
+    "rb_showwork|0": {
+      "infed": {
+        "per": {
+          "W1": 0.8281,
+          "W2": 0.8421,
+          "W3": 0.875,
+          "W4": 0.8333,
+          "W5": 0.7647,
+          "W6": 0.7647,
+          "W7": 0.7647,
+          "W8": 0.7273
+        },
+        "general": 0.8,
+        "rules": [],
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 198,
+          "fn": 50,
+          "n": 248,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7984,
+          "per_tray": {
+            "W1": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 53,
+              "fn": 11,
+              "n": 64,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8281
+            },
+            "W2": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 32,
+              "fn": 6,
+              "n": 38,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8421
+            },
+            "W3": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 14,
+              "fn": 2,
+              "n": 16,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.875
+            },
+            "W4": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 10,
+              "fn": 2,
+              "n": 12,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8333
+            },
+            "W5": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W6": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 13,
+              "fn": 4,
+              "n": 17,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W7": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 26,
+              "fn": 8,
+              "n": 34,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7647
+            },
+            "W8": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 24,
+              "fn": 9,
+              "n": 33,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7273
+            }
+          }
+        }
+      },
+      "cold": {
+        "held": {
+          "W1": {
+            "all_acc": 0.8291,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 262,
+              "fn": 54,
+              "n": 316,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8291
+            }
+          },
+          "W2": {
+            "all_acc": 0.8526,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 162,
+              "fn": 28,
+              "n": 190,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8526
+            }
+          },
+          "W3": {
+            "all_acc": 0.8481,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 67,
+              "fn": 12,
+              "n": 79,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8481
+            }
+          },
+          "W4": {
+            "all_acc": 0.8305,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 49,
+              "fn": 10,
+              "n": 59,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.8305
+            }
+          },
+          "W5": {
+            "all_acc": 0.7651,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 39,
+              "n": 166,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7651
+            }
+          },
+          "W6": {
+            "all_acc": 0.7619,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 64,
+              "fn": 20,
+              "n": 84,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7619
+            }
+          },
+          "W7": {
+            "all_acc": 0.756,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 127,
+              "fn": 41,
+              "n": 168,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.756
+            }
+          },
+          "W8": {
+            "all_acc": 0.7284,
+            "n_all": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 118,
+              "fn": 44,
+              "n": 162,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "precision": null,
+              "accuracy": 0.7284
+            }
+          }
+        },
+        "MEAN_all": 0.7965,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 976,
+          "fn": 248,
+          "n": 1224,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "precision": null,
+          "accuracy": 0.7974
+        }
+      },
+      "_dur_s": 637.3
+    }
+  },
+  "config": {
+    "csv": "C:\\Users\\ziyou.tian\\Desktop\\Milk Near Infared Data\\data_table.csv",
+    "group": "SET",
+    "cow_clients": 0,
+    "methods": [
+      "rb_showwork"
+    ],
+    "seeds": [
+      0
+    ],
+    "eval_examples": 16,
+    "rounds": 4,
+    "concurrency": 8,
+    "client_model": "llama-3.1-8b-instruct",
+    "aggregator_model": "gpt-oss-120b",
+    "capture_prompts": 20,
+    "hide_values": true,
+    "mock": false,
+    "resume": false,
+    "skip_preflight": false,
+    "out": "00_eda/milk_showwork_hidevals.json"
+  }
+}

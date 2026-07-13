@@ -1,0 +1,5800 @@
+{
+  "cells": {
+    "infed_tray_logistic_fedavg_raw_s0": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.8333,
+          "f1": 0.8421
+        },
+        "Tray3": {
+          "acc": 0.8824,
+          "f1": 0.9
+        },
+        "Tray4": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray5": {
+          "acc": 0.9333,
+          "f1": 0.9474
+        }
+      },
+      "general_acc": 0.9123,
+      "general_f1": 0.9224,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedavg",
+      "rep": "raw",
+      "seed": 0,
+      "_type": "logistic_infed",
+      "_dur_s": 2.48
+    },
+    "infed_tray_logistic_fedavg_bspline10_s0": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.8333,
+          "f1": 0.8333
+        },
+        "Tray3": {
+          "acc": 0.9118,
+          "f1": 0.9268
+        },
+        "Tray4": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray5": {
+          "acc": 0.9,
+          "f1": 0.9143
+        }
+      },
+      "general_acc": 0.9113,
+      "general_f1": 0.9186,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedavg",
+      "rep": "bspline10",
+      "seed": 0,
+      "_type": "logistic_infed",
+      "_dur_s": 1.54
+    },
+    "infed_tray_logistic_fedprox_raw_s0": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.8333,
+          "f1": 0.8421
+        },
+        "Tray3": {
+          "acc": 0.8824,
+          "f1": 0.9
+        },
+        "Tray4": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray5": {
+          "acc": 0.9333,
+          "f1": 0.9474
+        }
+      },
+      "general_acc": 0.9123,
+      "general_f1": 0.9224,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedprox",
+      "rep": "raw",
+      "seed": 0,
+      "_type": "logistic_infed",
+      "_dur_s": 2.32
+    },
+    "infed_tray_logistic_fedprox_bspline10_s0": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.8333,
+          "f1": 0.8333
+        },
+        "Tray3": {
+          "acc": 0.9118,
+          "f1": 0.9268
+        },
+        "Tray4": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray5": {
+          "acc": 0.9,
+          "f1": 0.9143
+        }
+      },
+      "general_acc": 0.9113,
+      "general_f1": 0.9186,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedprox",
+      "rep": "bspline10",
+      "seed": 0,
+      "_type": "logistic_infed",
+      "_dur_s": 2.2
+    },
+    "infed_tray_logistic_fedopt_raw_s0": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.8889,
+          "f1": 0.8947
+        },
+        "Tray3": {
+          "acc": 0.8824,
+          "f1": 0.9
+        },
+        "Tray4": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray5": {
+          "acc": 0.9333,
+          "f1": 0.9444
+        }
+      },
+      "general_acc": 0.9262,
+      "general_f1": 0.9348,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedopt",
+      "rep": "raw",
+      "seed": 0,
+      "_type": "logistic_infed",
+      "_dur_s": 1.61
+    },
+    "infed_tray_logistic_fedopt_bspline10_s0": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.8056,
+          "f1": 0.8108
+        },
+        "Tray3": {
+          "acc": 0.9412,
+          "f1": 0.9524
+        },
+        "Tray4": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray5": {
+          "acc": 0.9,
+          "f1": 0.9143
+        }
+      },
+      "general_acc": 0.9117,
+      "general_f1": 0.9194,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedopt",
+      "rep": "bspline10",
+      "seed": 0,
+      "_type": "logistic_infed",
+      "_dur_s": 1.52
+    },
+    "infed_tray_logistic_fedadam_raw_s0": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.8333,
+          "f1": 0.8421
+        },
+        "Tray3": {
+          "acc": 0.9118,
+          "f1": 0.9268
+        },
+        "Tray4": {
+          "acc": 0.9677,
+          "f1": 0.9744
+        },
+        "Tray5": {
+          "acc": 0.9333,
+          "f1": 0.9444
+        }
+      },
+      "general_acc": 0.9115,
+      "general_f1": 0.9219,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedadam",
+      "rep": "raw",
+      "seed": 0,
+      "_type": "logistic_infed",
+      "_dur_s": 1.66
+    },
+    "infed_tray_logistic_fedadam_bspline10_s0": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.8056,
+          "f1": 0.8108
+        },
+        "Tray3": {
+          "acc": 0.9706,
+          "f1": 0.9756
+        },
+        "Tray4": {
+          "acc": 0.9677,
+          "f1": 0.9744
+        },
+        "Tray5": {
+          "acc": 0.9,
+          "f1": 0.9143
+        }
+      },
+      "general_acc": 0.911,
+      "general_f1": 0.9188,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedadam",
+      "rep": "bspline10",
+      "seed": 0,
+      "_type": "logistic_infed",
+      "_dur_s": 1.5
+    },
+    "infed_random_logistic_fedavg_raw_s0": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9722,
+          "f1": 0.9744
+        },
+        "R1": {
+          "acc": 0.9167,
+          "f1": 0.9231
+        },
+        "R2": {
+          "acc": 0.9167,
+          "f1": 0.9189
+        },
+        "R3": {
+          "acc": 0.9722,
+          "f1": 0.9744
+        }
+      },
+      "general_acc": 0.9445,
+      "general_f1": 0.9477,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedavg",
+      "rep": "raw",
+      "seed": 0,
+      "_type": "logistic_infed",
+      "_dur_s": 1.42
+    },
+    "infed_random_logistic_fedavg_bspline10_s0": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9167,
+          "f1": 0.9268
+        },
+        "R1": {
+          "acc": 0.9444,
+          "f1": 0.95
+        },
+        "R2": {
+          "acc": 0.9444,
+          "f1": 0.9474
+        },
+        "R3": {
+          "acc": 0.9167,
+          "f1": 0.9268
+        }
+      },
+      "general_acc": 0.9305,
+      "general_f1": 0.9377,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedavg",
+      "rep": "bspline10",
+      "seed": 0,
+      "_type": "logistic_infed",
+      "_dur_s": 1.49
+    },
+    "infed_random_logistic_fedprox_raw_s0": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9722,
+          "f1": 0.9744
+        },
+        "R1": {
+          "acc": 0.9167,
+          "f1": 0.9231
+        },
+        "R2": {
+          "acc": 0.9167,
+          "f1": 0.9189
+        },
+        "R3": {
+          "acc": 0.9722,
+          "f1": 0.9744
+        }
+      },
+      "general_acc": 0.9445,
+      "general_f1": 0.9477,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedprox",
+      "rep": "raw",
+      "seed": 0,
+      "_type": "logistic_infed",
+      "_dur_s": 2.29
+    },
+    "infed_random_logistic_fedprox_bspline10_s0": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9167,
+          "f1": 0.9268
+        },
+        "R1": {
+          "acc": 0.9444,
+          "f1": 0.95
+        },
+        "R2": {
+          "acc": 0.9444,
+          "f1": 0.9474
+        },
+        "R3": {
+          "acc": 0.9167,
+          "f1": 0.9268
+        }
+      },
+      "general_acc": 0.9305,
+      "general_f1": 0.9377,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedprox",
+      "rep": "bspline10",
+      "seed": 0,
+      "_type": "logistic_infed",
+      "_dur_s": 2.25
+    },
+    "infed_random_logistic_fedopt_raw_s0": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9444,
+          "f1": 0.9474
+        },
+        "R1": {
+          "acc": 0.9167,
+          "f1": 0.9189
+        },
+        "R2": {
+          "acc": 0.9167,
+          "f1": 0.9189
+        },
+        "R3": {
+          "acc": 0.9444,
+          "f1": 0.95
+        }
+      },
+      "general_acc": 0.9305,
+      "general_f1": 0.9338,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedopt",
+      "rep": "raw",
+      "seed": 0,
+      "_type": "logistic_infed",
+      "_dur_s": 1.57
+    },
+    "infed_random_logistic_fedopt_bspline10_s0": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9167,
+          "f1": 0.9268
+        },
+        "R1": {
+          "acc": 0.9167,
+          "f1": 0.9231
+        },
+        "R2": {
+          "acc": 0.9444,
+          "f1": 0.9474
+        },
+        "R3": {
+          "acc": 0.9167,
+          "f1": 0.9268
+        }
+      },
+      "general_acc": 0.9236,
+      "general_f1": 0.931,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedopt",
+      "rep": "bspline10",
+      "seed": 0,
+      "_type": "logistic_infed",
+      "_dur_s": 1.45
+    },
+    "infed_random_logistic_fedadam_raw_s0": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9444,
+          "f1": 0.9474
+        },
+        "R1": {
+          "acc": 0.9167,
+          "f1": 0.9189
+        },
+        "R2": {
+          "acc": 0.9444,
+          "f1": 0.9444
+        },
+        "R3": {
+          "acc": 0.9444,
+          "f1": 0.9474
+        }
+      },
+      "general_acc": 0.9375,
+      "general_f1": 0.9395,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedadam",
+      "rep": "raw",
+      "seed": 0,
+      "_type": "logistic_infed",
+      "_dur_s": 1.52
+    },
+    "infed_random_logistic_fedadam_bspline10_s0": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9167,
+          "f1": 0.9268
+        },
+        "R1": {
+          "acc": 0.9167,
+          "f1": 0.9231
+        },
+        "R2": {
+          "acc": 0.9444,
+          "f1": 0.9474
+        },
+        "R3": {
+          "acc": 0.9167,
+          "f1": 0.9268
+        }
+      },
+      "general_acc": 0.9236,
+      "general_f1": 0.931,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedadam",
+      "rep": "bspline10",
+      "seed": 0,
+      "_type": "logistic_infed",
+      "_dur_s": 1.52
+    },
+    "infed_tray_logistic_fedavg_raw_s1": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.8056,
+          "f1": 0.8205
+        },
+        "Tray3": {
+          "acc": 0.9118,
+          "f1": 0.9302
+        },
+        "Tray4": {
+          "acc": 0.9677,
+          "f1": 0.9744
+        },
+        "Tray5": {
+          "acc": 0.9,
+          "f1": 0.9189
+        }
+      },
+      "general_acc": 0.8963,
+      "general_f1": 0.911,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedavg",
+      "rep": "raw",
+      "seed": 1,
+      "_type": "logistic_infed",
+      "_dur_s": 1.57
+    },
+    "infed_tray_logistic_fedavg_bspline10_s1": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.8611,
+          "f1": 0.8718
+        },
+        "Tray3": {
+          "acc": 0.9118,
+          "f1": 0.9268
+        },
+        "Tray4": {
+          "acc": 0.9677,
+          "f1": 0.9744
+        },
+        "Tray5": {
+          "acc": 0.9,
+          "f1": 0.9189
+        }
+      },
+      "general_acc": 0.9101,
+      "general_f1": 0.923,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedavg",
+      "rep": "bspline10",
+      "seed": 1,
+      "_type": "logistic_infed",
+      "_dur_s": 1.66
+    },
+    "infed_tray_logistic_fedprox_raw_s1": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.8056,
+          "f1": 0.8205
+        },
+        "Tray3": {
+          "acc": 0.9118,
+          "f1": 0.9302
+        },
+        "Tray4": {
+          "acc": 0.9677,
+          "f1": 0.9744
+        },
+        "Tray5": {
+          "acc": 0.9,
+          "f1": 0.9189
+        }
+      },
+      "general_acc": 0.8963,
+      "general_f1": 0.911,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedprox",
+      "rep": "raw",
+      "seed": 1,
+      "_type": "logistic_infed",
+      "_dur_s": 2.46
+    },
+    "infed_tray_logistic_fedprox_bspline10_s1": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.8333,
+          "f1": 0.8421
+        },
+        "Tray3": {
+          "acc": 0.9118,
+          "f1": 0.9268
+        },
+        "Tray4": {
+          "acc": 0.9677,
+          "f1": 0.9744
+        },
+        "Tray5": {
+          "acc": 0.9,
+          "f1": 0.9189
+        }
+      },
+      "general_acc": 0.9032,
+      "general_f1": 0.9156,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedprox",
+      "rep": "bspline10",
+      "seed": 1,
+      "_type": "logistic_infed",
+      "_dur_s": 2.49
+    },
+    "infed_tray_logistic_fedopt_raw_s1": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.8333,
+          "f1": 0.85
+        },
+        "Tray3": {
+          "acc": 0.9118,
+          "f1": 0.9302
+        },
+        "Tray4": {
+          "acc": 0.9677,
+          "f1": 0.9744
+        },
+        "Tray5": {
+          "acc": 0.9,
+          "f1": 0.9189
+        }
+      },
+      "general_acc": 0.9032,
+      "general_f1": 0.9184,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedopt",
+      "rep": "raw",
+      "seed": 1,
+      "_type": "logistic_infed",
+      "_dur_s": 1.7
+    },
+    "infed_tray_logistic_fedopt_bspline10_s1": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.8889,
+          "f1": 0.8947
+        },
+        "Tray3": {
+          "acc": 0.9412,
+          "f1": 0.9524
+        },
+        "Tray4": {
+          "acc": 0.9355,
+          "f1": 0.9474
+        },
+        "Tray5": {
+          "acc": 0.9,
+          "f1": 0.9189
+        }
+      },
+      "general_acc": 0.9164,
+      "general_f1": 0.9284,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedopt",
+      "rep": "bspline10",
+      "seed": 1,
+      "_type": "logistic_infed",
+      "_dur_s": 1.55
+    },
+    "infed_tray_logistic_fedadam_raw_s1": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.8333,
+          "f1": 0.8421
+        },
+        "Tray3": {
+          "acc": 0.9412,
+          "f1": 0.9545
+        },
+        "Tray4": {
+          "acc": 0.9355,
+          "f1": 0.9474
+        },
+        "Tray5": {
+          "acc": 0.8667,
+          "f1": 0.8889
+        }
+      },
+      "general_acc": 0.8942,
+      "general_f1": 0.9082,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedadam",
+      "rep": "raw",
+      "seed": 1,
+      "_type": "logistic_infed",
+      "_dur_s": 1.43
+    },
+    "infed_tray_logistic_fedadam_bspline10_s1": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.8889,
+          "f1": 0.8947
+        },
+        "Tray3": {
+          "acc": 0.9706,
+          "f1": 0.9756
+        },
+        "Tray4": {
+          "acc": 0.9355,
+          "f1": 0.9474
+        },
+        "Tray5": {
+          "acc": 0.9,
+          "f1": 0.9189
+        }
+      },
+      "general_acc": 0.9237,
+      "general_f1": 0.9342,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedadam",
+      "rep": "bspline10",
+      "seed": 1,
+      "_type": "logistic_infed",
+      "_dur_s": 1.67
+    },
+    "infed_random_logistic_fedavg_raw_s1": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9167,
+          "f1": 0.9189
+        },
+        "R1": {
+          "acc": 0.8611,
+          "f1": 0.878
+        },
+        "R2": {
+          "acc": 0.8889,
+          "f1": 0.8947
+        },
+        "R3": {
+          "acc": 0.8611,
+          "f1": 0.8837
+        }
+      },
+      "general_acc": 0.882,
+      "general_f1": 0.8938,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedavg",
+      "rep": "raw",
+      "seed": 1,
+      "_type": "logistic_infed",
+      "_dur_s": 1.73
+    },
+    "infed_random_logistic_fedavg_bspline10_s1": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9444,
+          "f1": 0.9474
+        },
+        "R1": {
+          "acc": 0.8611,
+          "f1": 0.878
+        },
+        "R2": {
+          "acc": 0.9167,
+          "f1": 0.9231
+        },
+        "R3": {
+          "acc": 0.8611,
+          "f1": 0.878
+        }
+      },
+      "general_acc": 0.8958,
+      "general_f1": 0.9066,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedavg",
+      "rep": "bspline10",
+      "seed": 1,
+      "_type": "logistic_infed",
+      "_dur_s": 1.68
+    },
+    "infed_random_logistic_fedprox_raw_s1": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9167,
+          "f1": 0.9189
+        },
+        "R1": {
+          "acc": 0.8611,
+          "f1": 0.878
+        },
+        "R2": {
+          "acc": 0.8889,
+          "f1": 0.8947
+        },
+        "R3": {
+          "acc": 0.8611,
+          "f1": 0.8837
+        }
+      },
+      "general_acc": 0.882,
+      "general_f1": 0.8938,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedprox",
+      "rep": "raw",
+      "seed": 1,
+      "_type": "logistic_infed",
+      "_dur_s": 2.11
+    },
+    "infed_random_logistic_fedprox_bspline10_s1": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9444,
+          "f1": 0.9474
+        },
+        "R1": {
+          "acc": 0.8611,
+          "f1": 0.878
+        },
+        "R2": {
+          "acc": 0.9167,
+          "f1": 0.9231
+        },
+        "R3": {
+          "acc": 0.8611,
+          "f1": 0.878
+        }
+      },
+      "general_acc": 0.8958,
+      "general_f1": 0.9066,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedprox",
+      "rep": "bspline10",
+      "seed": 1,
+      "_type": "logistic_infed",
+      "_dur_s": 2.09
+    },
+    "infed_random_logistic_fedopt_raw_s1": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9444,
+          "f1": 0.9474
+        },
+        "R1": {
+          "acc": 0.8611,
+          "f1": 0.8718
+        },
+        "R2": {
+          "acc": 0.8333,
+          "f1": 0.8333
+        },
+        "R3": {
+          "acc": 0.75,
+          "f1": 0.7805
+        }
+      },
+      "general_acc": 0.8472,
+      "general_f1": 0.8582,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedopt",
+      "rep": "raw",
+      "seed": 1,
+      "_type": "logistic_infed",
+      "_dur_s": 1.67
+    },
+    "infed_random_logistic_fedopt_bspline10_s1": {
+      "per_client": {
+        "R0": {
+          "acc": 0.8889,
+          "f1": 0.8947
+        },
+        "R1": {
+          "acc": 0.8889,
+          "f1": 0.9
+        },
+        "R2": {
+          "acc": 0.8889,
+          "f1": 0.9
+        },
+        "R3": {
+          "acc": 0.8611,
+          "f1": 0.8837
+        }
+      },
+      "general_acc": 0.882,
+      "general_f1": 0.8946,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedopt",
+      "rep": "bspline10",
+      "seed": 1,
+      "_type": "logistic_infed",
+      "_dur_s": 1.68
+    },
+    "infed_random_logistic_fedadam_raw_s1": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9167,
+          "f1": 0.9189
+        },
+        "R1": {
+          "acc": 0.8611,
+          "f1": 0.878
+        },
+        "R2": {
+          "acc": 0.8889,
+          "f1": 0.8947
+        },
+        "R3": {
+          "acc": 0.8056,
+          "f1": 0.8293
+        }
+      },
+      "general_acc": 0.8681,
+      "general_f1": 0.8802,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedadam",
+      "rep": "raw",
+      "seed": 1,
+      "_type": "logistic_infed",
+      "_dur_s": 1.7
+    },
+    "infed_random_logistic_fedadam_bspline10_s1": {
+      "per_client": {
+        "R0": {
+          "acc": 0.8889,
+          "f1": 0.8947
+        },
+        "R1": {
+          "acc": 0.8889,
+          "f1": 0.9048
+        },
+        "R2": {
+          "acc": 0.8889,
+          "f1": 0.8947
+        },
+        "R3": {
+          "acc": 0.8611,
+          "f1": 0.8837
+        }
+      },
+      "general_acc": 0.882,
+      "general_f1": 0.8945,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedadam",
+      "rep": "bspline10",
+      "seed": 1,
+      "_type": "logistic_infed",
+      "_dur_s": 1.47
+    },
+    "infed_tray_logistic_fedavg_raw_s2": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.9722,
+          "f1": 0.973
+        },
+        "Tray3": {
+          "acc": 0.8529,
+          "f1": 0.878
+        },
+        "Tray4": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray5": {
+          "acc": 0.9667,
+          "f1": 0.973
+        }
+      },
+      "general_acc": 0.9479,
+      "general_f1": 0.956,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedavg",
+      "rep": "raw",
+      "seed": 2,
+      "_type": "logistic_infed",
+      "_dur_s": 1.45
+    },
+    "infed_tray_logistic_fedavg_bspline10_s2": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.9167,
+          "f1": 0.9189
+        },
+        "Tray3": {
+          "acc": 0.8529,
+          "f1": 0.878
+        },
+        "Tray4": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray5": {
+          "acc": 0.9667,
+          "f1": 0.973
+        }
+      },
+      "general_acc": 0.9341,
+      "general_f1": 0.9425,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedavg",
+      "rep": "bspline10",
+      "seed": 2,
+      "_type": "logistic_infed",
+      "_dur_s": 1.41
+    },
+    "infed_tray_logistic_fedprox_raw_s2": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.9722,
+          "f1": 0.973
+        },
+        "Tray3": {
+          "acc": 0.8529,
+          "f1": 0.878
+        },
+        "Tray4": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray5": {
+          "acc": 0.9667,
+          "f1": 0.973
+        }
+      },
+      "general_acc": 0.9479,
+      "general_f1": 0.956,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedprox",
+      "rep": "raw",
+      "seed": 2,
+      "_type": "logistic_infed",
+      "_dur_s": 2.04
+    },
+    "infed_tray_logistic_fedprox_bspline10_s2": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.9167,
+          "f1": 0.9189
+        },
+        "Tray3": {
+          "acc": 0.8529,
+          "f1": 0.878
+        },
+        "Tray4": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray5": {
+          "acc": 0.9667,
+          "f1": 0.973
+        }
+      },
+      "general_acc": 0.9341,
+      "general_f1": 0.9425,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedprox",
+      "rep": "bspline10",
+      "seed": 2,
+      "_type": "logistic_infed",
+      "_dur_s": 2.49
+    },
+    "infed_tray_logistic_fedopt_raw_s2": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.9444,
+          "f1": 0.9444
+        },
+        "Tray3": {
+          "acc": 0.8824,
+          "f1": 0.9048
+        },
+        "Tray4": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray5": {
+          "acc": 0.9333,
+          "f1": 0.9444
+        }
+      },
+      "general_acc": 0.94,
+      "general_f1": 0.9484,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedopt",
+      "rep": "raw",
+      "seed": 2,
+      "_type": "logistic_infed",
+      "_dur_s": 1.65
+    },
+    "infed_tray_logistic_fedopt_bspline10_s2": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.9167,
+          "f1": 0.9189
+        },
+        "Tray3": {
+          "acc": 0.8824,
+          "f1": 0.9048
+        },
+        "Tray4": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray5": {
+          "acc": 0.9667,
+          "f1": 0.973
+        }
+      },
+      "general_acc": 0.9415,
+      "general_f1": 0.9492,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedopt",
+      "rep": "bspline10",
+      "seed": 2,
+      "_type": "logistic_infed",
+      "_dur_s": 1.72
+    },
+    "infed_tray_logistic_fedadam_raw_s2": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.8611,
+          "f1": 0.8649
+        },
+        "Tray3": {
+          "acc": 0.9412,
+          "f1": 0.9545
+        },
+        "Tray4": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray5": {
+          "acc": 0.8333,
+          "f1": 0.8485
+        }
+      },
+      "general_acc": 0.9089,
+      "general_f1": 0.917,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedadam",
+      "rep": "raw",
+      "seed": 2,
+      "_type": "logistic_infed",
+      "_dur_s": 1.67
+    },
+    "infed_tray_logistic_fedadam_bspline10_s2": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.9167,
+          "f1": 0.9189
+        },
+        "Tray3": {
+          "acc": 0.8235,
+          "f1": 0.85
+        },
+        "Tray4": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray5": {
+          "acc": 0.9667,
+          "f1": 0.973
+        }
+      },
+      "general_acc": 0.9267,
+      "general_f1": 0.9355,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedadam",
+      "rep": "bspline10",
+      "seed": 2,
+      "_type": "logistic_infed",
+      "_dur_s": 1.44
+    },
+    "infed_random_logistic_fedavg_raw_s2": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9167,
+          "f1": 0.9189
+        },
+        "R1": {
+          "acc": 0.9444,
+          "f1": 0.9474
+        },
+        "R2": {
+          "acc": 0.9444,
+          "f1": 0.95
+        },
+        "R3": {
+          "acc": 0.9722,
+          "f1": 0.973
+        }
+      },
+      "general_acc": 0.9444,
+      "general_f1": 0.9473,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedavg",
+      "rep": "raw",
+      "seed": 2,
+      "_type": "logistic_infed",
+      "_dur_s": 1.75
+    },
+    "infed_random_logistic_fedavg_bspline10_s2": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9167,
+          "f1": 0.9231
+        },
+        "R1": {
+          "acc": 0.9722,
+          "f1": 0.973
+        },
+        "R2": {
+          "acc": 0.8333,
+          "f1": 0.8421
+        },
+        "R3": {
+          "acc": 0.9444,
+          "f1": 0.9444
+        }
+      },
+      "general_acc": 0.9166,
+      "general_f1": 0.9206,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedavg",
+      "rep": "bspline10",
+      "seed": 2,
+      "_type": "logistic_infed",
+      "_dur_s": 1.66
+    },
+    "infed_random_logistic_fedprox_raw_s2": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9167,
+          "f1": 0.9189
+        },
+        "R1": {
+          "acc": 0.9444,
+          "f1": 0.9474
+        },
+        "R2": {
+          "acc": 0.9444,
+          "f1": 0.95
+        },
+        "R3": {
+          "acc": 0.9722,
+          "f1": 0.973
+        }
+      },
+      "general_acc": 0.9444,
+      "general_f1": 0.9473,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedprox",
+      "rep": "raw",
+      "seed": 2,
+      "_type": "logistic_infed",
+      "_dur_s": 2.49
+    },
+    "infed_random_logistic_fedprox_bspline10_s2": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9167,
+          "f1": 0.9231
+        },
+        "R1": {
+          "acc": 0.9722,
+          "f1": 0.973
+        },
+        "R2": {
+          "acc": 0.8333,
+          "f1": 0.8421
+        },
+        "R3": {
+          "acc": 0.9444,
+          "f1": 0.9444
+        }
+      },
+      "general_acc": 0.9166,
+      "general_f1": 0.9206,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedprox",
+      "rep": "bspline10",
+      "seed": 2,
+      "_type": "logistic_infed",
+      "_dur_s": 2.3
+    },
+    "infed_random_logistic_fedopt_raw_s2": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9167,
+          "f1": 0.9189
+        },
+        "R1": {
+          "acc": 0.9444,
+          "f1": 0.9474
+        },
+        "R2": {
+          "acc": 0.9444,
+          "f1": 0.95
+        },
+        "R3": {
+          "acc": 0.9722,
+          "f1": 0.973
+        }
+      },
+      "general_acc": 0.9444,
+      "general_f1": 0.9473,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedopt",
+      "rep": "raw",
+      "seed": 2,
+      "_type": "logistic_infed",
+      "_dur_s": 1.67
+    },
+    "infed_random_logistic_fedopt_bspline10_s2": {
+      "per_client": {
+        "R0": {
+          "acc": 0.8611,
+          "f1": 0.8649
+        },
+        "R1": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "R2": {
+          "acc": 0.8611,
+          "f1": 0.8718
+        },
+        "R3": {
+          "acc": 0.9722,
+          "f1": 0.973
+        }
+      },
+      "general_acc": 0.9236,
+      "general_f1": 0.9274,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedopt",
+      "rep": "bspline10",
+      "seed": 2,
+      "_type": "logistic_infed",
+      "_dur_s": 1.49
+    },
+    "infed_random_logistic_fedadam_raw_s2": {
+      "per_client": {
+        "R0": {
+          "acc": 0.8611,
+          "f1": 0.8649
+        },
+        "R1": {
+          "acc": 0.9444,
+          "f1": 0.9474
+        },
+        "R2": {
+          "acc": 0.9444,
+          "f1": 0.95
+        },
+        "R3": {
+          "acc": 0.9722,
+          "f1": 0.973
+        }
+      },
+      "general_acc": 0.9305,
+      "general_f1": 0.9338,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedadam",
+      "rep": "raw",
+      "seed": 2,
+      "_type": "logistic_infed",
+      "_dur_s": 1.68
+    },
+    "infed_random_logistic_fedadam_bspline10_s2": {
+      "per_client": {
+        "R0": {
+          "acc": 0.8611,
+          "f1": 0.8649
+        },
+        "R1": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "R2": {
+          "acc": 0.8889,
+          "f1": 0.8947
+        },
+        "R3": {
+          "acc": 0.9444,
+          "f1": 0.9444
+        }
+      },
+      "general_acc": 0.9236,
+      "general_f1": 0.926,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedadam",
+      "rep": "bspline10",
+      "seed": 2,
+      "_type": "logistic_infed",
+      "_dur_s": 1.65
+    },
+    "cold_loto_tray_logistic_fedavg_raw_s0": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.6167,
+          "f1": 0.7013
+        },
+        "Tray3": {
+          "acc": 0.8739,
+          "f1": 0.8923
+        },
+        "Tray4": {
+          "acc": 0.9216,
+          "f1": 0.9375
+        },
+        "Tray5": {
+          "acc": 0.8586,
+          "f1": 0.8727
+        }
+      },
+      "general_acc": 0.8177,
+      "general_f1": 0.8509,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedavg",
+      "rep": "raw",
+      "seed": 0,
+      "_type": "logistic_cold",
+      "_dur_s": 6.22
+    },
+    "cold_loto_tray_logistic_fedavg_bspline10_s0": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.7417,
+          "f1": 0.7634
+        },
+        "Tray3": {
+          "acc": 0.7748,
+          "f1": 0.7967
+        },
+        "Tray4": {
+          "acc": 0.9706,
+          "f1": 0.9771
+        },
+        "Tray5": {
+          "acc": 0.9495,
+          "f1": 0.9587
+        }
+      },
+      "general_acc": 0.8592,
+      "general_f1": 0.874,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedavg",
+      "rep": "bspline10",
+      "seed": 0,
+      "_type": "logistic_cold",
+      "_dur_s": 5.0
+    },
+    "cold_loto_tray_logistic_fedprox_raw_s0": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.6167,
+          "f1": 0.7013
+        },
+        "Tray3": {
+          "acc": 0.8739,
+          "f1": 0.8923
+        },
+        "Tray4": {
+          "acc": 0.9216,
+          "f1": 0.9375
+        },
+        "Tray5": {
+          "acc": 0.8586,
+          "f1": 0.8727
+        }
+      },
+      "general_acc": 0.8177,
+      "general_f1": 0.8509,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedprox",
+      "rep": "raw",
+      "seed": 0,
+      "_type": "logistic_cold",
+      "_dur_s": 7.64
+    },
+    "cold_loto_tray_logistic_fedprox_bspline10_s0": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.7417,
+          "f1": 0.7634
+        },
+        "Tray3": {
+          "acc": 0.7748,
+          "f1": 0.7967
+        },
+        "Tray4": {
+          "acc": 0.9706,
+          "f1": 0.9771
+        },
+        "Tray5": {
+          "acc": 0.9495,
+          "f1": 0.9587
+        }
+      },
+      "general_acc": 0.8592,
+      "general_f1": 0.874,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedprox",
+      "rep": "bspline10",
+      "seed": 0,
+      "_type": "logistic_cold",
+      "_dur_s": 7.22
+    },
+    "cold_loto_tray_logistic_fedopt_raw_s0": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.625,
+          "f1": 0.717
+        },
+        "Tray3": {
+          "acc": 0.9009,
+          "f1": 0.9147
+        },
+        "Tray4": {
+          "acc": 0.9118,
+          "f1": 0.9302
+        },
+        "Tray5": {
+          "acc": 0.899,
+          "f1": 0.9138
+        }
+      },
+      "general_acc": 0.8342,
+      "general_f1": 0.8689,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedopt",
+      "rep": "raw",
+      "seed": 0,
+      "_type": "logistic_cold",
+      "_dur_s": 5.18
+    },
+    "cold_loto_tray_logistic_fedopt_bspline10_s0": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.75,
+          "f1": 0.7917
+        },
+        "Tray3": {
+          "acc": 0.8649,
+          "f1": 0.8819
+        },
+        "Tray4": {
+          "acc": 0.951,
+          "f1": 0.9618
+        },
+        "Tray5": {
+          "acc": 0.9495,
+          "f1": 0.9587
+        }
+      },
+      "general_acc": 0.8789,
+      "general_f1": 0.8985,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedopt",
+      "rep": "bspline10",
+      "seed": 0,
+      "_type": "logistic_cold",
+      "_dur_s": 5.19
+    },
+    "cold_loto_tray_logistic_fedadam_raw_s0": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.55,
+          "f1": 0.6494
+        },
+        "Tray3": {
+          "acc": 0.9189,
+          "f1": 0.9323
+        },
+        "Tray4": {
+          "acc": 0.902,
+          "f1": 0.9219
+        },
+        "Tray5": {
+          "acc": 0.8788,
+          "f1": 0.8947
+        }
+      },
+      "general_acc": 0.8124,
+      "general_f1": 0.8496,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedadam",
+      "rep": "raw",
+      "seed": 0,
+      "_type": "logistic_cold",
+      "_dur_s": 5.52
+    },
+    "cold_loto_tray_logistic_fedadam_bspline10_s0": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.65,
+          "f1": 0.72
+        },
+        "Tray3": {
+          "acc": 0.8649,
+          "f1": 0.8819
+        },
+        "Tray4": {
+          "acc": 0.9608,
+          "f1": 0.9697
+        },
+        "Tray5": {
+          "acc": 0.9394,
+          "f1": 0.95
+        }
+      },
+      "general_acc": 0.8538,
+      "general_f1": 0.8804,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedadam",
+      "rep": "bspline10",
+      "seed": 0,
+      "_type": "logistic_cold",
+      "_dur_s": 5.02
+    },
+    "cold_loto_random_logistic_fedavg_raw_s0": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9661,
+          "f1": 0.9688
+        },
+        "R1": {
+          "acc": 0.8889,
+          "f1": 0.8943
+        },
+        "R2": {
+          "acc": 0.8889,
+          "f1": 0.896
+        },
+        "R3": {
+          "acc": 0.9231,
+          "f1": 0.9302
+        }
+      },
+      "general_acc": 0.9167,
+      "general_f1": 0.9223,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedavg",
+      "rep": "raw",
+      "seed": 0,
+      "_type": "logistic_cold",
+      "_dur_s": 5.2
+    },
+    "cold_loto_random_logistic_fedavg_bspline10_s0": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9237,
+          "f1": 0.9302
+        },
+        "R1": {
+          "acc": 0.9573,
+          "f1": 0.9606
+        },
+        "R2": {
+          "acc": 0.906,
+          "f1": 0.9106
+        },
+        "R3": {
+          "acc": 0.8974,
+          "f1": 0.9048
+        }
+      },
+      "general_acc": 0.9211,
+      "general_f1": 0.9265,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedavg",
+      "rep": "bspline10",
+      "seed": 0,
+      "_type": "logistic_cold",
+      "_dur_s": 5.15
+    },
+    "cold_loto_random_logistic_fedprox_raw_s0": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9661,
+          "f1": 0.9688
+        },
+        "R1": {
+          "acc": 0.8889,
+          "f1": 0.8943
+        },
+        "R2": {
+          "acc": 0.8889,
+          "f1": 0.896
+        },
+        "R3": {
+          "acc": 0.9231,
+          "f1": 0.9302
+        }
+      },
+      "general_acc": 0.9167,
+      "general_f1": 0.9223,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedprox",
+      "rep": "raw",
+      "seed": 0,
+      "_type": "logistic_cold",
+      "_dur_s": 8.02
+    },
+    "cold_loto_random_logistic_fedprox_bspline10_s0": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9237,
+          "f1": 0.9302
+        },
+        "R1": {
+          "acc": 0.9573,
+          "f1": 0.9606
+        },
+        "R2": {
+          "acc": 0.906,
+          "f1": 0.9106
+        },
+        "R3": {
+          "acc": 0.8974,
+          "f1": 0.9048
+        }
+      },
+      "general_acc": 0.9211,
+      "general_f1": 0.9265,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedprox",
+      "rep": "bspline10",
+      "seed": 0,
+      "_type": "logistic_cold",
+      "_dur_s": 7.75
+    },
+    "cold_loto_random_logistic_fedopt_raw_s0": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9322,
+          "f1": 0.9375
+        },
+        "R1": {
+          "acc": 0.906,
+          "f1": 0.9106
+        },
+        "R2": {
+          "acc": 0.8974,
+          "f1": 0.9048
+        },
+        "R3": {
+          "acc": 0.9402,
+          "f1": 0.9449
+        }
+      },
+      "general_acc": 0.9189,
+      "general_f1": 0.9245,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedopt",
+      "rep": "raw",
+      "seed": 0,
+      "_type": "logistic_cold",
+      "_dur_s": 5.46
+    },
+    "cold_loto_random_logistic_fedopt_bspline10_s0": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9407,
+          "f1": 0.9466
+        },
+        "R1": {
+          "acc": 0.9402,
+          "f1": 0.9449
+        },
+        "R2": {
+          "acc": 0.9231,
+          "f1": 0.9268
+        },
+        "R3": {
+          "acc": 0.8974,
+          "f1": 0.9062
+        }
+      },
+      "general_acc": 0.9254,
+      "general_f1": 0.9311,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedopt",
+      "rep": "bspline10",
+      "seed": 0,
+      "_type": "logistic_cold",
+      "_dur_s": 5.27
+    },
+    "cold_loto_random_logistic_fedadam_raw_s0": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9237,
+          "f1": 0.928
+        },
+        "R1": {
+          "acc": 0.9231,
+          "f1": 0.928
+        },
+        "R2": {
+          "acc": 0.8889,
+          "f1": 0.896
+        },
+        "R3": {
+          "acc": 0.8974,
+          "f1": 0.9032
+        }
+      },
+      "general_acc": 0.9083,
+      "general_f1": 0.9138,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedadam",
+      "rep": "raw",
+      "seed": 0,
+      "_type": "logistic_cold",
+      "_dur_s": 5.42
+    },
+    "cold_loto_random_logistic_fedadam_bspline10_s0": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9492,
+          "f1": 0.9538
+        },
+        "R1": {
+          "acc": 0.9573,
+          "f1": 0.9612
+        },
+        "R2": {
+          "acc": 0.9316,
+          "f1": 0.9355
+        },
+        "R3": {
+          "acc": 0.9145,
+          "f1": 0.9206
+        }
+      },
+      "general_acc": 0.9381,
+      "general_f1": 0.9428,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedadam",
+      "rep": "bspline10",
+      "seed": 0,
+      "_type": "logistic_cold",
+      "_dur_s": 5.22
+    },
+    "cold_loto_tray_logistic_fedavg_raw_s1": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.65,
+          "f1": 0.7273
+        },
+        "Tray3": {
+          "acc": 0.8018,
+          "f1": 0.8254
+        },
+        "Tray4": {
+          "acc": 0.9216,
+          "f1": 0.9375
+        },
+        "Tray5": {
+          "acc": 0.8687,
+          "f1": 0.8829
+        }
+      },
+      "general_acc": 0.8105,
+      "general_f1": 0.8433,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedavg",
+      "rep": "raw",
+      "seed": 1,
+      "_type": "logistic_cold",
+      "_dur_s": 5.34
+    },
+    "cold_loto_tray_logistic_fedavg_bspline10_s1": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.7417,
+          "f1": 0.7634
+        },
+        "Tray3": {
+          "acc": 0.7568,
+          "f1": 0.7769
+        },
+        "Tray4": {
+          "acc": 0.9608,
+          "f1": 0.9692
+        },
+        "Tray5": {
+          "acc": 0.9293,
+          "f1": 0.9412
+        }
+      },
+      "general_acc": 0.8471,
+      "general_f1": 0.8627,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedavg",
+      "rep": "bspline10",
+      "seed": 1,
+      "_type": "logistic_cold",
+      "_dur_s": 5.2
+    },
+    "cold_loto_tray_logistic_fedprox_raw_s1": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.65,
+          "f1": 0.7273
+        },
+        "Tray3": {
+          "acc": 0.8018,
+          "f1": 0.8254
+        },
+        "Tray4": {
+          "acc": 0.9216,
+          "f1": 0.9375
+        },
+        "Tray5": {
+          "acc": 0.8687,
+          "f1": 0.8829
+        }
+      },
+      "general_acc": 0.8105,
+      "general_f1": 0.8433,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedprox",
+      "rep": "raw",
+      "seed": 1,
+      "_type": "logistic_cold",
+      "_dur_s": 7.97
+    },
+    "cold_loto_tray_logistic_fedprox_bspline10_s1": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.7417,
+          "f1": 0.7634
+        },
+        "Tray3": {
+          "acc": 0.7568,
+          "f1": 0.7769
+        },
+        "Tray4": {
+          "acc": 0.9608,
+          "f1": 0.9692
+        },
+        "Tray5": {
+          "acc": 0.9293,
+          "f1": 0.9412
+        }
+      },
+      "general_acc": 0.8471,
+      "general_f1": 0.8627,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedprox",
+      "rep": "bspline10",
+      "seed": 1,
+      "_type": "logistic_cold",
+      "_dur_s": 7.63
+    },
+    "cold_loto_tray_logistic_fedopt_raw_s1": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.65,
+          "f1": 0.7308
+        },
+        "Tray3": {
+          "acc": 0.8739,
+          "f1": 0.8906
+        },
+        "Tray4": {
+          "acc": 0.9412,
+          "f1": 0.9531
+        },
+        "Tray5": {
+          "acc": 0.899,
+          "f1": 0.9138
+        }
+      },
+      "general_acc": 0.841,
+      "general_f1": 0.8721,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedopt",
+      "rep": "raw",
+      "seed": 1,
+      "_type": "logistic_cold",
+      "_dur_s": 5.32
+    },
+    "cold_loto_tray_logistic_fedopt_bspline10_s1": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.7417,
+          "f1": 0.7832
+        },
+        "Tray3": {
+          "acc": 0.8378,
+          "f1": 0.8548
+        },
+        "Tray4": {
+          "acc": 0.9608,
+          "f1": 0.9692
+        },
+        "Tray5": {
+          "acc": 0.9495,
+          "f1": 0.9587
+        }
+      },
+      "general_acc": 0.8724,
+      "general_f1": 0.8915,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedopt",
+      "rep": "bspline10",
+      "seed": 1,
+      "_type": "logistic_cold",
+      "_dur_s": 5.2
+    },
+    "cold_loto_tray_logistic_fedadam_raw_s1": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.6417,
+          "f1": 0.7152
+        },
+        "Tray3": {
+          "acc": 0.9009,
+          "f1": 0.9147
+        },
+        "Tray4": {
+          "acc": 0.9118,
+          "f1": 0.9302
+        },
+        "Tray5": {
+          "acc": 0.8687,
+          "f1": 0.885
+        }
+      },
+      "general_acc": 0.8308,
+      "general_f1": 0.8613,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedadam",
+      "rep": "raw",
+      "seed": 1,
+      "_type": "logistic_cold",
+      "_dur_s": 5.39
+    },
+    "cold_loto_tray_logistic_fedadam_bspline10_s1": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.7667,
+          "f1": 0.8056
+        },
+        "Tray3": {
+          "acc": 0.6937,
+          "f1": 0.7018
+        },
+        "Tray4": {
+          "acc": 0.951,
+          "f1": 0.9612
+        },
+        "Tray5": {
+          "acc": 0.9596,
+          "f1": 0.9672
+        }
+      },
+      "general_acc": 0.8427,
+      "general_f1": 0.859,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedadam",
+      "rep": "bspline10",
+      "seed": 1,
+      "_type": "logistic_cold",
+      "_dur_s": 5.19
+    },
+    "cold_loto_random_logistic_fedavg_raw_s1": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9576,
+          "f1": 0.9593
+        },
+        "R1": {
+          "acc": 0.9145,
+          "f1": 0.9194
+        },
+        "R2": {
+          "acc": 0.9573,
+          "f1": 0.96
+        },
+        "R3": {
+          "acc": 0.9402,
+          "f1": 0.9457
+        }
+      },
+      "general_acc": 0.9424,
+      "general_f1": 0.9461,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedavg",
+      "rep": "raw",
+      "seed": 1,
+      "_type": "logistic_cold",
+      "_dur_s": 5.23
+    },
+    "cold_loto_random_logistic_fedavg_bspline10_s1": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9492,
+          "f1": 0.9516
+        },
+        "R1": {
+          "acc": 0.8974,
+          "f1": 0.9048
+        },
+        "R2": {
+          "acc": 0.9316,
+          "f1": 0.9375
+        },
+        "R3": {
+          "acc": 0.8889,
+          "f1": 0.8992
+        }
+      },
+      "general_acc": 0.9168,
+      "general_f1": 0.9233,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedavg",
+      "rep": "bspline10",
+      "seed": 1,
+      "_type": "logistic_cold",
+      "_dur_s": 5.05
+    },
+    "cold_loto_random_logistic_fedprox_raw_s1": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9576,
+          "f1": 0.9593
+        },
+        "R1": {
+          "acc": 0.9145,
+          "f1": 0.9194
+        },
+        "R2": {
+          "acc": 0.9573,
+          "f1": 0.96
+        },
+        "R3": {
+          "acc": 0.9402,
+          "f1": 0.9457
+        }
+      },
+      "general_acc": 0.9424,
+      "general_f1": 0.9461,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedprox",
+      "rep": "raw",
+      "seed": 1,
+      "_type": "logistic_cold",
+      "_dur_s": 8.12
+    },
+    "cold_loto_random_logistic_fedprox_bspline10_s1": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9492,
+          "f1": 0.9516
+        },
+        "R1": {
+          "acc": 0.8974,
+          "f1": 0.9048
+        },
+        "R2": {
+          "acc": 0.9316,
+          "f1": 0.9375
+        },
+        "R3": {
+          "acc": 0.8889,
+          "f1": 0.8992
+        }
+      },
+      "general_acc": 0.9168,
+      "general_f1": 0.9233,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedprox",
+      "rep": "bspline10",
+      "seed": 1,
+      "_type": "logistic_cold",
+      "_dur_s": 7.78
+    },
+    "cold_loto_random_logistic_fedopt_raw_s1": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9407,
+          "f1": 0.9431
+        },
+        "R1": {
+          "acc": 0.9231,
+          "f1": 0.928
+        },
+        "R2": {
+          "acc": 0.9402,
+          "f1": 0.9449
+        },
+        "R3": {
+          "acc": 0.9402,
+          "f1": 0.9466
+        }
+      },
+      "general_acc": 0.936,
+      "general_f1": 0.9407,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedopt",
+      "rep": "raw",
+      "seed": 1,
+      "_type": "logistic_cold",
+      "_dur_s": 5.63
+    },
+    "cold_loto_random_logistic_fedopt_bspline10_s1": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9407,
+          "f1": 0.944
+        },
+        "R1": {
+          "acc": 0.9402,
+          "f1": 0.9449
+        },
+        "R2": {
+          "acc": 0.9487,
+          "f1": 0.9531
+        },
+        "R3": {
+          "acc": 0.9231,
+          "f1": 0.9313
+        }
+      },
+      "general_acc": 0.9382,
+      "general_f1": 0.9433,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedopt",
+      "rep": "bspline10",
+      "seed": 1,
+      "_type": "logistic_cold",
+      "_dur_s": 5.27
+    },
+    "cold_loto_random_logistic_fedadam_raw_s1": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9322,
+          "f1": 0.9344
+        },
+        "R1": {
+          "acc": 0.9145,
+          "f1": 0.9219
+        },
+        "R2": {
+          "acc": 0.9487,
+          "f1": 0.9524
+        },
+        "R3": {
+          "acc": 0.9402,
+          "f1": 0.9466
+        }
+      },
+      "general_acc": 0.9339,
+      "general_f1": 0.9388,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedadam",
+      "rep": "raw",
+      "seed": 1,
+      "_type": "logistic_cold",
+      "_dur_s": 5.37
+    },
+    "cold_loto_random_logistic_fedadam_bspline10_s1": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9407,
+          "f1": 0.9431
+        },
+        "R1": {
+          "acc": 0.9316,
+          "f1": 0.9365
+        },
+        "R2": {
+          "acc": 0.9487,
+          "f1": 0.9531
+        },
+        "R3": {
+          "acc": 0.9145,
+          "f1": 0.9242
+        }
+      },
+      "general_acc": 0.9339,
+      "general_f1": 0.9392,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedadam",
+      "rep": "bspline10",
+      "seed": 1,
+      "_type": "logistic_cold",
+      "_dur_s": 5.37
+    },
+    "cold_loto_tray_logistic_fedavg_raw_s2": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.5917,
+          "f1": 0.6879
+        },
+        "Tray3": {
+          "acc": 0.9099,
+          "f1": 0.9242
+        },
+        "Tray4": {
+          "acc": 0.9216,
+          "f1": 0.9375
+        },
+        "Tray5": {
+          "acc": 0.8788,
+          "f1": 0.8929
+        }
+      },
+      "general_acc": 0.8255,
+      "general_f1": 0.8606,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedavg",
+      "rep": "raw",
+      "seed": 2,
+      "_type": "logistic_cold",
+      "_dur_s": 5.3
+    },
+    "cold_loto_tray_logistic_fedavg_bspline10_s2": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.7417,
+          "f1": 0.7634
+        },
+        "Tray3": {
+          "acc": 0.7748,
+          "f1": 0.7967
+        },
+        "Tray4": {
+          "acc": 0.9706,
+          "f1": 0.9771
+        },
+        "Tray5": {
+          "acc": 0.9293,
+          "f1": 0.9412
+        }
+      },
+      "general_acc": 0.8541,
+      "general_f1": 0.8696,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedavg",
+      "rep": "bspline10",
+      "seed": 2,
+      "_type": "logistic_cold",
+      "_dur_s": 5.48
+    },
+    "cold_loto_tray_logistic_fedprox_raw_s2": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.5917,
+          "f1": 0.6879
+        },
+        "Tray3": {
+          "acc": 0.9099,
+          "f1": 0.9242
+        },
+        "Tray4": {
+          "acc": 0.9216,
+          "f1": 0.9375
+        },
+        "Tray5": {
+          "acc": 0.8788,
+          "f1": 0.8929
+        }
+      },
+      "general_acc": 0.8255,
+      "general_f1": 0.8606,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedprox",
+      "rep": "raw",
+      "seed": 2,
+      "_type": "logistic_cold",
+      "_dur_s": 8.13
+    },
+    "cold_loto_tray_logistic_fedprox_bspline10_s2": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.7417,
+          "f1": 0.7634
+        },
+        "Tray3": {
+          "acc": 0.7748,
+          "f1": 0.7967
+        },
+        "Tray4": {
+          "acc": 0.9706,
+          "f1": 0.9771
+        },
+        "Tray5": {
+          "acc": 0.9293,
+          "f1": 0.9412
+        }
+      },
+      "general_acc": 0.8541,
+      "general_f1": 0.8696,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedprox",
+      "rep": "bspline10",
+      "seed": 2,
+      "_type": "logistic_cold",
+      "_dur_s": 8.02
+    },
+    "cold_loto_tray_logistic_fedopt_raw_s2": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.6083,
+          "f1": 0.7044
+        },
+        "Tray3": {
+          "acc": 0.8559,
+          "f1": 0.873
+        },
+        "Tray4": {
+          "acc": 0.9216,
+          "f1": 0.9375
+        },
+        "Tray5": {
+          "acc": 0.8586,
+          "f1": 0.875
+        }
+      },
+      "general_acc": 0.8111,
+      "general_f1": 0.8475,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedopt",
+      "rep": "raw",
+      "seed": 2,
+      "_type": "logistic_cold",
+      "_dur_s": 5.5
+    },
+    "cold_loto_tray_logistic_fedopt_bspline10_s2": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.7667,
+          "f1": 0.8028
+        },
+        "Tray3": {
+          "acc": 0.8559,
+          "f1": 0.873
+        },
+        "Tray4": {
+          "acc": 0.9608,
+          "f1": 0.9697
+        },
+        "Tray5": {
+          "acc": 0.9495,
+          "f1": 0.9587
+        }
+      },
+      "general_acc": 0.8832,
+      "general_f1": 0.9011,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedopt",
+      "rep": "bspline10",
+      "seed": 2,
+      "_type": "logistic_cold",
+      "_dur_s": 5.32
+    },
+    "cold_loto_tray_logistic_fedadam_raw_s2": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.5583,
+          "f1": 0.6581
+        },
+        "Tray3": {
+          "acc": 0.8018,
+          "f1": 0.8197
+        },
+        "Tray4": {
+          "acc": 0.8922,
+          "f1": 0.9147
+        },
+        "Tray5": {
+          "acc": 0.8485,
+          "f1": 0.8598
+        }
+      },
+      "general_acc": 0.7752,
+      "general_f1": 0.8131,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedadam",
+      "rep": "raw",
+      "seed": 2,
+      "_type": "logistic_cold",
+      "_dur_s": 5.57
+    },
+    "cold_loto_tray_logistic_fedadam_bspline10_s2": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.7917,
+          "f1": 0.8252
+        },
+        "Tray3": {
+          "acc": 0.8559,
+          "f1": 0.875
+        },
+        "Tray4": {
+          "acc": 0.9608,
+          "f1": 0.9692
+        },
+        "Tray5": {
+          "acc": 0.9596,
+          "f1": 0.9672
+        }
+      },
+      "general_acc": 0.892,
+      "general_f1": 0.9092,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "logistic",
+      "strategy": "fedadam",
+      "rep": "bspline10",
+      "seed": 2,
+      "_type": "logistic_cold",
+      "_dur_s": 5.28
+    },
+    "cold_loto_random_logistic_fedavg_raw_s2": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9068,
+          "f1": 0.9106
+        },
+        "R1": {
+          "acc": 0.9487,
+          "f1": 0.9516
+        },
+        "R2": {
+          "acc": 0.8974,
+          "f1": 0.9062
+        },
+        "R3": {
+          "acc": 0.9402,
+          "f1": 0.9449
+        }
+      },
+      "general_acc": 0.9233,
+      "general_f1": 0.9283,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedavg",
+      "rep": "raw",
+      "seed": 2,
+      "_type": "logistic_cold",
+      "_dur_s": 5.44
+    },
+    "cold_loto_random_logistic_fedavg_bspline10_s2": {
+      "per_client": {
+        "R0": {
+          "acc": 0.8983,
+          "f1": 0.9062
+        },
+        "R1": {
+          "acc": 0.9402,
+          "f1": 0.944
+        },
+        "R2": {
+          "acc": 0.9145,
+          "f1": 0.9206
+        },
+        "R3": {
+          "acc": 0.9402,
+          "f1": 0.9449
+        }
+      },
+      "general_acc": 0.9233,
+      "general_f1": 0.9289,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedavg",
+      "rep": "bspline10",
+      "seed": 2,
+      "_type": "logistic_cold",
+      "_dur_s": 5.6
+    },
+    "cold_loto_random_logistic_fedprox_raw_s2": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9068,
+          "f1": 0.9106
+        },
+        "R1": {
+          "acc": 0.9487,
+          "f1": 0.9516
+        },
+        "R2": {
+          "acc": 0.8974,
+          "f1": 0.9062
+        },
+        "R3": {
+          "acc": 0.9402,
+          "f1": 0.9449
+        }
+      },
+      "general_acc": 0.9233,
+      "general_f1": 0.9283,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedprox",
+      "rep": "raw",
+      "seed": 2,
+      "_type": "logistic_cold",
+      "_dur_s": 8.45
+    },
+    "cold_loto_random_logistic_fedprox_bspline10_s2": {
+      "per_client": {
+        "R0": {
+          "acc": 0.8983,
+          "f1": 0.9062
+        },
+        "R1": {
+          "acc": 0.9402,
+          "f1": 0.944
+        },
+        "R2": {
+          "acc": 0.9145,
+          "f1": 0.9206
+        },
+        "R3": {
+          "acc": 0.9402,
+          "f1": 0.9449
+        }
+      },
+      "general_acc": 0.9233,
+      "general_f1": 0.9289,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedprox",
+      "rep": "bspline10",
+      "seed": 2,
+      "_type": "logistic_cold",
+      "_dur_s": 8.08
+    },
+    "cold_loto_random_logistic_fedopt_raw_s2": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9322,
+          "f1": 0.9344
+        },
+        "R1": {
+          "acc": 0.9231,
+          "f1": 0.928
+        },
+        "R2": {
+          "acc": 0.9145,
+          "f1": 0.9231
+        },
+        "R3": {
+          "acc": 0.9316,
+          "f1": 0.9355
+        }
+      },
+      "general_acc": 0.9254,
+      "general_f1": 0.9303,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedopt",
+      "rep": "raw",
+      "seed": 2,
+      "_type": "logistic_cold",
+      "_dur_s": 5.74
+    },
+    "cold_loto_random_logistic_fedopt_bspline10_s2": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9153,
+          "f1": 0.9219
+        },
+        "R1": {
+          "acc": 0.9658,
+          "f1": 0.9677
+        },
+        "R2": {
+          "acc": 0.9316,
+          "f1": 0.9375
+        },
+        "R3": {
+          "acc": 0.9402,
+          "f1": 0.9449
+        }
+      },
+      "general_acc": 0.9382,
+      "general_f1": 0.943,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedopt",
+      "rep": "bspline10",
+      "seed": 2,
+      "_type": "logistic_cold",
+      "_dur_s": 5.48
+    },
+    "cold_loto_random_logistic_fedadam_raw_s2": {
+      "per_client": {
+        "R0": {
+          "acc": 0.8814,
+          "f1": 0.8852
+        },
+        "R1": {
+          "acc": 0.9231,
+          "f1": 0.928
+        },
+        "R2": {
+          "acc": 0.8803,
+          "f1": 0.8871
+        },
+        "R3": {
+          "acc": 0.9402,
+          "f1": 0.944
+        }
+      },
+      "general_acc": 0.9062,
+      "general_f1": 0.9111,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedadam",
+      "rep": "raw",
+      "seed": 2,
+      "_type": "logistic_cold",
+      "_dur_s": 5.4
+    },
+    "cold_loto_random_logistic_fedadam_bspline10_s2": {
+      "per_client": {
+        "R0": {
+          "acc": 0.8983,
+          "f1": 0.9048
+        },
+        "R1": {
+          "acc": 0.9744,
+          "f1": 0.9764
+        },
+        "R2": {
+          "acc": 0.9316,
+          "f1": 0.9365
+        },
+        "R3": {
+          "acc": 0.9402,
+          "f1": 0.9449
+        }
+      },
+      "general_acc": 0.9361,
+      "general_f1": 0.9407,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "logistic",
+      "strategy": "fedadam",
+      "rep": "bspline10",
+      "seed": 2,
+      "_type": "logistic_cold",
+      "_dur_s": 5.27
+    },
+    "infed_tray_mlp_fedavg_raw_s0": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.8611,
+          "f1": 0.8649
+        },
+        "Tray3": {
+          "acc": 0.6765,
+          "f1": 0.7027
+        },
+        "Tray4": {
+          "acc": 0.871,
+          "f1": 0.9048
+        },
+        "Tray5": {
+          "acc": 0.9,
+          "f1": 0.9231
+        }
+      },
+      "general_acc": 0.8271,
+      "general_f1": 0.8489,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedavg",
+      "rep": "raw",
+      "seed": 0,
+      "_type": "mlp_infed",
+      "_dur_s": 3.75
+    },
+    "infed_tray_mlp_fedavg_bspline10_s0": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.7778,
+          "f1": 0.7647
+        },
+        "Tray3": {
+          "acc": 0.9118,
+          "f1": 0.9231
+        },
+        "Tray4": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray5": {
+          "acc": 0.9,
+          "f1": 0.9143
+        }
+      },
+      "general_acc": 0.8974,
+      "general_f1": 0.9005,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedavg",
+      "rep": "bspline10",
+      "seed": 0,
+      "_type": "mlp_infed",
+      "_dur_s": 3.48
+    },
+    "infed_tray_mlp_fedprox_raw_s0": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.9167,
+          "f1": 0.9189
+        },
+        "Tray3": {
+          "acc": 0.6765,
+          "f1": 0.7027
+        },
+        "Tray4": {
+          "acc": 0.871,
+          "f1": 0.9048
+        },
+        "Tray5": {
+          "acc": 0.9,
+          "f1": 0.9231
+        }
+      },
+      "general_acc": 0.841,
+      "general_f1": 0.8624,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedprox",
+      "rep": "raw",
+      "seed": 0,
+      "_type": "mlp_infed",
+      "_dur_s": 5.4
+    },
+    "infed_tray_mlp_fedprox_bspline10_s0": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.8056,
+          "f1": 0.8108
+        },
+        "Tray3": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray4": {
+          "acc": 0.9677,
+          "f1": 0.9756
+        },
+        "Tray5": {
+          "acc": 0.9333,
+          "f1": 0.9444
+        }
+      },
+      "general_acc": 0.9266,
+      "general_f1": 0.9327,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedprox",
+      "rep": "bspline10",
+      "seed": 0,
+      "_type": "mlp_infed",
+      "_dur_s": 4.87
+    },
+    "infed_tray_mlp_fedopt_raw_s0": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.5556,
+          "f1": 0.68
+        },
+        "Tray3": {
+          "acc": 0.9412,
+          "f1": 0.9545
+        },
+        "Tray4": {
+          "acc": 0.9677,
+          "f1": 0.9756
+        },
+        "Tray5": {
+          "acc": 0.9,
+          "f1": 0.9231
+        }
+      },
+      "general_acc": 0.8411,
+      "general_f1": 0.8833,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedopt",
+      "rep": "raw",
+      "seed": 0,
+      "_type": "mlp_infed",
+      "_dur_s": 3.65
+    },
+    "infed_tray_mlp_fedopt_bspline10_s0": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.7222,
+          "f1": 0.7222
+        },
+        "Tray3": {
+          "acc": 0.9706,
+          "f1": 0.9767
+        },
+        "Tray4": {
+          "acc": 0.871,
+          "f1": 0.8889
+        },
+        "Tray5": {
+          "acc": 0.8667,
+          "f1": 0.8824
+        }
+      },
+      "general_acc": 0.8576,
+      "general_f1": 0.8676,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedopt",
+      "rep": "bspline10",
+      "seed": 0,
+      "_type": "mlp_infed",
+      "_dur_s": 3.39
+    },
+    "infed_tray_mlp_fedadam_raw_s0": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.5,
+          "f1": 0.6667
+        },
+        "Tray3": {
+          "acc": 0.7647,
+          "f1": 0.84
+        },
+        "Tray4": {
+          "acc": 0.871,
+          "f1": 0.9091
+        },
+        "Tray5": {
+          "acc": 0.7667,
+          "f1": 0.8372
+        }
+      },
+      "general_acc": 0.7256,
+      "general_f1": 0.8133,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedadam",
+      "rep": "raw",
+      "seed": 0,
+      "_type": "mlp_infed",
+      "_dur_s": 3.7
+    },
+    "infed_tray_mlp_fedadam_bspline10_s0": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.75,
+          "f1": 0.7097
+        },
+        "Tray3": {
+          "acc": 0.8824,
+          "f1": 0.9048
+        },
+        "Tray4": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray5": {
+          "acc": 0.8667,
+          "f1": 0.8889
+        }
+      },
+      "general_acc": 0.8748,
+      "general_f1": 0.8759,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedadam",
+      "rep": "bspline10",
+      "seed": 0,
+      "_type": "mlp_infed",
+      "_dur_s": 3.45
+    },
+    "infed_random_mlp_fedavg_raw_s0": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9722,
+          "f1": 0.9744
+        },
+        "R1": {
+          "acc": 0.9722,
+          "f1": 0.9744
+        },
+        "R2": {
+          "acc": 0.8889,
+          "f1": 0.8947
+        },
+        "R3": {
+          "acc": 0.8889,
+          "f1": 0.9048
+        }
+      },
+      "general_acc": 0.9305,
+      "general_f1": 0.9371,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedavg",
+      "rep": "raw",
+      "seed": 0,
+      "_type": "mlp_infed",
+      "_dur_s": 3.72
+    },
+    "infed_random_mlp_fedavg_bspline10_s0": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9167,
+          "f1": 0.9268
+        },
+        "R1": {
+          "acc": 0.9444,
+          "f1": 0.95
+        },
+        "R2": {
+          "acc": 0.9167,
+          "f1": 0.9189
+        },
+        "R3": {
+          "acc": 0.9444,
+          "f1": 0.95
+        }
+      },
+      "general_acc": 0.9305,
+      "general_f1": 0.9364,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedavg",
+      "rep": "bspline10",
+      "seed": 0,
+      "_type": "mlp_infed",
+      "_dur_s": 3.37
+    },
+    "infed_random_mlp_fedprox_raw_s0": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9444,
+          "f1": 0.9474
+        },
+        "R1": {
+          "acc": 0.9444,
+          "f1": 0.9474
+        },
+        "R2": {
+          "acc": 0.9167,
+          "f1": 0.9189
+        },
+        "R3": {
+          "acc": 0.9444,
+          "f1": 0.95
+        }
+      },
+      "general_acc": 0.9375,
+      "general_f1": 0.9409,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedprox",
+      "rep": "raw",
+      "seed": 0,
+      "_type": "mlp_infed",
+      "_dur_s": 5.28
+    },
+    "infed_random_mlp_fedprox_bspline10_s0": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9167,
+          "f1": 0.9268
+        },
+        "R1": {
+          "acc": 0.9444,
+          "f1": 0.95
+        },
+        "R2": {
+          "acc": 0.9167,
+          "f1": 0.9189
+        },
+        "R3": {
+          "acc": 0.9444,
+          "f1": 0.95
+        }
+      },
+      "general_acc": 0.9305,
+      "general_f1": 0.9364,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedprox",
+      "rep": "bspline10",
+      "seed": 0,
+      "_type": "mlp_infed",
+      "_dur_s": 5.0
+    },
+    "infed_random_mlp_fedopt_raw_s0": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9167,
+          "f1": 0.9231
+        },
+        "R1": {
+          "acc": 0.9167,
+          "f1": 0.9189
+        },
+        "R2": {
+          "acc": 0.9444,
+          "f1": 0.9444
+        },
+        "R3": {
+          "acc": 0.9444,
+          "f1": 0.95
+        }
+      },
+      "general_acc": 0.9305,
+      "general_f1": 0.9341,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedopt",
+      "rep": "raw",
+      "seed": 0,
+      "_type": "mlp_infed",
+      "_dur_s": 3.9
+    },
+    "infed_random_mlp_fedopt_bspline10_s0": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9167,
+          "f1": 0.9268
+        },
+        "R1": {
+          "acc": 0.9167,
+          "f1": 0.9268
+        },
+        "R2": {
+          "acc": 0.9444,
+          "f1": 0.9474
+        },
+        "R3": {
+          "acc": 0.9167,
+          "f1": 0.9268
+        }
+      },
+      "general_acc": 0.9236,
+      "general_f1": 0.932,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedopt",
+      "rep": "bspline10",
+      "seed": 0,
+      "_type": "mlp_infed",
+      "_dur_s": 3.5
+    },
+    "infed_random_mlp_fedadam_raw_s0": {
+      "per_client": {
+        "R0": {
+          "acc": 0.8056,
+          "f1": 0.8205
+        },
+        "R1": {
+          "acc": 0.75,
+          "f1": 0.8
+        },
+        "R2": {
+          "acc": 0.8611,
+          "f1": 0.8718
+        },
+        "R3": {
+          "acc": 0.8056,
+          "f1": 0.8444
+        }
+      },
+      "general_acc": 0.8056,
+      "general_f1": 0.8342,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedadam",
+      "rep": "raw",
+      "seed": 0,
+      "_type": "mlp_infed",
+      "_dur_s": 3.62
+    },
+    "infed_random_mlp_fedadam_bspline10_s0": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9167,
+          "f1": 0.9268
+        },
+        "R1": {
+          "acc": 0.9444,
+          "f1": 0.95
+        },
+        "R2": {
+          "acc": 0.9444,
+          "f1": 0.9474
+        },
+        "R3": {
+          "acc": 0.8889,
+          "f1": 0.9048
+        }
+      },
+      "general_acc": 0.9236,
+      "general_f1": 0.9323,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedadam",
+      "rep": "bspline10",
+      "seed": 0,
+      "_type": "mlp_infed",
+      "_dur_s": 3.35
+    },
+    "infed_tray_mlp_fedavg_raw_s1": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.6944,
+          "f1": 0.7317
+        },
+        "Tray3": {
+          "acc": 0.9412,
+          "f1": 0.9545
+        },
+        "Tray4": {
+          "acc": 0.9355,
+          "f1": 0.95
+        },
+        "Tray5": {
+          "acc": 0.8333,
+          "f1": 0.8718
+        }
+      },
+      "general_acc": 0.8511,
+      "general_f1": 0.877,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedavg",
+      "rep": "raw",
+      "seed": 1,
+      "_type": "mlp_infed",
+      "_dur_s": 3.65
+    },
+    "infed_tray_mlp_fedavg_bspline10_s1": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.7778,
+          "f1": 0.8095
+        },
+        "Tray3": {
+          "acc": 0.8824,
+          "f1": 0.9048
+        },
+        "Tray4": {
+          "acc": 0.9677,
+          "f1": 0.9744
+        },
+        "Tray5": {
+          "acc": 0.9333,
+          "f1": 0.9474
+        }
+      },
+      "general_acc": 0.8903,
+      "general_f1": 0.909,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedavg",
+      "rep": "bspline10",
+      "seed": 1,
+      "_type": "mlp_infed",
+      "_dur_s": 3.37
+    },
+    "infed_tray_mlp_fedprox_raw_s1": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.6111,
+          "f1": 0.65
+        },
+        "Tray3": {
+          "acc": 0.9412,
+          "f1": 0.9545
+        },
+        "Tray4": {
+          "acc": 0.9355,
+          "f1": 0.9474
+        },
+        "Tray5": {
+          "acc": 0.8667,
+          "f1": 0.8947
+        }
+      },
+      "general_acc": 0.8386,
+      "general_f1": 0.8617,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedprox",
+      "rep": "raw",
+      "seed": 1,
+      "_type": "mlp_infed",
+      "_dur_s": 5.35
+    },
+    "infed_tray_mlp_fedprox_bspline10_s1": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.7778,
+          "f1": 0.8
+        },
+        "Tray3": {
+          "acc": 0.8824,
+          "f1": 0.9048
+        },
+        "Tray4": {
+          "acc": 0.9677,
+          "f1": 0.9744
+        },
+        "Tray5": {
+          "acc": 0.9333,
+          "f1": 0.9474
+        }
+      },
+      "general_acc": 0.8903,
+      "general_f1": 0.9067,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedprox",
+      "rep": "bspline10",
+      "seed": 1,
+      "_type": "mlp_infed",
+      "_dur_s": 4.99
+    },
+    "infed_tray_mlp_fedopt_raw_s1": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.7222,
+          "f1": 0.7368
+        },
+        "Tray3": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray4": {
+          "acc": 0.9677,
+          "f1": 0.9744
+        },
+        "Tray5": {
+          "acc": 0.9,
+          "f1": 0.9143
+        }
+      },
+      "general_acc": 0.8975,
+      "general_f1": 0.9064,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedopt",
+      "rep": "raw",
+      "seed": 1,
+      "_type": "mlp_infed",
+      "_dur_s": 3.73
+    },
+    "infed_tray_mlp_fedopt_bspline10_s1": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.6944,
+          "f1": 0.7442
+        },
+        "Tray3": {
+          "acc": 0.9412,
+          "f1": 0.9545
+        },
+        "Tray4": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray5": {
+          "acc": 0.9333,
+          "f1": 0.9474
+        }
+      },
+      "general_acc": 0.8922,
+      "general_f1": 0.9115,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedopt",
+      "rep": "bspline10",
+      "seed": 1,
+      "_type": "mlp_infed",
+      "_dur_s": 3.27
+    },
+    "infed_tray_mlp_fedadam_raw_s1": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.6944,
+          "f1": 0.7317
+        },
+        "Tray3": {
+          "acc": 0.9412,
+          "f1": 0.9545
+        },
+        "Tray4": {
+          "acc": 0.9355,
+          "f1": 0.9474
+        },
+        "Tray5": {
+          "acc": 0.8667,
+          "f1": 0.8947
+        }
+      },
+      "general_acc": 0.8595,
+      "general_f1": 0.8821,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedadam",
+      "rep": "raw",
+      "seed": 1,
+      "_type": "mlp_infed",
+      "_dur_s": 3.56
+    },
+    "infed_tray_mlp_fedadam_bspline10_s1": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.7778,
+          "f1": 0.8095
+        },
+        "Tray3": {
+          "acc": 0.9118,
+          "f1": 0.9333
+        },
+        "Tray4": {
+          "acc": 0.9355,
+          "f1": 0.9474
+        },
+        "Tray5": {
+          "acc": 0.9,
+          "f1": 0.9189
+        }
+      },
+      "general_acc": 0.8813,
+      "general_f1": 0.9023,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedadam",
+      "rep": "bspline10",
+      "seed": 1,
+      "_type": "mlp_infed",
+      "_dur_s": 3.4
+    },
+    "infed_random_mlp_fedavg_raw_s1": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9167,
+          "f1": 0.9189
+        },
+        "R1": {
+          "acc": 0.8611,
+          "f1": 0.8718
+        },
+        "R2": {
+          "acc": 0.8611,
+          "f1": 0.8649
+        },
+        "R3": {
+          "acc": 0.8333,
+          "f1": 0.8421
+        }
+      },
+      "general_acc": 0.868,
+      "general_f1": 0.8744,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedavg",
+      "rep": "raw",
+      "seed": 1,
+      "_type": "mlp_infed",
+      "_dur_s": 3.73
+    },
+    "infed_random_mlp_fedavg_bspline10_s1": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9167,
+          "f1": 0.9189
+        },
+        "R1": {
+          "acc": 0.8889,
+          "f1": 0.9
+        },
+        "R2": {
+          "acc": 0.9167,
+          "f1": 0.9189
+        },
+        "R3": {
+          "acc": 0.8889,
+          "f1": 0.9048
+        }
+      },
+      "general_acc": 0.9028,
+      "general_f1": 0.9106,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedavg",
+      "rep": "bspline10",
+      "seed": 1,
+      "_type": "mlp_infed",
+      "_dur_s": 3.45
+    },
+    "infed_random_mlp_fedprox_raw_s1": {
+      "per_client": {
+        "R0": {
+          "acc": 0.8611,
+          "f1": 0.878
+        },
+        "R1": {
+          "acc": 0.8056,
+          "f1": 0.8293
+        },
+        "R2": {
+          "acc": 0.8056,
+          "f1": 0.8205
+        },
+        "R3": {
+          "acc": 0.75,
+          "f1": 0.7805
+        }
+      },
+      "general_acc": 0.8056,
+      "general_f1": 0.8271,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedprox",
+      "rep": "raw",
+      "seed": 1,
+      "_type": "mlp_infed",
+      "_dur_s": 5.33
+    },
+    "infed_random_mlp_fedprox_bspline10_s1": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9167,
+          "f1": 0.9189
+        },
+        "R1": {
+          "acc": 0.8889,
+          "f1": 0.9
+        },
+        "R2": {
+          "acc": 0.9167,
+          "f1": 0.9231
+        },
+        "R3": {
+          "acc": 0.9167,
+          "f1": 0.9268
+        }
+      },
+      "general_acc": 0.9098,
+      "general_f1": 0.9172,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedprox",
+      "rep": "bspline10",
+      "seed": 1,
+      "_type": "mlp_infed",
+      "_dur_s": 4.93
+    },
+    "infed_random_mlp_fedopt_raw_s1": {
+      "per_client": {
+        "R0": {
+          "acc": 0.8611,
+          "f1": 0.8571
+        },
+        "R1": {
+          "acc": 0.8889,
+          "f1": 0.8947
+        },
+        "R2": {
+          "acc": 0.8889,
+          "f1": 0.8889
+        },
+        "R3": {
+          "acc": 0.8056,
+          "f1": 0.8
+        }
+      },
+      "general_acc": 0.8611,
+      "general_f1": 0.8602,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedopt",
+      "rep": "raw",
+      "seed": 1,
+      "_type": "mlp_infed",
+      "_dur_s": 3.7
+    },
+    "infed_random_mlp_fedopt_bspline10_s1": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9167,
+          "f1": 0.9231
+        },
+        "R1": {
+          "acc": 0.8611,
+          "f1": 0.878
+        },
+        "R2": {
+          "acc": 0.9444,
+          "f1": 0.95
+        },
+        "R3": {
+          "acc": 0.8611,
+          "f1": 0.878
+        }
+      },
+      "general_acc": 0.8958,
+      "general_f1": 0.9073,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedopt",
+      "rep": "bspline10",
+      "seed": 1,
+      "_type": "mlp_infed",
+      "_dur_s": 3.63
+    },
+    "infed_random_mlp_fedadam_raw_s1": {
+      "per_client": {
+        "R0": {
+          "acc": 0.8056,
+          "f1": 0.8293
+        },
+        "R1": {
+          "acc": 0.8056,
+          "f1": 0.8372
+        },
+        "R2": {
+          "acc": 0.8056,
+          "f1": 0.8372
+        },
+        "R3": {
+          "acc": 0.7778,
+          "f1": 0.8095
+        }
+      },
+      "general_acc": 0.7986,
+      "general_f1": 0.8283,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedadam",
+      "rep": "raw",
+      "seed": 1,
+      "_type": "mlp_infed",
+      "_dur_s": 3.65
+    },
+    "infed_random_mlp_fedadam_bspline10_s1": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9167,
+          "f1": 0.9231
+        },
+        "R1": {
+          "acc": 0.8889,
+          "f1": 0.9048
+        },
+        "R2": {
+          "acc": 0.9167,
+          "f1": 0.9231
+        },
+        "R3": {
+          "acc": 0.8333,
+          "f1": 0.85
+        }
+      },
+      "general_acc": 0.8889,
+      "general_f1": 0.9003,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedadam",
+      "rep": "bspline10",
+      "seed": 1,
+      "_type": "mlp_infed",
+      "_dur_s": 3.38
+    },
+    "infed_tray_mlp_fedavg_raw_s2": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.4167,
+          "f1": 0.4878
+        },
+        "Tray3": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray4": {
+          "acc": 0.9677,
+          "f1": 0.9744
+        },
+        "Tray5": {
+          "acc": 0.7333,
+          "f1": 0.7143
+        }
+      },
+      "general_acc": 0.7794,
+      "general_f1": 0.7941,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedavg",
+      "rep": "raw",
+      "seed": 2,
+      "_type": "mlp_infed",
+      "_dur_s": 3.65
+    },
+    "infed_tray_mlp_fedavg_bspline10_s2": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.8889,
+          "f1": 0.8947
+        },
+        "Tray3": {
+          "acc": 0.8529,
+          "f1": 0.8837
+        },
+        "Tray4": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray5": {
+          "acc": 0.9333,
+          "f1": 0.9444
+        }
+      },
+      "general_acc": 0.9188,
+      "general_f1": 0.9307,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedavg",
+      "rep": "bspline10",
+      "seed": 2,
+      "_type": "mlp_infed",
+      "_dur_s": 3.3
+    },
+    "infed_tray_mlp_fedprox_raw_s2": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.4444,
+          "f1": 0.5652
+        },
+        "Tray3": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray4": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray5": {
+          "acc": 0.8,
+          "f1": 0.8125
+        }
+      },
+      "general_acc": 0.8111,
+      "general_f1": 0.8444,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedprox",
+      "rep": "raw",
+      "seed": 2,
+      "_type": "mlp_infed",
+      "_dur_s": 5.37
+    },
+    "infed_tray_mlp_fedprox_bspline10_s2": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.8889,
+          "f1": 0.8947
+        },
+        "Tray3": {
+          "acc": 0.8824,
+          "f1": 0.9091
+        },
+        "Tray4": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray5": {
+          "acc": 0.9667,
+          "f1": 0.973
+        }
+      },
+      "general_acc": 0.9345,
+      "general_f1": 0.9442,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedprox",
+      "rep": "bspline10",
+      "seed": 2,
+      "_type": "mlp_infed",
+      "_dur_s": 4.88
+    },
+    "infed_tray_mlp_fedopt_raw_s2": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.9444,
+          "f1": 0.9444
+        },
+        "Tray3": {
+          "acc": 0.8824,
+          "f1": 0.9
+        },
+        "Tray4": {
+          "acc": 0.9355,
+          "f1": 0.95
+        },
+        "Tray5": {
+          "acc": 0.8667,
+          "f1": 0.8824
+        }
+      },
+      "general_acc": 0.9072,
+      "general_f1": 0.9192,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedopt",
+      "rep": "raw",
+      "seed": 2,
+      "_type": "mlp_infed",
+      "_dur_s": 3.67
+    },
+    "infed_tray_mlp_fedopt_bspline10_s2": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.8611,
+          "f1": 0.8571
+        },
+        "Tray3": {
+          "acc": 0.8235,
+          "f1": 0.8571
+        },
+        "Tray4": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray5": {
+          "acc": 0.9333,
+          "f1": 0.9444
+        }
+      },
+      "general_acc": 0.9045,
+      "general_f1": 0.9146,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedopt",
+      "rep": "bspline10",
+      "seed": 2,
+      "_type": "mlp_infed",
+      "_dur_s": 3.57
+    },
+    "infed_tray_mlp_fedadam_raw_s2": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.6111,
+          "f1": 0.6667
+        },
+        "Tray3": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray4": {
+          "acc": 0.9677,
+          "f1": 0.9744
+        },
+        "Tray5": {
+          "acc": 0.7333,
+          "f1": 0.7333
+        }
+      },
+      "general_acc": 0.828,
+      "general_f1": 0.8436,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedadam",
+      "rep": "raw",
+      "seed": 2,
+      "_type": "mlp_infed",
+      "_dur_s": 3.65
+    },
+    "infed_tray_mlp_fedadam_bspline10_s2": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.7778,
+          "f1": 0.8182
+        },
+        "Tray3": {
+          "acc": 0.8824,
+          "f1": 0.913
+        },
+        "Tray4": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "Tray5": {
+          "acc": 0.9667,
+          "f1": 0.973
+        }
+      },
+      "general_acc": 0.9067,
+      "general_f1": 0.9261,
+      "protocol": "infed",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedadam",
+      "rep": "bspline10",
+      "seed": 2,
+      "_type": "mlp_infed",
+      "_dur_s": 3.45
+    },
+    "infed_random_mlp_fedavg_raw_s2": {
+      "per_client": {
+        "R0": {
+          "acc": 0.8889,
+          "f1": 0.9
+        },
+        "R1": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "R2": {
+          "acc": 0.9167,
+          "f1": 0.9231
+        },
+        "R3": {
+          "acc": 0.9722,
+          "f1": 0.973
+        }
+      },
+      "general_acc": 0.9445,
+      "general_f1": 0.949,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedavg",
+      "rep": "raw",
+      "seed": 2,
+      "_type": "mlp_infed",
+      "_dur_s": 3.63
+    },
+    "infed_random_mlp_fedavg_bspline10_s2": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9444,
+          "f1": 0.95
+        },
+        "R1": {
+          "acc": 0.9722,
+          "f1": 0.9744
+        },
+        "R2": {
+          "acc": 0.8889,
+          "f1": 0.8947
+        },
+        "R3": {
+          "acc": 0.9722,
+          "f1": 0.973
+        }
+      },
+      "general_acc": 0.9444,
+      "general_f1": 0.948,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedavg",
+      "rep": "bspline10",
+      "seed": 2,
+      "_type": "mlp_infed",
+      "_dur_s": 3.37
+    },
+    "infed_random_mlp_fedprox_raw_s2": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9167,
+          "f1": 0.9231
+        },
+        "R1": {
+          "acc": 0.9722,
+          "f1": 0.9744
+        },
+        "R2": {
+          "acc": 0.9444,
+          "f1": 0.95
+        },
+        "R3": {
+          "acc": 0.9444,
+          "f1": 0.9474
+        }
+      },
+      "general_acc": 0.9444,
+      "general_f1": 0.9487,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedprox",
+      "rep": "raw",
+      "seed": 2,
+      "_type": "mlp_infed",
+      "_dur_s": 5.37
+    },
+    "infed_random_mlp_fedprox_bspline10_s2": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9444,
+          "f1": 0.95
+        },
+        "R1": {
+          "acc": 0.9722,
+          "f1": 0.9744
+        },
+        "R2": {
+          "acc": 0.8611,
+          "f1": 0.8718
+        },
+        "R3": {
+          "acc": 0.9722,
+          "f1": 0.973
+        }
+      },
+      "general_acc": 0.9375,
+      "general_f1": 0.9423,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedprox",
+      "rep": "bspline10",
+      "seed": 2,
+      "_type": "mlp_infed",
+      "_dur_s": 4.97
+    },
+    "infed_random_mlp_fedopt_raw_s2": {
+      "per_client": {
+        "R0": {
+          "acc": 0.8889,
+          "f1": 0.9
+        },
+        "R1": {
+          "acc": 0.9167,
+          "f1": 0.9268
+        },
+        "R2": {
+          "acc": 0.8611,
+          "f1": 0.878
+        },
+        "R3": {
+          "acc": 0.9444,
+          "f1": 0.95
+        }
+      },
+      "general_acc": 0.9028,
+      "general_f1": 0.9137,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedopt",
+      "rep": "raw",
+      "seed": 2,
+      "_type": "mlp_infed",
+      "_dur_s": 3.68
+    },
+    "infed_random_mlp_fedopt_bspline10_s2": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9444,
+          "f1": 0.95
+        },
+        "R1": {
+          "acc": 1.0,
+          "f1": 1.0
+        },
+        "R2": {
+          "acc": 0.8333,
+          "f1": 0.85
+        },
+        "R3": {
+          "acc": 1.0,
+          "f1": 1.0
+        }
+      },
+      "general_acc": 0.9444,
+      "general_f1": 0.95,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedopt",
+      "rep": "bspline10",
+      "seed": 2,
+      "_type": "mlp_infed",
+      "_dur_s": 3.35
+    },
+    "infed_random_mlp_fedadam_raw_s2": {
+      "per_client": {
+        "R0": {
+          "acc": 0.8889,
+          "f1": 0.9
+        },
+        "R1": {
+          "acc": 0.9444,
+          "f1": 0.95
+        },
+        "R2": {
+          "acc": 0.9444,
+          "f1": 0.95
+        },
+        "R3": {
+          "acc": 0.9722,
+          "f1": 0.9744
+        }
+      },
+      "general_acc": 0.9375,
+      "general_f1": 0.9436,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedadam",
+      "rep": "raw",
+      "seed": 2,
+      "_type": "mlp_infed",
+      "_dur_s": 3.57
+    },
+    "infed_random_mlp_fedadam_bspline10_s2": {
+      "per_client": {
+        "R0": {
+          "acc": 0.8611,
+          "f1": 0.8571
+        },
+        "R1": {
+          "acc": 0.9444,
+          "f1": 0.9444
+        },
+        "R2": {
+          "acc": 0.8611,
+          "f1": 0.8649
+        },
+        "R3": {
+          "acc": 0.8611,
+          "f1": 0.8485
+        }
+      },
+      "general_acc": 0.8819,
+      "general_f1": 0.8787,
+      "protocol": "infed",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedadam",
+      "rep": "bspline10",
+      "seed": 2,
+      "_type": "mlp_infed",
+      "_dur_s": 3.47
+    },
+    "cold_loto_tray_mlp_fedavg_raw_s0": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.1917,
+          "f1": 0.224
+        },
+        "Tray3": {
+          "acc": 0.7297,
+          "f1": 0.7619
+        },
+        "Tray4": {
+          "acc": 0.9216,
+          "f1": 0.9365
+        },
+        "Tray5": {
+          "acc": 0.8384,
+          "f1": 0.8571
+        }
+      },
+      "general_acc": 0.6704,
+      "general_f1": 0.6949,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedavg",
+      "rep": "raw",
+      "seed": 0,
+      "_type": "mlp_cold",
+      "_dur_s": 14.62
+    },
+    "cold_loto_tray_mlp_fedavg_bspline10_s0": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.6167,
+          "f1": 0.6406
+        },
+        "Tray3": {
+          "acc": 0.8018,
+          "f1": 0.8254
+        },
+        "Tray4": {
+          "acc": 0.9608,
+          "f1": 0.9697
+        },
+        "Tray5": {
+          "acc": 0.9091,
+          "f1": 0.9217
+        }
+      },
+      "general_acc": 0.8221,
+      "general_f1": 0.8393,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedavg",
+      "rep": "bspline10",
+      "seed": 0,
+      "_type": "mlp_cold",
+      "_dur_s": 13.5
+    },
+    "cold_loto_tray_mlp_fedprox_raw_s0": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.2583,
+          "f1": 0.3101
+        },
+        "Tray3": {
+          "acc": 0.7568,
+          "f1": 0.7805
+        },
+        "Tray4": {
+          "acc": 0.8824,
+          "f1": 0.9048
+        },
+        "Tray5": {
+          "acc": 0.697,
+          "f1": 0.6739
+        }
+      },
+      "general_acc": 0.6486,
+      "general_f1": 0.6673,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedprox",
+      "rep": "raw",
+      "seed": 0,
+      "_type": "mlp_cold",
+      "_dur_s": 20.4
+    },
+    "cold_loto_tray_mlp_fedprox_bspline10_s0": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.5667,
+          "f1": 0.6486
+        },
+        "Tray3": {
+          "acc": 0.8378,
+          "f1": 0.8657
+        },
+        "Tray4": {
+          "acc": 0.9608,
+          "f1": 0.9697
+        },
+        "Tray5": {
+          "acc": 0.9192,
+          "f1": 0.9322
+        }
+      },
+      "general_acc": 0.8211,
+      "general_f1": 0.854,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedprox",
+      "rep": "bspline10",
+      "seed": 0,
+      "_type": "mlp_cold",
+      "_dur_s": 22.27
+    },
+    "cold_loto_tray_mlp_fedopt_raw_s0": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.1667,
+          "f1": 0.2424
+        },
+        "Tray3": {
+          "acc": 0.6847,
+          "f1": 0.72
+        },
+        "Tray4": {
+          "acc": 0.902,
+          "f1": 0.9219
+        },
+        "Tray5": {
+          "acc": 0.6869,
+          "f1": 0.6737
+        }
+      },
+      "general_acc": 0.6101,
+      "general_f1": 0.6395,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedopt",
+      "rep": "raw",
+      "seed": 0,
+      "_type": "mlp_cold",
+      "_dur_s": 14.92
+    },
+    "cold_loto_tray_mlp_fedopt_bspline10_s0": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.5333,
+          "f1": 0.6056
+        },
+        "Tray3": {
+          "acc": 0.7748,
+          "f1": 0.8031
+        },
+        "Tray4": {
+          "acc": 0.9412,
+          "f1": 0.9516
+        },
+        "Tray5": {
+          "acc": 0.8687,
+          "f1": 0.8829
+        }
+      },
+      "general_acc": 0.7795,
+      "general_f1": 0.8108,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedopt",
+      "rep": "bspline10",
+      "seed": 0,
+      "_type": "mlp_cold",
+      "_dur_s": 14.13
+    },
+    "cold_loto_tray_mlp_fedadam_raw_s0": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.4917,
+          "f1": 0.5414
+        },
+        "Tray3": {
+          "acc": 0.8829,
+          "f1": 0.9103
+        },
+        "Tray4": {
+          "acc": 0.8824,
+          "f1": 0.9062
+        },
+        "Tray5": {
+          "acc": 0.7273,
+          "f1": 0.7158
+        }
+      },
+      "general_acc": 0.7461,
+      "general_f1": 0.7684,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedadam",
+      "rep": "raw",
+      "seed": 0,
+      "_type": "mlp_cold",
+      "_dur_s": 14.15
+    },
+    "cold_loto_tray_mlp_fedadam_bspline10_s0": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.3667,
+          "f1": 0.4722
+        },
+        "Tray3": {
+          "acc": 0.8108,
+          "f1": 0.8531
+        },
+        "Tray4": {
+          "acc": 0.951,
+          "f1": 0.9624
+        },
+        "Tray5": {
+          "acc": 0.9192,
+          "f1": 0.931
+        }
+      },
+      "general_acc": 0.7619,
+      "general_f1": 0.8047,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedadam",
+      "rep": "bspline10",
+      "seed": 0,
+      "_type": "mlp_cold",
+      "_dur_s": 13.55
+    },
+    "cold_loto_random_mlp_fedavg_raw_s0": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9322,
+          "f1": 0.9385
+        },
+        "R1": {
+          "acc": 0.8889,
+          "f1": 0.896
+        },
+        "R2": {
+          "acc": 0.906,
+          "f1": 0.916
+        },
+        "R3": {
+          "acc": 0.9231,
+          "f1": 0.9302
+        }
+      },
+      "general_acc": 0.9125,
+      "general_f1": 0.9202,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedavg",
+      "rep": "raw",
+      "seed": 0,
+      "_type": "mlp_cold",
+      "_dur_s": 14.28
+    },
+    "cold_loto_random_mlp_fedavg_bspline10_s0": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9492,
+          "f1": 0.9538
+        },
+        "R1": {
+          "acc": 0.9487,
+          "f1": 0.9538
+        },
+        "R2": {
+          "acc": 0.9402,
+          "f1": 0.9457
+        },
+        "R3": {
+          "acc": 0.9145,
+          "f1": 0.9231
+        }
+      },
+      "general_acc": 0.9381,
+      "general_f1": 0.9441,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedavg",
+      "rep": "bspline10",
+      "seed": 0,
+      "_type": "mlp_cold",
+      "_dur_s": 13.27
+    },
+    "cold_loto_random_mlp_fedprox_raw_s0": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9407,
+          "f1": 0.9466
+        },
+        "R1": {
+          "acc": 0.9316,
+          "f1": 0.9385
+        },
+        "R2": {
+          "acc": 0.9145,
+          "f1": 0.9219
+        },
+        "R3": {
+          "acc": 0.906,
+          "f1": 0.9147
+        }
+      },
+      "general_acc": 0.9232,
+      "general_f1": 0.9304,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedprox",
+      "rep": "raw",
+      "seed": 0,
+      "_type": "mlp_cold",
+      "_dur_s": 20.58
+    },
+    "cold_loto_random_mlp_fedprox_bspline10_s0": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9407,
+          "f1": 0.9466
+        },
+        "R1": {
+          "acc": 0.9402,
+          "f1": 0.9457
+        },
+        "R2": {
+          "acc": 0.9316,
+          "f1": 0.9375
+        },
+        "R3": {
+          "acc": 0.9231,
+          "f1": 0.9313
+        }
+      },
+      "general_acc": 0.9339,
+      "general_f1": 0.9403,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedprox",
+      "rep": "bspline10",
+      "seed": 0,
+      "_type": "mlp_cold",
+      "_dur_s": 19.63
+    },
+    "cold_loto_random_mlp_fedopt_raw_s0": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9068,
+          "f1": 0.9185
+        },
+        "R1": {
+          "acc": 0.9231,
+          "f1": 0.928
+        },
+        "R2": {
+          "acc": 0.9145,
+          "f1": 0.9206
+        },
+        "R3": {
+          "acc": 0.9231,
+          "f1": 0.9291
+        }
+      },
+      "general_acc": 0.9169,
+      "general_f1": 0.9241,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedopt",
+      "rep": "raw",
+      "seed": 0,
+      "_type": "mlp_cold",
+      "_dur_s": 14.3
+    },
+    "cold_loto_random_mlp_fedopt_bspline10_s0": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9153,
+          "f1": 0.9254
+        },
+        "R1": {
+          "acc": 0.9402,
+          "f1": 0.9449
+        },
+        "R2": {
+          "acc": 0.9231,
+          "f1": 0.9291
+        },
+        "R3": {
+          "acc": 0.906,
+          "f1": 0.916
+        }
+      },
+      "general_acc": 0.9212,
+      "general_f1": 0.9288,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedopt",
+      "rep": "bspline10",
+      "seed": 0,
+      "_type": "mlp_cold",
+      "_dur_s": 13.35
+    },
+    "cold_loto_random_mlp_fedadam_raw_s0": {
+      "per_client": {
+        "R0": {
+          "acc": 0.8814,
+          "f1": 0.8852
+        },
+        "R1": {
+          "acc": 0.9145,
+          "f1": 0.9219
+        },
+        "R2": {
+          "acc": 0.8974,
+          "f1": 0.9062
+        },
+        "R3": {
+          "acc": 0.8718,
+          "f1": 0.8718
+        }
+      },
+      "general_acc": 0.8913,
+      "general_f1": 0.8963,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedadam",
+      "rep": "raw",
+      "seed": 0,
+      "_type": "mlp_cold",
+      "_dur_s": 14.27
+    },
+    "cold_loto_random_mlp_fedadam_bspline10_s0": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9322,
+          "f1": 0.9365
+        },
+        "R1": {
+          "acc": 0.9231,
+          "f1": 0.9313
+        },
+        "R2": {
+          "acc": 0.8632,
+          "f1": 0.8621
+        },
+        "R3": {
+          "acc": 0.9145,
+          "f1": 0.9254
+        }
+      },
+      "general_acc": 0.9083,
+      "general_f1": 0.9138,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedadam",
+      "rep": "bspline10",
+      "seed": 0,
+      "_type": "mlp_cold",
+      "_dur_s": 13.41
+    },
+    "cold_loto_tray_mlp_fedavg_raw_s1": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.2167,
+          "f1": 0.2656
+        },
+        "Tray3": {
+          "acc": 0.8018,
+          "f1": 0.8333
+        },
+        "Tray4": {
+          "acc": 0.9216,
+          "f1": 0.9355
+        },
+        "Tray5": {
+          "acc": 0.7374,
+          "f1": 0.7347
+        }
+      },
+      "general_acc": 0.6694,
+      "general_f1": 0.6923,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedavg",
+      "rep": "raw",
+      "seed": 1,
+      "_type": "mlp_cold",
+      "_dur_s": 14.1
+    },
+    "cold_loto_tray_mlp_fedavg_bspline10_s1": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.6,
+          "f1": 0.6066
+        },
+        "Tray3": {
+          "acc": 0.7928,
+          "f1": 0.8244
+        },
+        "Tray4": {
+          "acc": 0.951,
+          "f1": 0.9624
+        },
+        "Tray5": {
+          "acc": 0.9192,
+          "f1": 0.931
+        }
+      },
+      "general_acc": 0.8157,
+      "general_f1": 0.8311,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedavg",
+      "rep": "bspline10",
+      "seed": 1,
+      "_type": "mlp_cold",
+      "_dur_s": 13.07
+    },
+    "cold_loto_tray_mlp_fedprox_raw_s1": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.225,
+          "f1": 0.3008
+        },
+        "Tray3": {
+          "acc": 0.7748,
+          "f1": 0.8092
+        },
+        "Tray4": {
+          "acc": 0.902,
+          "f1": 0.9231
+        },
+        "Tray5": {
+          "acc": 0.8586,
+          "f1": 0.8833
+        }
+      },
+      "general_acc": 0.6901,
+      "general_f1": 0.7291,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedprox",
+      "rep": "raw",
+      "seed": 1,
+      "_type": "mlp_cold",
+      "_dur_s": 20.55
+    },
+    "cold_loto_tray_mlp_fedprox_bspline10_s1": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.5583,
+          "f1": 0.5391
+        },
+        "Tray3": {
+          "acc": 0.8198,
+          "f1": 0.8485
+        },
+        "Tray4": {
+          "acc": 0.9608,
+          "f1": 0.9697
+        },
+        "Tray5": {
+          "acc": 0.9293,
+          "f1": 0.9402
+        }
+      },
+      "general_acc": 0.817,
+      "general_f1": 0.8244,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedprox",
+      "rep": "bspline10",
+      "seed": 1,
+      "_type": "mlp_cold",
+      "_dur_s": 19.5
+    },
+    "cold_loto_tray_mlp_fedopt_raw_s1": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.2,
+          "f1": 0.2615
+        },
+        "Tray3": {
+          "acc": 0.964,
+          "f1": 0.9701
+        },
+        "Tray4": {
+          "acc": 0.9216,
+          "f1": 0.9385
+        },
+        "Tray5": {
+          "acc": 0.8283,
+          "f1": 0.8411
+        }
+      },
+      "general_acc": 0.7285,
+      "general_f1": 0.7528,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedopt",
+      "rep": "raw",
+      "seed": 1,
+      "_type": "mlp_cold",
+      "_dur_s": 14.18
+    },
+    "cold_loto_tray_mlp_fedopt_bspline10_s1": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.4083,
+          "f1": 0.5035
+        },
+        "Tray3": {
+          "acc": 0.7658,
+          "f1": 0.7969
+        },
+        "Tray4": {
+          "acc": 0.9412,
+          "f1": 0.9538
+        },
+        "Tray5": {
+          "acc": 0.9192,
+          "f1": 0.931
+        }
+      },
+      "general_acc": 0.7586,
+      "general_f1": 0.7963,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedopt",
+      "rep": "bspline10",
+      "seed": 1,
+      "_type": "mlp_cold",
+      "_dur_s": 13.08
+    },
+    "cold_loto_tray_mlp_fedadam_raw_s1": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.2167,
+          "f1": 0.2656
+        },
+        "Tray3": {
+          "acc": 0.9279,
+          "f1": 0.9429
+        },
+        "Tray4": {
+          "acc": 0.7941,
+          "f1": 0.8552
+        },
+        "Tray5": {
+          "acc": 0.8182,
+          "f1": 0.8302
+        }
+      },
+      "general_acc": 0.6892,
+      "general_f1": 0.7235,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedadam",
+      "rep": "raw",
+      "seed": 1,
+      "_type": "mlp_cold",
+      "_dur_s": 14.19
+    },
+    "cold_loto_tray_mlp_fedadam_bspline10_s1": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.5083,
+          "f1": 0.4587
+        },
+        "Tray3": {
+          "acc": 0.5225,
+          "f1": 0.3908
+        },
+        "Tray4": {
+          "acc": 0.8922,
+          "f1": 0.9106
+        },
+        "Tray5": {
+          "acc": 0.899,
+          "f1": 0.9138
+        }
+      },
+      "general_acc": 0.7055,
+      "general_f1": 0.6685,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedadam",
+      "rep": "bspline10",
+      "seed": 1,
+      "_type": "mlp_cold",
+      "_dur_s": 13.4
+    },
+    "cold_loto_random_mlp_fedavg_raw_s1": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9322,
+          "f1": 0.9344
+        },
+        "R1": {
+          "acc": 0.9231,
+          "f1": 0.928
+        },
+        "R2": {
+          "acc": 0.9402,
+          "f1": 0.9457
+        },
+        "R3": {
+          "acc": 0.8718,
+          "f1": 0.8921
+        }
+      },
+      "general_acc": 0.9168,
+      "general_f1": 0.9251,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedavg",
+      "rep": "raw",
+      "seed": 1,
+      "_type": "mlp_cold",
+      "_dur_s": 14.28
+    },
+    "cold_loto_random_mlp_fedavg_bspline10_s1": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9576,
+          "f1": 0.96
+        },
+        "R1": {
+          "acc": 0.9402,
+          "f1": 0.9449
+        },
+        "R2": {
+          "acc": 0.9402,
+          "f1": 0.9466
+        },
+        "R3": {
+          "acc": 0.9316,
+          "f1": 0.9394
+        }
+      },
+      "general_acc": 0.9424,
+      "general_f1": 0.9477,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedavg",
+      "rep": "bspline10",
+      "seed": 1,
+      "_type": "mlp_cold",
+      "_dur_s": 13.15
+    },
+    "cold_loto_random_mlp_fedprox_raw_s1": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9237,
+          "f1": 0.9291
+        },
+        "R1": {
+          "acc": 0.8718,
+          "f1": 0.8819
+        },
+        "R2": {
+          "acc": 0.9573,
+          "f1": 0.9612
+        },
+        "R3": {
+          "acc": 0.906,
+          "f1": 0.9173
+        }
+      },
+      "general_acc": 0.9147,
+      "general_f1": 0.9224,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedprox",
+      "rep": "raw",
+      "seed": 1,
+      "_type": "mlp_cold",
+      "_dur_s": 21.23
+    },
+    "cold_loto_random_mlp_fedprox_bspline10_s1": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9576,
+          "f1": 0.9606
+        },
+        "R1": {
+          "acc": 0.9487,
+          "f1": 0.9538
+        },
+        "R2": {
+          "acc": 0.9487,
+          "f1": 0.9538
+        },
+        "R3": {
+          "acc": 0.906,
+          "f1": 0.9147
+        }
+      },
+      "general_acc": 0.9403,
+      "general_f1": 0.9457,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedprox",
+      "rep": "bspline10",
+      "seed": 1,
+      "_type": "mlp_cold",
+      "_dur_s": 19.5
+    },
+    "cold_loto_random_mlp_fedopt_raw_s1": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9153,
+          "f1": 0.9167
+        },
+        "R1": {
+          "acc": 0.906,
+          "f1": 0.912
+        },
+        "R2": {
+          "acc": 0.9145,
+          "f1": 0.918
+        },
+        "R3": {
+          "acc": 0.8718,
+          "f1": 0.8921
+        }
+      },
+      "general_acc": 0.9019,
+      "general_f1": 0.9097,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedopt",
+      "rep": "raw",
+      "seed": 1,
+      "_type": "mlp_cold",
+      "_dur_s": 14.64
+    },
+    "cold_loto_random_mlp_fedopt_bspline10_s1": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9492,
+          "f1": 0.9524
+        },
+        "R1": {
+          "acc": 0.9231,
+          "f1": 0.9291
+        },
+        "R2": {
+          "acc": 0.9316,
+          "f1": 0.9394
+        },
+        "R3": {
+          "acc": 0.9231,
+          "f1": 0.9323
+        }
+      },
+      "general_acc": 0.9318,
+      "general_f1": 0.9383,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedopt",
+      "rep": "bspline10",
+      "seed": 1,
+      "_type": "mlp_cold",
+      "_dur_s": 13.2
+    },
+    "cold_loto_random_mlp_fedadam_raw_s1": {
+      "per_client": {
+        "R0": {
+          "acc": 0.8475,
+          "f1": 0.8732
+        },
+        "R1": {
+          "acc": 0.8974,
+          "f1": 0.8983
+        },
+        "R2": {
+          "acc": 0.9402,
+          "f1": 0.9457
+        },
+        "R3": {
+          "acc": 0.8803,
+          "f1": 0.8971
+        }
+      },
+      "general_acc": 0.8913,
+      "general_f1": 0.9036,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedadam",
+      "rep": "raw",
+      "seed": 1,
+      "_type": "mlp_cold",
+      "_dur_s": 14.44
+    },
+    "cold_loto_random_mlp_fedadam_bspline10_s1": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9153,
+          "f1": 0.9265
+        },
+        "R1": {
+          "acc": 0.9145,
+          "f1": 0.9254
+        },
+        "R2": {
+          "acc": 0.9231,
+          "f1": 0.9323
+        },
+        "R3": {
+          "acc": 0.8547,
+          "f1": 0.844
+        }
+      },
+      "general_acc": 0.9019,
+      "general_f1": 0.9071,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedadam",
+      "rep": "bspline10",
+      "seed": 1,
+      "_type": "mlp_cold",
+      "_dur_s": 13.23
+    },
+    "cold_loto_tray_mlp_fedavg_raw_s2": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.2417,
+          "f1": 0.3158
+        },
+        "Tray3": {
+          "acc": 0.7748,
+          "f1": 0.8
+        },
+        "Tray4": {
+          "acc": 0.9412,
+          "f1": 0.9524
+        },
+        "Tray5": {
+          "acc": 0.6364,
+          "f1": 0.6087
+        }
+      },
+      "general_acc": 0.6485,
+      "general_f1": 0.6692,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedavg",
+      "rep": "raw",
+      "seed": 2,
+      "_type": "mlp_cold",
+      "_dur_s": 14.07
+    },
+    "cold_loto_tray_mlp_fedavg_bspline10_s2": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.5,
+          "f1": 0.6
+        },
+        "Tray3": {
+          "acc": 0.8288,
+          "f1": 0.855
+        },
+        "Tray4": {
+          "acc": 0.951,
+          "f1": 0.9618
+        },
+        "Tray5": {
+          "acc": 0.9293,
+          "f1": 0.9402
+        }
+      },
+      "general_acc": 0.8023,
+      "general_f1": 0.8393,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedavg",
+      "rep": "bspline10",
+      "seed": 2,
+      "_type": "mlp_cold",
+      "_dur_s": 13.15
+    },
+    "cold_loto_tray_mlp_fedprox_raw_s2": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.3833,
+          "f1": 0.5195
+        },
+        "Tray3": {
+          "acc": 0.6667,
+          "f1": 0.6606
+        },
+        "Tray4": {
+          "acc": 0.9216,
+          "f1": 0.9375
+        },
+        "Tray5": {
+          "acc": 0.8485,
+          "f1": 0.8673
+        }
+      },
+      "general_acc": 0.705,
+      "general_f1": 0.7462,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedprox",
+      "rep": "raw",
+      "seed": 2,
+      "_type": "mlp_cold",
+      "_dur_s": 20.62
+    },
+    "cold_loto_tray_mlp_fedprox_bspline10_s2": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.3667,
+          "f1": 0.4722
+        },
+        "Tray3": {
+          "acc": 0.8468,
+          "f1": 0.8722
+        },
+        "Tray4": {
+          "acc": 0.9706,
+          "f1": 0.9771
+        },
+        "Tray5": {
+          "acc": 0.9192,
+          "f1": 0.9322
+        }
+      },
+      "general_acc": 0.7758,
+      "general_f1": 0.8134,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedprox",
+      "rep": "bspline10",
+      "seed": 2,
+      "_type": "mlp_cold",
+      "_dur_s": 19.52
+    },
+    "cold_loto_tray_mlp_fedopt_raw_s2": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.3417,
+          "f1": 0.4698
+        },
+        "Tray3": {
+          "acc": 0.991,
+          "f1": 0.9926
+        },
+        "Tray4": {
+          "acc": 0.902,
+          "f1": 0.9219
+        },
+        "Tray5": {
+          "acc": 0.8687,
+          "f1": 0.8926
+        }
+      },
+      "general_acc": 0.7759,
+      "general_f1": 0.8192,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedopt",
+      "rep": "raw",
+      "seed": 2,
+      "_type": "mlp_cold",
+      "_dur_s": 14.35
+    },
+    "cold_loto_tray_mlp_fedopt_bspline10_s2": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.425,
+          "f1": 0.4889
+        },
+        "Tray3": {
+          "acc": 0.8829,
+          "f1": 0.9078
+        },
+        "Tray4": {
+          "acc": 0.951,
+          "f1": 0.9618
+        },
+        "Tray5": {
+          "acc": 0.9293,
+          "f1": 0.9402
+        }
+      },
+      "general_acc": 0.7971,
+      "general_f1": 0.8247,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedopt",
+      "rep": "bspline10",
+      "seed": 2,
+      "_type": "mlp_cold",
+      "_dur_s": 13.13
+    },
+    "cold_loto_tray_mlp_fedadam_raw_s2": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.2167,
+          "f1": 0.2985
+        },
+        "Tray3": {
+          "acc": 0.8739,
+          "f1": 0.9054
+        },
+        "Tray4": {
+          "acc": 0.7549,
+          "f1": 0.8387
+        },
+        "Tray5": {
+          "acc": 0.7879,
+          "f1": 0.8444
+        }
+      },
+      "general_acc": 0.6583,
+      "general_f1": 0.7218,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedadam",
+      "rep": "raw",
+      "seed": 2,
+      "_type": "mlp_cold",
+      "_dur_s": 14.32
+    },
+    "cold_loto_tray_mlp_fedadam_bspline10_s2": {
+      "per_client": {
+        "Tray1": {
+          "acc": 0.55,
+          "f1": 0.64
+        },
+        "Tray3": {
+          "acc": 0.7477,
+          "f1": 0.7742
+        },
+        "Tray4": {
+          "acc": 0.8922,
+          "f1": 0.9091
+        },
+        "Tray5": {
+          "acc": 0.8889,
+          "f1": 0.9027
+        }
+      },
+      "general_acc": 0.7697,
+      "general_f1": 0.8065,
+      "protocol": "cold_loto",
+      "partition": "tray",
+      "model": "mlp",
+      "strategy": "fedadam",
+      "rep": "bspline10",
+      "seed": 2,
+      "_type": "mlp_cold",
+      "_dur_s": 13.35
+    },
+    "cold_loto_random_mlp_fedavg_raw_s2": {
+      "per_client": {
+        "R0": {
+          "acc": 0.8983,
+          "f1": 0.9048
+        },
+        "R1": {
+          "acc": 0.9316,
+          "f1": 0.9375
+        },
+        "R2": {
+          "acc": 0.906,
+          "f1": 0.912
+        },
+        "R3": {
+          "acc": 0.9316,
+          "f1": 0.9375
+        }
+      },
+      "general_acc": 0.9169,
+      "general_f1": 0.923,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedavg",
+      "rep": "raw",
+      "seed": 2,
+      "_type": "mlp_cold",
+      "_dur_s": 14.12
+    },
+    "cold_loto_random_mlp_fedavg_bspline10_s2": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9322,
+          "f1": 0.9385
+        },
+        "R1": {
+          "acc": 0.9402,
+          "f1": 0.9449
+        },
+        "R2": {
+          "acc": 0.9145,
+          "f1": 0.9231
+        },
+        "R3": {
+          "acc": 0.9316,
+          "f1": 0.9365
+        }
+      },
+      "general_acc": 0.9296,
+      "general_f1": 0.9357,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedavg",
+      "rep": "bspline10",
+      "seed": 2,
+      "_type": "mlp_cold",
+      "_dur_s": 13.37
+    },
+    "cold_loto_random_mlp_fedprox_raw_s2": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9322,
+          "f1": 0.9375
+        },
+        "R1": {
+          "acc": 0.9402,
+          "f1": 0.9449
+        },
+        "R2": {
+          "acc": 0.9145,
+          "f1": 0.9219
+        },
+        "R3": {
+          "acc": 0.9487,
+          "f1": 0.9531
+        }
+      },
+      "general_acc": 0.9339,
+      "general_f1": 0.9394,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedprox",
+      "rep": "raw",
+      "seed": 2,
+      "_type": "mlp_cold",
+      "_dur_s": 20.48
+    },
+    "cold_loto_random_mlp_fedprox_bspline10_s2": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9492,
+          "f1": 0.9545
+        },
+        "R1": {
+          "acc": 0.9231,
+          "f1": 0.9291
+        },
+        "R2": {
+          "acc": 0.9145,
+          "f1": 0.9242
+        },
+        "R3": {
+          "acc": 0.9402,
+          "f1": 0.9449
+        }
+      },
+      "general_acc": 0.9317,
+      "general_f1": 0.9382,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedprox",
+      "rep": "bspline10",
+      "seed": 2,
+      "_type": "mlp_cold",
+      "_dur_s": 19.12
+    },
+    "cold_loto_random_mlp_fedopt_raw_s2": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9407,
+          "f1": 0.9449
+        },
+        "R1": {
+          "acc": 0.9402,
+          "f1": 0.9449
+        },
+        "R2": {
+          "acc": 0.906,
+          "f1": 0.9173
+        },
+        "R3": {
+          "acc": 0.9402,
+          "f1": 0.9449
+        }
+      },
+      "general_acc": 0.9318,
+      "general_f1": 0.938,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedopt",
+      "rep": "raw",
+      "seed": 2,
+      "_type": "mlp_cold",
+      "_dur_s": 14.03
+    },
+    "cold_loto_random_mlp_fedopt_bspline10_s2": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9322,
+          "f1": 0.9375
+        },
+        "R1": {
+          "acc": 0.9573,
+          "f1": 0.9606
+        },
+        "R2": {
+          "acc": 0.9316,
+          "f1": 0.9385
+        },
+        "R3": {
+          "acc": 0.9316,
+          "f1": 0.9385
+        }
+      },
+      "general_acc": 0.9382,
+      "general_f1": 0.9438,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedopt",
+      "rep": "bspline10",
+      "seed": 2,
+      "_type": "mlp_cold",
+      "_dur_s": 13.33
+    },
+    "cold_loto_random_mlp_fedadam_raw_s2": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9153,
+          "f1": 0.918
+        },
+        "R1": {
+          "acc": 0.9231,
+          "f1": 0.9313
+        },
+        "R2": {
+          "acc": 0.8547,
+          "f1": 0.8811
+        },
+        "R3": {
+          "acc": 0.9316,
+          "f1": 0.9385
+        }
+      },
+      "general_acc": 0.9062,
+      "general_f1": 0.9172,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedadam",
+      "rep": "raw",
+      "seed": 2,
+      "_type": "mlp_cold",
+      "_dur_s": 14.36
+    },
+    "cold_loto_random_mlp_fedadam_bspline10_s2": {
+      "per_client": {
+        "R0": {
+          "acc": 0.9237,
+          "f1": 0.9291
+        },
+        "R1": {
+          "acc": 0.8718,
+          "f1": 0.8673
+        },
+        "R2": {
+          "acc": 0.906,
+          "f1": 0.9134
+        },
+        "R3": {
+          "acc": 0.9231,
+          "f1": 0.9244
+        }
+      },
+      "general_acc": 0.9062,
+      "general_f1": 0.9085,
+      "protocol": "cold_loto",
+      "partition": "random",
+      "model": "mlp",
+      "strategy": "fedadam",
+      "rep": "bspline10",
+      "seed": 2,
+      "_type": "mlp_cold",
+      "_dur_s": 13.55
+    }
+  },
+  "config": {
+    "seeds": 3,
+    "n_clients": 4,
+    "models": [
+      "logistic",
+      "mlp"
+    ],
+    "strategies": [
+      "fedavg",
+      "fedprox",
+      "fedopt",
+      "fedadam"
+    ],
+    "reps": [
+      "raw",
+      "bspline10"
+    ],
+    "partitions": [
+      "tray",
+      "random"
+    ],
+    "protocols": [
+      "infed",
+      "cold_loto"
+    ],
+    "resume": false,
+    "out": null
+  },
+  "progress": {
+    "cells_done": 192,
+    "cells_total": 192,
+    "pct_time": 100.0,
+    "elapsed_s": 1304,
+    "est_remaining_s": 0,
+    "est_total_s": 1304
+  }
+}

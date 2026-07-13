@@ -1,0 +1,218 @@
+{
+  "cells": {
+    "fedavg_logistic_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.5,
+          "f1": 0.5909
+        },
+        "Tray3": {
+          "acc": 0.9706,
+          "f1": 0.9767
+        },
+        "Tray4": {
+          "acc": 0.9355,
+          "f1": 0.95
+        },
+        "Tray5": {
+          "acc": 0.9333,
+          "f1": 0.9474
+        }
+      },
+      "general_acc": 0.8349,
+      "general_f1": 0.8662
+    },
+    "hybrid_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.5,
+          "f1": 0.6667
+        },
+        "Tray3": {
+          "acc": 0.6176,
+          "f1": 0.7636
+        },
+        "Tray4": {
+          "acc": 0.6452,
+          "f1": 0.7843
+        },
+        "Tray5": {
+          "acc": 0.6,
+          "f1": 0.75
+        }
+      },
+      "general_acc": 0.5907,
+      "general_f1": 0.7411,
+      "rules": [],
+      "history": [
+        {
+          "round": 1,
+          "k": 0,
+          "val_acc": 0.587,
+          "client_llm_acc": {
+            "Tray1": 0.5,
+            "Tray3": 0.5,
+            "Tray4": 0.5,
+            "Tray5": 0.688
+          },
+          "aggregator_calls": 1,
+          "total_aggregator_calls": 1
+        },
+        {
+          "round": 2,
+          "k": 0,
+          "val_acc": 0.587,
+          "client_llm_acc": {
+            "Tray1": 0.5,
+            "Tray3": 0.5,
+            "Tray4": 0.5,
+            "Tray5": 0.812
+          },
+          "aggregator_calls": 1,
+          "total_aggregator_calls": 2
+        },
+        {
+          "round": 3,
+          "k": 0,
+          "val_acc": 0.587,
+          "client_llm_acc": {
+            "Tray1": 0.5,
+            "Tray3": 0.5,
+            "Tray4": 0.5,
+            "Tray5": 0.75
+          },
+          "aggregator_calls": 1,
+          "total_aggregator_calls": 3
+        },
+        {
+          "round": 4,
+          "k": 0,
+          "val_acc": 0.587,
+          "client_llm_acc": {
+            "Tray1": 0.625,
+            "Tray3": 0.562,
+            "Tray4": 0.5,
+            "Tray5": 0.625
+          },
+          "aggregator_calls": 4,
+          "total_aggregator_calls": 7
+        }
+      ],
+      "demos": {
+        "Tray1": "LEAF FEATURES: PRI=0.00322, CTR2=0.642, nir_ratio_930_860=0.211, NDRE=0.00541, nir_plateau_norm=1.57, WBI=3.56, nir_ratio_950_800=0.117, red_trough_depth=0.71\nREASONING: \nPRI is low, indicating a stressed plant, which points toward diseased. \nCTR2 is below 0.7, which is a threshold for chlorophyll stress, indicating diseased. \nnir_ratio_930_860 is low, which is a characteristic of diseased leaves. \nNDRE is low, which is a characteristic of diseased leaves. \nnir_plateau_norm is high, which is a characteristic of healthy leaves, but the other features point toward diseased. \nWBI is high, which is a characteristic of healthy leaves, but the other features point toward diseased. \nnir_ratio_950_800 is low, which is a characteristic of diseased leaves. \nred_trough_depth is high, which is a characteristic of diseased leaves.\n\nLABEL: diseased\nRULES:\n- CTR2 < 0.7 -> diseased\nWHY: CTR2 below 0.7 indicates chlorophyll stress.\n- nir_ratio_930_860 <= 0.2 -> diseased\nWHY: low nir_ratio_930_860 is a characteristic of diseased leaves.\n- nir_ratio_950_800 <= 0.12 -> diseased\nWHY: low nir_ratio_950_800 is a characteristic of diseased leaves.\n\nLEAF FEATURES: PRI=-0.0193, CTR2=0.645, nir_ratio_930_860=0.253, NDRE=0.0193, nir_plateau_norm=1.66, WBI=3.52, nir_ratio_950_800=0.143, red_trough_depth=0.735\nREASONING: \nPRI is a negative value, which typically indicates a diseased state. CTR2 is less than 0.7, which suggests a healthy state. nir_ratio_930_860 is less than 0.25, which typically indicates a diseased state. NDRE is a very low value, which typically indicates a diseased state. nir_plateau_norm is greater than 1.6, which typically indicates a diseased state. WBI is greater than 3.5, which typically indicates a diseased state. nir_ratio_950_800 is less than 0.15, which typically indicates a diseased state. red_trough_depth is greater than 0.7, which typically indicates a diseased state.\n\nLABEL: diseased\nRULES:\n- nir_ratio_930_860 <= 0.25 -> diseased\n- NDRE <= 0.0193 -> diseased\n- nir_ratio_950_800 <= 0.15 -> diseased\nWHY: low nir_ratio_930_860, NDRE, and nir_ratio_950_800 indicate chlorophyll stress and reduced photosynthesis.\n\nLEAF FEATURES: PRI=-0.0375, CTR2=0.766, nir_ratio_930_860=0.236, NDRE=-0.00704, nir_plateau_norm=1.49, WBI=2.79, nir_ratio_950_800=0.146, red_trough_depth=0.633\nREASONING: \n- PRI is a negative value, which typically indicates a diseased state. \n- CTR2 is close to 0.8, which is a high value, often associated with diseased leaves due to chlorophyll stress. \n- nir_ratio_930_860 is a low value, which might indicate a diseased state due to reduced chlorophyll content. \n- NDRE is a negative value, which is often associated with diseased leaves due to reduced chlorophyll content. \n- nir_plateau_norm is a high value, which might indicate a diseased state due to reduced chlorophyll content. \n- WBI is a high value, which might indicate a diseased state due to reduced chlorophyll content. \n- nir_ratio_950_800 is a low value, which might indicate a diseased state due to reduced chlorophyll content. \n- red_trough_depth is a high value, which might indicate a diseased state due to reduced chlorophyll content.\n\nLABEL: diseased\nRULES:\n- CTR2 > 0.7 -> diseased\nWHY: high CTR2 indicates chlorophyll stress.\n- nir_ratio_930_860 < 0.25 -> diseased\nWHY: low nir_ratio_930_860 indicates reduced chlorophyll content.\n- nir_ratio_950_800 < 0.2 -> diseased\nWHY: low nir_ratio_950_800 indicates reduced chlorophyll content.",
+        "Tray3": "LEAF FEATURES: PRI=-0.00806, CTR2=0.822, nir_ratio_930_860=0.195, NDRE=-0.00559, nir_plateau_norm=1.49, WBI=3.73, nir_ratio_950_800=0.131, red_trough_depth=0.637\nREASONING: \n- PRI is a negative value, which typically indicates a diseased state. \n- CTR2 is greater than 0.7, which suggests chlorophyll stress and points toward a diseased state. \n- nir_ratio_930_860 is less than 0.2, which is a relatively low value, but this feature alone is not conclusive. \n- NDRE is a negative value, which typically indicates a diseased state. \n- nir_plateau_norm is greater than 1.4, which suggests a diseased state. \n- WBI is greater than 3.5, which typically indicates a diseased state. \n- nir_ratio_950_800 is less than 0.15, which is a relatively low value, but this feature alone is not conclusive. \n- red_trough_depth is greater than 0.6, which suggests a diseased state.\n\nLABEL: diseased\nRULES:\n- CTR2 > 0.7 -> diseased\nWHY: high CTR2 indicates chlorophyll stress.\n- NDRE < 0 -> diseased\nWHY: negative NDRE typically indicates a diseased state.\n- nir_plateau_norm > 1.4 -> diseased\nWHY: high nir_plateau_norm suggests a diseased state.\n\nLEAF FEATURES: PRI=-0.0051, CTR2=0.853, nir_ratio_930_860=0.257, NDRE=0.00128, nir_plateau_norm=1.49, WBI=3.47, nir_ratio_950_800=0.156, red_trough_depth=0.609\nREASONING: \n- PRI is a negative value, which typically indicates a diseased state. \n- CTR2 is close to 0.85, which is relatively high, suggesting chlorophyll stress. \n- nir_ratio_930_860 is less than 0.3, which is a low value, often associated with diseased leaves. \n- NDRE is a very low value, which is a strong indicator of a diseased state. \n- nir_plateau_norm is greater than 1.4, which is a high value, often associated with diseased leaves. \n- WBI is greater than 3, which is a high value, often associated with diseased leaves. \n- nir_ratio_950_800 is less than 0.2, which is a low value, often associated with diseased leaves. \n- red_trough_depth is greater than 0.6, which is a high value, often associated with diseased leaves.\n\nLABEL: diseased\nRULES:\n- NDRE <= 0.00128 -> diseased\nWHY: very low NDRE indicates a diseased state.\n- nir_ratio_930_860 <= 0.257 -> diseased\nWHY: low nir_ratio_930_860 is often associated with diseased leaves.\n- nir_ratio_950_800 <= 0.156 -> diseased\nWHY: low nir_ratio_950_800 is often associated with diseased leaves.",
+        "Tray4": "LEAF FEATURES: PRI=-0.0264, CTR2=0.771, nir_ratio_930_860=0.245, NDRE=-0.00253, nir_plateau_norm=1.46, WBI=3.05, nir_ratio_950_800=0.145, red_trough_depth=0.587\nREASONING: \nPRI is a negative value, which typically indicates a diseased state. \nCTR2 is greater than 0.7, which suggests chlorophyll stress and points towards a diseased state. \nnir_ratio_930_860 is less than 0.25, which is a low value and points towards a diseased state. \nNDRE is a negative value, which typically indicates a diseased state. \nnir_plateau_norm is greater than 1.4, which suggests a diseased state. \nWBI is greater than 3, which typically indicates a diseased state. \nnir_ratio_950_800 is less than 0.15, which is a low value and points towards a diseased state. \nred_trough_depth is greater than 0.58, which suggests a diseased state.\n\nLABEL: diseased\nRULES:\n- CTR2 > 0.7 -> diseased\n- nir_ratio_930_860 < 0.25 -> diseased\n- nir_ratio_950_800 < 0.15 -> diseased\nWHY: high CTR2, low nir_ratio_930_860, and low nir_ratio_950_800 indicate chlorophyll stress and low nitrogen levels, respectively, both pointing towards a diseased state.\n\nLEAF FEATURES: PRI=-0.0124, CTR2=0.738, nir_ratio_930_860=0.255, NDRE=0.00055, nir_plateau_norm=1.52, WBI=3.71, nir_ratio_950_800=0.152, red_trough_depth=0.664\nREASONING: \n- PRI is a negative value, which typically indicates a diseased state. \n- CTR2 is close to 0.7, which is a threshold for diseased leaves. \n- nir_ratio_930_860 is less than 0.3, which is a threshold for diseased leaves. \n- NDRE is very low, which typically indicates a diseased state. \n- nir_plateau_norm is high, which typically indicates a healthy state. \n- WBI is high, which typically indicates a diseased state. \n- nir_ratio_950_800 is low, which typically indicates a diseased state. \n- red_trough_depth is high, which typically indicates a diseased state.\n\nLABEL: diseased\nRULES:\n- CTR2 > 0.7 -> diseased\nWHY: CTR2 is close to 0.7, indicating chlorophyll stress.\n- nir_ratio_930_860 < 0.3 -> diseased\nWHY: nir_ratio_930_860 is less than 0.3, indicating a diseased state.\n- NDRE <= 0.001 -> diseased\nWHY: NDRE is very low, indicating a diseased state.\n\nLEAF FEATURES: PRI=-0.0114, CTR2=0.741, nir_ratio_930_860=0.223, NDRE=-0.00183, nir_plateau_norm=1.5, WBI=3.46, nir_ratio_950_800=0.118, red_trough_depth=0.682\nREASONING: \nPRI is slightly negative, which is a sign of stress, but not extreme. CTR2 is close to 0.7, indicating some chlorophyll stress. nir_ratio_930_860 is relatively low, which could be a sign of disease. NDRE is very close to zero, which is a sign of healthy photosynthesis. nir_plateau_norm is high, which could be a sign of disease. WBI is relatively high, which could be a sign of disease. nir_ratio_950_800 is low, which could be a sign of disease. red_trough_depth is relatively high, which could be a sign of disease.\n\nLABEL: diseased\nRULES:\n- CTR2 > 0.7 -> diseased\nWHY: high CTR2 indicates chlorophyll stress.\n- nir_ratio_930_860 < 0.25 -> diseased\nWHY: low nir_ratio_930_860 indicates disease.\n- nir_ratio_950_800 < 0.15 -> diseased\nWHY: low nir_ratio_950_800 indicates disease.",
+        "Tray5": "LEAF FEATURES: PRI=-0.0206, CTR2=0.953, nir_ratio_930_860=0.216, NDRE=-0.0295, nir_plateau_norm=1.19, WBI=3.1, nir_ratio_950_800=0.128, red_trough_depth=0.308\nREASONING: \n- PRI is a negative value, which typically indicates a diseased state. \n- CTR2 is high, indicating chlorophyll stress, which is a sign of disease. \n- nir_ratio_930_860 is low, which is a sign of disease. \n- NDRE is a negative value, which typically indicates a diseased state. \n- nir_plateau_norm is high, which is a sign of disease. \n- WBI is high, which is a sign of disease. \n- nir_ratio_950_800 is low, which is a sign of disease. \n- red_trough_depth is high, which is a sign of disease.\n\nLABEL: diseased\nRULES:\n- CTR2 > 0.7 -> diseased\nWHY: high CTR2 indicates chlorophyll stress.\n- nir_ratio_930_860 < 0.2 -> diseased\nWHY: low nir_ratio_930_860 indicates disease.\n- nir_ratio_950_800 < 0.15 -> diseased\nWHY: low nir_ratio_950_800 indicates disease.\n\nLEAF FEATURES: PRI=-0.0312, CTR2=0.713, nir_ratio_930_860=0.241, NDRE=-0.0117, nir_plateau_norm=1.5, WBI=3.29, nir_ratio_950_800=0.133, red_trough_depth=0.689\nREASONING: \nPRI is slightly negative, which is a sign of stress, but not extreme. CTR2 is high, indicating chlorophyll stress. nir_ratio_930_860 is low, which is a sign of stress. NDRE is slightly negative, which is a sign of stress. nir_plateau_norm is high, which is a sign of stress. WBI is high, which is a sign of stress. nir_ratio_950_800 is low, which is a sign of stress. red_trough_depth is high, which is a sign of stress. \nLABEL: diseased\nRULES:\n- CTR2 > 0.7 -> diseased\nWHY: high CTR2 indicates chlorophyll stress.\n- nir_ratio_930_860 < 0.25 -> diseased\nWHY: low nir_ratio_930_860 indicates stress.\n- nir_ratio_950_800 < 0.15 -> diseased\nWHY: low nir_ratio_950_800 indicates stress."
+      },
+      "aggregator_calls": 7
+    },
+    "llm_s0": {
+      "per_tray": {
+        "Tray1": {
+          "acc": 0.4722,
+          "f1": 0.6415
+        },
+        "Tray3": {
+          "acc": 0.7059,
+          "f1": 0.8077
+        },
+        "Tray4": {
+          "acc": 0.7097,
+          "f1": 0.8163
+        },
+        "Tray5": {
+          "acc": 0.6333,
+          "f1": 0.7556
+        }
+      },
+      "general_acc": 0.6303,
+      "general_f1": 0.7553,
+      "rules": [
+        "IF CTR2 <= 0.55 THEN healthy"
+      ],
+      "history": [
+        {
+          "round": 1,
+          "k": 0,
+          "val_acc": 0.587,
+          "client_llm_acc": {
+            "Tray1": 0.75,
+            "Tray3": 0.625,
+            "Tray4": 0.875,
+            "Tray5": 0.688
+          },
+          "aggregator_calls": 1,
+          "total_aggregator_calls": 1
+        },
+        {
+          "round": 2,
+          "k": 0,
+          "val_acc": 0.587,
+          "client_llm_acc": {
+            "Tray1": 0.5,
+            "Tray3": 0.5,
+            "Tray4": 0.938,
+            "Tray5": 0.875
+          },
+          "aggregator_calls": 1,
+          "total_aggregator_calls": 2
+        },
+        {
+          "round": 3,
+          "k": 0,
+          "val_acc": 0.587,
+          "client_llm_acc": {
+            "Tray1": 0.562,
+            "Tray3": 0.625,
+            "Tray4": 0.875,
+            "Tray5": 0.875
+          },
+          "aggregator_calls": 1,
+          "total_aggregator_calls": 3
+        },
+        {
+          "round": 4,
+          "k": 1,
+          "val_acc": 0.6196,
+          "client_llm_acc": {
+            "Tray1": 0.625,
+            "Tray3": 0.625,
+            "Tray4": 0.875,
+            "Tray5": 0.75
+          },
+          "aggregator_calls": 1,
+          "total_aggregator_calls": 4
+        }
+      ],
+      "demos": {
+        "Tray1": "LEAF FEATURES: PRI=0.00322, CTR2=0.642, nir_ratio_930_860=0.211, NDRE=0.00541, nir_plateau_norm=1.57, WBI=3.56, nir_ratio_950_800=0.117, red_trough_depth=0.71\nREASONING: \nPRI is low, indicating a stressed plant, which points toward diseased. \nCTR2 is below 0.7, indicating chlorophyll stress, which points toward diseased. \nnir_ratio_930_860 is low, indicating a possible disease, which points toward diseased. \nNDRE is low, indicating a possible disease, which points toward diseased. \nnir_plateau_norm is high, indicating a healthy plant, which points toward healthy. \nWBI is high, indicating a healthy plant, which points toward healthy. \nnir_ratio_950_800 is low, indicating a possible disease, which points toward diseased. \nred_trough_depth is high, indicating a healthy plant, which points toward healthy.\nLABEL: diseased\nRULES:\n- CTR2 <= 0.7 -> diseased\n- nir_ratio_930_860 <= 0.211 -> diseased\n- NDRE <= 0.00541 -> diseased\nWHY: low NDRE and CTR2 and nir_ratio_930_860 indicate possible diseases.\n\nLEAF FEATURES: PRI=-0.0193, CTR2=0.645, nir_ratio_930_860=0.253, NDRE=0.0193, nir_plateau_norm=1.66, WBI=3.52, nir_ratio_950_800=0.143, red_trough_depth=0.735\nREASONING: \n- PRI is a negative value, which typically indicates a diseased state. \n- CTR2 is less than 0.7, which suggests a healthy state. \n- nir_ratio_930_860 is less than 0.25, which typically indicates a diseased state. \n- NDRE is a small positive value, which typically indicates a diseased state. \n- nir_plateau_norm is greater than 1.6, which typically indicates a diseased state. \n- WBI is greater than 3.5, which typically indicates a diseased state. \n- nir_ratio_950_800 is less than 0.15, which typically indicates a diseased state. \n- red_trough_depth is greater than 0.7, which typically indicates a diseased state.\n\nLABEL: diseased\nRULES:\n- nir_ratio_930_860 <= 0.25 -> diseased\n- nir_ratio_950_800 <= 0.15 -> diseased\nWHY: low nir_ratio_930_860 and nir_ratio_950_800 indicate chlorophyll stress and reduced photosynthesis.\n\nLEAF FEATURES: PRI=-0.0375, CTR2=0.766, nir_ratio_930_860=0.236, NDRE=-0.00704, nir_plateau_norm=1.49, WBI=2.79, nir_ratio_950_800=0.146, red_trough_depth=0.633\nREASONING: \n- PRI is a negative value, which typically indicates a diseased state. \n- CTR2 is close to 0.8, which is higher than the typical threshold for healthy leaves, indicating chlorophyll stress. \n- nir_ratio_930_860 is low, which is a characteristic of diseased leaves. \n- NDRE is a negative value, which typically indicates a diseased state. \n- nir_plateau_norm is high, which is a characteristic of diseased leaves. \n- WBI is high, which is a characteristic of diseased leaves. \n- nir_ratio_950_800 is low, which is a characteristic of diseased leaves. \n- red_trough_depth is high, which is a characteristic of diseased leaves.\n\nLABEL: diseased\nRULES:\n- CTR2 > 0.7 -> diseased\nWHY: high CTR2 indicates chlorophyll stress.\n- nir_ratio_930_860 <= 0.25 -> diseased\nWHY: low nir_ratio_930_860 is a characteristic of diseased leaves.\n- nir_ratio_950_800 <= 0.15 -> diseased\nWHY: low nir_ratio_950_800 is a characteristic of diseased leaves.",
+        "Tray3": "LEAF FEATURES: PRI=-0.00806, CTR2=0.822, nir_ratio_930_860=0.195, NDRE=-0.00559, nir_plateau_norm=1.49, WBI=3.73, nir_ratio_950_800=0.131, red_trough_depth=0.637\nREASONING: \n- PRI is a negative value, which typically indicates a diseased state. \n- CTR2 is greater than 0.7, which suggests chlorophyll stress and points toward a diseased state. \n- nir_ratio_930_860 is less than 0.2, which is a relatively low value, but this feature alone is not conclusive. \n- NDRE is a negative value, which typically indicates a diseased state. \n- nir_plateau_norm is greater than 1.4, which suggests a diseased state. \n- WBI is greater than 3.5, which typically indicates a diseased state. \n- nir_ratio_950_800 is less than 0.15, which is a relatively low value, but this feature alone is not conclusive. \n- red_trough_depth is greater than 0.6, which suggests a diseased state.\n\nLABEL: diseased\nRULES:\n- CTR2 > 0.7 -> diseased\nWHY: high CTR2 indicates chlorophyll stress.\n- NDRE < 0 -> diseased\nWHY: negative NDRE typically indicates a diseased state.\n- nir_plateau_norm > 1.4 -> diseased\nWHY: high nir_plateau_norm suggests a diseased state.\n\nLEAF FEATURES: PRI=-0.0051, CTR2=0.853, nir_ratio_930_860=0.257, NDRE=0.00128, nir_plateau_norm=1.49, WBI=3.47, nir_ratio_950_800=0.156, red_trough_depth=0.609\nREASONING: \n- PRI is a negative value, which typically indicates a diseased state. \n- CTR2 is greater than 0.7, which suggests chlorophyll stress and points toward a diseased state. \n- nir_ratio_930_860 is less than 0.3, which is a threshold often used to indicate a diseased state. \n- NDRE is very low, which is a strong indicator of a diseased state. \n- nir_plateau_norm is greater than 1.4, which is a threshold often used to indicate a diseased state. \n- WBI is greater than 3.4, which is a threshold often used to indicate a diseased state. \n- nir_ratio_950_800 is less than 0.2, which is a threshold often used to indicate a diseased state. \n- red_trough_depth is greater than 0.6, which is a threshold often used to indicate a diseased state.\n\nLABEL: diseased\nRULES:\n- CTR2 > 0.7 -> diseased\nWHY: high CTR2 indicates chlorophyll stress.\n- nir_ratio_930_860 < 0.3 -> diseased\nWHY: low nir_ratio_930_860 indicates a diseased state.\n- NDRE <= 0.00128 -> diseased\nWHY: very low NDRE indicates a diseased state.",
+        "Tray4": "LEAF FEATURES: PRI=-0.0264, CTR2=0.771, nir_ratio_930_860=0.245, NDRE=-0.00253, nir_plateau_norm=1.46, WBI=3.05, nir_ratio_950_800=0.145, red_trough_depth=0.587\nREASONING: \nPRI is a negative value, which typically indicates a diseased state. CTR2 is greater than 0.7, indicating chlorophyll stress. nir_ratio_930_860 is less than 0.25, which is a threshold for diseased leaves. nir_ratio_950_800 is less than 0.15, which is a threshold for diseased leaves. red_trough_depth is less than 0.6, which is a threshold for diseased leaves. The other features do not provide clear indications of health or disease.\n\nLABEL: diseased\nRULES:\n- CTR2 > 0.7 -> diseased\n- nir_ratio_930_860 < 0.25 -> diseased\n- nir_ratio_950_800 < 0.15 -> diseased\n- red_trough_depth < 0.6 -> diseased\nWHY: multiple features indicate chlorophyll stress and low chlorophyll content, which are indicative of a diseased state.\n\nLEAF FEATURES: PRI=-0.0124, CTR2=0.738, nir_ratio_930_860=0.255, NDRE=0.00055, nir_plateau_norm=1.52, WBI=3.71, nir_ratio_950_800=0.152, red_trough_depth=0.664\nREASONING: \n- PRI is a negative value, which typically indicates a diseased state. \n- CTR2 is close to 0.7, which is a threshold for diseased leaves. \n- nir_ratio_930_860 is less than 0.3, which is a threshold for diseased leaves. \n- NDRE is very low, which typically indicates a diseased state. \n- nir_plateau_norm is high, which typically indicates a healthy state. \n- WBI is high, which typically indicates a diseased state. \n- nir_ratio_950_800 is low, which typically indicates a diseased state. \n- red_trough_depth is high, which typically indicates a diseased state.\n\nLABEL: diseased\nRULES:\n- CTR2 > 0.7 -> diseased\nWHY: CTR2 is close to 0.7, indicating chlorophyll stress.\n- nir_ratio_930_860 < 0.3 -> diseased\nWHY: nir_ratio_930_860 is less than 0.3, indicating a diseased state.\n- NDRE <= 0.001 -> diseased\nWHY: NDRE is very low, indicating a diseased state.\n\nLEAF FEATURES: PRI=-0.0114, CTR2=0.741, nir_ratio_930_860=0.223, NDRE=-0.00183, nir_plateau_norm=1.5, WBI=3.46, nir_ratio_950_800=0.118, red_trough_depth=0.682\nREASONING: \nPRI is slightly negative, which is a sign of stress, but not extreme. CTR2 is close to 0.7, indicating some chlorophyll stress. nir_ratio_930_860 is relatively low, which could be a sign of disease. NDRE is very close to zero, which is a sign of healthy photosynthesis. nir_plateau_norm is high, which could be a sign of disease. WBI is relatively high, which could be a sign of disease. nir_ratio_950_800 is low, which could be a sign of disease. red_trough_depth is relatively high, which could be a sign of disease.\n\nLABEL: diseased\nRULES:\n- CTR2 > 0.7 -> diseased\nWHY: high CTR2 indicates chlorophyll stress.\n- nir_ratio_930_860 < 0.25 -> diseased\nWHY: low nir_ratio_930_860 indicates disease.\n- nir_ratio_950_800 < 0.15 -> diseased\nWHY: low nir_ratio_950_800 indicates disease.",
+        "Tray5": "LEAF FEATURES: PRI=-0.0206, CTR2=0.953, nir_ratio_930_860=0.216, NDRE=-0.0295, nir_plateau_norm=1.19, WBI=3.1, nir_ratio_950_800=0.128, red_trough_depth=0.308\nREASONING: \nThe leaf's PRI value is negative, which typically indicates stress, pointing towards diseased. \nThe CTR2 value is high, which suggests chlorophyll stress, also pointing towards diseased. \nThe nir_ratio_930_860 value is low, which is often associated with diseased leaves. \nThe NDRE value is negative, which is generally indicative of diseased leaves. \nThe nir_plateau_norm value is high, which is often seen in diseased leaves. \nThe WBI value is high, which can be associated with diseased leaves. \nThe nir_ratio_950_800 value is low, which is often seen in diseased leaves. \nThe red_trough_depth value is high, which is often associated with diseased leaves.\n\nLABEL: diseased\nRULES:\n- PRI < 0 -> diseased\nWHY: negative PRI indicates stress.\n- CTR2 > 0.7 -> diseased\nWHY: high CTR2 indicates chlorophyll stress.\n- nir_ratio_930_860 < 0.2 -> diseased\nWHY: low nir_ratio_930_860 is often associated with diseased leaves.\n\nLEAF FEATURES: PRI=-0.0312, CTR2=0.713, nir_ratio_930_860=0.241, NDRE=-0.0117, nir_plateau_norm=1.5, WBI=3.29, nir_ratio_950_800=0.133, red_trough_depth=0.689\nREASONING: \nPRI is slightly negative, which is a sign of stress, but not extreme. CTR2 is high, indicating chlorophyll stress. nir_ratio_930_860 is low, which is a sign of stress. NDRE is slightly negative, which is a sign of stress. nir_plateau_norm is high, which is a sign of stress. WBI is high, which is a sign of stress. nir_ratio_950_800 is low, which is a sign of stress. red_trough_depth is high, which is a sign of stress. \nLABEL: diseased\nRULES:\n- CTR2 > 0.7 -> diseased\nWHY: high CTR2 indicates chlorophyll stress.\n- nir_ratio_930_860 < 0.25 -> diseased\nWHY: low nir_ratio_930_860 indicates stress.\n- nir_ratio_950_800 < 0.15 -> diseased\nWHY: low nir_ratio_950_800 indicates stress."
+      },
+      "aggregator_calls": 4
+    }
+  },
+  "config": {
+    "seeds": 1,
+    "aggregators": [
+      "hybrid",
+      "llm"
+    ],
+    "eval_examples": 16,
+    "rounds": 4,
+    "concurrency": 8,
+    "client_model": "llama-3.1-8b-instruct",
+    "aggregator_model": "gpt-oss-120b",
+    "resume": true,
+    "fewshot": false,
+    "fewshot_k": 4,
+    "cot": true,
+    "cot_k": 4,
+    "client_max_tokens": 512,
+    "agg_cot": false,
+    "agg_fewshot": true,
+    "agg_fewshot_k": 2,
+    "skip_preflight": true
+  }
+}

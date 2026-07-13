@@ -1,0 +1,96 @@
+{
+  "cells": {
+    "llm_showwork": {
+      "infed": {
+        "per": {
+          "Tray1": 0.7083,
+          "Tray3": 0.6087,
+          "Tray4": 0.7619,
+          "Tray5": 0.7
+        },
+        "general": 0.6947,
+        "rules": [
+          "IF nir_ratio_950_800 > 0.143 THEN healthy",
+          "IF nir_ratio_930_860 <= 0.249 THEN diseased"
+        ]
+      },
+      "cold": {
+        "held": {
+          "Tray1": {
+            "all_acc": 0.2083,
+            "n_all": 1
+          },
+          "Tray3": {
+            "all_acc": 0.4955,
+            "n_all": 1
+          },
+          "Tray4": {
+            "all_acc": 0.6961,
+            "n_all": 1
+          },
+          "Tray5": {
+            "all_acc": 0.6768,
+            "n_all": 1
+          }
+        },
+        "MEAN_all": 0.5192
+      },
+      "_dur_s": 230.0
+    },
+    "rb_showwork": {
+      "infed": {
+        "per": {
+          "Tray1": 0.7083,
+          "Tray3": 0.4348,
+          "Tray4": 0.7619,
+          "Tray5": 0.6
+        },
+        "general": 0.6262,
+        "rules": [
+          "IF nir_ratio_950_800 > 0.143 THEN healthy"
+        ]
+      },
+      "cold": {
+        "held": {
+          "Tray1": {
+            "all_acc": 0.275,
+            "n_all": 2
+          },
+          "Tray3": {
+            "all_acc": 0.5405,
+            "n_all": 2
+          },
+          "Tray4": {
+            "all_acc": 0.6863,
+            "n_all": 2
+          },
+          "Tray5": {
+            "all_acc": 0.6768,
+            "n_all": 1
+          }
+        },
+        "MEAN_all": 0.5446
+      },
+      "_dur_s": 357.9
+    }
+  },
+  "config": {
+    "seed": 0,
+    "methods": [
+      "llm_showwork",
+      "rb_showwork"
+    ],
+    "eval_examples": 16,
+    "rounds": 4,
+    "concurrency": 8,
+    "client_model": "llama-3.1-8b-instruct",
+    "aggregator_model": "gpt-oss-120b",
+    "mock": false,
+    "resume": false,
+    "skip_preflight": false,
+    "rag_artifact": "00_eda/sdaap_rag.json",
+    "need": null,
+    "sdaap": true,
+    "out": "00_eda/showwork_eval_sdaap.json"
+  }
+}

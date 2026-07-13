@@ -63,6 +63,17 @@ FEATURE_SPECS: List[FeatureSpec] = [
     FeatureSpec("nir_ratio_950_800", True, "R950/R800: deep-NIR vs NIR plateau"),
     FeatureSpec("WBI", True, "R900/R970: water band index (in-range)"),
     FeatureSpec("nir_slope_900_1000", True, "normalized slope of R over 900-1000 nm"),
+    # --- disease-specific literature indices for bacterial spot (Xanthomonas perforans):
+    #     water-soaking + pheophytin-browning + carotenoid/anthocyanin stress pigments — biological
+    #     axes ORTHOGONAL to the greenness/red-edge cluster above (diversifies the bank). All
+    #     scale-invariant; ARI/CRI reciprocal forms are computed on the self-normalized spectrum. ---
+    FeatureSpec("NPQI", True, "(R415-R435)/(R415+R435): normalized phaeophytinization (chlorophyll->brown necrosis)"),
+    FeatureSpec("SIPI", True, "(R800-R445)/(R800-R680): structure-insensitive pigment (carotenoid:chlorophyll)"),
+    FeatureSpec("NPCI", True, "(R680-R430)/(R680+R430): normalized pigment/chlorophyll ratio, senescence"),
+    FeatureSpec("NDWI970", True, "(R900-R970)/(R900+R970): normalized water index (water-soaking, in-range)"),
+    FeatureSpec("PSSRb", True, "R800/R635: pigment-specific simple ratio (chlorophyll-b)"),
+    FeatureSpec("CRI", True, "mean*(1/R510-1/R550): carotenoid reflectance index (self-normalized, scale-free)"),
+    FeatureSpec("ARI", True, "mean*(1/R550-1/R700): anthocyanin reflectance index (self-normalized, scale-free)"),
 ]
 
 FEATURE_NAMES: List[str] = [f.name for f in FEATURE_SPECS]
@@ -75,6 +86,9 @@ SCALE_INVARIANT: List[str] = [f.name for f in FEATURE_SPECS if f.scale_invariant
 CORE_FEATURES: List[str] = [
     "PRI", "CTR2", "nir_ratio_930_860", "NDRE",
     "nir_plateau_norm", "WBI", "nir_ratio_950_800", "red_trough_depth",
+    # bacterial-spot disease-specific additions: strongest single-feature AUC AND transfer-safe
+    # (do NOT invert on the concept-shifted Tray1, unlike the red-edge indices) — see verify probe.
+    "ARI", "NDWI970",
 ]
 
 
@@ -141,6 +155,7 @@ def compute_features(spec: np.ndarray, wavelengths: np.ndarray) -> Dict[str, flo
     red670, red690, red695, re705, re710, re720 = R(670), R(690), R(695), R(705), R(710), R(720)
     re445, nir750, nir760, nir800 = R(445), R(750), R(760), R(800)
     nir860, nir900, nir930, nir950, nir970 = R(860), R(900), R(930), R(950), R(970)
+    b415, b430, b435, b510, r635, r680, r700 = R(415), R(430), R(435), R(510), R(635), R(680), R(700)
     spec_mean = float(spec.mean()) + EPS
 
     rep_nm, rededge_slope = _red_edge(spec, wavelengths)
@@ -169,6 +184,14 @@ def compute_features(spec: np.ndarray, wavelengths: np.ndarray) -> Dict[str, flo
         "nir_ratio_950_800": nir950 / (nir800 + EPS),
         "WBI": nir900 / (nir970 + EPS),
         "nir_slope_900_1000": _slope_norm(spec, wavelengths, 900, 1000),
+        # disease-specific (bacterial spot) — orthogonal pigment/water axes, scale-invariant
+        "NPQI": (b415 - b435) / (b415 + b435 + EPS),
+        "SIPI": (nir800 - re445) / (nir800 - r680 + EPS),
+        "NPCI": (r680 - b430) / (r680 + b430 + EPS),
+        "NDWI970": (nir900 - nir970) / (nir900 + nir970 + EPS),
+        "PSSRb": nir800 / (r635 + EPS),
+        "CRI": spec_mean * (1.0 / (b510 + EPS) - 1.0 / (green550 + EPS)),
+        "ARI": spec_mean * (1.0 / (green550 + EPS) - 1.0 / (r700 + EPS)),
     }
     return {k: float(feats[k]) for k in FEATURE_NAMES}
 

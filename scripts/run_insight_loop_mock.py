@@ -12,7 +12,7 @@ from tomato_fl.round_loop import RoundConfig, run_insight_refinement, _build_val
 from tomato_fl.rules import RuleSet
 from tomato_fl.evaluation import (compare_aggregators, pareto_size_vs_accuracy,
                                   compare_baselines, loto_cold_transfer,
-                                  loto_personalized_eval)
+                                  loto_cold_transfer_regime, loto_personalized_eval)
 
 dom = TomatoSpectraDomain()
 
@@ -56,6 +56,20 @@ b = ct["baselines"]
 for name in ("tree_core", "raw_logistic"):
     print("  " + name.ljust(14) + "".join(f"{b[t][name]:<8}" for t in trays) + str(b["MEAN"][name]))
 print("  ^ this is the metric that matters: does the insight set work on a NEW tray?")
+
+print("\n=== REGIME-CONDITIONAL ablation (flat vs regime-routed + anchors), mock ===")
+print("    each held-out tray -> nearest training regime's branch + cross-tray anchors")
+rc = loto_cold_transfer_regime(dom, RoundConfig(mock=True, max_rounds=4),
+                               strategies=("cluster", "llm", "expel"), also_flat=True)
+rtrays = rc["trays"]
+print("  " + "strategy/arm".ljust(18) + "".join(t.ljust(8) for t in rtrays) + "MEAN")
+for s, r in rc["results"].items():
+    print("  " + f"{s}:flat".ljust(18) + "".join(f"{r['flat'][t]:<8}" for t in rtrays) + str(r["flat"]["MEAN"]))
+    print("  " + f"{s}:regime".ljust(18) + "".join(f"{r['regime'][t]:<8}" for t in rtrays) + str(r["regime"]["MEAN"]))
+print("  per-fold regime match (expel): " +
+      " | ".join(f"{t}:{tl['regime']}(d={tl['distance']},branch={tl['n_branch']},anch={tl['n_anchors']})"
+                 for t, tl in rc["results"]["expel"]["telemetry"].items()))
+print("  ^ transparency: which regime each cold tray matched + branch/anchor rule counts")
 
 print("\n=== ORACLE upper bound (peeks at the new tray's labels; NOT the metric) ===")
 default = 1 if (y == 1).mean() >= 0.5 else 0

@@ -1,0 +1,331 @@
+{
+  "cells": {
+    "llm_showwork|0": {
+      "infed": {
+        "per": {
+          "R0": 0.9167,
+          "R1": 0.7083,
+          "R2": 0.7917,
+          "R3": 0.7083
+        },
+        "general": 0.7812,
+        "rules": [
+          "IF nir_ratio_930_860 > 0.25 THEN healthy",
+          "IF PRI <= -0.005 THEN diseased",
+          "IF NDRE > 0 THEN healthy",
+          "IF red_trough_depth <= 0.65 THEN diseased"
+        ]
+      },
+      "cold": {
+        "held": {
+          "R0": {
+            "all_acc": 0.822,
+            "n_all": 2
+          },
+          "R1": {
+            "all_acc": 0.8034,
+            "n_all": 2
+          },
+          "R2": {
+            "all_acc": 0.7949,
+            "n_all": 2
+          },
+          "R3": {
+            "all_acc": 0.7949,
+            "n_all": 2
+          }
+        },
+        "MEAN_all": 0.8038
+      },
+      "_dur_s": 273.4,
+      "_clients": [
+        "R0",
+        "R1",
+        "R2",
+        "R3"
+      ]
+    },
+    "rb_showwork|0": {
+      "infed": {
+        "per": {
+          "R0": 0.875,
+          "R1": 0.8333,
+          "R2": 0.7917,
+          "R3": 0.75
+        },
+        "general": 0.8125,
+        "rules": [
+          "IF PRI > -0.005 THEN healthy",
+          "IF NDRE <= 0 THEN diseased"
+        ]
+      },
+      "cold": {
+        "held": {
+          "R0": {
+            "all_acc": 0.7712,
+            "n_all": 1
+          },
+          "R1": {
+            "all_acc": 0.8034,
+            "n_all": 2
+          },
+          "R2": {
+            "all_acc": 0.7692,
+            "n_all": 1
+          },
+          "R3": {
+            "all_acc": 0.8034,
+            "n_all": 1
+          }
+        },
+        "MEAN_all": 0.7868
+      },
+      "_dur_s": 397.3,
+      "_clients": [
+        "R0",
+        "R1",
+        "R2",
+        "R3"
+      ]
+    },
+    "llm_showwork|1": {
+      "infed": {
+        "per": {
+          "R0": 0.7083,
+          "R1": 0.8333,
+          "R2": 0.8333,
+          "R3": 0.625
+        },
+        "general": 0.75,
+        "rules": [
+          "IF CTR2 <= 0.6 THEN healthy",
+          "IF PRI > -0.005 THEN healthy",
+          "IF nir_ratio_930_860 <= 0.25 THEN diseased",
+          "IF NDRE <= 0 THEN diseased"
+        ]
+      },
+      "cold": {
+        "held": {
+          "R0": {
+            "all_acc": 0.8475,
+            "n_all": 2
+          },
+          "R1": {
+            "all_acc": 0.8547,
+            "n_all": 2
+          },
+          "R2": {
+            "all_acc": 0.7521,
+            "n_all": 1
+          },
+          "R3": {
+            "all_acc": 0.8034,
+            "n_all": 2
+          }
+        },
+        "MEAN_all": 0.8144
+      },
+      "_dur_s": 283.2,
+      "_clients": [
+        "R0",
+        "R1",
+        "R2",
+        "R3"
+      ]
+    },
+    "rb_showwork|1": {
+      "infed": {
+        "per": {
+          "R0": 0.7917,
+          "R1": 0.8333,
+          "R2": 0.7917,
+          "R3": 0.75
+        },
+        "general": 0.7917,
+        "rules": [
+          "IF NDRE > 0 THEN healthy",
+          "IF PRI <= -0.005 THEN diseased"
+        ]
+      },
+      "cold": {
+        "held": {
+          "R0": {
+            "all_acc": 0.8305,
+            "n_all": 1
+          },
+          "R1": {
+            "all_acc": 0.812,
+            "n_all": 1
+          },
+          "R2": {
+            "all_acc": 0.7521,
+            "n_all": 2
+          },
+          "R3": {
+            "all_acc": 0.7863,
+            "n_all": 1
+          }
+        },
+        "MEAN_all": 0.7952
+      },
+      "_dur_s": 383.5,
+      "_clients": [
+        "R0",
+        "R1",
+        "R2",
+        "R3"
+      ]
+    },
+    "llm_showwork|2": {
+      "infed": {
+        "per": {
+          "R0": 0.8333,
+          "R1": 0.8333,
+          "R2": 0.5833,
+          "R3": 0.7917
+        },
+        "general": 0.7604,
+        "rules": [
+          "IF PRI > -0.005 THEN healthy"
+        ]
+      },
+      "cold": {
+        "held": {
+          "R0": {
+            "all_acc": 0.8814,
+            "n_all": 2
+          },
+          "R1": {
+            "all_acc": 0.8462,
+            "n_all": 2
+          },
+          "R2": {
+            "all_acc": 0.7094,
+            "n_all": 1
+          },
+          "R3": {
+            "all_acc": 0.7778,
+            "n_all": 1
+          }
+        },
+        "MEAN_all": 0.8037
+      },
+      "_dur_s": 266.4,
+      "_clients": [
+        "R0",
+        "R1",
+        "R2",
+        "R3"
+      ]
+    },
+    "rb_showwork|2": {
+      "infed": {
+        "per": {
+          "R0": 0.8333,
+          "R1": 0.8333,
+          "R2": 0.5833,
+          "R3": 0.7917
+        },
+        "general": 0.7604,
+        "rules": [
+          "IF PRI > -0.005 THEN healthy"
+        ]
+      },
+      "cold": {
+        "held": {
+          "R0": {
+            "all_acc": 0.8814,
+            "n_all": 2
+          },
+          "R1": {
+            "all_acc": 0.8205,
+            "n_all": 1
+          },
+          "R2": {
+            "all_acc": 0.7094,
+            "n_all": 1
+          },
+          "R3": {
+            "all_acc": 0.7778,
+            "n_all": 1
+          }
+        },
+        "MEAN_all": 0.7973
+      },
+      "_dur_s": 389.4,
+      "_clients": [
+        "R0",
+        "R1",
+        "R2",
+        "R3"
+      ]
+    }
+  },
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "methods": [
+      "llm_showwork",
+      "rb_showwork"
+    ],
+    "n_clients": 4,
+    "eval_examples": 16,
+    "rounds": 4,
+    "concurrency": 8,
+    "client_model": "llama-3.1-8b-instruct",
+    "aggregator_model": "gpt-oss-120b",
+    "mock": false,
+    "resume": true,
+    "skip_preflight": false,
+    "out": null
+  },
+  "agg": {
+    "llm_showwork": {
+      "in_sample": {
+        "mean": 0.7639,
+        "sd": 0.013,
+        "n": 3,
+        "seeds": [
+          0.7812,
+          0.75,
+          0.7604
+        ]
+      },
+      "generalization": {
+        "mean": 0.8073,
+        "sd": 0.005,
+        "n": 3,
+        "seeds": [
+          0.8038,
+          0.8144,
+          0.8037
+        ]
+      }
+    },
+    "rb_showwork": {
+      "in_sample": {
+        "mean": 0.7882,
+        "sd": 0.0214,
+        "n": 3,
+        "seeds": [
+          0.8125,
+          0.7917,
+          0.7604
+        ]
+      },
+      "generalization": {
+        "mean": 0.7931,
+        "sd": 0.0045,
+        "n": 3,
+        "seeds": [
+          0.7868,
+          0.7952,
+          0.7973
+        ]
+      }
+    }
+  }
+}
