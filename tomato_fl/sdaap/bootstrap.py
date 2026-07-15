@@ -100,28 +100,31 @@ def derive_threshold(feature: str, dual_train: Dict[str, Tuple[np.ndarray, np.nd
 
 
 def build_worked_example(name: str, meaning: str, threshold: float,
-                         diseased_is_high: bool, made_up: float, sigfigs: int = 3) -> str:
-    """A fully worked CALCULATION example for one index, in EITHER direction —
-    the dynamic, literature-derived analogue of insight_prompt._WORKED_CALC_EXAMPLE."""
+                         diseased_is_high: bool, made_up: float, sigfigs: int = 3,
+                         labels: Tuple[str, str] = ("healthy", "diseased")) -> str:
+    """A fully worked CALCULATION example for one index, in EITHER direction — the dynamic,
+    literature-derived analogue of insight_prompt._WORKED_CALC_EXAMPLE. `labels`=(neg, pos) so
+    composition targets read low_fat/high_fat instead of healthy/diseased."""
+    pos = labels[1]
     v = featmod._round_sig(made_up, sigfigs)
     t = featmod._round_sig(threshold, sigfigs)
     if diseased_is_high:
         cmp = f"{v} > {t}"
         side = "above"
-        rule = f"{name} > {t} -> diseased"
-        why = f"{name} {v} exceeds the ~{t} disease threshold."
+        rule = f"{name} > {t} -> {pos}"
+        why = f"{name} {v} exceeds the ~{t} {pos} threshold."
     else:
         cmp = f"{v} < {t}"
         side = "below"
-        rule = f"{name} <= {t} -> diseased"
-        why = f"{name} {v} is below the ~{t} disease threshold."
-    return (f"WORKED CALCULATION EXAMPLE for {name} (illustrative — a made-up leaf):\n"
-            f"Suppose this leaf's {name} = {v}. {name} = {meaning}. Across the training "
-            f"sites, diseased leaves sit {side} about {t}. So: {cmp} => this leaf points "
-            f"toward DISEASED. Written out:\n"
+        rule = f"{name} <= {t} -> {pos}"
+        why = f"{name} {v} is below the ~{t} {pos} threshold."
+    return (f"WORKED CALCULATION EXAMPLE for {name} (illustrative — a made-up sample):\n"
+            f"Suppose this sample's {name} = {v}. {name} = {meaning}. Across the training "
+            f"sites, {pos} samples sit {side} about {t}. So: {cmp} => this sample points "
+            f"toward {pos.upper()}. Written out:\n"
             f"CALCULATION:\n"
-            f"- {name} = {v} ({meaning}); threshold {t}; {cmp} => diseased\n"
-            f"LABEL: diseased\n"
+            f"- {name} = {v} ({meaning}); threshold {t}; {cmp} => {pos}\n"
+            f"LABEL: {pos}\n"
             f"RULES:\n"
             f"- {rule}\n"
             f"WHY: {why}")
@@ -129,7 +132,8 @@ def build_worked_example(name: str, meaning: str, threshold: float,
 
 def gate_and_template(candidate_subset: Sequence[str], F: np.ndarray, y: np.ndarray,
                       names: Sequence[str], train_idx: Dict[str, np.ndarray],
-                      meanings: Dict[str, str], min_margin: float = 0.05
+                      meanings: Dict[str, str], min_margin: float = 0.05,
+                      labels: Tuple[str, str] = ("healthy", "diseased")
                       ) -> Tuple[List[str], Optional[str], Dict[str, dict], List[dict]]:
     """Gate candidates through cross-tray AUC-sign consistency, then template one CoT
     worked-example per survivor. Returns (survivors, worked_example_block, thresholds, report).
@@ -154,7 +158,7 @@ def gate_and_template(candidate_subset: Sequence[str], F: np.ndarray, y: np.ndar
     blocks, thresholds = [], {}
     for f in survivors:
         thr, dhi, made_up, gap = derive_threshold(f, dual_train, names)
-        blocks.append(build_worked_example(f, meanings.get(f, "(scalar feature)"), thr, dhi, made_up))
+        blocks.append(build_worked_example(f, meanings.get(f, "(scalar feature)"), thr, dhi, made_up, labels=labels))
         thresholds[f] = {"threshold": round(thr, 6), "diseased_is_high": dhi}
     worked_example = "\n\n".join(blocks) if blocks else None
     return survivors, worked_example, thresholds, report

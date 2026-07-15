@@ -36,7 +36,7 @@ from tomato_fl import bspline_features, milk_features as MF     # noqa: E402
 from tomato_fl.domain import MilkNIRDomain                      # noqa: E402
 from tomato_fl.evaluation import _core_matrix, confusion_metrics  # noqa: E402
 
-CLASSICAL = ["fedavg_logistic", "centralized_logistic", "nn_fedprox", "rulefit_linear"]
+CLASSICAL = ["fedavg_logistic", "centralized_logistic", "nn_fedprox", "rulefit_linear", "fedsvm_svagg"]
 ALL = CLASSICAL + ["rb_showwork"]
 
 
@@ -95,6 +95,28 @@ def _proba_fn(method, y, tr, others, seed, Fb, feat, dom, args):
     if method == "rulefit_linear":
         pred = make_predictor("rulefit_linear", feat, dom, args, seed, y, tr, others)
         return (lambda idx: pred.proba(idx)) if pred else None
+    if method == "fedsvm_svagg":
+        # NVFlare sklearn-svm SVMAssembler (support-vector aggregation): each week-client fits a local
+        # RBF-SVM -> its support vectors; server unions them and fits one global RBF-SVM. Over B-spline(10).
+        from sklearn.svm import SVC
+        trp = np.concatenate([tr[c] for c in others])
+        if len(set(y[trp].tolist())) < 2:
+            return None
+        sc = StandardScaler().fit(Fb[trp])
+        sx, sy = [], []
+        for c in others:
+            idx = tr[c]
+            if len(set(y[idx].tolist())) < 2:
+                continue
+            loc = SVC(kernel="rbf", C=10, gamma="scale").fit(sc.transform(Fb[idx]), y[idx])
+            sx.append(sc.transform(Fb[idx])[loc.support_]); sy.append(y[idx][loc.support_])
+        if not sx:
+            return None
+        gx, gy = np.vstack(sx), np.concatenate(sy)
+        if len(set(gy.tolist())) < 2:
+            return None
+        glob = SVC(kernel="rbf", C=10, gamma="scale", probability=True, random_state=0).fit(gx, gy)
+        return lambda idx: glob.predict_proba(sc.transform(Fb[idx]))
     return None
 
 

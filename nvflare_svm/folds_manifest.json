@@ -1,0 +1,135 @@
+{
+  "n_feat": 28,
+  "trays": [
+    "Tray1",
+    "Tray3",
+    "Tray4",
+    "Tray5"
+  ],
+  "folds": {
+    "Tray1": {
+      "held_tray": "Tray1",
+      "n_held": 120,
+      "held_pos_frac": 0.5,
+      "sites": {
+        "site-1": {
+          "data_path": "C:\\Users\\ziyou.tian\\Desktop\\Tomato Data FL\\nvflare_svm\\data\\fold_Tray1_site-1.csv",
+          "tray": "Tray3",
+          "train_start": 0,
+          "train_end": 111,
+          "valid_start": 111,
+          "valid_end": 231
+        },
+        "site-2": {
+          "data_path": "C:\\Users\\ziyou.tian\\Desktop\\Tomato Data FL\\nvflare_svm\\data\\fold_Tray1_site-2.csv",
+          "tray": "Tray4",
+          "train_start": 0,
+          "train_end": 102,
+          "valid_start": 102,
+          "valid_end": 222
+        },
+        "site-3": {
+          "data_path": "C:\\Users\\ziyou.tian\\Desktop\\Tomato Data FL\\nvflare_svm\\data\\fold_Tray1_site-3.csv",
+          "tray": "Tray5",
+          "train_start": 0,
+          "train_end": 99,
+          "valid_start": 99,
+          "valid_end": 219
+        }
+      }
+    },
+    "Tray3": {
+      "held_tray": "Tray3",
+      "n_held": 111,
+      "held_pos_frac": 0.6036,
+      "sites": {
+        "site-1": {
+          "data_path": "C:\\Users\\ziyou.tian\\Desktop\\Tomato Data FL\\nvflare_svm\\data\\fold_Tray3_site-1.csv",
+          "tray": "Tray1",
+          "train_start": 0,
+          "train_end": 120,
+          "valid_start": 120,
+          "valid_end": 231
+        },
+        "site-2": {
+          "data_path": "C:\\Users\\ziyou.tian\\Desktop\\Tomato Data FL\\nvflare_svm\\data\\fold_Tray3_site-2.csv",
+          "tray": "Tray4",
+          "train_start": 0,
+          "train_end": 102,
+          "valid_start": 102,
+          "valid_end": 213
+        },
+        "site-3": {
+          "data_path": "C:\\Users\\ziyou.tian\\Desktop\\Tomato Data FL\\nvflare_svm\\data\\fold_Tray3_site-3.csv",
+          "tray": "Tray5",
+          "train_start": 0,
+          "train_end": 99,
+          "valid_start": 99,
+          "valid_end": 210
+        }
+      }
+    },
+    "Tray4": {
+      "held_tray": "Tray4",
+      "n_held": 102,
+      "held_pos_frac": 0.6373,
+      "sites": {
+        "site-1": {
+          "data_path": "C:\\Users\\ziyou.tian\\Desktop\\Tomato Data FL\\nvflare_svm\\data\\fold_Tray4_site-1.csv",
+          "tray": "Tray1",
+          "train_start": 0,
+          "train_end": 120,
+          "valid_start": 120,
+          "valid_end": 222
+        },
+        "site-2": {
+          "data_path": "C:\\Users\\ziyou.tian\\Desktop\\Tomato Data FL\\nvflare_svm\\data\\fold_Tray4_site-2.csv",
+          "tray": "Tray3",
+          "train_start": 0,
+          "train_end": 111,
+          "valid_start": 111,
+          "valid_end": 213
+        },
+        "site-3": {
+          "data_path": "C:\\Users\\ziyou.tian\\Desktop\\Tomato Data FL\\nvflare_svm\\data\\fold_Tray4_site-3.csv",
+          "tray": "Tray5",
+          "train_start": 0,
+          "train_end": 99,
+          "valid_start": 99,
+          "valid_end": 201
+        }
+      }
+    },
+    "Tray5": {
+      "held_tray": "Tray5",
+      "n_held": 99,
+      "held_pos_frac": 0.6061,
+      "sites": {
+        "site-1": {
+          "data_path": "C:\\Users\\ziyou.tian\\Desktop\\Tomato Data FL\\nvflare_svm\\data\\fold_Tray5_site-1.csv",
+          "tray": "Tray1",
+          "train_start": 0,
+          "train_end": 120,
+          "valid_start": 120,
+          "valid_end": 219
+        },
+        "site-2": {
+          "data_path": "C:\\Users\\ziyou.tian\\Desktop\\Tomato Data FL\\nvflare_svm\\data\\fold_Tray5_site-2.csv",
+          "tray": "Tray3",
+          "train_start": 0,
+          "train_end": 111,
+          "valid_start": 111,
+          "valid_end": 210
+        },
+        "site-3": {
+          "data_path": "C:\\Users\\ziyou.tian\\Desktop\\Tomato Data FL\\nvflare_svm\\data\\fold_Tray5_site-3.csv",
+          "tray": "Tray4",
+          "train_start": 0,
+          "train_end": 102,
+          "valid_start": 102,
+          "valid_end": 201
+        }
+      }
+    }
+  }
+}

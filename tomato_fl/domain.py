@@ -222,14 +222,20 @@ class SDAAPDomain(TomatoSpectraDomain):
     name = "tomato_sdaap"
 
     def __init__(self, rag_artifact: str, clip_saturation: bool = True,
-                 fallback_subset=None):
+                 fallback_subset=None, novel_only: bool = False):
         super().__init__(clip_saturation=clip_saturation)
         from tomato_fl.sdaap import bootstrap as _bs
         self.rag = _bs.load_rag(rag_artifact)
         wl = self.ds.wavelengths
         (self.candidate_subset, self.new_specs, self._sdaap_meanings,
          self.dropped, self.specs) = _bs.build_feature_plan(self.rag, wl)
-        if not self.candidate_subset:
+        if novel_only:
+            # keep ONLY the genuinely-NEW literature-synthesized indices; DROP the canonical/pre-existing
+            # named indices the retrieval surfaced (NDVI/PRI/CTR2/...). Forces the show_work LLM onto the
+            # novel features instead of defaulting to the familiar canonical crutch. No CORE fallback here
+            # (that would re-introduce canonical indices) — the whole point is to remove them.
+            self.candidate_subset = [s.name for s in self.new_specs]
+        elif not self.candidate_subset:
             self.candidate_subset = list(fallback_subset or features.CORE_FEATURES)
 
     def compute_features(self, X, meta):
@@ -249,6 +255,80 @@ class SDAAPDomain(TomatoSpectraDomain):
         base = {f.name: f.meaning for f in features.FEATURE_SPECS}
         base.update(self._sdaap_meanings)
         return base
+
+
+class Custom28Domain(DataDomain):
+    """The LUMIR 'all-engines' 28-feature representation, reconstructed NATIVELY in tomato_fl.
+
+    `recreate_tomato_allengines.py` concatenated 6 discovery-engine banks into a 28-D vector on which a
+    CENTRALIZED RBF-SVM hit 97.7% (LUMIR's easy random split). This domain rebuilds that exact vector so
+    it can be run through the FEDERATED cross-tray harness (does the win survive federation + Tray1
+    inversion?). 26/28 columns reuse `features.compute_feature_matrix` + `bspline_features`; only MTVI1
+    and Red_Edge_Index (R800/R680) are ported closed forms. Concat order + duplicate COLUMNS (NDRE,
+    nir_ratio_930_860 each appear twice) are preserved to match the SVM's input; duplicate NAMES are
+    suffixed `#k` so `_core_matrix`'s name->column lookup stays 1:1.
+
+    load() returns the 28-matrix AS X (the TomatoBSplineDomain identity-passthrough pattern), so
+    `evaluation.fedavg_logistic_cold_transfer(dom)` and the federated NN/RuleFit fit functions run on it
+    unchanged. Same tray grouping as TomatoSpectraDomain (Tray1/3/4/5 dual-class; Tray2 single-class).
+    """
+    name = "tomato_allengines28"
+    _REDEDGE = ["NDRE", "Cl_rededge", "mNDVI705", "REP_nm", "rededge_slope"]   # bank2 (5)
+
+    def __init__(self, n_basis: int = 10, spectrum_norm: str = "mean", clip_saturation: bool = True):
+        self.ds = data_spectra.load_dataset(clip_saturation=clip_saturation)
+        wl = self.ds.wavelengths
+        F, names = features.compute_feature_matrix(self.ds.X, wl)
+        col = {n: i for i, n in enumerate(names)}
+        seen: set = set()
+
+        def _uniq(nm):                       # keep duplicate VALUES, give each a unique NAME
+            if nm not in seen:
+                seen.add(nm); return nm
+            k = 2
+            while f"{nm}#{k}" in seen:
+                k += 1
+            seen.add(f"{nm}#{k}"); return f"{nm}#{k}"
+
+        blocks: List[np.ndarray] = []
+        bnames: List[str] = []
+        # bank1 veg-core (10) + bank2 red-edge (5); NDRE is shared -> appears twice, second suffixed
+        for nm in list(features.CORE_FEATURES) + self._REDEDGE:
+            blocks.append(F[:, col[nm]][:, None]); bnames.append(_uniq(nm))
+        # bank3 B-spline coefficients (10)
+        C, cnames = bspline_features.compute_bspline_matrix(
+            self.ds.X, wl, n_basis=n_basis, spectrum_norm=spectrum_norm)
+        blocks.append(C); bnames.extend(_uniq(n) for n in cnames)
+        # bank4 synthesized Red_Edge_Index = R800/R680 (1)
+        rei = np.array([features._R(s, wl, 800) / (features._R(s, wl, 680) + features.EPS) for s in self.ds.X])
+        blocks.append(rei[:, None]); bnames.append(_uniq("Red_Edge_Index"))
+        # bank5 codegen survivor MTVI1 (1) — sole genuinely-codegen-only formula
+        mtvi1 = np.array([self._mtvi1(s, wl) for s in self.ds.X])
+        blocks.append(mtvi1[:, None]); bnames.append(_uniq("MTVI1"))
+        # bank6 codegen survivor nir_ratio_930_860 (1) — duplicate column of bank1
+        blocks.append(F[:, col["nir_ratio_930_860"]][:, None]); bnames.append(_uniq("nir_ratio_930_860"))
+
+        self._F = np.hstack(blocks).astype(float)
+        self._names = bnames
+        assert self._F.shape[1] == 28, f"expected 28 cols, got {self._F.shape}"
+
+    @staticmethod
+    def _mtvi1(spec, wl):
+        R = lambda nm: features._R(spec, wl, nm)
+        r800, r550, r670 = R(800), R(550), R(670)
+        return 1.2 * (1.2 * (r800 - r550) - 2.5 * (r670 - r550))
+
+    def load(self):
+        return self._F, self.ds.y, self.ds.trays, {"wavelengths": self.ds.wavelengths}
+
+    def compute_features(self, X, meta):
+        return self._F, list(self._names)         # identity passthrough (ignores X)
+
+    def feature_subset(self):
+        return list(self._names)
+
+    def class_names(self):
+        return {0: "healthy", 1: "diseased"}
 
 
 class MilkNIRDomain(DataDomain):

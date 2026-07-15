@@ -1,0 +1,104 @@
+{
+  "n": 469,
+  "n_feat": 28,
+  "trays": [
+    "Tray1",
+    "Tray3",
+    "Tray4",
+    "Tray5"
+  ],
+  "pos_frac": 0.537,
+  "centralized_svm_random_split": 0.9655,
+  "cells": {
+    "fedavg_logistic": {
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "per_tray": {
+        "Tray1": 0.575,
+        "Tray3": 0.9099,
+        "Tray4": 0.9706,
+        "Tray5": 0.8788
+      },
+      "MEAN_acc": 0.8336,
+      "pooled_acc": 0.8241,
+      "recall": 0.9167,
+      "precision": 0.8077,
+      "auc": 0.8331
+    },
+    "nn_fedprox": {
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "per_tray": {
+        "Tray1": 0.5583,
+        "Tray3": 0.7508,
+        "Tray4": 0.9673,
+        "Tray5": 0.9192
+      },
+      "MEAN_acc": 0.7989,
+      "pooled_acc": 0.787,
+      "recall": 0.8505,
+      "precision": 0.7978,
+      "auc": 0.7614
+    },
+    "rulefit_linear": {
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "per_tray": {
+        "Tray1": 0.525,
+        "Tray3": 0.7748,
+        "Tray4": 0.8627,
+        "Tray5": 0.9394
+      },
+      "MEAN_acc": 0.7755,
+      "pooled_acc": 0.7639,
+      "recall": 0.8095,
+      "precision": 0.7907,
+      "auc": 0.826
+    },
+    "centralized_logistic": {
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "per_tray": {
+        "Tray1": 0.625,
+        "Tray3": 0.8288,
+        "Tray4": 0.9706,
+        "Tray5": 0.9394
+      },
+      "MEAN_acc": 0.8409,
+      "pooled_acc": 0.831,
+      "recall": 0.9087,
+      "precision": 0.8208,
+      "auc": 0.8839
+    },
+    "centralized_svc_rbf": {
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "per_tray": {
+        "Tray1": 0.5167,
+        "Tray3": 0.6306,
+        "Tray4": 0.9706,
+        "Tray5": 0.8687
+      },
+      "MEAN_acc": 0.7467,
+      "pooled_acc": 0.7338,
+      "recall": 0.7738,
+      "precision": 0.7708,
+      "auc": 0.8317
+    }
+  }
+}

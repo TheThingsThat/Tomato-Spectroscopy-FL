@@ -347,6 +347,7 @@ def run_insight_refinement(domain: DataDomain, cfg: RoundConfig,
     #     consistency (leakage-clean — only the training trays are seen) and build
     #     per-survivor CoT worked-examples that REPLACE the hard-coded example. The
     #     candidate basis itself comes from the SDAAPDomain (RAG recommendations). ---
+    dom_labels = domain.client_labels() if hasattr(domain, "client_labels") else ("healthy", "diseased")
     sdaap_we, sdaap_meanings = None, None
     if cfg.sdaap_bootstrap:
         from tomato_fl import features as _featmod
@@ -354,7 +355,7 @@ def run_insight_refinement(domain: DataDomain, cfg: RoundConfig,
         _mean = domain.meanings() if hasattr(domain, "meanings") else {
             f.name: f.meaning for f in _featmod.FEATURE_SPECS}
         survivors, sdaap_we, _thr, _rep = _bs.gate_and_template(
-            subset, F, y, names, train_idx, _mean, min_margin=cfg.anchor_min_margin)
+            subset, F, y, names, train_idx, _mean, min_margin=cfg.anchor_min_margin, labels=dom_labels)
         if survivors:
             subset = survivors
         sdaap_meanings = {f: _mean.get(f, "(scalar feature)") for f in subset}
@@ -367,7 +368,6 @@ def run_insight_refinement(domain: DataDomain, cfg: RoundConfig,
     if sdaap_we is None and hasattr(domain, "worked_example"):
         sdaap_we = domain.worked_example()
     dom_instruction = domain.instruction() if hasattr(domain, "instruction") else None  # persona override
-    dom_labels = domain.client_labels() if hasattr(domain, "client_labels") else ("healthy", "diseased")
 
     if cfg.attach_ranges and subset:
         # Give the LLM each shown feature's actual SCALE so it can pick in-range thresholds: training

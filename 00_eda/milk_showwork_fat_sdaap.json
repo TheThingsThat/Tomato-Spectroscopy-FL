@@ -1,0 +1,816 @@
+{
+  "cells": {
+    "rb_showwork|Fat|sdaap|0": {
+      "infed": {
+        "per": {
+          "W1": 0.9062,
+          "W2": 0.7632,
+          "W3": 0.9375,
+          "W4": 0.9167,
+          "W5": 0.8529,
+          "W6": 0.8235,
+          "W7": 0.7647,
+          "W8": 0.8182
+        },
+        "general": 0.8479,
+        "rules": [
+          "IF nd_lactose_1060_1300 > 0.55 THEN diseased"
+        ],
+        "confusion": {
+          "tp": 113,
+          "fp": 28,
+          "tn": 96,
+          "fn": 11,
+          "n": 248,
+          "recall": 0.9113,
+          "specificity": 0.7742,
+          "precision": 0.8014,
+          "accuracy": 0.8427,
+          "per_tray": {
+            "W1": {
+              "tp": 29,
+              "fp": 5,
+              "tn": 29,
+              "fn": 1,
+              "n": 64,
+              "recall": 0.9667,
+              "specificity": 0.8529,
+              "precision": 0.8529,
+              "accuracy": 0.9062
+            },
+            "W2": {
+              "tp": 16,
+              "fp": 6,
+              "tn": 13,
+              "fn": 3,
+              "n": 38,
+              "recall": 0.8421,
+              "specificity": 0.6842,
+              "precision": 0.7273,
+              "accuracy": 0.7632
+            },
+            "W3": {
+              "tp": 8,
+              "fp": 1,
+              "tn": 7,
+              "fn": 0,
+              "n": 16,
+              "recall": 1.0,
+              "specificity": 0.875,
+              "precision": 0.8889,
+              "accuracy": 0.9375
+            },
+            "W4": {
+              "tp": 5,
+              "fp": 1,
+              "tn": 6,
+              "fn": 0,
+              "n": 12,
+              "recall": 1.0,
+              "specificity": 0.8571,
+              "precision": 0.8333,
+              "accuracy": 0.9167
+            },
+            "W5": {
+              "tp": 15,
+              "fp": 4,
+              "tn": 14,
+              "fn": 1,
+              "n": 34,
+              "recall": 0.9375,
+              "specificity": 0.7778,
+              "precision": 0.7895,
+              "accuracy": 0.8529
+            },
+            "W6": {
+              "tp": 7,
+              "fp": 1,
+              "tn": 7,
+              "fn": 2,
+              "n": 17,
+              "recall": 0.7778,
+              "specificity": 0.875,
+              "precision": 0.875,
+              "accuracy": 0.8235
+            },
+            "W7": {
+              "tp": 17,
+              "fp": 6,
+              "tn": 9,
+              "fn": 2,
+              "n": 34,
+              "recall": 0.8947,
+              "specificity": 0.6,
+              "precision": 0.7391,
+              "accuracy": 0.7647
+            },
+            "W8": {
+              "tp": 16,
+              "fp": 4,
+              "tn": 11,
+              "fn": 2,
+              "n": 33,
+              "recall": 0.8889,
+              "specificity": 0.7333,
+              "precision": 0.8,
+              "accuracy": 0.8182
+            }
+          }
+        }
+      },
+      "cold": {
+        "held": {
+          "W1": {
+            "all_acc": 0.8481,
+            "n_all": 1,
+            "confusion": {
+              "tp": 127,
+              "fp": 29,
+              "tn": 141,
+              "fn": 19,
+              "n": 316,
+              "recall": 0.8699,
+              "specificity": 0.8294,
+              "precision": 0.8141,
+              "accuracy": 0.8481
+            }
+          },
+          "W2": {
+            "all_acc": 0.8053,
+            "n_all": 1,
+            "confusion": {
+              "tp": 80,
+              "fp": 23,
+              "tn": 73,
+              "fn": 14,
+              "n": 190,
+              "recall": 0.8511,
+              "specificity": 0.7604,
+              "precision": 0.7767,
+              "accuracy": 0.8053
+            }
+          },
+          "W3": {
+            "all_acc": 0.9241,
+            "n_all": 1,
+            "confusion": {
+              "tp": 38,
+              "fp": 6,
+              "tn": 35,
+              "fn": 0,
+              "n": 79,
+              "recall": 1.0,
+              "specificity": 0.8537,
+              "precision": 0.8636,
+              "accuracy": 0.9241
+            }
+          },
+          "W4": {
+            "all_acc": 0.8644,
+            "n_all": 1,
+            "confusion": {
+              "tp": 21,
+              "fp": 4,
+              "tn": 30,
+              "fn": 4,
+              "n": 59,
+              "recall": 0.84,
+              "specificity": 0.8824,
+              "precision": 0.84,
+              "accuracy": 0.8644
+            }
+          },
+          "W5": {
+            "all_acc": 0.8193,
+            "n_all": 1,
+            "confusion": {
+              "tp": 73,
+              "fp": 23,
+              "tn": 63,
+              "fn": 7,
+              "n": 166,
+              "recall": 0.9125,
+              "specificity": 0.7326,
+              "precision": 0.7604,
+              "accuracy": 0.8193
+            }
+          },
+          "W6": {
+            "all_acc": 0.8452,
+            "n_all": 1,
+            "confusion": {
+              "tp": 38,
+              "fp": 8,
+              "tn": 33,
+              "fn": 5,
+              "n": 84,
+              "recall": 0.8837,
+              "specificity": 0.8049,
+              "precision": 0.8261,
+              "accuracy": 0.8452
+            }
+          },
+          "W7": {
+            "all_acc": 0.8571,
+            "n_all": 1,
+            "confusion": {
+              "tp": 89,
+              "fp": 18,
+              "tn": 55,
+              "fn": 6,
+              "n": 168,
+              "recall": 0.9368,
+              "specificity": 0.7534,
+              "precision": 0.8318,
+              "accuracy": 0.8571
+            }
+          },
+          "W8": {
+            "all_acc": 0.7963,
+            "n_all": 1,
+            "confusion": {
+              "tp": 75,
+              "fp": 21,
+              "tn": 54,
+              "fn": 12,
+              "n": 162,
+              "recall": 0.8621,
+              "specificity": 0.72,
+              "precision": 0.7812,
+              "accuracy": 0.7963
+            }
+          }
+        },
+        "MEAN_all": 0.845,
+        "confusion": {
+          "tp": 541,
+          "fp": 132,
+          "tn": 484,
+          "fn": 67,
+          "n": 1224,
+          "recall": 0.8898,
+          "specificity": 0.7857,
+          "precision": 0.8039,
+          "accuracy": 0.8374
+        }
+      },
+      "_dur_s": 1547.0
+    },
+    "rb_showwork|Fat|sdaap|1": {
+      "infed": {
+        "per": {
+          "W1": 0.875,
+          "W2": 0.8158,
+          "W3": 0.875,
+          "W4": 0.6667,
+          "W5": 0.9118,
+          "W6": 0.5882,
+          "W7": 0.7647,
+          "W8": 0.8485
+        },
+        "general": 0.7932,
+        "rules": [
+          "IF fat_1150_band > -0.488 THEN diseased",
+          "IF fat_to_protein_ratio > 0.66 THEN healthy"
+        ],
+        "confusion": {
+          "tp": 98,
+          "fp": 18,
+          "tn": 106,
+          "fn": 26,
+          "n": 248,
+          "recall": 0.7903,
+          "specificity": 0.8548,
+          "precision": 0.8448,
+          "accuracy": 0.8226,
+          "per_tray": {
+            "W1": {
+              "tp": 25,
+              "fp": 3,
+              "tn": 31,
+              "fn": 5,
+              "n": 64,
+              "recall": 0.8333,
+              "specificity": 0.9118,
+              "precision": 0.8929,
+              "accuracy": 0.875
+            },
+            "W2": {
+              "tp": 13,
+              "fp": 1,
+              "tn": 18,
+              "fn": 6,
+              "n": 38,
+              "recall": 0.6842,
+              "specificity": 0.9474,
+              "precision": 0.9286,
+              "accuracy": 0.8158
+            },
+            "W3": {
+              "tp": 7,
+              "fp": 1,
+              "tn": 7,
+              "fn": 1,
+              "n": 16,
+              "recall": 0.875,
+              "specificity": 0.875,
+              "precision": 0.875,
+              "accuracy": 0.875
+            },
+            "W4": {
+              "tp": 2,
+              "fp": 1,
+              "tn": 6,
+              "fn": 3,
+              "n": 12,
+              "recall": 0.4,
+              "specificity": 0.8571,
+              "precision": 0.6667,
+              "accuracy": 0.6667
+            },
+            "W5": {
+              "tp": 15,
+              "fp": 2,
+              "tn": 16,
+              "fn": 1,
+              "n": 34,
+              "recall": 0.9375,
+              "specificity": 0.8889,
+              "precision": 0.8824,
+              "accuracy": 0.9118
+            },
+            "W6": {
+              "tp": 5,
+              "fp": 3,
+              "tn": 5,
+              "fn": 4,
+              "n": 17,
+              "recall": 0.5556,
+              "specificity": 0.625,
+              "precision": 0.625,
+              "accuracy": 0.5882
+            },
+            "W7": {
+              "tp": 16,
+              "fp": 5,
+              "tn": 10,
+              "fn": 3,
+              "n": 34,
+              "recall": 0.8421,
+              "specificity": 0.6667,
+              "precision": 0.7619,
+              "accuracy": 0.7647
+            },
+            "W8": {
+              "tp": 15,
+              "fp": 2,
+              "tn": 13,
+              "fn": 3,
+              "n": 33,
+              "recall": 0.8333,
+              "specificity": 0.8667,
+              "precision": 0.8824,
+              "accuracy": 0.8485
+            }
+          }
+        }
+      },
+      "cold": {
+        "held": {
+          "W1": {
+            "all_acc": 0.8323,
+            "n_all": 1,
+            "confusion": {
+              "tp": 127,
+              "fp": 34,
+              "tn": 136,
+              "fn": 19,
+              "n": 316,
+              "recall": 0.8699,
+              "specificity": 0.8,
+              "precision": 0.7888,
+              "accuracy": 0.8323
+            }
+          },
+          "W2": {
+            "all_acc": 0.8158,
+            "n_all": 1,
+            "confusion": {
+              "tp": 81,
+              "fp": 22,
+              "tn": 74,
+              "fn": 13,
+              "n": 190,
+              "recall": 0.8617,
+              "specificity": 0.7708,
+              "precision": 0.7864,
+              "accuracy": 0.8158
+            }
+          },
+          "W3": {
+            "all_acc": 0.8734,
+            "n_all": 2,
+            "confusion": {
+              "tp": 33,
+              "fp": 5,
+              "tn": 36,
+              "fn": 5,
+              "n": 79,
+              "recall": 0.8684,
+              "specificity": 0.878,
+              "precision": 0.8684,
+              "accuracy": 0.8734
+            }
+          },
+          "W4": {
+            "all_acc": 0.8305,
+            "n_all": 1,
+            "confusion": {
+              "tp": 17,
+              "fp": 2,
+              "tn": 32,
+              "fn": 8,
+              "n": 59,
+              "recall": 0.68,
+              "specificity": 0.9412,
+              "precision": 0.8947,
+              "accuracy": 0.8305
+            }
+          },
+          "W5": {
+            "all_acc": 0.8193,
+            "n_all": 1,
+            "confusion": {
+              "tp": 73,
+              "fp": 23,
+              "tn": 63,
+              "fn": 7,
+              "n": 166,
+              "recall": 0.9125,
+              "specificity": 0.7326,
+              "precision": 0.7604,
+              "accuracy": 0.8193
+            }
+          },
+          "W6": {
+            "all_acc": 0.8452,
+            "n_all": 1,
+            "confusion": {
+              "tp": 38,
+              "fp": 8,
+              "tn": 33,
+              "fn": 5,
+              "n": 84,
+              "recall": 0.8837,
+              "specificity": 0.8049,
+              "precision": 0.8261,
+              "accuracy": 0.8452
+            }
+          },
+          "W7": {
+            "all_acc": 0.8512,
+            "n_all": 1,
+            "confusion": {
+              "tp": 90,
+              "fp": 20,
+              "tn": 53,
+              "fn": 5,
+              "n": 168,
+              "recall": 0.9474,
+              "specificity": 0.726,
+              "precision": 0.8182,
+              "accuracy": 0.8512
+            }
+          },
+          "W8": {
+            "all_acc": 0.8148,
+            "n_all": 1,
+            "confusion": {
+              "tp": 81,
+              "fp": 24,
+              "tn": 51,
+              "fn": 6,
+              "n": 162,
+              "recall": 0.931,
+              "specificity": 0.68,
+              "precision": 0.7714,
+              "accuracy": 0.8148
+            }
+          }
+        },
+        "MEAN_all": 0.8353,
+        "confusion": {
+          "tp": 540,
+          "fp": 138,
+          "tn": 478,
+          "fn": 68,
+          "n": 1224,
+          "recall": 0.8882,
+          "specificity": 0.776,
+          "precision": 0.7965,
+          "accuracy": 0.8317
+        }
+      },
+      "_dur_s": 1573.9
+    },
+    "rb_showwork|Fat|sdaap|2": {
+      "infed": {
+        "per": {
+          "W1": 0.8906,
+          "W2": 0.7632,
+          "W3": 0.9375,
+          "W4": 0.75,
+          "W5": 0.8529,
+          "W6": 0.8235,
+          "W7": 0.7647,
+          "W8": 0.7273
+        },
+        "general": 0.8137,
+        "rules": [
+          "IF nd_lactose_1060_1300 > 0.55 THEN diseased"
+        ],
+        "confusion": {
+          "tp": 107,
+          "fp": 28,
+          "tn": 96,
+          "fn": 17,
+          "n": 248,
+          "recall": 0.8629,
+          "specificity": 0.7742,
+          "precision": 0.7926,
+          "accuracy": 0.8185,
+          "per_tray": {
+            "W1": {
+              "tp": 28,
+              "fp": 5,
+              "tn": 29,
+              "fn": 2,
+              "n": 64,
+              "recall": 0.9333,
+              "specificity": 0.8529,
+              "precision": 0.8485,
+              "accuracy": 0.8906
+            },
+            "W2": {
+              "tp": 13,
+              "fp": 3,
+              "tn": 16,
+              "fn": 6,
+              "n": 38,
+              "recall": 0.6842,
+              "specificity": 0.8421,
+              "precision": 0.8125,
+              "accuracy": 0.7632
+            },
+            "W3": {
+              "tp": 8,
+              "fp": 1,
+              "tn": 7,
+              "fn": 0,
+              "n": 16,
+              "recall": 1.0,
+              "specificity": 0.875,
+              "precision": 0.8889,
+              "accuracy": 0.9375
+            },
+            "W4": {
+              "tp": 3,
+              "fp": 1,
+              "tn": 6,
+              "fn": 2,
+              "n": 12,
+              "recall": 0.6,
+              "specificity": 0.8571,
+              "precision": 0.75,
+              "accuracy": 0.75
+            },
+            "W5": {
+              "tp": 15,
+              "fp": 4,
+              "tn": 14,
+              "fn": 1,
+              "n": 34,
+              "recall": 0.9375,
+              "specificity": 0.7778,
+              "precision": 0.7895,
+              "accuracy": 0.8529
+            },
+            "W6": {
+              "tp": 8,
+              "fp": 2,
+              "tn": 6,
+              "fn": 1,
+              "n": 17,
+              "recall": 0.8889,
+              "specificity": 0.75,
+              "precision": 0.8,
+              "accuracy": 0.8235
+            },
+            "W7": {
+              "tp": 18,
+              "fp": 7,
+              "tn": 8,
+              "fn": 1,
+              "n": 34,
+              "recall": 0.9474,
+              "specificity": 0.5333,
+              "precision": 0.72,
+              "accuracy": 0.7647
+            },
+            "W8": {
+              "tp": 14,
+              "fp": 5,
+              "tn": 10,
+              "fn": 4,
+              "n": 33,
+              "recall": 0.7778,
+              "specificity": 0.6667,
+              "precision": 0.7368,
+              "accuracy": 0.7273
+            }
+          }
+        }
+      },
+      "cold": {
+        "held": {
+          "W1": {
+            "all_acc": 0.8323,
+            "n_all": 1,
+            "confusion": {
+              "tp": 127,
+              "fp": 34,
+              "tn": 136,
+              "fn": 19,
+              "n": 316,
+              "recall": 0.8699,
+              "specificity": 0.8,
+              "precision": 0.7888,
+              "accuracy": 0.8323
+            }
+          },
+          "W2": {
+            "all_acc": 0.8053,
+            "n_all": 1,
+            "confusion": {
+              "tp": 80,
+              "fp": 23,
+              "tn": 73,
+              "fn": 14,
+              "n": 190,
+              "recall": 0.8511,
+              "specificity": 0.7604,
+              "precision": 0.7767,
+              "accuracy": 0.8053
+            }
+          },
+          "W3": {
+            "all_acc": 0.8481,
+            "n_all": 2,
+            "confusion": {
+              "tp": 29,
+              "fp": 3,
+              "tn": 38,
+              "fn": 9,
+              "n": 79,
+              "recall": 0.7632,
+              "specificity": 0.9268,
+              "precision": 0.9062,
+              "accuracy": 0.8481
+            }
+          },
+          "W4": {
+            "all_acc": 0.8644,
+            "n_all": 1,
+            "confusion": {
+              "tp": 21,
+              "fp": 4,
+              "tn": 30,
+              "fn": 4,
+              "n": 59,
+              "recall": 0.84,
+              "specificity": 0.8824,
+              "precision": 0.84,
+              "accuracy": 0.8644
+            }
+          },
+          "W5": {
+            "all_acc": 0.8193,
+            "n_all": 1,
+            "confusion": {
+              "tp": 73,
+              "fp": 23,
+              "tn": 63,
+              "fn": 7,
+              "n": 166,
+              "recall": 0.9125,
+              "specificity": 0.7326,
+              "precision": 0.7604,
+              "accuracy": 0.8193
+            }
+          },
+          "W6": {
+            "all_acc": 0.8452,
+            "n_all": 1,
+            "confusion": {
+              "tp": 38,
+              "fp": 8,
+              "tn": 33,
+              "fn": 5,
+              "n": 84,
+              "recall": 0.8837,
+              "specificity": 0.8049,
+              "precision": 0.8261,
+              "accuracy": 0.8452
+            }
+          },
+          "W7": {
+            "all_acc": 0.7917,
+            "n_all": 1,
+            "confusion": {
+              "tp": 94,
+              "fp": 34,
+              "tn": 39,
+              "fn": 1,
+              "n": 168,
+              "recall": 0.9895,
+              "specificity": 0.5342,
+              "precision": 0.7344,
+              "accuracy": 0.7917
+            }
+          },
+          "W8": {
+            "all_acc": 0.8333,
+            "n_all": 1,
+            "confusion": {
+              "tp": 78,
+              "fp": 18,
+              "tn": 57,
+              "fn": 9,
+              "n": 162,
+              "recall": 0.8966,
+              "specificity": 0.76,
+              "precision": 0.8125,
+              "accuracy": 0.8333
+            }
+          }
+        },
+        "MEAN_all": 0.8299,
+        "confusion": {
+          "tp": 540,
+          "fp": 147,
+          "tn": 469,
+          "fn": 68,
+          "n": 1224,
+          "recall": 0.8882,
+          "specificity": 0.7614,
+          "precision": 0.786,
+          "accuracy": 0.8243
+        }
+      },
+      "_dur_s": 1525.3
+    }
+  },
+  "config": {
+    "csv": "C:\\Users\\ziyou.tian\\Desktop\\Milk Near Infared Data\\data_table.csv",
+    "group": "SET",
+    "cow_clients": 0,
+    "methods": [
+      "rb_showwork"
+    ],
+    "subsets": [
+      "core8"
+    ],
+    "feature_source": "sdaap",
+    "target": "Fat",
+    "target_thresh": null,
+    "n_max": 8,
+    "k_retrieve": 10,
+    "force_propose": false,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "eval_examples": 16,
+    "rounds": 4,
+    "concurrency": 8,
+    "client_model": "llama-3.1-8b-instruct",
+    "aggregator_model": "gpt-oss-120b",
+    "capture_prompts": 20,
+    "hide_values": false,
+    "attach_ranges": true,
+    "mock": false,
+    "resume": true,
+    "skip_preflight": false,
+    "out": "00_eda/milk_showwork_fat_sdaap.json"
+  },
+  "agg": {
+    "rb_showwork|sdaap": {
+      "n_shown": 7,
+      "infed_acc": 0.8183,
+      "cross_acc": 0.8367,
+      "cross_recall": 0.8887,
+      "cross_precision": 0.7955
+    }
+  }
+}

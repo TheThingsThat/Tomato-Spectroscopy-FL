@@ -50,6 +50,9 @@ def main():
     ap.add_argument("--client-model", default="llama-3.1-8b-instruct")
     ap.add_argument("--aggregator-model", default="gpt-oss-120b")
     ap.add_argument("--rag-artifact", default=None)
+    ap.add_argument("--novel-only", action="store_true",
+                    help="SDAAP arm: show the LLM ONLY the genuinely-new literature-synthesized indices "
+                         "(drop the canonical/pre-existing indices the retrieval surfaced, e.g. NDVI/PRI/CTR2).")
     ap.add_argument("--mock", action="store_true")
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--skip-preflight", action="store_true")
@@ -76,7 +79,7 @@ def main():
     if "sdaap" in a.arms:
         if not os.path.exists(rag):
             sys.exit(f"'sdaap' arm needs a RAG artifact ({rag}); run scripts/run_sdaap_bootstrap.py first.")
-        sdom = SDAAPDomain(rag)
+        sdom = SDAAPDomain(rag, novel_only=a.novel_only)
         m = _core_matrix(sdom)
         ctx["sdaap"] = (sdom, m[3], m[2])
 

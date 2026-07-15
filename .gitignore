@@ -11,3 +11,6 @@ tomato_fl/sdaap/data/*.csv
 tomato_fl/sdaap/data/*.xlsx
 # nested third-party git repo (auto-cot) — not committed here
 third_party/auto-cot/
+
+# NVFlare venv (Windows shims; 454MB) — never commit
+.venv-nvflare/

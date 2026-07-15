@@ -1,0 +1,167 @@
+{
+  "Fat": [
+    {
+      "name": "fat_1150_band",
+      "kind": "band",
+      "bands_nm": [
+        1150.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Absorbance at 1150 nm reflects C\u2011H overtone of milk fat.",
+      "relevance": "fat"
+    },
+    {
+      "name": "fat_1210_band",
+      "kind": "band",
+      "bands_nm": [
+        1210.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Absorbance at 1210 nm captures a second C\u2011H overtone of milk fat.",
+      "relevance": "fat"
+    },
+    {
+      "name": "fat_to_protein_ratio",
+      "kind": "ratio",
+      "bands_nm": [
+        1150.0,
+        1020.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Ratio of fat (1150 nm) to protein (1020 nm) absorbance emphasizes relative fat content.",
+      "relevance": "fat"
+    },
+    {
+      "name": "fat_to_water_ratio",
+      "kind": "ratio",
+      "bands_nm": [
+        1150.0,
+        970.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Ratio of fat (1150 nm) to water (970 nm) absorbance compensates for dilution effects.",
+      "relevance": "fat"
+    },
+    {
+      "name": "protein_to_water_ratio",
+      "kind": "ratio",
+      "bands_nm": [
+        1020.0,
+        970.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Ratio of protein (1020 nm) to water (970 nm) absorbance provides a baseline correction.",
+      "relevance": "general"
+    },
+    {
+      "name": "nd_fat_1150_1210",
+      "kind": "normalized_difference",
+      "bands_nm": [
+        1150.0,
+        1210.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Normalized difference between the two fat C\u2011H bands highlights spectral shape changes with fat level.",
+      "relevance": "fat"
+    },
+    {
+      "name": "nd_lactose_1060_1300",
+      "kind": "normalized_difference",
+      "bands_nm": [
+        1060.0,
+        1300.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Normalized difference between lactose (1060 nm) and the scatter window (1300 nm) helps correct for dilution when fat is low.",
+      "relevance": "general"
+    }
+  ],
+  "SCC": [
+    {
+      "name": "mastitis_water_band",
+      "kind": "band",
+      "bands_nm": [
+        1440.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Absorbance at 1440\u202fnm reflects mastitis\u2011sensitive water O\u2011H overtone linked to inflammation.",
+      "relevance": "water"
+    },
+    {
+      "name": "water_ratio_970_1450",
+      "kind": "ratio",
+      "bands_nm": [
+        970.0,
+        1450.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Ratio of absorbance at 970\u202fnm (free water) to 1450\u202fnm (bound water) captures shifts in water binding caused by high SCC.",
+      "relevance": "water"
+    },
+    {
+      "name": "protein_fat_ratio_1020_1150",
+      "kind": "ratio",
+      "bands_nm": [
+        1020.0,
+        1150.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Protein N\u2011H (1020\u202fnm) to fat C\u2011H (1150\u202fnm) ratio indicates protein\u2011fat balance altered by somatic cells.",
+      "relevance": "protein"
+    },
+    {
+      "name": "lactose_fat_ratio_1060_1210",
+      "kind": "ratio",
+      "bands_nm": [
+        1060.0,
+        1210.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Lactose O\u2011H (1060\u202fnm) to fat C\u2011H (1210\u202fnm) ratio highlights lactose dilution when SCC rises.",
+      "relevance": "lactose"
+    },
+    {
+      "name": "bound_free_water_normdiff_1472_1412",
+      "kind": "normalized_difference",
+      "bands_nm": [
+        1472.0,
+        1412.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Normalized difference between bound water (1472\u202fnm) and free water (1412\u202fnm) emphasizes water\u2011binding changes in mastitis.",
+      "relevance": "water"
+    },
+    {
+      "name": "protein_band_1500",
+      "kind": "band",
+      "bands_nm": [
+        1500.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Absorbance at 1500\u202fnm corresponds to protein N\u2011H overtone, sensitive to casein alterations with high SCC.",
+      "relevance": "protein"
+    },
+    {
+      "name": "fat_band_1150",
+      "kind": "band",
+      "bands_nm": [
+        1150.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Absorbance at 1150\u202fnm measures fat C\u2011H stretch; fat content often decreases in mastitic milk.",
+      "relevance": "fat"
+    },
+    {
+      "name": "continuum_depth_1300",
+      "kind": "continuum_depth",
+      "bands_nm": [
+        1300.0,
+        1280.0,
+        1320.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Depth of the baseline window around 1300\u202fnm corrects scattering effects that differ between high\u2011 and low\u2011SCC samples.",
+      "relevance": "general"
+    }
+  ]
+}

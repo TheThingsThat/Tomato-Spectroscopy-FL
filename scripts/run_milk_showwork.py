@@ -38,7 +38,18 @@ def main():
     ap.add_argument("--methods", nargs="+", default=["rb_showwork"], choices=METHOD_NAMES)
     ap.add_argument("--subsets", nargs="+", default=["core8"],
                     choices=["core4", "core8", "core12", "all15"],
-                    help="which named-feature subset(s) to SHOW the LLM (nested: core4 < core8 < core12 < all15)")
+                    help="[core source] which named-feature subset(s) to SHOW (nested: core4 < core8 < core12 < all15)")
+    ap.add_argument("--feature-source", default="core", choices=["core", "sdaap"],
+                    help="core = hand-curated MILK_SUBSETS; sdaap = literature-discovered bank "
+                         "(milk_index_proposer synthesizing over the retrieved SDAAP milk-NIR corpus)")
+    ap.add_argument("--target", default="SCC", choices=["Fat", "Prot", "Lact", "SCC"],
+                    help="prediction target; SCC=subclinical mastitis. Composition (Fat/Prot) is where the "
+                         "milk-NIR literature is strong and the SDAAP bank is expected to help.")
+    ap.add_argument("--target-thresh", type=float, default=None,
+                    help="class threshold (default: SCC>200 for mastitis, or the median for composition targets)")
+    ap.add_argument("--n-max", type=int, default=8, help="[sdaap] max features the synthesizer proposes")
+    ap.add_argument("--k-retrieve", type=int, default=10, help="[sdaap] milk papers retrieved as synthesis context")
+    ap.add_argument("--force-propose", action="store_true", help="[sdaap] re-run synthesis (ignore cache) for --target")
     ap.add_argument("--seeds", type=int, nargs="+", default=[0])
     ap.add_argument("--eval-examples", type=int, default=16)
     ap.add_argument("--rounds", type=int, default=4)
@@ -67,29 +78,51 @@ def main():
               max_tokens=256).complete("Reply with exactly: ok")), flush=True)
 
     from tomato_fl import milk_features as MF
-    dom = MilkNIRDomain(a.csv, group=a.group, cow_clients=a.cow_clients, feature_mode="named")
-    F, names, _s, _Fc, y, groups, ci = _core_matrix(dom)     # F = all 15 named features
+    if a.feature_source == "sdaap":
+        # --- literature synthesis (once, cached): retrieve milk-NIR papers -> propose named bank ---
+        import tomato_fl.milk_index_proposer as MIP
+        llm = None
+        if not a.mock:
+            from tomato_fl.black_box_llm import BlackBoxLLM
+            llm = BlackBoxLLM(provider="navigator", model=a.aggregator_model, max_tokens=4096)
+        ctx = MIP.retrieve_milk_context(a.target, k=a.k_retrieve)
+        bank_path = os.path.join(os.path.dirname(out), "milk_sdaap_bank.json")
+        dicts = MIP.load_or_propose(bank_path, a.target, observed_seed=[], llm=llm, mock=a.mock,
+                                    n_max=a.n_max, force=a.force_propose, context="\n".join(ctx), allow_bands=True)
+        extra = MF.from_bank(dicts)
+        disc = [s.name for s in extra]
+        print(f"[milk-showwork] SDAAP-discovered {a.target} bank ({len(disc)}): {disc}", flush=True)
+        dom = MilkNIRDomain(a.csv, group=a.group, cow_clients=a.cow_clients, feature_mode="named",
+                            extra_specs=extra, target=a.target, target_thresh=a.target_thresh)
+        subset_plan = [("sdaap", disc)]
+        sdaap_flag = True
+    else:
+        dom = MilkNIRDomain(a.csv, group=a.group, cow_clients=a.cow_clients, feature_mode="named",
+                            target=a.target, target_thresh=a.target_thresh)
+        subset_plan = [(sn, MF.MILK_SUBSETS[sn]) for sn in a.subsets]
+        sdaap_flag = False
+
+    F, names, _s, _Fc, y, groups, ci = _core_matrix(dom)     # F = all named features (base 15 + any SDAAP extra)
     cidx = {g: np.where(groups == g)[0] for g in sorted(set(groups.tolist()))}
     clients = [c for c in sorted(cidx) if len(set(y[cidx[c]].tolist())) == 2]
-    print(f"[milk-showwork] n={len(y)} mastitis={y.mean():.3f} clients={len(clients)} ({a.group}) "
-          f"attach_ranges={a.attach_ranges} hide_values={a.hide_values}", flush=True)
+    print(f"[milk-showwork] target={a.target} n={len(y)} pos={y.mean():.3f} clients={len(clients)} "
+          f"({a.group}) source={a.feature_source} attach_ranges={a.attach_ranges}", flush=True)
 
     state = {"cells": {}, "config": vars(a)}
     if a.resume and os.path.exists(out):
         state = json.load(open(out))
 
-    for sub_name in a.subsets:
-        sub = MF.MILK_SUBSETS[sub_name]
+    for sub_name, sub in subset_plan:
         dom.named_subset = sub                              # what run_insight_refinement shows the LLM
         Fc = F[:, [names.index(n) for n in sub]]
         for method in a.methods:
             for seed in a.seeds:
-                key = f"{method}|{sub_name}|{seed}"
+                key = f"{method}|{a.target}|{sub_name}|{seed}"
                 if key in state["cells"]:
                     continue
                 argns = Namespace(client_model=a.client_model, aggregator_model=a.aggregator_model,
                                   mock=a.mock, concurrency=a.concurrency, eval_examples=a.eval_examples,
-                                  rounds=a.rounds, sdaap=False, capture_prompts=a.capture_prompts,
+                                  rounds=a.rounds, sdaap=sdaap_flag, capture_prompts=a.capture_prompts,
                                   feat_src="named", hide_values=a.hide_values, attach_ranges=a.attach_ranges)
                 t0 = time.time()
                 try:
@@ -117,13 +150,13 @@ def main():
         return round(float(np.mean(vals)), 4) if vals else None
     agg = {}
     for method in a.methods:
-        for sub_name in a.subsets:
-            cells = [state["cells"].get(f"{method}|{sub_name}|{s}") for s in a.seeds]
+        for sub_name, sub in subset_plan:
+            cells = [state["cells"].get(f"{method}|{a.target}|{sub_name}|{s}") for s in a.seeds]
             cells = [c for c in cells if c]
             if not cells:
                 continue
             agg[f"{method}|{sub_name}"] = {
-                "n_shown": len(MF.MILK_SUBSETS[sub_name]),
+                "n_shown": len(sub),
                 "infed_acc": ms([c["infed"]["general"] for c in cells]),
                 "cross_acc": ms([c["cold"]["MEAN_all"] for c in cells]),
                 "cross_recall": ms([(c["cold"].get("confusion") or {}).get("recall") for c in cells]),
@@ -135,7 +168,7 @@ def main():
     print("\n===== milk mastitis show_work sweep (mean over seeds; cross-week = the informative protocol) =====")
     print(f"{'method':<13}{'subset':<8}{'#feat':<6}{'cross acc':<11}{'cross recall':<14}{'cross prec':<11}")
     for method in a.methods:
-        for sub_name in ["core4", "core8", "core12", "all15"]:
+        for sub_name, _sub in subset_plan:
             r = agg.get(f"{method}|{sub_name}")
             if r:
                 print(f"{method:<13}{sub_name:<8}{r['n_shown']:<6}{str(r['cross_acc']):<11}"
