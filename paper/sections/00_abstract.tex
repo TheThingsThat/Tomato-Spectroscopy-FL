@@ -1,24 +1,26 @@
 \begin{abstract}
 \textbf{%
-Visible/near-infrared (VIS/NIR) spectroscopy enables non-destructive disease screening, but a model trained
-at one collection site often fails at another, and pooling raw spectra across sites is precluded in federated
+Visible/near-infrared (VIS/NIR) spectroscopy enables non-destructive disease screening, but a model trained at
+one collection site often fails at another, and pooling raw spectra across sites is precluded in federated
 settings. This work asks what a large language model (LLM) contributes when used not to classify spectra but to
-propose physically grounded features that a light classifier consumes, evaluated across two disease
-tasks with opposite signal structure: milk mastitis and tomato bacterial spot. Three findings emerge, none of
-which favors added model complexity. First, federation is nearly free: federated training reproduces pooled
-accuracy (\fedAvg{} vs.\ \fedPooled{}), and the entire cross-client gap (\fedRandom{} within-distribution
-down to \fedPooled{} across clients) is distribution shift, invariant to classifier, representation, and
-capacity. Second, the LLM is a representation-bound generator, not a classifier: its in-context accuracy
-collapses to near chance, while its generated programs are physically interpretable (\milkBandHit\% of emitted milk bands fall on known overtones vs.\ \milkBandNull\% for random) yet only match, never beat, a brute-force enumeration of the same grammar (milk \milkLLMbm{} vs.\ \milkEnumFull{}). Third, the
-wall is cross-client concept shift: on tomato a sign inversion of the highest-signal features bounds every
-covariate-level method, and on milk a naive per-week partition inflates transfer by $\sim$\milkGrpDrop{} AUC
-because the same cows recur across weeks. The LLM's value is interpretability and transfer-safe feature
-naming, not predictive lift; representation and the cross-client shift, not model class, decide cross-client
-performance.%
+propose physically grounded features that a light classifier consumes, evaluated across two disease tasks with
+opposite signal structure: milk mastitis and tomato bacterial spot. Three findings emerge, none favoring added
+model complexity. First, the LLM is a representation-bound generator, not a classifier: its in-context accuracy
+collapses to near chance, while its generated programs are physically interpretable (\milkBandHit\% of emitted
+milk bands fall on known overtones vs.\ \milkBandNull\% for random) yet only match, never beat, a brute-force
+enumeration of the same grammar (milk \milkLLMbm{} vs.\ \milkEnumFull{}; tomato loses to a smooth basis).
+Second, the cross-client obstacle is concept shift, not the federation constraint: a sign inversion of the
+highest-signal features bounds every covariate-level method on tomato, a per-week partition inflates milk
+transfer by $\sim$\milkGrpDrop{} AUC by leaking cow identity, and federated training itself reproduces pooled
+accuracy. Third, and most useful in practice, the wall is cheap to cross: a handful of target labels recover a
+shifted client (\shiftWall{} to \recovFive{} at five labels), the cost falls only on the shifted clients, and a
+plain local re-fit is far more label-efficient than the LLM, which fails to use labels at all
+(\llmRecovFive{}). The LLM's value is interpretability, not predictive lift; the practical lever is spending a
+few labels where the model is uncertain.%
 }
 \end{abstract}
 
 \begin{IEEEkeywords}
-Concept shift, domain generalization, federated learning, feature generation, large language models,
-near-infrared spectroscopy, plant disease detection.
+Concept shift, domain generalization, federated learning, feature generation, few-shot learning, label
+efficiency, large language models, near-infrared spectroscopy, plant disease detection.
 \end{IEEEkeywords}

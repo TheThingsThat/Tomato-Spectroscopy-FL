@@ -1,16 +1,17 @@
 \section{Conclusion and Future Work}
 This paper studied a large language model used as a physics-prompted feature generator for federated VIS/NIR
 disease detection, across two opposite-signal tasks and against classical representations, a 23-model sweep,
-and real federated training. Three findings result, none favoring added complexity: federation is nearly free,
-the entire cross-client gap being distribution shift invariant to classifier and capacity; the LLM is a
+and real federated training. Three findings result, none favoring added complexity: the LLM is a
 representation-bound generator that emits interpretable programs but only matches, never beats, brute-force
-enumeration; and the transfer wall is cross-client concept shift---a feature-subset sign inversion on tomato,
-and on milk a per-week partition that leaks cow identity. For practitioners this reframes the design question
-from ``which model'' to which representation and, above all, which evaluation: honest cross-client partitions
-decide whether a gain is real, and the LLM buys interpretability, not lift.
+enumeration; the transfer wall is cross-client concept shift---a feature-subset sign inversion on tomato, and
+on milk a per-week partition that leaks cow identity, with federated training itself reproducing pooled
+accuracy; and, most useful in practice, this wall is label-efficient to cross---a handful of target labels
+recover a shifted client, the cost concentrates on the few shifted clients, and a plain local re-fit does so
+far more efficiently than the LLM, which cannot use the labels at all. For practitioners this reframes
+deployment from ``which model'' to which representation, which evaluation, and where to spend a small label
+budget: honest cross-client partitions decide whether a gain is real, and the LLM buys interpretability, not
+lift.
 
-Future work includes (i) a pre-specified signal-geometry statistic, computed on training clients only, that
-predicts which representation will transfer, converting the present observation into a testable rule on unseen
-tasks; (ii) a genuinely multi-site milk dataset, so that cross-site rather than cross-cow transfer can be
-measured; and (iii) pairing the interpretable band-math bank with conformal prediction to flag concept-shifted
-clients at inference time and with light target-label adaptation to recover them.
+Future work includes a pre-specified signal-geometry statistic that predicts which representation transfers, a
+genuinely multi-site milk dataset for cross-site rather than cross-cow transfer, and coupling conformal
+abstention with the few-label recovery so that labels are requested only for the clients that need them.

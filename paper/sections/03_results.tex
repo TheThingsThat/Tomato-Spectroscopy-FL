@@ -1,24 +1,5 @@
 \section{Results}
 
-\subsection{Federation Is Nearly Free; the Shift Is the Wall}
-The first result reframes the problem. Fig.~\ref{fig:wall}(a) contrasts three regimes on tomato. A model
-trained and tested within one distribution (a random split) reaches accuracy \fedRandom{}; the same model
-under cross-client leave-one-tray-out falls to \fedPooled{} even when it is allowed to pool all training
-clients' raw spectra. Replacing that pooled model with true federated training---FedAvg on a logistic head,
-where clients exchange only parameters---costs almost nothing more (\fedAvg{}; FedProx \fedProx{}), and a
-federated extreme-learning machine equals its pooled counterpart exactly by construction. The federation
-constraint therefore accounts for a drop of only \fedCost{}, whereas the cross-client shift accounts for
-\fedShiftGap{}. Federation is nearly free; the shift is the wall.
-
-That wall is invariant to model class. Sweeping 23 downstream models on a fixed representation shows that on
-tomato the latent-linear and linear models (PLS-DA, LDA, ridge, logistic) occupy the top band near
-\tomatoBspline{}, while every kernel, tree, ensemble, and deep model
-collapses under cold transfer---the MLP and 1-D CNN reach only \tomatoMlpCold{} and \tomatoCnnCold{}. This is
-not a capacity limit: the same deep models recover to \tomatoMlpInfed{} and \tomatoCnnInfed{} in-federation,
-where no shift is present. On milk the families compress into a narrow \milkBspline{}--\milkBandmath{} band
-where deep models are competitive but not best, so ``deep models collapse'' is specific to the concept-shifted
-task, not a universal law.
-
 \subsection{The LLM Generates Interpretable Features, but No Accuracy}
 \input{tables/table_main}
 Table~\ref{tab:main} places every representation and both LLM roles under cold transfer. Two facts stand out.
@@ -33,51 +14,72 @@ on every seed. When instead asked for smooth Gaussian windows---the representati
 reaches \tomatoLLMsm{}, still \tomatoLLMsmStd-close but below the classical smooth baseline. No LLM pipeline
 exceeds its best classical counterpart on either task.
 
-The milk number deserves a closer look, because two effects flatter it. The apparent edge of band-math over
-B-spline (\milkBandmath{} vs.\ \milkBspline{}) is dimensionality, not representation: matched to ten
-univariate-selected features, band-math does not beat the ten-dimensional B-spline basis
-(\milkEnumTopK{}/\milkLLMTopK{} vs.\ \milkBsplineK{}); the full bank's advantage comes only from aggregating
-many weak features. And the entire milk cold column is inflated by cow re-identification
-(Section~\ref{sec:wall}). What the LLM does provide is interpretability: \milkBandHit\% of the milk bands it
-emits fall within 20~nm of a known composition overtone (protein N--H, fat C--H, water) against \milkBandNull\%
-for random bands, and \tomatoBandHit\% of the tomato bands land on the red edge, chlorophyll, and NIR plateau
-against \tomatoBandNull\%. The programs are physically faithful and human-readable, but do not localize the
-signal better than the prompt's coarse physics.
+The milk number is flattered by two effects. Band-math's apparent edge over B-spline (\milkBandmath{} vs.\
+\milkBspline{}) is dimensionality, not representation---matched to ten univariate-selected features it does not
+beat the ten-dimensional B-spline basis (\milkEnumTopK{}/\milkLLMTopK{} vs.\ \milkBsplineK{})---and the milk
+cold column is inflated by cow re-identification (Section~\ref{sec:wall}). What the LLM does provide is interpretability: \milkBandHit\% of the milk bands it
+emits fall within 20~nm of a known overtone (protein N--H, fat C--H, water) against \milkBandNull\% for random,
+and \tomatoBandHit\% of tomato bands land on the red edge, chlorophyll, and NIR plateau against
+\tomatoBandNull\%---physically faithful and human-readable, but no better than the prompt at localizing the
+signal.
 
-\subsection{The Wall Is Cross-Client Concept Shift}
+\subsection{The Cross-Client Wall Is Concept Shift}
 \label{sec:wall}
-Why can no method beat \tomatoBspline{} on tomato cold transfer? Fig.~\ref{fig:conceptshift}(a) shows the
-mechanism: \nflip\ of the \nbspline\ B-spline features invert their class-direction across trays
-(point-biserial correlation up to $0.87$ in magnitude, changing sign), and these carry the strongest signal.
-This is a feature-subset concept shift---a sign inversion localized to the red-edge/chlorophyll family, not a
-global label flip of the whole client. Three signatures agree: selecting only the sign-stable features to
-avoid it craters accuracy to \stableCold{}, because the disease signal lives in the inverting features; and
-revealing a few labeled samples from the held-out tray (Fig.~\ref{fig:conceptshift}(b)) lifts accuracy from
-\fewshotZero{} to \fewshotHi{}, with the gain concentrated on the two inverted trays (Tray~1 rises
-\fewshotTone$\rightarrow$\fewshotTtwenty). The aligned trays sit near ceiling, so this probe is consistent
-with, though it does not prove, the concept-shift account. Predicting an inverted client without target labels
-is impossible, and every covariate-level method tried (preprocessing, per-tray alignment, ensembling,
-stacking) tied or lost, with every apparent ``beat'' a nested-CV artifact.
+Why can no method beat \tomatoBspline{} on tomato cold transfer? Fig.~\ref{fig:wall}(a) shows the mechanism:
+\nflip\ of the \nbspline\ B-spline features invert their class-direction across trays (point-biserial
+correlation up to $0.87$ in magnitude, changing sign), and these carry the strongest signal. This is a
+feature-subset concept shift---a sign inversion localized to the red-edge/chlorophyll family, not a global
+label flip of the whole client. Selecting only the sign-stable features to avoid it craters accuracy to
+\stableCold{}, because the disease signal lives in the inverting features. Predicting such an inverted client
+without target labels is impossible, and every covariate-level method tried (preprocessing, per-tray
+alignment, ensembling, stacking) tied or lost, with every apparent ``beat'' a nested-CV artifact.
 
 Milk shows the mirror-image lesson: an evaluation artifact, not a concept shift. Because the same \milkCows\
 cows recur in every week, leave-one-week-out places the same animals in train and test with correlated labels,
 and band ratios of composition overtones partly fingerprint individual cows. Re-partitioning the identical
-pipeline so that no cow is shared between train and test lowers cross-client AUC by
-$\sim$\milkGrpDrop{} uniformly across all representations (Fig.~\ref{fig:wall}(b); band-math
+pipeline so that no cow is shared between train and test lowers cross-client AUC by $\sim$\milkGrpDrop{}
+uniformly across all representations (Fig.~\ref{fig:wall}(b); band-math
 \milkGrpBmWeek$\rightarrow$\milkGrpBmCow, B-spline \milkGrpBsWeek$\rightarrow$\milkGrpBsCow), leaving the
-ranking unchanged. Under the honest partition milk transfer sits near the thin-signal ceiling, and the
-long-standing paradox that in-federation milk (\milkClsInfed{}) looked worse than week-level cold
-transfer dissolves: the week number was inflated, not the in-federation number depressed. A univariate ranking
-ties this to chemistry---milk's signal concentrates weakly at the protein and fat
-overtones~\cite{diazolivares2023milk} ($|\text{AUC}\!-\!0.5|\!\approx\!\milkDiscrim$) while tomato's is far
-stronger ($\tomatoDiscrim$) but sits exactly in the inverting region.
+ranking unchanged. Under the honest partition milk transfer sits near its thin-signal ceiling, and the paradox
+that in-federation milk (\milkClsInfed{}) looked worse than week-level cold transfer dissolves: the week number
+was inflated, not the in-federation number depressed.
+
+This wall is a property of the shift, not of the model or the federation. A 23-model sweep leaves the tomato
+ceiling near \tomatoBspline{}: latent-linear models lead, while kernel, tree, and deep models collapse under
+cold transfer (MLP and 1-D CNN reach only \tomatoMlpCold{}/\tomatoCnnCold{}) yet recover in-federation
+(\tomatoMlpInfed{}/\tomatoCnnInfed{}), so the collapse is the shift, not capacity; and FedAvg reproduces pooled
+cold-transfer accuracy (\fedAvg{} vs.\ \fedPooled{}), so the obstacle is the shift, not the federation.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{fig_conceptshift.pdf}
-\caption{Tomato cold-transfer ceiling. (a) Per-tray class correlation of the ten B-spline features; boxed rows
-(\nflip\ features) change sign across trays, a feature-subset concept shift on the strongest features. (b)
-Adding $k$ labeled target samples lifts mainly the inverted trays (T1, T3); the aligned trays sit near
-ceiling.}
-\label{fig:conceptshift}
+\includegraphics[width=\textwidth]{fig_wall.pdf}
+\caption{The cross-client wall. (a) Tomato: per-tray class correlation of the ten B-spline features; boxed rows
+(\nflip\ features) change sign across trays---a feature-subset concept shift on the strongest features. (b)
+Milk: re-partitioning the identical pipeline by cow rather than by week lowers cold-transfer AUC by
+$\sim$\milkGrpDrop{} for every representation, because the same \milkCows\ cows recur across weeks.}
+\label{fig:wall}
+\end{figure*}
+
+\subsection{Crossing the Wall Is Label-Efficient}
+The wall bounds any method that never sees the target client, but deployment does not forbid a few labels from
+it---and those are what break it. Fig.~\ref{fig:labeleff}(a) tracks recovery of the shifted client as target
+labels are revealed. With none, the model is stuck at the wall (accuracy \shiftWall{}); a plain local re-fit on
+the interpretable index features climbs to \recovTwo{} at two labels and \recovFive{} at five, while the same
+LLM used as an in-context classifier never recovers (\llmRecovFive{} at five labels, no better than the
+majority class). The label-efficient recoverer is the simple re-fit, not the LLM---the LLM names features, it
+does not adapt them. The cost is small and concentrated: only the shifted client sits at the wall
+(Fig.~\ref{fig:labeleff}(b)), while the others already transfer at $\geq$\transferFree{} with zero labels, so a
+fixed budget of a few labels per new client---spent where predictions are unreliable---recovers the fleet
+without re-labeling the sites that never needed it. The same recovery holds on the B-spline representation, more
+mildly (Tray~1 \fewshotTone$\rightarrow$\fewshotTtwenty).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_labeleff.pdf}
+\caption{Crossing the wall is label-efficient. (a) Recovering the concept-shifted tomato client as target
+labels $k$ are revealed: with no labels the model stays at the wall (\shiftWall{}); a plain local re-fit
+recovers to \recovFive{} by $k=5$, whereas the LLM used as an in-context classifier never does. (b) Only the
+shifted client (Tray~1) sits at the wall zero-shot; the others transfer at $\geq$\transferFree{}, so labels are
+spent only where needed.}
+\label{fig:labeleff}
 \end{figure*}

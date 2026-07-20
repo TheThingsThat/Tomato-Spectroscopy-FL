@@ -84,14 +84,3 @@ sampling unit is the client and cross-client intervals are wide. A per-sample Mc
 test~\cite{mcnemar1947} on pooled held-out predictions is a secondary diagnostic, and any hyper-parameter is
 chosen by nested cross-validation on inner training clients only---several apparent improvements were
 test-tuning artifacts that collapsed under nesting. Reported numbers are means over at least five seeds.
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{fig_wall.pdf}
-\caption{Federation is free; the shift is the wall. (a) Tomato cold transfer: moving from a within-distribution
-random split to cross-client evaluation costs \fedShiftGap{} accuracy, while replacing pooled training with
-federated FedAvg costs only \fedCost{}. (b) Milk: re-partitioning the identical pipeline by cow rather than by
-week lowers cross-client AUC by $\sim$\milkGrpDrop{} for every representation, because the same \milkCows\ cows
-recur across weeks.}
-\label{fig:wall}
-\end{figure*}

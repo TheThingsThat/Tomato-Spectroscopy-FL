@@ -107,44 +107,59 @@ def fig_pipeline():
     save(fig, "fig_pipeline")
 
 
-# ------------------------------------------------- Fig 2: federation is free; the shift is the wall
+# ------------------------------------------------- Fig 1: the cross-client wall (tomato + milk)
 def fig_wall():
-    """(a) tomato: no-shift vs cross-client (pooled vs federated) -- the shift costs, federation does not.
-       (b) milk: week vs cow-disjoint partition per representation -- the week split leaks within-cow."""
-    fed = load_eda("allengines_fed.json")
-    cells = fed["cells"]
+    """(a) tomato: per-tray sign inversion of B-spline features (concept shift).
+       (b) milk: week vs cow-disjoint partition -- the week split leaks within-cow identity."""
+    import sys
+    sys.path.insert(0, ROOT)
+    from tomato_fl.bspline_features import compute_bspline_matrix
+    from tomato_fl.domain import TomatoSpectraDomain
+    dom = TomatoSpectraDomain(clip_saturation=False)
+    X, y, g, meta = dom.load()
+    X = np.asarray(X, float); y = np.asarray(y).astype(int); g = np.asarray(g)
+    wl = np.asarray(meta["wavelengths"], float)
+    dual = [c for c in np.unique(g) if len(np.unique(y[g == c])) == 2]
+    F, _ = compute_bspline_matrix(X, wl, n_basis=10, spectrum_norm="mean")
+    F = np.nan_to_num(F, nan=0.0, posinf=0.0, neginf=0.0)
+    corr = np.zeros((F.shape[1], len(dual)))
+    for jt, t in enumerate(dual):
+        for jf in range(F.shape[1]):
+            c = np.corrcoef(F[g == t][:, jf], y[g == t])[0, 1]
+            corr[jf, jt] = 0.0 if np.isnan(c) else c
+    flips = [jf for jf in range(F.shape[1])
+             if len(set(np.sign(corr[jf]))) > 1 and all(abs(v) > 0.1 for v in corr[jf])]
+    exp16 = load("exp_016_tomato_concept_shift", "metrics.json")["sign_flip_features"]
+    assert set(flips) == set(int(x) for x in exp16), "flip set %s != exp_016 %s" % (flips, exp16)
     grp = load("exp_035_milk_grouping", "metrics.json")["reps"]
 
-    fig, axes = plt.subplots(1, 2, figsize=(7.1, 1.42), gridspec_kw={"width_ratios": [1.0, 1.25]})
-    # (a) federation-is-free bars
+    fig, axes = plt.subplots(1, 2, figsize=(7.1, 1.58), gridspec_kw={"width_ratios": [1.0, 1.15]})
+    # (a) concept-shift heatmap
     ax = axes[0]
-    names = ["Random\nsplit", "Pooled\n(cold)", "FedAvg\n(cold)", "FedProx\n(cold)"]
-    vals = [fed["centralized_svm_random_split"], cells["centralized_logistic"]["MEAN_acc"],
-            cells["fedavg_logistic"]["MEAN_acc"], cells["nn_fedprox"]["MEAN_acc"]]
-    cols = ["#8A8A8A", "#3A6B8A", "#2E7D6F", "#5B4B8A"]
-    ax.bar(range(4), vals, color=cols, edgecolor="#333", linewidth=0.5, width=0.7)
-    for i, v in enumerate(vals):
-        ax.text(i, v + 0.006, "%.3f" % v, ha="center", va="bottom", fontsize=6.4)
-    # annotate the two gaps
-    ax.annotate("", xy=(0, vals[0]), xytext=(1, vals[1]), arrowprops=dict(arrowstyle="<->", color=C_LLM, lw=1.0))
-    ax.text(0.5, (vals[0] + vals[1]) / 2 + 0.01, "shift\n%.2f" % (vals[0] - vals[1]), color=C_LLM, fontsize=6.2, ha="center")
-    ax.annotate("", xy=(1, vals[1]), xytext=(2, vals[2]), arrowprops=dict(arrowstyle="<->", color="#2E7D6F", lw=1.0))
-    ax.text(1.5, vals[1] + 0.03, "fed.\n%.3f" % (vals[1] - vals[2]), color="#2E7D6F", fontsize=6.2, ha="center")
-    ax.set_title("(a) Tomato: the shift is the wall,\nfederation is nearly free")
-    ax.set_ylim(0.5, 1.02); ax.set_xticks(range(4)); ax.set_xticklabels(names, fontsize=6.6); ax.set_ylabel("cold-transfer accuracy")
+    im = ax.imshow(corr, cmap="RdBu_r", vmin=-1, vmax=1, aspect="auto")
+    ax.set_xticks(range(len(dual))); ax.set_xticklabels([t.replace("Tray", "T") for t in dual])
+    ax.set_yticks(range(F.shape[1])); ax.set_yticklabels(["f%d" % i for i in range(F.shape[1])], fontsize=6)
+    ax.set_title("(a) Tomato: per-tray class correlation of\nB-spline features (boxed rows invert sign)")
+    for jf in range(F.shape[1]):
+        for jt in range(len(dual)):
+            ax.text(jt, jf, "%+.2f" % corr[jf, jt], ha="center", va="center", fontsize=5.0,
+                    color="white" if abs(corr[jf, jt]) > 0.55 else "#222")
+    for jf in flips:
+        ax.add_patch(plt.Rectangle((-0.5, jf - 0.5), len(dual), 1, fill=False, edgecolor="#111", lw=1.3))
+    cb = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.03); cb.ax.tick_params(labelsize=6)
+    cb.set_label("corr(feat, disease)", fontsize=6.2)
     # (b) milk week vs cow bars
     ax2 = axes[1]
     reps = ["raw", "known", "smooth", "bspline", "dsl_bank", "llm_bandmath"]
     labels = ["Raw", "Indices", "Smooth", "B-spl.", "Band-\nmath", "LLM\nb-math"]
     week = [grp[r]["week"] for r in reps]; cow = [grp[r]["cow"] for r in reps]
     x = np.arange(len(reps)); w = 0.38
-    ax2.bar(x - w / 2, week, w, label="by week (same cows recur)", color="#BFC7CC", edgecolor="#333", linewidth=0.4)
+    ax2.bar(x - w / 2, week, w, label="by week (cows recur)", color="#BFC7CC", edgecolor="#333", linewidth=0.4)
     ax2.bar(x + w / 2, cow, w, label="by cow (disjoint)", color="#B33A3A", edgecolor="#333", linewidth=0.4, alpha=0.85)
     ax2.set_title("(b) Milk: week partition inflates\ncross-client AUC by $\\sim$0.08")
-    ax2.set_ylim(0.5, 0.85); ax2.set_xticks(x); ax2.set_xticklabels(labels, fontsize=6.4)
-    ax2.set_ylabel("cold-transfer AUC"); ax2.legend(frameon=False, loc="upper left", fontsize=6.0)
-    for a in (ax, ax2):
-        a.tick_params(length=2); a.spines["top"].set_visible(False); a.spines["right"].set_visible(False)
+    ax2.set_ylim(0.5, 0.85); ax2.set_xticks(x); ax2.set_xticklabels(labels, fontsize=6.2)
+    ax2.set_ylabel("cold-transfer AUC"); ax2.legend(frameon=False, loc="upper left", fontsize=5.8)
+    ax2.tick_params(length=2); ax2.spines["top"].set_visible(False); ax2.spines["right"].set_visible(False)
     fig.tight_layout(pad=0.3, w_pad=1.0)
     save(fig, "fig_wall")
 
@@ -181,69 +196,46 @@ def fig_modelsweep():
     save(fig, "fig_modelsweep")
 
 
-# ---------------------------------------------------------------- Fig 4: concept shift
-def fig_conceptshift():
-    import sys
-    sys.path.insert(0, ROOT)
-    from tomato_fl.bspline_features import compute_bspline_matrix
-    from tomato_fl.domain import TomatoSpectraDomain
-    dom = TomatoSpectraDomain(clip_saturation=False)
-    X, y, g, meta = dom.load()
-    X = np.asarray(X, float); y = np.asarray(y).astype(int); g = np.asarray(g)
-    wl = np.asarray(meta["wavelengths"], float)
-    dual = [c for c in np.unique(g) if len(np.unique(y[g == c])) == 2]
-    F, _ = compute_bspline_matrix(X, wl, n_basis=10, spectrum_norm="mean")
-    F = np.nan_to_num(F, nan=0.0, posinf=0.0, neginf=0.0)
-    corr = np.zeros((F.shape[1], len(dual)))
-    for jt, t in enumerate(dual):
-        for jf in range(F.shape[1]):
-            c = np.corrcoef(F[g == t][:, jf], y[g == t])[0, 1]
-            corr[jf, jt] = 0.0 if np.isnan(c) else c
-    # verify flip set matches exp_016
-    flips = [jf for jf in range(F.shape[1])
-             if len(set(np.sign(corr[jf]))) > 1 and all(abs(v) > 0.1 for v in corr[jf])]
-    exp16 = load("exp_016_tomato_concept_shift", "metrics.json")["sign_flip_features"]
-    assert set(flips) == set(int(x) for x in exp16), "flip set %s != exp_016 %s" % (flips, exp16)
+# ------------------------------------------------- Fig 2: label-efficient recovery of the shifted client
+def fig_labeleff():
+    """(a) recovering the concept-shifted client vs #target labels: no-adaptation stays at the wall,
+       a plain local re-fit recovers, the LLM in-context never does.  (b) zero-shot per client: only the
+       shifted client sits at the wall, so target labels are spent only there."""
+    cells = load_eda("fewshot_curve.json")["cells"]
+    def fs(m, t, k):
+        return cells["%s|%s|k%d" % (m, t, k)]["acc"]["mean"]
+    ks = [0, 2, 5, 10, 20]
+    trays = ["Tray1", "Tray3", "Tray4", "Tray5"]
 
-    few = load("exp_017_tomato_fewshot", "metrics.json")["by_k"]
-    ks = sorted(few, key=lambda k: int(k))
-
-    fig, axes = plt.subplots(1, 2, figsize=(7.1, 1.3), gridspec_kw={"width_ratios": [1.05, 1.0]})
-    # (a) heatmap
+    fig, axes = plt.subplots(1, 2, figsize=(7.1, 1.58), gridspec_kw={"width_ratios": [1.15, 1.0]})
+    # (a) recovery curves on the shifted client (Tray1)
     ax = axes[0]
-    im = ax.imshow(corr, cmap="RdBu_r", vmin=-1, vmax=1, aspect="auto")
-    ax.set_xticks(range(len(dual))); ax.set_xticklabels([t.replace("Tray", "T") for t in dual])
-    ax.set_yticks(range(F.shape[1])); ax.set_yticklabels(["f%d" % i for i in range(F.shape[1])])
-    ax.set_title("(a) Per-tray class correlation\nof B-spline features")
-    for jf in range(F.shape[1]):
-        for jt in range(len(dual)):
-            ax.text(jt, jf, "%+.2f" % corr[jf, jt], ha="center", va="center", fontsize=5.2,
-                    color="white" if abs(corr[jf, jt]) > 0.55 else "#222")
-    for jf in flips:  # mark the inverting features
-        ax.add_patch(plt.Rectangle((-0.5, jf - 0.5), len(dual), 1, fill=False, edgecolor="#111", lw=1.3))
-    cb = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.03); cb.ax.tick_params(labelsize=6)
-    cb.set_label("corr(feature, disease)", fontsize=6.4)
-    # (b) few-shot curve
+    series = [("local_logit", "local re-fit (plain)", "#2E7D6F", "o"),
+              ("llm_icl", "LLM in-context", C_LLM, "s"),
+              ("global", "no adaptation", "#8A8A8A", "^")]
+    for m, lab, c, mk in series:
+        ax.plot(ks, [fs(m, "Tray1", k) for k in ks], marker=mk, ms=3.6, lw=1.5, color=c, label=lab)
+    ax.axhline(0.5, color="#bbb", ls=":", lw=0.7)
+    ax.set_title("(a) Recovering the shifted client (Tray 1):\na few labels break the wall---for the plain re-fit")
+    ax.set_xlabel("labeled target samples $k$"); ax.set_ylabel("accuracy")
+    ax.set_ylim(0.44, 0.9); ax.legend(frameon=False, fontsize=6.2, loc="center right")
+    # (b) zero-shot per client -> where labels are needed
     ax2 = axes[1]
-    trays = list(few[ks[0]]["perfold"].keys())
-    marks = {"Tray1": "o", "Tray3": "s", "Tray4": "^", "Tray5": "D"}
-    for t in trays:
-        ys = [few[k]["perfold"][t] for k in ks]
-        shifted = t in ("Tray1", "Tray3")
-        ax2.plot([int(k) for k in ks], ys, marker=marks.get(t, "o"), ms=3.5, lw=1.4 if shifted else 1.0,
-                 color=("#B33A3A" if t == "Tray1" else "#D98A29" if t == "Tray3" else "#2E7D6F" if t == "Tray4" else "#5B4B8A"),
-                 label=t.replace("Tray", "Tray "))
-    ax2.set_xlabel("labeled target samples $k$"); ax2.set_ylabel("per-tray accuracy")
-    ax2.set_title("(b) Few-shot lifts only the\ninverted trays (T1, T3)")
-    ax2.set_ylim(0.78, 0.99); ax2.legend(frameon=False, ncol=2, handlelength=1.2, columnspacing=1.0)
-    ax2.tick_params(length=2); ax2.spines["top"].set_visible(False); ax2.spines["right"].set_visible(False)
-    fig.tight_layout(pad=0.3, w_pad=1.2)
-    save(fig, "fig_conceptshift")
-    print("  concept-shift flip set reproduces exp_016:", sorted(flips))
+    z = [fs("global", t, 0) for t in trays]
+    cols = [C_LLM if v < 0.75 else "#2E7D6F" for v in z]
+    ax2.bar(range(len(trays)), z, color=cols, edgecolor="#333", linewidth=0.5, width=0.68)
+    ax2.axhline(0.75, color="#bbb", ls=":", lw=0.7)
+    for i, v in enumerate(z):
+        ax2.text(i, v + 0.012, "%.2f" % v, ha="center", va="bottom", fontsize=6.4)
+    ax2.set_title("(b) Zero-shot per client:\nonly Tray 1 needs labels")
+    ax2.set_ylim(0.4, 1.0); ax2.set_xticks(range(len(trays)))
+    ax2.set_xticklabels([t.replace("Tray", "T") for t in trays]); ax2.set_ylabel("zero-shot accuracy")
+    for a in (ax, ax2):
+        a.tick_params(length=2); a.spines["top"].set_visible(False); a.spines["right"].set_visible(False)
+    fig.tight_layout(pad=0.3, w_pad=1.0)
+    save(fig, "fig_labeleff")
 
 
 if __name__ == "__main__":
-    fig_pipeline(); print("wrote fig_pipeline.pdf")
     fig_wall(); print("wrote fig_wall.pdf")
-    fig_modelsweep(); print("wrote fig_modelsweep.pdf")
-    fig_conceptshift(); print("wrote fig_conceptshift.pdf")
+    fig_labeleff(); print("wrote fig_labeleff.pdf")

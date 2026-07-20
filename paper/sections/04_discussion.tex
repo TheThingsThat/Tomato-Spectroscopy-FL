@@ -1,7 +1,7 @@
 \section{Discussion}
 Across both tasks, the factors that decide cross-client performance are representation and the distribution
-shift, not model class or the presence of an LLM. Federated training reproduces pooled accuracy, so the
-privacy constraint is nearly costless; what remains is the shift, invariant to classifier, head, and capacity.
+shift, not model class or the presence of an LLM; federated training reproduces pooled accuracy, so what
+remains is the shift, invariant to classifier, head, and capacity.
 Representation matters where the signal has geometry to match: on tomato a smooth basis fits the curve-shape
 signal and local band-math fails. On milk, whose mastitis signal is faint composition ratios with no direct
 band, no representation clearly wins once feature count and cow identity are controlled---the task is
@@ -23,6 +23,13 @@ was partly an artifact: the collection-week key leaked animal identity and infla
 $\sim$\milkGrpDrop{} AUC until a cow-disjoint partition removed it. In both cases the difficulty was the
 cross-client protocol, not the classifier, and several apparent ``beats'' collapsed under a per-sample test or
 nested cross-validation.
+
+What makes this actionable is that the wall, though impassable to any label-free method, is cheap to cross at
+deployment: a handful of target labels recover a shifted client, the cost concentrates on the few shifted
+clients, and the plain re-fit that achieves it uses those labels far better than the LLM. The LLM's role is
+orthogonal---it supplies the interpretable features on which a shifted client can be flagged (which named
+features inverted) and then corrected. This reframes a cross-site screen from ``how accurate is the frozen
+model'' to ``which sites need a few labels, and how few.''
 
 \textit{Limitations.} With two tasks this is an observation about representation and shift, not a law; a
 pre-specified signal-geometry statistic predicting which representation transfers, tested on unseen tasks,
