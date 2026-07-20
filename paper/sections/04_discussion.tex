@@ -1,0 +1,35 @@
+\section{Discussion}
+Across both tasks, the factors that decide cross-client performance are representation and the distribution
+shift, not model class or the presence of an LLM. Federated training reproduces pooled accuracy, so the
+privacy constraint is nearly costless; what remains is the shift, invariant to classifier, head, and capacity.
+Representation matters where the signal has geometry to match: on tomato a smooth basis fits the curve-shape
+signal and local band-math fails. On milk, whose mastitis signal is faint composition ratios with no direct
+band, no representation clearly wins once feature count and cow identity are controlled---the task is
+signal-limited.
+
+The LLM's role follows from this. It is a strong feature generator in the narrow sense that its emitted
+programs are physically faithful and interpretable---most of the bands it proposes fall on known
+chromophores---and a poor classifier, collapsing to near chance in context. But as measured by accuracy it
+does not beat a brute-force enumeration of the very grammar it draws from, and on milk its apparent edge is
+dimensionality and cow re-identification rather than representation. This is a deliberate negative contrast
+with CAAFE~\cite{hollmann2023caafe} and FeatLLM~\cite{han2024featllm}, which report gains on tabular data but
+rely on the data-dependent, cross-validated prompts a federated setting cannot supply. With a purely
+physics-grounded prompt the LLM inherits domain knowledge but no new predictive signal; its defensible value
+is interpretability and transfer-safe feature naming, not lift.
+
+The two tasks teach the same lesson from opposite directions. Tomato's ceiling is real: a feature-subset
+concept shift inverts the highest-signal features across clients, so only target labels break the wall. Milk's
+was partly an artifact: the collection-week key leaked animal identity and inflated transfer by
+$\sim$\milkGrpDrop{} AUC until a cow-disjoint partition removed it. In both cases the difficulty was the
+cross-client protocol, not the classifier, and several apparent ``beats'' collapsed under a per-sample test or
+nested cross-validation.
+
+\textit{Limitations.} With two tasks this is an observation about representation and shift, not a law; a
+pre-specified signal-geometry statistic predicting which representation transfers, tested on unseen tasks,
+would be needed to make it one. The milk data is a single farm and instrument, so even the cow-disjoint result
+measures cross-cow and cross-week transfer, not cross-site; the cross-site claim is scoped accordingly. Tomato
+offers only four dual-class trays, which widens intervals and limits the power of the few-shot probe. Because
+the LLM is sampled at temperature~\llmTemp, the generated bank is a random variable, so its cross-seed variance
+is a genuine property and the band--chemistry overlap reflects the LLM's fidelity to the physics prompt rather
+than blind discovery. Finally, tomato is an internal dataset; the milk data and the code are public and
+scripted so that every number regenerates from source.

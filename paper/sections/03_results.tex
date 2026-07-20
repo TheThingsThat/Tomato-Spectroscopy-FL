@@ -1,0 +1,83 @@
+\section{Results}
+
+\subsection{Federation Is Nearly Free; the Shift Is the Wall}
+The first result reframes the problem. Fig.~\ref{fig:wall}(a) contrasts three regimes on tomato. A model
+trained and tested within one distribution (a random split) reaches accuracy \fedRandom{}; the same model
+under cross-client leave-one-tray-out falls to \fedPooled{} even when it is allowed to pool all training
+clients' raw spectra. Replacing that pooled model with true federated training---FedAvg on a logistic head,
+where clients exchange only parameters---costs almost nothing more (\fedAvg{}; FedProx \fedProx{}), and a
+federated extreme-learning machine equals its pooled counterpart exactly by construction. The federation
+constraint therefore accounts for a drop of only \fedCost{}, whereas the cross-client shift accounts for
+\fedShiftGap{}. Federation is nearly free; the shift is the wall.
+
+That wall is invariant to model class. Sweeping 23 downstream models on a fixed representation shows that on
+tomato the latent-linear and linear models (PLS-DA, LDA, ridge, logistic) occupy the top band near
+\tomatoBspline{}, while every kernel, tree, ensemble, and deep model
+collapses under cold transfer---the MLP and 1-D CNN reach only \tomatoMlpCold{} and \tomatoCnnCold{}. This is
+not a capacity limit: the same deep models recover to \tomatoMlpInfed{} and \tomatoCnnInfed{} in-federation,
+where no shift is present. On milk the families compress into a narrow \milkBspline{}--\milkBandmath{} band
+where deep models are competitive but not best, so ``deep models collapse'' is specific to the concept-shifted
+task, not a universal law.
+
+\subsection{The LLM Generates Interpretable Features, but No Accuracy}
+\input{tables/table_main}
+Table~\ref{tab:main} places every representation and both LLM roles under cold transfer. Two facts stand out.
+First, the LLM is a generator, not a classifier: asked to classify its own generated features in context, it
+reaches only AUC \milkLLMicl{} on milk (near chance on the imbalanced target) and accuracy \tomatoLLMicl{} on
+tomato, far below the \milkLLMhead{}/\tomatoLLMhead{} a linear head reaches on the identical features. Second,
+as a generator it matches but never beats the classical baselines. On milk, LLM band-math reaches
+\milkLLMbm{}$\pm$\milkLLMbmStd{}, equal to the enumerated band-math bank and below a fuller enumeration
+of the same grammar (\milkEnumFull{}, a signed gap of $-0.027$); applied unchanged to tomato it collapses to
+\tomatoLLMbm{}, far under the B-spline baseline (\tomatoBspline{} accuracy, \tomatoBsplineAuc{} AUC) and worse
+on every seed. When instead asked for smooth Gaussian windows---the representation that fits tomato---it
+reaches \tomatoLLMsm{}, still \tomatoLLMsmStd-close but below the classical smooth baseline. No LLM pipeline
+exceeds its best classical counterpart on either task.
+
+The milk number deserves a closer look, because two effects flatter it. The apparent edge of band-math over
+B-spline (\milkBandmath{} vs.\ \milkBspline{}) is dimensionality, not representation: matched to ten
+univariate-selected features, band-math does not beat the ten-dimensional B-spline basis
+(\milkEnumTopK{}/\milkLLMTopK{} vs.\ \milkBsplineK{}); the full bank's advantage comes only from aggregating
+many weak features. And the entire milk cold column is inflated by cow re-identification
+(Section~\ref{sec:wall}). What the LLM does provide is interpretability: \milkBandHit\% of the milk bands it
+emits fall within 20~nm of a known composition overtone (protein N--H, fat C--H, water) against \milkBandNull\%
+for random bands, and \tomatoBandHit\% of the tomato bands land on the red edge, chlorophyll, and NIR plateau
+against \tomatoBandNull\%. The programs are physically faithful and human-readable, but do not localize the
+signal better than the prompt's coarse physics.
+
+\subsection{The Wall Is Cross-Client Concept Shift}
+\label{sec:wall}
+Why can no method beat \tomatoBspline{} on tomato cold transfer? Fig.~\ref{fig:conceptshift}(a) shows the
+mechanism: \nflip\ of the \nbspline\ B-spline features invert their class-direction across trays
+(point-biserial correlation up to $0.87$ in magnitude, changing sign), and these carry the strongest signal.
+This is a feature-subset concept shift---a sign inversion localized to the red-edge/chlorophyll family, not a
+global label flip of the whole client. Three signatures agree: selecting only the sign-stable features to
+avoid it craters accuracy to \stableCold{}, because the disease signal lives in the inverting features; and
+revealing a few labeled samples from the held-out tray (Fig.~\ref{fig:conceptshift}(b)) lifts accuracy from
+\fewshotZero{} to \fewshotHi{}, with the gain concentrated on the two inverted trays (Tray~1 rises
+\fewshotTone$\rightarrow$\fewshotTtwenty). The aligned trays sit near ceiling, so this probe is consistent
+with, though it does not prove, the concept-shift account. Predicting an inverted client without target labels
+is impossible, and every covariate-level method tried (preprocessing, per-tray alignment, ensembling,
+stacking) tied or lost, with every apparent ``beat'' a nested-CV artifact.
+
+Milk shows the mirror-image lesson: an evaluation artifact, not a concept shift. Because the same \milkCows\
+cows recur in every week, leave-one-week-out places the same animals in train and test with correlated labels,
+and band ratios of composition overtones partly fingerprint individual cows. Re-partitioning the identical
+pipeline so that no cow is shared between train and test lowers cross-client AUC by
+$\sim$\milkGrpDrop{} uniformly across all representations (Fig.~\ref{fig:wall}(b); band-math
+\milkGrpBmWeek$\rightarrow$\milkGrpBmCow, B-spline \milkGrpBsWeek$\rightarrow$\milkGrpBsCow), leaving the
+ranking unchanged. Under the honest partition milk transfer sits near the thin-signal ceiling, and the
+long-standing paradox that in-federation milk (\milkClsInfed{}) looked worse than week-level cold
+transfer dissolves: the week number was inflated, not the in-federation number depressed. A univariate ranking
+ties this to chemistry---milk's signal concentrates weakly at the protein and fat
+overtones~\cite{diazolivares2023milk} ($|\text{AUC}\!-\!0.5|\!\approx\!\milkDiscrim$) while tomato's is far
+stronger ($\tomatoDiscrim$) but sits exactly in the inverting region.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_conceptshift.pdf}
+\caption{Tomato cold-transfer ceiling. (a) Per-tray class correlation of the ten B-spline features; boxed rows
+(\nflip\ features) change sign across trays, a feature-subset concept shift on the strongest features. (b)
+Adding $k$ labeled target samples lifts mainly the inverted trays (T1, T3); the aligned trays sit near
+ceiling.}
+\label{fig:conceptshift}
+\end{figure*}

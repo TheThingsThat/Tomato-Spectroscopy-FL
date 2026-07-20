@@ -1,0 +1,97 @@
+\section{Materials and Methods}
+
+\subsection{Data and Frozen Protocols}
+This work studies two independent agricultural spectroscopy tasks with deliberately opposite signal structure.
+The milk mastitis task uses a public long-wave near-infrared (LW-NIR) transmittance
+dataset~\cite{diazolivares2023milk} (\milkLo--\milkHi~nm, \milkBands\ bands) of \milkN\ milk samples from
+\milkCows\ cows collected over \milkClients\ weeks at a single farm; the label is subclinical mastitis
+(somatic-cell count $>\sccThresh$, i.e.\ the standard $200{,}000$~cells/mL cutoff~\cite{rodriguez2025mastitis}),
+a $\sim\!\milkPos\%$-positive, imbalanced target whose discriminative signal is a set of subtle composition
+ratios (protein, fat, water) rather than a direct somatic-cell band. The tomato bacterial-spot task uses
+VIS/NIR reflectance (\tomatoLo--\tomatoHi~nm, \tomatoBands\ bands) of \tomatoN\ seedling spectra grown in
+\tomatoClients\ trays (an internal University of Florida dataset); the label is diseased vs.\ healthy
+($\sim\!\tomatoDis\%$ diseased), and the signal is a smooth change in reflectance curve shape around the red
+edge and chlorophyll absorption. Because the tasks differ in modality, balance, and clinical meaning, milk is
+scored by AUC and tomato by accuracy (and AUC), and the two are never averaged.
+
+Each dataset is federated by its natural client key. For milk the primary key is collection week
+(\milkClients\ clients); because all \milkCows\ cows recur across weeks, the paper also evaluates a
+cow-disjoint partition---the \milkCows\ cows binned into eight groups, each cow kept whole---to test whether
+week-level transfer merely re-identifies familiar cows. For tomato the key is tray, restricted to the
+\tomatoDual\ dual-class trays (a fifth, single-class tray joins only the training pool). Two protocols are
+fixed in advance. Cold transfer (the primary protocol) is leave-one-client-out: train on all but one client, test on
+the held-out client, exposing cross-client shift. In-federation is a per-client stratified 70/30 split, the
+optimistic within-client regime. All feature generation and preprocessing are fit on the training split only;
+every featurizer is row-independent, so computing features before splitting cannot leak.
+
+\subsection{LLM Feature Generation}
+The pipeline places a large language model on the critical path as a feature
+generator. It prompts \llmModel\ with a description of the sensor physics and the task---data-independent, in
+that the prompt names candidate chromophore bands (protein N--H, fat C--H, and water overtones for milk; red
+edge, chlorophyll, and NIR plateau for tomato) but never sees a spectrum---and asks it to emit either band-math
+programs or smooth-window definitions. Band-math programs compose reflectances through a small grammar of
+ratios, normalized differences, curvatures, and continuum depths; for a spectrum $r(\lambda)$ two
+representative operators are
+\begin{equation}
+\mathrm{nd}(\lambda_i,\lambda_j)=\frac{r_{\lambda_i}-r_{\lambda_j}}{r_{\lambda_i}+r_{\lambda_j}},\quad
+\mathrm{curv}(\lambda_i,\lambda_j,\lambda_k)=r_{\lambda_i}-2r_{\lambda_j}+r_{\lambda_k}.
+\end{equation}
+Smooth-window programs are Gaussian projections $\phi_c(r)=\sum_\lambda w_c(\lambda)\,r_\lambda$ with
+$w_c\propto\exp(-(\lambda-c)^2/2\sigma^2)$, capturing curve shape rather than local ratios. Optionally the
+spectrum is first scatter-corrected by the standard normal variate (SNV) transform~\cite{barnes1989snv}. Because
+the emitted programs are fixed functions of wavelengths alone, independent of the labels, the resulting
+features are train-safe. \llmModel\ is queried at temperature~\llmTemp; six rounds of sampling produce the
+$\sim$\milkLLMfeat-feature milk band-math bank and a comparable tomato bank, and two to four rounds produce the
+Gaussian windows. Because sampling is stochastic, a fresh bank is drawn per seed and reused across all clients
+within that seed, so the cross-seed spread reported below is the variability of the generated bank
+itself. A standardized linear support vector machine (SVM) then classifies the features
+(Algorithm~\ref{alg:llmgen}). Replacing the LLM with fixed classical featurizers---B-spline
+coefficients~\cite{ramsay2005fda}, literature vegetation indices~\cite{carter1994ratios,gitelson2003chlorophyll},
+and a brute-force enumeration of the same band-math grammar---forms the baseline family.
+
+\begin{algorithm}[t]
+\caption{LLM-in-the-loop feature generation}
+\label{alg:llmgen}
+\begin{algorithmic}[1]
+\Require physics \& task prompt $P$ (data-independent); train $(X_{\mathrm{tr}},y_{\mathrm{tr}})$; test $X_{\mathrm{te}}$
+\State query LLM with $P$ for $K$ rounds $\rightarrow$ programs $\{\phi_m\}$
+\State $F_{\mathrm{tr}}\!\gets\![\phi_m(X_{\mathrm{tr}})]$, $F_{\mathrm{te}}\!\gets\![\phi_m(X_{\mathrm{te}})]$ \Comment{row-independent: no leakage}
+\State standardize $F$ on train statistics; fit linear SVM on $(F_{\mathrm{tr}},y_{\mathrm{tr}})$
+\State \Return predictions on $F_{\mathrm{te}}$; programs $\{\phi_m\}$ are fixed and interpretable
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Representations, Downstream Models, and Federation}
+To separate representation from model class, this work benchmarks 23 downstream models spanning linear,
+latent-linear (partial least-squares discriminant analysis, PLS-DA~\cite{barker2003plsda}; linear discriminant
+analysis), kernel, tree/ensemble, instance, naive-Bayes, and deep families on a fixed B-spline representation;
+the deep models---a multilayer perceptron (MLP) and a one-dimensional convolutional network (1-D CNN)---are
+PyTorch, and the remaining classical models are scikit-learn~\cite{pedregosa2011sklearn}. Because the band-math
+bank ($\sim$\milkLLMfeat\ features) and the B-spline basis (ten) differ in dimensionality, the two are also
+compared at matched feature count via per-fold univariate top-$k$ selection (training rows only), which
+isolates representation from capacity. Scatter correction (none, SNV, MSC, Savitzky--Golay derivatives) is
+crossed with the representation, not chosen freely.
+
+To test the federated constraint directly, beyond centralized leave-one-client-out this work runs true
+federated training on the tomato clients: FedAvg and FedProx on a logistic head and an MLP, and a federated
+extreme-learning machine whose Gram-sum aggregation exactly equals its pooled counterpart. Each client trains
+locally and exchanges only parameters, never raw spectra. As a foil, the LLM is also tested as an in-context
+classifier.
+
+\subsection{Evaluation and Statistics}
+The cold protocol yields few clients (\milkClients\ weeks, \tomatoDual\ tomato trays), so the honest
+sampling unit is the client and cross-client intervals are wide. A per-sample McNemar
+test~\cite{mcnemar1947} on pooled held-out predictions is a secondary diagnostic, and any hyper-parameter is
+chosen by nested cross-validation on inner training clients only---several apparent improvements were
+test-tuning artifacts that collapsed under nesting. Reported numbers are means over at least five seeds.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_wall.pdf}
+\caption{Federation is free; the shift is the wall. (a) Tomato cold transfer: moving from a within-distribution
+random split to cross-client evaluation costs \fedShiftGap{} accuracy, while replacing pooled training with
+federated FedAvg costs only \fedCost{}. (b) Milk: re-partitioning the identical pipeline by cow rather than by
+week lowers cross-client AUC by $\sim$\milkGrpDrop{} for every representation, because the same \milkCows\ cows
+recur across weeks.}
+\label{fig:wall}
+\end{figure*}
