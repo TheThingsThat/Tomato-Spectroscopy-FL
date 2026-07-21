@@ -1,32 +1,29 @@
 \section{Introduction}
 \IEEEPARstart{V}{isible} and near-infrared (VIS/NIR) spectroscopy is a fast, non-destructive probe of
 biochemical state, and machine-learning models built on it can detect disease before visible symptoms appear
-in both plants~\cite{sankaran2010review,mahlein2016imaging} and livestock~\cite{rodriguez2025mastitis}. Two
-such problems motivate this work: subclinical mastitis in dairy cattle, detectable from milk NIR spectra, and
-bacterial spot in tomato seedlings, detectable from seedling reflectance. Early, automated screening of either
-would reduce losses and antibiotic use, but only if the models generalize beyond the exact conditions in which
-they were trained.
+in both plants~\cite{mahlein2016imaging} and livestock~\cite{rodriguez2025mastitis}. Two
+such problems motivate this work: subclinical mastitis in dairy cattle and bacterial spot in tomato seedlings,
+each read from reflectance spectra. Early automated screening of either would reduce losses and antibiotic use,
+but only if the models generalize beyond the conditions in which they were trained.
 
 They frequently do not. A classifier trained on spectra from one batch, instrument, or growth tray often
 degrades sharply on the next, as scatter, baseline, and biological variation differ across
 sources~\cite{lowe2017hyperspectral}, a shift that in-laboratory validation hides. This heterogeneity is
 usually described in a federated frame: spectra are collected by different farms, labs, or seasons that cannot
 pool raw data~\cite{mcmahan2017fedavg,kairouz2021advances}, so the realistic test is transfer to an unseen
-client. Two questions then arise that this paper separates. First, how much of the difficulty is the
-federation itself---the constraint of not pooling data---versus the underlying distribution
-shift? Second, given that in-distribution accuracy is already saturated on these
-tasks~\cite{zhou2025priorlab}, can heavier machinery help at the transfer margin, and in particular can a large
-language model (LLM) contribute?
+client. Two questions then arise. First, how much of the difficulty is the
+federation itself (the constraint of not pooling data) versus the underlying distribution shift? Second, given
+that in-distribution accuracy is already saturated~\cite{zhou2025priorlab}, can heavier machinery help at the
+transfer margin, and in particular can a large language model (LLM) contribute?
 
 LLMs have emerged as reusable stores of scientific knowledge that can be queried to propose, rather than merely
-classify, structure. They act as few-shot reasoners~\cite{brown2020fewshot} and program
-proposers~\cite{yang2024optimizers}, and a line of work engineers features for tabular learning by prompting an
-LLM with a dataset description to emit programs a light model consumes---CAAFE~\cite{hollmann2023caafe} and
+classify, structure. One line of work engineers features for tabular learning by prompting an
+LLM with a dataset description to emit programs a light model consumes: CAAFE~\cite{hollmann2023caafe} and
 FeatLLM~\cite{han2024featllm} report accuracy gains this way. Those systems use data-dependent prompts and
 cross-validation feedback, which a federated setting cannot supply without leaking or pooling; other
 spectroscopy systems treat the LLM only as an interpreter of spectra for retrieval-augmented question
 answering~\cite{liang2024sdaap,su2025spectrallm}. This work takes a third position: the LLM is prompted only
-from a data-independent description of the sensor physics---it never sees a spectrum---and asked to author
+from a data-independent description of the sensor physics (it never sees a spectrum), and asked to author
 band-math or smooth-window programs, so it shares no raw data and yields a fixed, interpretable featurizer.
 Whether this buys anything at the transfer margin is the question.
 
@@ -37,13 +34,14 @@ generator against classical representations, a downstream-model sweep, and real 
 opposite-signal tasks under leave-one-client-out and in-federation protocols.
 
 These findings do not favor added complexity, and the paper reports them as such. The contributions are: (i) a
-characterization of the LLM as a representation-bound generator, not a classifier---it emits physically
+characterization of the LLM as a representation-bound generator, not a classifier: it emits physically
 interpretable programs but only matches, never beats, a brute-force enumeration of the same grammar, and its
 apparent edge on milk is dimensionality and an evaluation artifact rather than representation; (ii) a
-diagnosis of the transfer wall as cross-client concept shift---a feature-subset sign inversion on tomato, and,
-on milk, a per-week partition that leaks cow identity---while federated training itself reproduces pooled
-accuracy, so the obstacle is the shift, not the federation constraint; and (iii) a practical result that this
-wall is label-efficient to cross: a handful of target labels recover a shifted client, the cost concentrates on
-the few shifted clients, and a plain local re-fit does this far more efficiently than the LLM. Section~II
+diagnosis of the transfer wall as cross-client concept shift, a feature-subset sign inversion on tomato, and,
+on milk, a per-week partition that leaks cow identity, while federated training itself reproduces pooled
+accuracy, so the obstacle is the shift, not the federation constraint; and (iii) a practical result that the
+wall is label-efficient to cross when labels are chosen by feature-space coverage rather than by uncertainty: a
+few well-placed labels recover a shifted client, several-fold more efficiently than random selection and far
+more so than the LLM. Section~II
 describes the data and methods, Section~III reports these results, and Sections~IV--V discuss their
 implications.

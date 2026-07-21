@@ -133,7 +133,7 @@ def fig_wall():
     assert set(flips) == set(int(x) for x in exp16), "flip set %s != exp_016 %s" % (flips, exp16)
     grp = load("exp_035_milk_grouping", "metrics.json")["reps"]
 
-    fig, axes = plt.subplots(1, 2, figsize=(7.1, 1.58), gridspec_kw={"width_ratios": [1.0, 1.15]})
+    fig, axes = plt.subplots(1, 2, figsize=(7.1, 1.46), gridspec_kw={"width_ratios": [1.0, 1.15]})
     # (a) concept-shift heatmap
     ax = axes[0]
     im = ax.imshow(corr, cmap="RdBu_r", vmin=-1, vmax=1, aspect="auto")
@@ -156,7 +156,7 @@ def fig_wall():
     x = np.arange(len(reps)); w = 0.38
     ax2.bar(x - w / 2, week, w, label="by week (cows recur)", color="#BFC7CC", edgecolor="#333", linewidth=0.4)
     ax2.bar(x + w / 2, cow, w, label="by cow (disjoint)", color="#B33A3A", edgecolor="#333", linewidth=0.4, alpha=0.85)
-    ax2.set_title("(b) Milk: week partition inflates\ncross-client AUC by $\\sim$0.08")
+    ax2.set_title("(b) Milk: week partition inflates\ncross-client AUC by $\\sim$0.081")
     ax2.set_ylim(0.5, 0.85); ax2.set_xticks(x); ax2.set_xticklabels(labels, fontsize=6.2)
     ax2.set_ylabel("cold-transfer AUC"); ax2.legend(frameon=False, loc="upper left", fontsize=5.8)
     ax2.tick_params(length=2); ax2.spines["top"].set_visible(False); ax2.spines["right"].set_visible(False)
@@ -199,16 +199,17 @@ def fig_modelsweep():
 # ------------------------------------------------- Fig 2: label-efficient recovery of the shifted client
 def fig_labeleff():
     """(a) recovering the concept-shifted client vs #target labels: no-adaptation stays at the wall,
-       a plain local re-fit recovers, the LLM in-context never does.  (b) zero-shot per client: only the
-       shifted client sits at the wall, so target labels are spent only there."""
+       a plain local re-fit recovers, the LLM in-context never does.  (b) which points to label: a label-free
+       feature-coverage selection recovers with far fewer labels than random; uncertainty sampling fails."""
     cells = load_eda("fewshot_curve.json")["cells"]
     def fs(m, t, k):
         return cells["%s|%s|k%d" % (m, t, k)]["acc"]["mean"]
     ks = [0, 2, 5, 10, 20]
-    trays = ["Tray1", "Tray3", "Tray4", "Tray5"]
+    act = load("exp_037_labeleff_active", "metrics.json")["recovery"]
+    sel_ks = [2, 3, 5, 8, 10]
 
-    fig, axes = plt.subplots(1, 2, figsize=(7.1, 1.58), gridspec_kw={"width_ratios": [1.15, 1.0]})
-    # (a) recovery curves on the shifted client (Tray1)
+    fig, axes = plt.subplots(1, 2, figsize=(7.1, 1.4), gridspec_kw={"width_ratios": [1.0, 1.0]})
+    # (a) recovery curves on the shifted client (Tray1): who can use the labels
     ax = axes[0]
     series = [("local_logit", "local re-fit (plain)", "#2E7D6F", "o"),
               ("llm_icl", "LLM in-context", C_LLM, "s"),
@@ -216,20 +217,23 @@ def fig_labeleff():
     for m, lab, c, mk in series:
         ax.plot(ks, [fs(m, "Tray1", k) for k in ks], marker=mk, ms=3.6, lw=1.5, color=c, label=lab)
     ax.axhline(0.5, color="#bbb", ls=":", lw=0.7)
-    ax.set_title("(a) Recovering the shifted client (Tray 1):\na few labels break the wall---for the plain re-fit")
+    ax.set_title("(a) A few labels recover the shifted\nclient, but not via the LLM")
     ax.set_xlabel("labeled target samples $k$"); ax.set_ylabel("accuracy")
     ax.set_ylim(0.44, 0.9); ax.legend(frameon=False, fontsize=6.2, loc="center right")
-    # (b) zero-shot per client -> where labels are needed
+    # (b) which points to label: coverage-based selection vs random vs uncertainty
     ax2 = axes[1]
-    z = [fs("global", t, 0) for t in trays]
-    cols = [C_LLM if v < 0.75 else "#2E7D6F" for v in z]
-    ax2.bar(range(len(trays)), z, color=cols, edgecolor="#333", linewidth=0.5, width=0.68)
-    ax2.axhline(0.75, color="#bbb", ls=":", lw=0.7)
-    for i, v in enumerate(z):
-        ax2.text(i, v + 0.012, "%.2f" % v, ha="center", va="bottom", fontsize=6.4)
-    ax2.set_title("(b) Zero-shot per client:\nonly Tray 1 needs labels")
-    ax2.set_ylim(0.4, 1.0); ax2.set_xticks(range(len(trays)))
-    ax2.set_xticklabels([t.replace("Tray", "T") for t in trays]); ax2.set_ylabel("zero-shot accuracy")
+    ssel = [("diverse", "coverage (diverse)", "#2E7D6F", "o"),
+            ("random", "random", "#8A8A8A", "^"),
+            ("uncertainty", "uncertainty", C_LLM, "s")]
+    for name, lab, c, mk in ssel:
+        ax2.plot(sel_ks, [act[name][str(k)][0] for k in sel_ks], marker=mk, ms=3.6, lw=1.5, color=c, label=lab)
+    # annotate the ~4x: diverse@k=2 vs random@k=8
+    d2, r8 = act["diverse"]["2"][0], act["random"]["8"][0]
+    ax2.annotate("", xy=(2, d2), xytext=(8, r8), arrowprops=dict(arrowstyle="<->", color="#555", lw=0.8))
+    ax2.text(5, d2 + 0.012, "$\\sim$4$\\times$ fewer", color="#555", fontsize=6.0, ha="center", va="bottom")
+    ax2.set_title("(b) Which points to label: coverage\nselection needs $\\sim$4$\\times$ fewer labels")
+    ax2.set_xlabel("labeled target samples $k$"); ax2.set_ylabel("accuracy")
+    ax2.set_ylim(0.52, 0.86); ax2.legend(frameon=False, fontsize=6.2, loc="lower right")
     for a in (ax, ax2):
         a.tick_params(length=2); a.spines["top"].set_visible(False); a.spines["right"].set_visible(False)
     fig.tight_layout(pad=0.3, w_pad=1.0)

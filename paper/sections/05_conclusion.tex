@@ -3,14 +3,12 @@ This paper studied a large language model used as a physics-prompted feature gen
 disease detection, across two opposite-signal tasks and against classical representations, a 23-model sweep,
 and real federated training. Three findings result, none favoring added complexity: the LLM is a
 representation-bound generator that emits interpretable programs but only matches, never beats, brute-force
-enumeration; the transfer wall is cross-client concept shift---a feature-subset sign inversion on tomato, and
+enumeration; the transfer wall is cross-client concept shift, a feature-subset sign inversion on tomato, and
 on milk a per-week partition that leaks cow identity, with federated training itself reproducing pooled
-accuracy; and, most useful in practice, this wall is label-efficient to cross---a handful of target labels
-recover a shifted client, the cost concentrates on the few shifted clients, and a plain local re-fit does so
-far more efficiently than the LLM, which cannot use the labels at all. For practitioners this reframes
-deployment from ``which model'' to which representation, which evaluation, and where to spend a small label
-budget: honest cross-client partitions decide whether a gain is real, and the LLM buys interpretability, not
-lift.
+accuracy; and, most useful in practice, the wall is label-efficient to cross when the few target labels are
+chosen by feature-space coverage rather than by uncertainty, and a plain local re-fit uses them far better than
+the LLM. For practitioners this reframes deployment from ``which model'' to which representation, which
+evaluation, and which few points to label per site; the LLM buys interpretability, not lift.
 
 Future work includes a pre-specified signal-geometry statistic that predicts which representation transfers, a
 genuinely multi-site milk dataset for cross-site rather than cross-cow transfer, and coupling conformal
