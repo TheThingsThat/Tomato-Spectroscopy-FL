@@ -24,10 +24,12 @@ from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 import numpy as np
 
 plt.rcParams.update({
-    "font.family": "serif", "font.serif": ["DejaVu Serif"], "font.size": 8,
-    "axes.linewidth": 0.6, "axes.labelsize": 8, "xtick.labelsize": 7, "ytick.labelsize": 7,
-    "legend.fontsize": 6.6, "axes.titlesize": 8.5, "figure.dpi": 200, "savefig.bbox": "tight",
-    "savefig.pad_inches": 0.02, "pdf.fonttype": 42,
+    # Match the paper body (newtx / Times) so figures read as part of the text, not pasted in.
+    "font.family": "serif", "font.serif": ["Times New Roman", "STIXGeneral", "DejaVu Serif"],
+    "mathtext.fontset": "stix", "font.size": 7.5,
+    "axes.linewidth": 0.5, "axes.labelsize": 7.5, "xtick.labelsize": 6.8, "ytick.labelsize": 6.8,
+    "legend.fontsize": 6.6, "axes.titlesize": 8.0, "axes.axisbelow": True,
+    "figure.dpi": 200, "savefig.bbox": "tight", "savefig.pad_inches": 0.02, "pdf.fonttype": 42,
 })
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -37,8 +39,22 @@ os.makedirs(FIG, exist_ok=True)
 
 # colors
 C_LLM = "#B33A3A"; C_BOX = "#EEECE6"; C_EDGE = "#3A3A3A"
+# harmonious 3-tone palette (BeautifulFigures-inspired): teal = works, purple = fails, grey = neutral baseline
+C_GOOD = "#2f8f9d"; C_BAD = "#8a63b8"; C_NEUT = "#9aa0a6"
 FAM = {"latent/linear": "#2E7D6F", "kernel": "#D98A29", "tree/ensemble": "#9C4A3C",
        "deep net": "#5B4B8A", "instance/naive": "#8A8A8A"}
+
+
+def _clean(ax, grid="y"):
+    """Strip chartjunk: drop the top/right spines, soften the rest, lay a faint grid behind the data."""
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+    for s in ("left", "bottom"):
+        ax.spines[s].set_color("#555555")
+    ax.tick_params(length=2.5, width=0.5, colors="#333333")
+    if grid:
+        ax.grid(axis=grid, color="#9aa0a6", alpha=0.22, linewidth=0.5)
+        ax.set_axisbelow(True)
 
 
 def load(*p):
@@ -133,33 +149,38 @@ def fig_wall():
     assert set(flips) == set(int(x) for x in exp16), "flip set %s != exp_016 %s" % (flips, exp16)
     grp = load("exp_035_milk_grouping", "metrics.json")["reps"]
 
-    fig, axes = plt.subplots(1, 2, figsize=(7.1, 1.46), gridspec_kw={"width_ratios": [1.0, 1.15]})
-    # (a) concept-shift heatmap
+    fig, axes = plt.subplots(1, 2, figsize=(7.1, 1.44), gridspec_kw={"width_ratios": [1.0, 1.12]})
+    # (a) concept-shift heatmap: color carries the sign; boxes flag the features that invert across trays.
     ax = axes[0]
     im = ax.imshow(corr, cmap="RdBu_r", vmin=-1, vmax=1, aspect="auto")
     ax.set_xticks(range(len(dual))); ax.set_xticklabels([t.replace("Tray", "T") for t in dual])
-    ax.set_yticks(range(F.shape[1])); ax.set_yticklabels(["f%d" % i for i in range(F.shape[1])], fontsize=6)
-    ax.set_title("(a) Tomato: per-tray class correlation of\nB-spline features (boxed rows invert sign)")
-    for jf in range(F.shape[1]):
-        for jt in range(len(dual)):
-            ax.text(jt, jf, "%+.2f" % corr[jf, jt], ha="center", va="center", fontsize=5.0,
-                    color="white" if abs(corr[jf, jt]) > 0.55 else "#222")
+    ax.set_yticks(range(F.shape[1]))
+    ax.set_yticklabels(["$f_{%d}$" % i for i in range(F.shape[1])], fontsize=6.4)
+    ax.set_title("(a) Tomato: the strongest B-spline features\ninvert sign across trays (boxed)")
+    # crisp white separators between cells for a clean, readable grid
+    ax.set_xticks(np.arange(-0.5, len(dual), 1), minor=True)
+    ax.set_yticks(np.arange(-0.5, F.shape[1], 1), minor=True)
+    ax.grid(which="minor", color="white", linewidth=0.7)
+    ax.tick_params(which="both", length=0)
     for jf in flips:
-        ax.add_patch(plt.Rectangle((-0.5, jf - 0.5), len(dual), 1, fill=False, edgecolor="#111", lw=1.3))
-    cb = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.03); cb.ax.tick_params(labelsize=6)
-    cb.set_label("corr(feat, disease)", fontsize=6.2)
-    # (b) milk week vs cow bars
+        ax.add_patch(plt.Rectangle((-0.5, jf - 0.5), len(dual), 1, fill=False, edgecolor="#1a1a1a", lw=1.2))
+    cb = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.03)
+    cb.ax.tick_params(labelsize=6, length=2); cb.outline.set_linewidth(0.4)
+    cb.set_label("corr(feature, disease)", fontsize=6.2)
+    # (b) milk week vs cow bars: the honest cow-disjoint split is the solid teal bar
     ax2 = axes[1]
     reps = ["raw", "known", "smooth", "bspline", "dsl_bank", "llm_bandmath"]
     labels = ["Raw", "Indices", "Smooth", "B-spl.", "Band-\nmath", "LLM\nb-math"]
     week = [grp[r]["week"] for r in reps]; cow = [grp[r]["cow"] for r in reps]
-    x = np.arange(len(reps)); w = 0.38
-    ax2.bar(x - w / 2, week, w, label="by week (cows recur)", color="#BFC7CC", edgecolor="#333", linewidth=0.4)
-    ax2.bar(x + w / 2, cow, w, label="by cow (disjoint)", color="#B33A3A", edgecolor="#333", linewidth=0.4, alpha=0.85)
-    ax2.set_title("(b) Milk: week partition inflates\ncross-client AUC by $\\sim$0.081")
-    ax2.set_ylim(0.5, 0.85); ax2.set_xticks(x); ax2.set_xticklabels(labels, fontsize=6.2)
-    ax2.set_ylabel("cold-transfer AUC"); ax2.legend(frameon=False, loc="upper left", fontsize=5.8)
-    ax2.tick_params(length=2); ax2.spines["top"].set_visible(False); ax2.spines["right"].set_visible(False)
+    x = np.arange(len(reps)); w = 0.4
+    ax2.bar(x - w / 2, week, w, label="by week (cows recur)", color="#c8ccd1", edgecolor="#8a8f98", linewidth=0.5)
+    ax2.bar(x + w / 2, cow, w, label="by cow (disjoint)", color=C_GOOD, edgecolor="#1f6b74", linewidth=0.5)
+    ax2.set_title("(b) Milk: the week split inflates AUC\nby $\\sim$0.081 (it leaks cow identity)")
+    ax2.set_ylim(0.5, 0.84); ax2.set_yticks([0.5, 0.6, 0.7, 0.8])
+    ax2.set_xticks(x); ax2.set_xticklabels(labels, fontsize=6.4)
+    ax2.set_ylabel("cold-transfer AUC")
+    ax2.legend(frameon=False, loc="upper right", fontsize=5.9, handlelength=1.1, borderpad=0.2, labelspacing=0.3)
+    _clean(ax2, grid="y")
     fig.tight_layout(pad=0.3, w_pad=1.0)
     save(fig, "fig_wall")
 
@@ -208,35 +229,39 @@ def fig_labeleff():
     act = load("exp_037_labeleff_active", "metrics.json")["recovery"]
     sel_ks = [2, 3, 5, 8, 10]
 
-    fig, axes = plt.subplots(1, 2, figsize=(7.1, 1.4), gridspec_kw={"width_ratios": [1.0, 1.0]})
+    fig, axes = plt.subplots(1, 2, figsize=(7.1, 1.42), gridspec_kw={"width_ratios": [1.0, 1.0]})
+    mk_kw = dict(ms=4.0, lw=1.7, markeredgecolor="white", markeredgewidth=0.6, zorder=3)
     # (a) recovery curves on the shifted client (Tray1): who can use the labels
     ax = axes[0]
-    series = [("local_logit", "local re-fit (plain)", "#2E7D6F", "o"),
-              ("llm_icl", "LLM in-context", C_LLM, "s"),
-              ("global", "no adaptation", "#8A8A8A", "^")]
+    series = [("local_logit", "local re-fit (plain)", C_GOOD, "o"),
+              ("llm_icl", "LLM in-context", C_BAD, "s"),
+              ("global", "no adaptation", C_NEUT, "^")]
     for m, lab, c, mk in series:
-        ax.plot(ks, [fs(m, "Tray1", k) for k in ks], marker=mk, ms=3.6, lw=1.5, color=c, label=lab)
-    ax.axhline(0.5, color="#bbb", ls=":", lw=0.7)
+        ax.plot(ks, [fs(m, "Tray1", k) for k in ks], marker=mk, color=c, label=lab, **mk_kw)
+    ax.axhline(0.5, color="#c0c0c0", ls=(0, (4, 3)), lw=0.7, zorder=1)
     ax.set_title("(a) A few labels recover the shifted\nclient, but not via the LLM")
     ax.set_xlabel("labeled target samples $k$"); ax.set_ylabel("accuracy")
-    ax.set_ylim(0.44, 0.9); ax.legend(frameon=False, fontsize=6.2, loc="center right")
+    ax.set_xticks(ks); ax.set_ylim(0.44, 0.9); ax.set_yticks([0.5, 0.6, 0.7, 0.8, 0.9])
+    ax.legend(frameon=False, fontsize=6.2, loc="center right", handlelength=1.4, labelspacing=0.3)
     # (b) which points to label: coverage-based selection vs random vs uncertainty
     ax2 = axes[1]
-    ssel = [("diverse", "coverage (diverse)", "#2E7D6F", "o"),
-            ("random", "random", "#8A8A8A", "^"),
-            ("uncertainty", "uncertainty", C_LLM, "s")]
+    ssel = [("diverse", "coverage (diverse)", C_GOOD, "o"),
+            ("random", "random", C_NEUT, "^"),
+            ("uncertainty", "uncertainty", C_BAD, "s")]
     for name, lab, c, mk in ssel:
-        ax2.plot(sel_ks, [act[name][str(k)][0] for k in sel_ks], marker=mk, ms=3.6, lw=1.5, color=c, label=lab)
-    # annotate the ~4x: diverse@k=2 vs random@k=8
-    d2, r8 = act["diverse"]["2"][0], act["random"]["8"][0]
-    ax2.annotate("", xy=(2, d2), xytext=(8, r8), arrowprops=dict(arrowstyle="<->", color="#555", lw=0.8))
-    ax2.text(5, d2 + 0.012, "$\\sim$4$\\times$ fewer", color="#555", fontsize=6.0, ha="center", va="bottom")
-    ax2.set_title("(b) Which points to label: coverage\nselection needs $\\sim$4$\\times$ fewer labels")
+        ax2.plot(sel_ks, [act[name][str(k)][0] for k in sel_ks], marker=mk, color=c, label=lab, **mk_kw)
+    # annotate the ~4x: coverage reaches at k=2 the level random needs k=8 for
+    d2 = act["diverse"]["2"][0]
+    ax2.annotate("", xy=(2, d2), xytext=(8, d2),
+                 arrowprops=dict(arrowstyle="<->", color="#6b6b6b", lw=0.7, shrinkA=0, shrinkB=0))
+    ax2.text(5, d2 + 0.008, "$\\sim$4$\\times$ fewer labels", color="#5a5a5a", fontsize=6.0, ha="center", va="bottom")
+    ax2.set_title("(b) Coverage selection needs\n$\\sim$4$\\times$ fewer labels than random")
     ax2.set_xlabel("labeled target samples $k$"); ax2.set_ylabel("accuracy")
-    ax2.set_ylim(0.52, 0.86); ax2.legend(frameon=False, fontsize=6.2, loc="lower right")
+    ax2.set_xticks(sel_ks); ax2.set_ylim(0.52, 0.88); ax2.set_yticks([0.6, 0.7, 0.8])
+    ax2.legend(frameon=False, fontsize=6.2, loc="lower right", handlelength=1.4, labelspacing=0.3)
     for a in (ax, ax2):
-        a.tick_params(length=2); a.spines["top"].set_visible(False); a.spines["right"].set_visible(False)
-    fig.tight_layout(pad=0.3, w_pad=1.0)
+        _clean(a, grid="y")
+    fig.tight_layout(pad=0.3, w_pad=1.2)
     save(fig, "fig_labeleff")
 
 
