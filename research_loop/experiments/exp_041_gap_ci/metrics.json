@@ -1,0 +1,100 @@
+{
+  "milk": {
+    "task": "milk",
+    "metric": "auc",
+    "llm_rep": "llm_bandmath(89 feats)",
+    "classical_rep": "dsl_bank(576 feats)",
+    "head": "linear SVM (fixed for both arms)",
+    "n_clients": 8,
+    "per_client": {
+      "W1": {
+        "llm": 0.7229,
+        "classical": 0.772,
+        "diff": -0.0491
+      },
+      "W2": {
+        "llm": 0.7361,
+        "classical": 0.7154,
+        "diff": 0.0207
+      },
+      "W3": {
+        "llm": 0.7077,
+        "classical": 0.6928,
+        "diff": 0.0149
+      },
+      "W4": {
+        "llm": 0.751,
+        "classical": 0.8816,
+        "diff": -0.1306
+      },
+      "W5": {
+        "llm": 0.7737,
+        "classical": 0.7832,
+        "diff": -0.0095
+      },
+      "W6": {
+        "llm": 0.6547,
+        "classical": 0.7719,
+        "diff": -0.1172
+      },
+      "W7": {
+        "llm": 0.7263,
+        "classical": 0.8018,
+        "diff": -0.0755
+      },
+      "W8": {
+        "llm": 0.7444,
+        "classical": 0.7325,
+        "diff": 0.0119
+      }
+    },
+    "llm_mean": 0.7271,
+    "classical_mean": 0.7689,
+    "mean_diff": -0.0418,
+    "ci95": [
+      -0.0827,
+      -0.0043
+    ],
+    "nboot": 10000,
+    "verdict": "LLM significantly BELOW"
+  },
+  "tomato": {
+    "task": "tomato",
+    "metric": "acc",
+    "llm_rep": "llm_bandmath(476 feats)",
+    "classical_rep": "bspline(10 feats)",
+    "head": "linear SVM (fixed for both arms)",
+    "n_clients": 4,
+    "per_client": {
+      "Tray1": {
+        "llm": 0.5167,
+        "classical": 0.8167,
+        "diff": -0.3
+      },
+      "Tray3": {
+        "llm": 0.7027,
+        "classical": 0.8378,
+        "diff": -0.1351
+      },
+      "Tray4": {
+        "llm": 0.8725,
+        "classical": 0.9608,
+        "diff": -0.0882
+      },
+      "Tray5": {
+        "llm": 0.7273,
+        "classical": 0.9394,
+        "diff": -0.2121
+      }
+    },
+    "llm_mean": 0.7048,
+    "classical_mean": 0.8887,
+    "mean_diff": -0.1839,
+    "ci95": [
+      -0.2588,
+      -0.1117
+    ],
+    "nboot": 10000,
+    "verdict": "LLM significantly BELOW"
+  }
+}
