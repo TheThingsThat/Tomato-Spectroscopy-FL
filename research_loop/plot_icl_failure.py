@@ -129,4 +129,4 @@ def main(outdir):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.expanduser("~"), "Desktop"))
+    main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "research_loop", "figures"))

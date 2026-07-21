@@ -1,0 +1,72 @@
+% Cold-transfer benchmark across all method families tested in this project.
+% Generated from a verified inventory of 513 distinct methods (35 shown).
+% Requires: \usepackage{booktabs}
+\begin{table*}[!t]
+\centering
+\caption{Cold-transfer benchmark across method families. Every number is a
+\emph{cold-transfer, leave-one-client-out} result: tomato is leave-one-tray-out over
+Tray1/3/4/5, milk is leave-one-week-out (SET). Tomato is scored by \textbf{accuracy} and
+milk by \textbf{AUC}; the two metrics are reported independently and are never averaged,
+pooled, or substituted for one another. ``--'' means the method was never evaluated on
+that task -- it is not a zero and not a failed lookup. Values are drawn from different
+harnesses where noted (the 5-seed \texttt{research\_loop} paper sweep, individual
+\texttt{exp\_0xx} scripts, and the 1--3-seed \texttt{00\_eda} federated/agent harness),
+so cross-row gaps below $0.01$ should not be over-interpreted. Best overall tomato
+accuracy and best overall milk AUC are in bold. $\dagger$ marks transductive methods that
+consume unlabelled target-client spectra and are therefore not comparable to the frozen
+zero-label rows.}
+\label{tab:cold_transfer_all}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.285\textwidth}p{0.415\textwidth}rr@{}}
+\toprule
+\textbf{Method} & \textbf{Origin} & \textbf{Tomato Acc} & \textbf{Milk AUC} \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{(1) Classical representations}} \\
+SNV $\rightarrow$ B-spline(10) $\rightarrow$ PLS-DA(16) & This work; universal-search corner (exp\_021 / exp\_029) & \textbf{0.8935} & 0.7484 \\
+B-spline(10) functional basis, best head & Zhou \textit{et al.}, IEEE URTC 2025 (prior lab paper) & 0.8887 & 0.7200 \\
+Universal recipe: SNV $\rightarrow$ B-spline(10) \& smooth-window $\rightarrow$ PLS-DA(16) & This work; composed from Barnes \textit{et al.} 1989, Zhou \textit{et al.} 2025, Barker \& Rayens 2003 & 0.8677 & 0.7877 \\
+Raw spectra (300 tomato / 256 milk bands) & This work; baseline representation & 0.8533 & 0.6868 \\
+Smooth-window means (31) & This work; baseline representation & 0.8449 & 0.7456 \\
+Band-math DSL bank (486 / 576), best head & This work; enumerated band-math grammar & 0.7484 & 0.7689 \\
+Literature index bank (30 tomato / 15 milk) & VIS/NIR vegetation-index and milk-NIR chemometrics literature & 0.7354 & 0.6882 \\
+Band-math, exhaustive enum. $\rightarrow$ LinearSVC & This work; non-LLM upper bound on the same grammar & 0.6700 & \textbf{0.7965} \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{(2) Classical downstream models}} \\
+Linear SVM on B-spline(10) & Best of 23 heads, exp\_020 model benchmark & 0.8887 & -- \\
+PLS-DA on B-spline(10) & Barker \& Rayens 2003 & 0.8784 & 0.7200 \\
+LDA on the universal representation & Classical discriminant analysis (exp\_021 round 5) & 0.8647 & 0.7931 \\
+Pooled/centralized logistic (28-feature rep) & This work; centralized ceiling for the federated comparison & 0.8409 & -- \\
+Deep MLP \& spectral augmentation & This work; exp\_021 deep arm & 0.7420 & 0.7084 \\
+Ridge on band-math bank (576) & Best of 23 milk heads, exp\_020 model benchmark & -- & 0.7799 \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{(3) LLM-based methods}} \\
+B-spline \& LLM-discovered novel features & This work; LLM feature discovery with novelty gate & 0.8720 & -- \\
+LLM Gaussian smoothing windows $\rightarrow$ SVM & This work; exp\_009 (gpt-oss-120b) -- tomato headline & 0.8551 & -- \\
+LLM-critical universal model (LLM fills the smoothing slot) & This work; exp\_031 & 0.8351 & 0.7817 \\
+LLM band-math bank $\rightarrow$ calibrated SVM & This work; exp\_038, best of 23 heads on the LLM bank & 0.8029 & 0.7284 \\
+LLM show-your-work rule extraction (PRI-anchored) & This work; LLM emits interpretable per-client rules & 0.7997 & -- \\
+Best classical head on the LLM feature bank & This work; exp\_006 8-head sweep & 0.7452 & 0.7550 \\
+LLM band-math bank $\rightarrow$ LinearSVC & This work; exp\_003 (milk headline) / exp\_005 (tomato) & 0.7330 & 0.7691 \\
+LLM as direct in-context few-shot classifier & This work; exp\_006 ablation (gpt-oss-120b) & 0.5781 & 0.5291 \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{(4) Federated / distributed training}} \\
+FedOpt (server-side momentum) & Reddi \textit{et al.}; implemented here on B-spline(10) & 0.8782 & -- \\
+FedAdam (server-side bias-corrected Adam) & Reddi \textit{et al.}; implemented here on B-spline(10) & 0.8628 & -- \\
+FedAvg (federated averaging), logistic head & McMahan \textit{et al.} & 0.8336 & 0.6596 \\
+FedProx, MLP head & Li \textit{et al.} & 0.7989 & 0.6925 \\
+Federated RBF-SVM (support-vector aggregation) & NVIDIA FLARE 2.7.2 \texttt{SVMFedAvgRecipe} & 0.7771 & 0.6441 \\
+Federated ELM (exact Gram-sum aggregation) & Huang \textit{et al.} (ELM); federated form is this work & 0.7549 & -- \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{(5) Literature-derived methods}} \\
+Per-tray batch alignment (unsupervised DA)$^{\dagger}$ & Standard per-client centering/scaling domain adaptation & 0.8294 & -- \\
+ExpeL \& ReasoningBank hybrid aggregator & This work, over Zhao \textit{et al.} (AAAI 2024) and Ouyang \textit{et al.} (2025) & 0.7855 & -- \\
+ReasoningBank memory aggregator & Ouyang \textit{et al.}, arXiv:2509.25140 & 0.7844 & -- \\
+RuleFit (linear terms \& rule terms, federated L1) & Friedman \& Popescu 2008 & 0.7396 & 0.6731 \\
+ExpeL experiential-learning aggregator & Zhao \textit{et al.}, AAAI 2024, arXiv:2308.10144 & 0.7144 & -- \\
+SDAAP RAG feature retrieval (disease-specific query) & Liang \textit{et al.}, arXiv:2408.11557 & 0.6717 & -- \\
+CORAL correlation-alignment domain adaptation$^{\dagger}$ & Sun, Feng \& Saenko & 0.5340 & 0.6860 \\
+\bottomrule
+\end{tabular}
+\end{table*}

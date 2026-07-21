@@ -14,9 +14,9 @@ import io
 import os
 import re
 
-DESK = os.path.join(os.path.expanduser("~"), "Desktop")
-SRC = os.path.join(DESK, "method_inventory_full.csv")
-OUT = os.path.join(DESK, "method_inventory_full.tex")
+INV = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "research_loop", "inventory")
+SRC = os.path.join(INV, "method_inventory_full.csv")
+OUT = os.path.join(INV, "method_inventory_full.tex")
 
 BS = chr(92)          # a single backslash, built explicitly
 ROWEND = BS + BS      # LaTeX row terminator

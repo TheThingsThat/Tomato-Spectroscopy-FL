@@ -26,8 +26,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DESK = os.path.join(os.path.expanduser("~"), "Desktop")
-CSV = os.path.join(DESK, "method_inventory_full.csv")
+FIGS = os.path.join(ROOT, "paper", "figures")
+CSV = os.path.join(ROOT, "research_loop", "inventory", "method_inventory_full.csv")
 EXP6 = os.path.join(ROOT, "research_loop", "experiments", "exp_006_classifiers_on_llm_feats")
 EDA = os.path.join(ROOT, "00_eda")
 
@@ -190,4 +190,4 @@ def main(outdir):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else DESK)
+    main(sys.argv[1] if len(sys.argv) > 1 else FIGS)
