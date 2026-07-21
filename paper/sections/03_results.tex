@@ -8,20 +8,23 @@ reaches only AUC \milkLLMicl{} on milk (near chance on the imbalanced target) an
 tomato, far below the \milkLLMhead{}/\tomatoLLMhead{} a linear head reaches on the identical features. Second,
 as a generator it matches but never beats the classical baselines. On milk, LLM band-math reaches
 \milkLLMbm{}$\pm$\milkLLMbmStd{}, equal to the enumerated band-math bank and below a fuller enumeration
-of the same grammar (\milkEnumFull{}, a signed gap of $-0.027$); applied unchanged to tomato it collapses to
-\tomatoLLMbm{}, far under the B-spline baseline (\tomatoBspline{} accuracy, \tomatoBsplineAuc{} AUC). When instead asked for smooth Gaussian windows (the representation that fits tomato), it
+of the same grammar (\milkEnumFull{}, a signed gap of $-0.027$, about \milkGapSD{} times the LLM's own seed
+spread, since the enumerated banks are identical on every seed); applied unchanged to tomato it collapses to
+\tomatoLLMbm{}, far under the B-spline baseline (\tomatoBspline{}) and below even the raw spectrum
+(\tomatoRaw{}), implicating the band-math grammar itself. When instead asked for smooth Gaussian windows (the representation that fits tomato), it
 reaches \tomatoLLMsm{}$\pm$\tomatoLLMsmStd{}, edging the classical smooth-window baseline (\tomatoSmooth{}) but
 still below the best classical B-spline (\tomatoBspline{}). No LLM pipeline exceeds its best classical
 counterpart on either task.
 
 The milk number is flattered by two effects. Band-math's apparent edge over B-spline (\milkBandmath{} vs.\
 \milkBspline{}) is dimensionality, not representation: matched to ten univariate-selected features it does not
-beat the ten-dimensional B-spline basis (\milkEnumTopK{}/\milkLLMTopK{} vs.\ \milkBsplineK{}), and the milk
-cold column is inflated by cow re-identification (Section~\ref{sec:wall}). What the LLM does provide is interpretability: \milkBandHit\% of the milk bands it
-emits fall within 20~nm of a known overtone against \milkBandNull\% for random,
-and \tomatoBandHit\% of tomato bands land on the red edge, chlorophyll, and NIR plateau against
-\tomatoBandNull\%, physically faithful and human-readable, but no better than the prompt at localizing the
-signal.
+beat the ten-dimensional B-spline basis (enumerated \milkEnumTopK{}, LLM \milkLLMTopK{}, against B-spline
+\milkBsplineK{}), and the milk
+cold column is inflated by cow re-identification (Section~\ref{sec:wall}). What the LLM does provide is interpretability: \milkBandHit\% of the \milkBandN{}
+emitted milk bands fall within 20~nm of a known overtone, and \tomatoBandHit\% of \tomatoBandN{} tomato bands
+on the red edge, chlorophyll, and NIR plateau, far above random-placement nulls whose 95th percentiles are
+\milkBandNullHi\% and \tomatoBandNullHi\%. The bands are physically faithful and human-readable, but no better
+than the prompt at localizing the signal.
 
 \subsection{The Cross-Client Wall Is Concept Shift}
 \label{sec:wall}
@@ -37,8 +40,8 @@ alignment, ensembling, stacking) tied or lost, with every apparent ``beat'' a ne
 Milk shows the mirror-image lesson: an evaluation artifact, not a concept shift. Because the same \milkCows\
 cows recur every week, leave-one-week-out places the same animals in train and test, and band ratios of
 composition overtones partly fingerprint individual cows. Re-partitioning so no cow is shared between train and
-test lowers cross-client AUC by $\sim$\milkGrpDrop{} uniformly across representations (Fig.~\ref{fig:wall}(b);
-e.g.\ B-spline \milkGrpBsWeek$\rightarrow$\milkGrpBsCow), leaving the ranking unchanged. Under the honest partition
+test lowers cross-client AUC by $\sim$\milkGrpDrop{} uniformly across representations
+(Fig.~\ref{fig:wall}(b)), leaving the ranking unchanged. Under the honest partition
 milk sits near its thin-signal ceiling, and the paradox that in-federation milk (\milkClsInfed{}) looked worse
 than week-cold transfer dissolves.
 
@@ -60,20 +63,22 @@ $\sim$\milkGrpDrop{} for every representation, because the same \milkCows\ cows 
 \subsection{Crossing the Wall Is Label-Efficient}
 The wall bounds any method that never sees the target client, but deployment does not forbid a few labels from
 it, and those are what break it. Fig.~\ref{fig:labeleff}(a) tracks recovery of the shifted client: with no
-labels it is stuck at the wall (\shiftWall{}); a plain local re-fit climbs to \recovFive{} at five labels (most
+labels it is stuck at its label-free floor (\shiftWall{}); a plain local re-fit climbs to \recovFive{} at five labels (most
 of its within-client ceiling) while the same LLM used as an in-context classifier never recovers
 (\llmRecovFive{}). The label-efficient recoverer is the simple re-fit, not
 the LLM: the LLM names features, it does not adapt them.
 
 Which labels are chosen matters as much as how many. This is the known cold-start finding that coverage beats
 uncertainty sampling~\cite{sener2018coreset,settles2009active}, sharpened here by the inversion: the model's
-scores are anti-correlated with truth on the shifted client, so uncertainty sampling stays at the wall
-(\selUncTwo{} at two labels), worse than uninformative. A label-free selection that covers the feature space
-(one point per cluster) instead recovers to \selDivTwo{} at two labels (Fig.~\ref{fig:labeleff}(b)), about four
-times fewer than random, which reaches the same level only near $k=8$ ($\sim$\selRandEight{}). At two labels the
-local fit is underdetermined, so it is the separation of the two anchors, not class balance, that recovers the
-boundary: a class-balanced selection using the true labels reaches only \selOracleTwo{}. The ordering survives
-on the label-blind B-spline basis (\selDivBspline{} vs.\ \selRandBspline{}). Because interpretable features make
+scores are anti-correlated with truth on the shifted client, so uncertainty sampling stays at that floor
+(\selUncTwo{} at two labels), worse than uninformative. Selecting instead by coverage of the LLM's named band
+features (one point per cluster) recovers to \selDivTwo{}$\pm$\selDivTwoStd{} at two labels over \selSeeds{}
+draws (Fig.~\ref{fig:labeleff}(b)), about four times fewer than random, which reaches the same level only near
+$k=8$ ($\sim$\selRandEight{}). At two labels the local fit is underdetermined, so what matters is the separation
+of the anchors: random and uncertainty draw both points from a single class \selSingleRand\% and
+\selSingleUnc\% of the time while coverage never does, and even a class-balanced selection using the true
+labels reaches only \selOracleTwo{}. The ordering survives on the label-blind B-spline basis
+(\selDivBspline{} vs.\ \selRandBspline{}). Because interpretable features make
 the inversion legible rather than hiding it in opaque weights (Fig.~\ref{fig:wall}(a)), the correction is
 auditable, and at deployment scale, where the binding cost across sites is human labels, coverage selection
 saves labels per site.

@@ -1,40 +1,34 @@
 \section{Discussion}
-Across both tasks, the factors that decide cross-client performance are representation and the distribution
-shift, not model class or the presence of an LLM; federated training reproduces pooled accuracy, so what
-remains is the shift, invariant to classifier, head, and capacity.
-Representation matters where the signal has geometry to match: on tomato a smooth basis fits the curve-shape
-signal and local band-math fails. On milk, whose mastitis signal is faint composition ratios with no direct
-band, no representation clearly wins once feature count and cow identity are controlled; the task is
-signal-limited.
+Across both tasks, cross-client performance is decided by representation and the distribution shift, not by
+model class or the presence of an LLM; on tomato, federated training reproduces pooled accuracy, so what
+remains is the shift. Representation matters where the signal has geometry to match: a smooth basis fits
+tomato's curve-shape signal and local band-math fails, while on milk, whose signal is faint composition ratios
+with no direct band, no representation clearly wins once feature count and cow identity are controlled.
 
-The LLM's role follows from this. It is a strong feature generator, its emitted programs physically faithful
-and interpretable (most of the bands it proposes fall on known chromophores), but a poor classifier, and by
-accuracy it does not beat a brute-force enumeration of the very grammar it draws from. This is a deliberate
-negative contrast with CAAFE~\cite{hollmann2023caafe} and FeatLLM~\cite{han2024featllm}, which report gains on tabular data but
+The LLM's role follows. Its emitted programs are physically faithful and interpretable, but it is a poor
+classifier and by accuracy does not beat a brute-force enumeration of the grammar it draws from. This is a
+deliberate negative contrast with CAAFE~\cite{hollmann2023caafe} and FeatLLM~\cite{han2024featllm}, which report gains on tabular data but
 rely on the data-dependent, cross-validated prompts a federated setting cannot supply. With a purely
 physics-grounded prompt the LLM inherits domain knowledge but no new predictive signal; its defensible value
 is interpretability and transfer-safe feature naming, not lift.
 
-The two tasks teach one lesson from opposite directions: tomato's ceiling is a real feature-subset concept
-shift that only target labels break, while milk's was partly the collection-week key leaking animal identity
-($\sim$\milkGrpDrop{} AUC). In both the difficulty was the cross-client protocol, not the classifier, and
-several apparent ``beats'' collapsed under a per-sample test or nested cross-validation.
+Tomato's ceiling is a real concept shift that only target labels break; milk's was partly the week key leaking
+animal identity, and several apparent ``beats'' collapsed under a per-sample test or nested cross-validation.
 
 What makes this actionable is that the wall, impassable to any label-free method, is cheap to cross at
 deployment, and how the labels are chosen matters as much as how many. The realizable lever is per-site
 coverage selection, several-fold more label-efficient than random; the model's own uncertainty misleads on an
-inverted client, and concentrating labels only on the shifted sites, though better still in principle, needs a
-cheap shift detector that is not yet available (a coefficient probe flags them just \gatedFlagRecall\% of the
-time). The LLM's role stays orthogonal throughout: it names the interpretable features, not the labels that
-correct them.
+inverted client, and concentrating labels only on the shifted sites needs a cheap shift detector that is not
+yet available (a coefficient probe flags them just \gatedFlagRecall\% of the time). The LLM's role stays
+orthogonal: it names the interpretable features, not the labels that correct them.
 
-\textit{Limitations.} With two tasks this is an observation about representation and shift, not a law; a
-pre-specified signal-geometry statistic predicting which representation transfers, tested on unseen tasks,
-would be needed to make it one. The milk data are from a single farm and instrument, so even the cow-disjoint result
+\textit{Limitations.} With two tasks this is an observation about representation and shift, not a law. The milk
+data are from a single farm and instrument, so even the cow-disjoint result
 measures cross-cow and cross-week transfer, not cross-site; the cross-site claim is scoped accordingly. Tomato
 offers only \tomatoDual{} dual-class trays, which widens intervals; the which-points-to-label comparison rests
 on the single shifted tray, so its fourfold figure is that client's, best read as an order of magnitude and
-eased by the low-rank sign-flip form of the shift. Because
+eased by the low-rank sign-flip form of the shift. The comparison is also not symmetric: classical representations were allowed the best head from the model sweep
+while the LLM banks were fixed to a linear SVM, so some of the shortfall may be the head, not the features. Because
 the LLM is sampled at temperature~\llmTemp, the generated bank is a random variable, so its cross-seed variance
 is a genuine property and the band--chemistry overlap reflects the LLM's fidelity to the physics prompt rather
 than blind discovery. Finally, tomato is an internal dataset; the milk data and the code are public and

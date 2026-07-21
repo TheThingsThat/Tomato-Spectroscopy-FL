@@ -21,13 +21,14 @@ classify, structure. One line of work engineers features for tabular learning by
 LLM with a dataset description to emit programs a light model consumes: CAAFE~\cite{hollmann2023caafe} and
 FeatLLM~\cite{han2024featllm} report accuracy gains this way. Those systems use data-dependent prompts and
 cross-validation feedback, which a federated setting cannot supply without leaking or pooling; other
-spectroscopy systems treat the LLM only as an interpreter of spectra for retrieval-augmented question
-answering~\cite{liang2024sdaap,su2025spectrallm}. This work takes a third position: the LLM is prompted only
+spectroscopy systems use the LLM only as an interpreter for question answering~\cite{liang2024sdaap}. This work takes a third position: the LLM is prompted only
 from a data-independent description of the sensor physics (it never sees a spectrum), and asked to author
 band-math or smooth-window programs, so it shares no raw data and yields a fixed, interpretable featurizer.
 Whether this buys anything at the transfer margin is the question.
 
-Cross-client performance can also be bounded outright when the feature--label relationship shifts between
+In NIR chemometrics this is the calibration-transfer problem, whose standardization
+methods~\cite{wang1991standardization} need samples measured on both instruments and so cannot serve as
+baselines where raw spectra are never pooled. Cross-client performance can also be bounded outright when the feature--label relationship shifts between
 clients~\cite{morenotorres2012unifying}; prior in-house analysis of the tomato data already noted features that
 reverse class-direction across trays~\cite{zhou2025priorlab}. This work therefore evaluates the LLM feature
 generator against classical representations, a downstream-model sweep, and real federated training, on two
@@ -38,10 +39,9 @@ characterization of the LLM as a representation-bound generator, not a classifie
 interpretable programs but only matches, never beats, a brute-force enumeration of the same grammar, and its
 apparent edge on milk is dimensionality and an evaluation artifact rather than representation; (ii) a
 diagnosis of the transfer wall as cross-client concept shift, a feature-subset sign inversion on tomato, and,
-on milk, a per-week partition that leaks cow identity, while federated training itself reproduces pooled
-accuracy, so the obstacle is the shift, not the federation constraint; and (iii) a practical result that the
-wall is label-efficient to cross when labels are chosen by feature-space coverage rather than by uncertainty: a
-few well-placed labels recover a shifted client, several-fold more efficiently than random selection and far
-more so than the LLM. Section~II
+on milk, a per-week partition that leaks cow identity, while federated training on tomato reproduces pooled
+accuracy, so the obstacle is the shift, not the federation constraint; and (iii) evidence from the one inverted
+client available that the wall is label-efficient to cross when labels are chosen by feature-space coverage
+rather than by uncertainty, several-fold more efficiently than random and far more so than the LLM. Section~II
 describes the data and methods, Section~III reports these results, and Sections~IV--V discuss their
 implications.

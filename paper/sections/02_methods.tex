@@ -12,7 +12,7 @@ VIS/NIR reflectance (\tomatoLo--\tomatoHi~nm, \tomatoBands\ bands) of \tomatoN\ 
 \tomatoClients\ trays (an internal University of Florida dataset); the label is diseased vs.\ healthy
 ($\sim\!\tomatoDis\%$ diseased), and the signal is a smooth change in reflectance curve shape around the red
 edge and chlorophyll absorption. Because the tasks differ in modality, balance, and clinical meaning, milk is
-scored by the area under the ROC curve (AUC) and tomato by accuracy (and AUC), and the two are never averaged.
+scored by the area under the ROC curve (AUC) and tomato by accuracy, and the two are never averaged.
 
 Each dataset is federated by its natural client key. For milk the primary key is collection week
 (\milkClients\ clients); because all \milkCows\ cows recur across weeks, the paper also evaluates a
@@ -44,7 +44,8 @@ features are train-safe. \llmModel\ is queried at temperature~\llmTemp; six roun
 $\sim$\milkLLMfeat-feature milk band-math bank and a comparable tomato bank, and two to four rounds produce the
 Gaussian windows. Because sampling is stochastic, a fresh bank is drawn per seed and reused across all clients
 within that seed, so the cross-seed spread reported below is the variability of the generated bank
-itself. A standardized linear support vector machine (SVM) then classifies the features
+itself. Every emitted program is kept: none is dropped, reweighted, or selected on validation or test
+performance. A standardized linear support vector machine (SVM) then classifies the features
 (Algorithm~\ref{alg:llmgen}). Replacing the LLM with fixed classical featurizers (B-spline
 coefficients~\cite{ramsay2005fda}, literature vegetation indices~\cite{carter1994ratios,gitelson2003chlorophyll},
 and a brute-force enumeration of the same band-math grammar) forms the baseline family.

@@ -149,7 +149,7 @@ def fig_wall():
     assert set(flips) == set(int(x) for x in exp16), "flip set %s != exp_016 %s" % (flips, exp16)
     grp = load("exp_035_milk_grouping", "metrics.json")["reps"]
 
-    fig, axes = plt.subplots(1, 2, figsize=(7.1, 1.44), gridspec_kw={"width_ratios": [1.0, 1.12]})
+    fig, axes = plt.subplots(1, 2, figsize=(7.1, 1.38), gridspec_kw={"width_ratios": [1.0, 1.12]})
     # (a) concept-shift heatmap: color carries the sign; boxes flag the features that invert across trays.
     ax = axes[0]
     # bilinear interpolation lets neighbouring cells blend softly; no white separators, no boxes
@@ -233,7 +233,7 @@ def fig_labeleff():
     act = load("exp_037_labeleff_active", "metrics.json")["recovery"]
     sel_ks = [2, 3, 5, 8, 10]
 
-    fig, axes = plt.subplots(1, 2, figsize=(7.1, 1.42), gridspec_kw={"width_ratios": [1.0, 1.0]})
+    fig, axes = plt.subplots(1, 2, figsize=(7.1, 1.36), gridspec_kw={"width_ratios": [1.0, 1.0]})
     mk_kw = dict(ms=2.0, lw=0.85, markeredgecolor="white", markeredgewidth=0.3, zorder=3)
     # (a) recovery curves on the shifted client (Tray1): who can use the labels
     ax = axes[0]

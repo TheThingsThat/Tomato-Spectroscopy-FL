@@ -3,13 +3,12 @@ This paper studied a large language model used as a physics-prompted feature gen
 disease detection, across two opposite-signal tasks and against classical representations, a 23-model sweep,
 and real federated training. Three findings result, none favoring added complexity: the LLM is a
 representation-bound generator that emits interpretable programs but only matches, never beats, brute-force
-enumeration; the transfer wall is cross-client concept shift, a feature-subset sign inversion on tomato, and
-on milk a per-week partition that leaks cow identity, with federated training itself reproducing pooled
-accuracy; and, most useful in practice, the wall is label-efficient to cross when the few target labels are
-chosen by feature-space coverage rather than by uncertainty, and a plain local re-fit uses them far better than
-the LLM. For practitioners this reframes deployment from ``which model'' to which representation, which
+enumeration; the transfer wall is cross-client concept shift, a feature-subset sign inversion on tomato and,
+on milk, a per-week partition that leaks cow identity; and the wall is label-efficient to cross when the few
+target labels are chosen by feature-space coverage rather than by uncertainty, with a plain local re-fit using
+them far better than the LLM. For practitioners this reframes deployment from ``which model'' to which representation, which
 evaluation, and which few points to label per site; the LLM buys interpretability, not lift.
 
-Future work includes a pre-specified signal-geometry statistic that predicts which representation transfers, a
-genuinely multi-site milk dataset for cross-site rather than cross-cow transfer, and coupling conformal
-abstention with the few-label recovery so that labels are requested only for the clients that need them.
+Future work includes a pre-specified signal-geometry statistic predicting which representation transfers, a
+multi-site milk dataset for true cross-site transfer, and coupling conformal abstention with few-label recovery
+so labels go only to the clients that need them.
