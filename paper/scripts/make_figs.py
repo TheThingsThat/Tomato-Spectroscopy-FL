@@ -152,18 +152,22 @@ def fig_wall():
     fig, axes = plt.subplots(1, 2, figsize=(7.1, 1.44), gridspec_kw={"width_ratios": [1.0, 1.12]})
     # (a) concept-shift heatmap: color carries the sign; boxes flag the features that invert across trays.
     ax = axes[0]
-    im = ax.imshow(corr, cmap="RdBu_r", vmin=-1, vmax=1, aspect="auto")
+    # bilinear interpolation lets neighbouring cells blend softly; no white separators, no boxes
+    im = ax.imshow(corr, cmap="RdBu_r", vmin=-1, vmax=1, aspect="auto", interpolation="bilinear")
     ax.set_xticks(range(len(dual))); ax.set_xticklabels([t.replace("Tray", "T") for t in dual])
     ax.set_yticks(range(F.shape[1]))
     ax.set_yticklabels(["$f_{%d}$" % i for i in range(F.shape[1])], fontsize=6.4)
-    ax.set_title("(a) Tomato: the strongest B-spline features\ninvert sign across trays (boxed)")
-    # crisp white separators between cells for a clean, readable grid
-    ax.set_xticks(np.arange(-0.5, len(dual), 1), minor=True)
-    ax.set_yticks(np.arange(-0.5, F.shape[1], 1), minor=True)
-    ax.grid(which="minor", color="white", linewidth=0.7)
-    ax.tick_params(which="both", length=0)
+    # the features that invert sign across trays are marked by bold row labels (replaces the old boxes)
     for jf in flips:
-        ax.add_patch(plt.Rectangle((-0.5, jf - 0.5), len(dual), 1, fill=False, edgecolor="#1a1a1a", lw=1.2))
+        ax.get_yticklabels()[jf].set_fontweight("bold")
+    ax.set_title("(a) Tomato: the strongest B-spline features\ninvert sign across trays (bold rows)")
+    # print the correlation in each cell: white text on saturated colours, dark on pale ones
+    for jf in range(F.shape[1]):
+        for jt in range(len(dual)):
+            v = corr[jf, jt]
+            ax.text(jt, jf, "%+.2f" % v, ha="center", va="center", fontsize=4.8,
+                    color="white" if abs(v) > 0.5 else "#222222")
+    ax.tick_params(which="both", length=0)
     cb = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.03)
     cb.ax.tick_params(labelsize=6, length=2); cb.outline.set_linewidth(0.4)
     cb.set_label("corr(feature, disease)", fontsize=6.2)
@@ -179,7 +183,7 @@ def fig_wall():
     ax2.set_ylim(0.5, 0.84); ax2.set_yticks([0.5, 0.6, 0.7, 0.8])
     ax2.set_xticks(x); ax2.set_xticklabels(labels, fontsize=6.4)
     ax2.set_ylabel("cold-transfer AUC")
-    ax2.legend(frameon=False, loc="upper right", fontsize=5.9, handlelength=1.1, borderpad=0.2, labelspacing=0.3)
+    ax2.legend(frameon=False, loc="upper left", fontsize=5.9, handlelength=1.1, borderpad=0.2, labelspacing=0.3)
     _clean(ax2, grid="y")
     fig.tight_layout(pad=0.3, w_pad=1.0)
     save(fig, "fig_wall")
@@ -230,7 +234,7 @@ def fig_labeleff():
     sel_ks = [2, 3, 5, 8, 10]
 
     fig, axes = plt.subplots(1, 2, figsize=(7.1, 1.42), gridspec_kw={"width_ratios": [1.0, 1.0]})
-    mk_kw = dict(ms=4.0, lw=1.7, markeredgecolor="white", markeredgewidth=0.6, zorder=3)
+    mk_kw = dict(ms=2.0, lw=0.85, markeredgecolor="white", markeredgewidth=0.3, zorder=3)
     # (a) recovery curves on the shifted client (Tray1): who can use the labels
     ax = axes[0]
     series = [("local_logit", "local re-fit (plain)", C_GOOD, "o"),
