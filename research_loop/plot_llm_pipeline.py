@@ -1,9 +1,8 @@
-"""Schematic: how the LLM proposes spectral features, drawn as two lanes that never touch.
+"""Schematic: the LLM feature-proposal pipeline, as five numbered cards.
 
-  A  KNOWLEDGE  physics prompt -> LLM -> candidates -> gates -> feature bank. Carries no data.
-  B  DATA       each client's spectra stay put and are compiled locally.
+Deliberately plain: one icon, one title and one short caption per step, with the federated
+guarantee on a single footer line. Counts read from exp_003 / exp_030, never hardcoded.
 
-They meet at one point, and only JSON crosses. Counts read from exp_003 / exp_030.
 Run: PYTHONPATH=. .venv-nvflare/Scripts/python.exe research_loop/plot_llm_pipeline.py [outdir]
 """
 from __future__ import annotations
@@ -16,7 +15,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, Polygon
+from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, Polygon, Rectangle
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXP3 = os.path.join(ROOT, "research_loop", "experiments", "exp_003_milk_llm", "metrics.json")
@@ -25,147 +24,107 @@ FIGS = os.path.join(ROOT, "paper", "figures")
 
 plt.rcParams.update({
     "font.family": "sans-serif", "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
-    "mathtext.fontset": "stixsans", "font.size": 8,
-    "figure.dpi": 240, "savefig.bbox": "tight", "savefig.pad_inches": 0.06, "pdf.fonttype": 42,
+    "mathtext.fontset": "stixsans", "font.size": 9,
+    "figure.dpi": 240, "savefig.bbox": "tight", "savefig.pad_inches": 0.08, "pdf.fonttype": 42,
 })
-INK, MUT = "#2b2b2b", "#6f6f6f"
-ACC, ACC_E = "#d9646a", "#a83a41"
-BLU_E = "#356f9e"
-GRN, RED = "#2e8b57", "#c0392b"
-GOLD = "#8a6d4b"
+DARK, MID, FILL = "#6b1e2a", "#a83a41", "#f7e9ea"
+BODY, MUT = "#3a3a3a", "#7a6a6b"
 
 
-def box(ax, x, y, w, h, fc, ec, lw=1.0, r=1.0, z=2):
-    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.3,rounding_size=%.2f" % r,
-                                linewidth=lw, edgecolor=ec, facecolor=fc, zorder=z))
-
-
-def arrow(ax, p, q, color=INK, lw=1.2, z=3):
-    ax.add_patch(FancyArrowPatch(p, q, arrowstyle="-|>", mutation_scale=11, linewidth=lw,
-                                 color=color, zorder=z))
-
-
-def spectrum(ax, x, y, w, h, marks, color=BLU_E, z=4):
-    t = np.linspace(0, 1, 160)
-    c = (0.30 + 0.55 / (1 + np.exp(-12 * (t - 0.55)))
+# ------------------------------------------------------------------ icons
+def ic_spectrum(ax, cx, cy, s):
+    t = np.linspace(0, 1, 140)
+    c = (0.28 + 0.55 / (1 + np.exp(-12 * (t - 0.55)))
          - 0.16 * np.exp(-((t - 0.80) ** 2) / 0.004)
          - 0.10 * np.exp(-((t - 0.33) ** 2) / 0.006))
-    ax.plot(x + t * w, y + c * h, color=color, lw=1.1, zorder=z)
-    for mx, lab in marks:
-        ax.plot([x + mx * w] * 2, [y, y + h], color=RED, lw=0.7, ls=(0, (2, 2)), zorder=z)
-        ax.text(x + mx * w, y + h + 0.6, lab, ha="center", fontsize=5.6, color=RED, zorder=z)
+    ax.plot(cx - s + t * 2 * s, cy - s * 0.55 + c * s * 1.2, color=DARK, lw=2.0, zorder=4)
+    for mx in (0.33, 0.62, 0.80):
+        ax.plot([cx - s + mx * 2 * s] * 2, [cy - s * 0.6, cy + s * 0.72], color=MID, lw=1.1,
+                ls=(0, (2, 2)), zorder=4)
 
 
-def card(ax, x, y, w, h, text, ok, z=5):
-    ec = GRN if ok else RED
-    box(ax, x, y, w, h, "white", ec, lw=1.0, r=0.5, z=z)
-    ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=5.6,
-            family="monospace", color=INK, zorder=z + 1)
+def ic_code(ax, cx, cy, s):
+    ax.add_patch(FancyBboxPatch((cx - s * 0.72, cy - s * 0.8), s * 1.44, s * 1.6,
+                                boxstyle="round,pad=0.06,rounding_size=0.10",
+                                facecolor="white", edgecolor=DARK, lw=1.8, zorder=4))
+    for i, wfrac in enumerate((0.78, 0.55, 0.68, 0.42)):
+        ax.plot([cx - s * 0.5, cx - s * 0.5 + s * wfrac], [cy + s * 0.42 - i * s * 0.36] * 2,
+                color=MID, lw=1.7, solid_capstyle="round", zorder=5)
 
 
-def badge(ax, x, y, letter, z=8):
-    ax.add_patch(Circle((x, y), 1.5, facecolor="#3a3a3a", edgecolor="none", zorder=z))
-    ax.text(x, y, letter, ha="center", va="center", fontsize=8.4, color="white",
-            fontweight="bold", zorder=z + 1)
+def ic_funnel(ax, cx, cy, s):
+    ax.add_patch(Polygon([[cx - s * 0.85, cy + s * 0.8], [cx + s * 0.85, cy + s * 0.8],
+                          [cx + s * 0.16, cy - s * 0.1], [cx + s * 0.16, cy - s * 0.72],
+                          [cx - s * 0.16, cy - s * 0.72], [cx - s * 0.16, cy - s * 0.1]],
+                         closed=True, facecolor=MID, edgecolor=DARK, lw=1.4, zorder=4))
+
+
+def ic_stack(ax, cx, cy, s):
+    for k, sh in enumerate((0.30, 0.0, -0.30)):
+        ax.add_patch(FancyBboxPatch((cx - s * 0.75 + sh * s, cy - s * 0.62 - sh * s),
+                                    s * 1.25, s * 1.15,
+                                    boxstyle="round,pad=0.05,rounding_size=0.10",
+                                    facecolor=["#e8c4c7", "#d79aa0", MID][k],
+                                    edgecolor=DARK, lw=1.3, zorder=4 + k))
+
+
+def ic_check(ax, cx, cy, s):
+    ax.add_patch(Circle((cx, cy), s * 0.86, facecolor=MID, edgecolor=DARK, lw=1.6, zorder=4))
+    ax.plot([cx - s * 0.40, cx - s * 0.10, cx + s * 0.44],
+            [cy + s * 0.04, cy - s * 0.30, cy + s * 0.38],
+            color="white", lw=3.0, solid_capstyle="round", solid_joinstyle="round", zorder=5)
 
 
 def main(outdir=FIGS):
     m = json.load(open(EXP3))
     wv = json.load(open(WOV))["milk"]
     req, kept = int(m["llm_calls"]) * int(m["n_per"]), int(m["n_llm_features"])
-    hit, null = int(round(wv["frac_near_known"] * 100)), int(round(wv["null_known_mean"] * 100))
+    hit = int(round(wv["frac_near_known"] * 100))
 
-    fig, ax = plt.subplots(figsize=(10.0, 5.2))
-    ax.set_xlim(0, 122); ax.set_ylim(0, 62); ax.axis("off")
+    steps = [
+        (ic_spectrum, "Physics prompt", ["Named chromophore bands", "and a grammar. No data."]),
+        (ic_code, "LLM proposes", ["%s at T = 0.8." % m["model"], "%d calls, %d asked each."
+                                   % (m["llm_calls"], m["n_per"])]),
+        (ic_funnel, "Validate & filter", ["Parse, drop duplicates,", "check row-independence."]),
+        (ic_stack, "Feature bank", ["%d programs kept." % kept, "%d%% on known bands." % hit]),
+        (ic_check, "Compile & classify", ["Run on each client's own", "spectra, then a linear SVM."]),
+    ]
 
-    box(ax, 1, 32.0, 120, 28.5, "#f4f1ee", "#ddd6cd", r=1.4, z=1)
-    box(ax, 1, 3.0, 120, 24.0, "#eef4fa", "#cfe0ef", r=1.4, z=1)
-    badge(ax, 4.2, 57.4, "A"); badge(ax, 4.2, 24.0, "B")
-    ax.text(7.2, 57.4, "KNOWLEDGE", fontsize=9.0, color=GOLD, fontweight="bold", va="center")
-    ax.text(24.5, 57.4, "no data enters", fontsize=7.0, color=GOLD, va="center", style="italic")
-    ax.text(7.2, 24.0, "DATA", fontsize=9.0, color=BLU_E, fontweight="bold", va="center")
-    ax.text(16.0, 24.0, "stays on each client", fontsize=7.0, color=BLU_E, va="center", style="italic")
+    fig, ax = plt.subplots(figsize=(11.4, 4.6))
+    ax.set_xlim(0, 100); ax.set_ylim(0, 42); ax.axis("off")
+    ax.text(50, 39.6, "How the LLM proposes spectral features", ha="center", fontsize=15,
+            color=DARK, fontweight="bold")
 
-    # ---- prompt
-    box(ax, 5, 37.0, 20, 15.5, "white", "#c3b7a6", r=0.9)
-    ax.text(15, 50.0, "Physics prompt", ha="center", fontsize=8.6, fontweight="bold", color=INK)
-    spectrum(ax, 7.5, 40.5, 15, 5.8, [(0.33, "protein"), (0.62, "fat"), (0.80, "water")])
-    ax.text(15, 38.4, "chromophores + grammar", ha="center", fontsize=6.6, color=MUT)
+    w, gap, y, h = 17.2, 3.5, 6.6, 26.0
+    x0 = (100 - (5 * w + 4 * gap)) / 2
+    for i, (icon, title, lines) in enumerate(steps):
+        x = x0 + i * (w + gap)
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.4,rounding_size=1.0",
+                                    facecolor=FILL, edgecolor=DARK, lw=1.8, zorder=2))
+        ax.add_patch(Circle((x + 2.9, y + h - 2.9), 1.65, facecolor=DARK, edgecolor="none", zorder=5))
+        ax.text(x + 2.9, y + h - 2.9, str(i + 1), ha="center", va="center", fontsize=9.5,
+                color="white", fontweight="bold", zorder=6)
+        icon(ax, x + w / 2, y + h - 8.6, 2.7)
+        ax.text(x + w / 2, y + 9.6, title, ha="center", fontsize=11, color=DARK,
+                fontweight="bold", zorder=5)
+        for j, ln in enumerate(lines):
+            ax.text(x + w / 2, y + 6.0 - j * 2.5, ln, ha="center", fontsize=8.2, color=BODY,
+                    zorder=5)
+        if i < 4:
+            ax.add_patch(FancyArrowPatch((x + w + 0.35, y + h / 2), (x + w + gap - 0.35, y + h / 2),
+                                         arrowstyle="-|>", mutation_scale=15, linewidth=2.2,
+                                         color=MID, zorder=3))
 
-    # ---- LLM
-    box(ax, 30, 38.5, 16, 12.5, ACC, ACC_E, lw=1.6, r=0.9)
-    ax.text(38, 47.8, m["model"], ha="center", fontsize=8.6, color="white", fontweight="bold")
-    ax.text(38, 44.6, "T = 0.8", ha="center", fontsize=7.2, color="white")
-    ax.text(38, 41.8, "%d calls $\\times$ %d" % (m["llm_calls"], m["n_per"]), ha="center",
-            fontsize=7.2, color="white")
-    arrow(ax, (25.6, 44.7), (29.6, 44.7))
-
-    # ---- candidates
-    for i, (t, ok) in enumerate([("norm_diff(1210,970)", True), ("curvature(1420,1450,1480)", True),
-                                 ("ratio(1500,1450)", False), ("continuum(1450;1400,1500)", True)]):
-        card(ax, 50, 48.4 - i * 3.6, 21, 2.9, t, ok)
-    ax.text(60.5, 53.0, "candidates", ha="center", fontsize=7.2, color=MUT)
-    arrow(ax, (46.6, 44.7), (49.6, 44.7))
-
-    # ---- gates
-    ax.add_patch(Polygon([[75, 51.0], [88, 47.4], [88, 41.6], [75, 38.0]], closed=True,
-                         facecolor="#f7e7c9", edgecolor="#c9a961", lw=1.0, zorder=2))
-    for j, g in enumerate(["parse", "in window", "no duplicate", "not constant", "row-independent"]):
-        ax.text(81.5, 49.0 - j * 2.4, g, ha="center", fontsize=6.2, color="#7a5c18", zorder=3)
-    ax.text(81.5, 53.0, "gates", ha="center", fontsize=7.2, color="#7a5c18", fontweight="bold")
-    ax.text(81.5, 35.4, "never scored", ha="center", fontsize=6.6, color=RED, style="italic")
-    arrow(ax, (71.6, 44.5), (74.6, 44.5))
-
-    # ---- bank
-    box(ax, 93, 38.5, 22, 12.5, "white", "#c3b7a6", r=0.9)
-    for k in range(3):
-        box(ax, 96.5 + k * 1.1, 40.6 - k * 0.7, 12.5, 4.4, "#fbf7f1", "#b9a98f", lw=0.8, r=0.4,
-            z=3 + k)
-    ax.text(104, 48.0, "Feature bank", ha="center", fontsize=8.6, fontweight="bold", color=INK)
-    ax.text(101, 35.4, "%d%% hit known bands, null %d%%" % (hit, null), ha="center",
-            fontsize=6.6, color=GRN)
-    arrow(ax, (88.4, 44.5), (92.6, 44.5))
-    ax.text(60, 32.9, "%d asked  $\\rightarrow$  %d kept" % (req, kept), ha="center",
-            fontsize=7.4, color=GOLD)
-
-    # ---- firewall
-    ax.plot([1, 121], [29.4, 29.4], color=RED, lw=1.4, ls=(0, (5, 3)), zorder=6)
-    ax.text(61, 30.4, "no spectra  $\\cdot$  no labels  $\\cdot$  no scores", ha="center",
-            fontsize=7.4, color=RED, zorder=7)
-    arrow(ax, (117, 38.0), (117, 24.5), color=GOLD, lw=1.4, z=7)
-    ax.text(119.3, 31.3, "JSON only", fontsize=6.6, color=GOLD, rotation=90, va="center",
-            ha="center")
-
-    # ---- clients
-    for i in range(3):
-        cx = 5 + i * 16.5
-        box(ax, cx, 8.0, 14, 10.5, "white", BLU_E, r=0.8)
-        spectrum(ax, cx + 1.5, 9.6, 11, 4.6, [], color=BLU_E)
-        ax.text(cx + 7, 16.2, "client %d" % (i + 1), ha="center", fontsize=7.0, color=BLU_E)
-
-    # ---- compile + head
-    box(ax, 58, 8.0, 20, 10.5, "white", BLU_E, r=0.8)
-    ax.text(68, 16.2, "compile locally", ha="center", fontsize=7.8, fontweight="bold", color=INK)
-    ax.text(68, 12.2, "$f(X)_i = f(x_i)$", ha="center", fontsize=7.4, color=GRN)
-    arrow(ax, (52.6, 13.2), (57.6, 13.2), color=BLU_E)
-
-    box(ax, 84, 8.0, 31, 10.5, "white", BLU_E, r=0.8)
-    ax.text(99.5, 16.2, "matrix  $\\rightarrow$  linear SVM", ha="center", fontsize=7.8,
-            fontweight="bold", color=INK)
-    ax.text(99.5, 12.2, "prediction", ha="center", fontsize=7.2, color=MUT)
-    arrow(ax, (78.4, 13.2), (83.6, 13.2), color=BLU_E)
-
-    # ---- legend
-    for i, (c, t) in enumerate([(GRN, "kept"), (RED, "cut"), (ACC, "LLM"), (BLU_E, "client data")]):
-        ax.add_patch(Circle((7 + i * 20, 5.0), 0.6, facecolor=c, edgecolor="none", zorder=3))
-        ax.text(8.4 + i * 20, 5.0, t, va="center", fontsize=6.8, color=INK, zorder=3)
+    ax.text(50, 1.6, "Steps 1 to 4 never see a spectrum, a label or a score. Only the programs "
+                     "travel; the data stays on the client.",
+            ha="center", fontsize=9.0, color=MUT, style="italic")
 
     os.makedirs(outdir, exist_ok=True)
     for ext in ("pdf", "png"):
         p = os.path.join(outdir, "fig_llm_feature_pipeline.%s" % ext)
         fig.savefig(p); print("wrote", p)
     plt.close(fig)
-    print("requested %d -> kept %d | band hit %d%% vs null %d%%" % (req, kept, hit, null))
+    print("requested %d -> kept %d | %d%% on known bands" % (req, kept, hit))
 
 
 if __name__ == "__main__":
