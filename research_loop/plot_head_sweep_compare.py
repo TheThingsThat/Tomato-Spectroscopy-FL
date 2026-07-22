@@ -37,8 +37,8 @@ plt.rcParams.update({
     "legend.fontsize": 7.8, "axes.titlesize": 9.6, "axes.axisbelow": True,
     "figure.dpi": 230, "savefig.bbox": "tight", "savefig.pad_inches": 0.04, "pdf.fonttype": 42,
 })
-C_LLM, C_LLM_E = "#e8898c", "#c25055"      # LLM band-math bank -- light red
-C_BSP, C_BSP_E = "#84b3dc", "#4a86b8"      # B-spline basis     -- light blue
+C_LLM, C_LLM_E = "#d9646a", "#a83a41"      # LLM band-math bank -- red
+C_BSP, C_BSP_E = "#5f96c8", "#356f9e"      # B-spline basis     -- blue
 
 TASKS = [("milk", "cold_auc", "AUC"), ("tomato", "cold_acc", "accuracy")]
 BASE = 0.50
