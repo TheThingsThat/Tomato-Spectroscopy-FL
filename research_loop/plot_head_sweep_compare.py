@@ -1,16 +1,15 @@
-"""Figure: the SAME 23 downstream heads, run on LLM band-math features vs on the B-spline basis.
+"""Figure: the SAME 23 downstream heads, on LLM band-math features vs on the B-spline basis.
 
-This is the apples-to-apples test the adversarial review asked for. In the paper, classical
+Paired horizontal bars: one bar per representation, the two grouped under their head type, head
+types ordered by the mean of their two bars (low to high). One panel per task.
+
+This is the apples-to-apples test the adversarial review asked for. In the paper the classical
 representations were allowed the best head from a 23-model sweep while the LLM bank was locked to a
-linear SVM, so the comparison was not symmetric. Here both representations get the identical roster,
-identical protocol (exp_020 cold leave-one-client-out, 5 seeds).
+linear SVM, so the comparison was not symmetric. Here both get the identical roster and the identical
+exp_020 protocol (cold leave-one-client-out, 5 seeds); only the representation differs.
 
-Each point is one downstream model. Above the diagonal means that head does better reading the LLM's
-features; below means it does better reading B-spline coefficients.
-
-Result: the two tasks disagree. On milk the LLM bank wins for most heads and lifts the ceiling
-(0.767 vs 0.720); on tomato B-spline wins and the gap is large (0.889 vs 0.803). So "the LLM's
-features are worse" was partly an artifact of the fixed head -- but only on milk.
+The x axis starts at 0.5 -- chance for AUC, and just under the majority-class rate for tomato
+accuracy -- so the bars are not zero-based. Stated on the figure.
 
 Sources: exp_038_llm_model_sweep/bench_{task}_llmbank.json, exp_020_model_benchmark/bench_{task}_bspline.json
 Run: PYTHONPATH=. .venv-nvflare/Scripts/python.exe research_loop/plot_head_sweep_compare.py [outdir]
@@ -34,78 +33,89 @@ FIGS = os.path.join(ROOT, "paper", "figures")
 plt.rcParams.update({
     "font.family": "serif", "font.serif": ["Times New Roman", "STIXGeneral", "DejaVu Serif"],
     "mathtext.fontset": "stix", "font.size": 8.5,
-    "axes.linewidth": 0.6, "axes.labelsize": 8.8, "xtick.labelsize": 7.8, "ytick.labelsize": 7.8,
-    "legend.fontsize": 7.4, "axes.titlesize": 9.4, "axes.axisbelow": True,
+    "axes.linewidth": 0.6, "axes.labelsize": 8.8, "xtick.labelsize": 7.6, "ytick.labelsize": 7.4,
+    "legend.fontsize": 7.8, "axes.titlesize": 9.6, "axes.axisbelow": True,
     "figure.dpi": 230, "savefig.bbox": "tight", "savefig.pad_inches": 0.04, "pdf.fonttype": 42,
 })
-C_LLM, C_BSP, C_TIE = "#8a63b8", "#2f8f9d", "#9aa0a6"
+C_LLM, C_LLM_E = "#8a63b8", "#5e3a8c"
+C_BSP, C_BSP_E = "#2f8f9d", "#1f6b74"
 
 TASKS = [("milk", "cold_auc", "AUC"), ("tomato", "cold_acc", "accuracy")]
+BASE = 0.50
+# SVC decision scores are uncalibrated, which breaks AUC (milk) but not accuracy (tomato);
+# exp_020/make_figs already treat this cell as non-comparable, so it is flagged rather than dropped.
+NONCOMP = {("milk", "svm_linear")}
 NICE = {"svm_linear": "linear SVM", "calibrated_svm": "calibrated SVM", "plsda": "PLS-DA",
-        "lda": "LDA", "ridge": "Ridge", "logistic_l2": "logistic", "mlp_torch": "MLP",
-        "cnn1d_torch": "1-D CNN", "rf": "rand. forest", "hgb": "HistGB", "voting_soft": "voting"}
+        "lda": "LDA", "qda": "QDA", "ridge": "Ridge", "logistic_l1": "logistic L1",
+        "logistic_l2": "logistic L2", "mlp_torch": "MLP", "cnn1d_torch": "1-D CNN",
+        "rf": "random forest", "hgb": "HistGB", "extra_trees": "extra trees",
+        "gradient_boosting": "grad. boosting", "adaboost": "AdaBoost", "bagging": "bagging",
+        "voting_soft": "soft voting", "knn": "kNN", "gaussian_nb": "Gaussian NB",
+        "nearest_centroid": "nearest centroid", "sgd_log": "SGD-logistic",
+        "passive_aggressive": "passive-aggr.", "svm_rbf": "RBF SVM"}
 
 
 def load(task, pk):
     l = {r["model"]: r[pk] for r in json.load(open(os.path.join(LLM, "bench_%s_llmbank.json" % task)))["rows"]}
     b = {r["model"]: r[pk] for r in json.load(open(os.path.join(BSP, "bench_%s_bspline.json" % task)))["rows"]}
-    common = sorted(set(l) & set(b))
-    return common, np.array([b[m] for m in common]), np.array([l[m] for m in common])
+    rows = [(m, l[m], b[m]) for m in sorted(set(l) & set(b))]
+    rows.sort(key=lambda t: (t[1] + t[2]) / 2.0)          # order by the mean of the pair, low -> high
+    return rows
 
 
 def main(outdir=FIGS):
-    fig, axes = plt.subplots(1, 2, figsize=(7.3, 3.55))
+    fig, axes = plt.subplots(1, 2, figsize=(9.6, 6.9))
     for ax, (task, pk, mname) in zip(axes, TASKS):
-        models, xb, yl = load(task, pk)
-        lo = min(xb.min(), yl.min()) - 0.03
-        hi = max(xb.max(), yl.max()) + 0.04
+        rows = load(task, pk)
+        y = np.arange(len(rows))
+        h = 0.38
+        llm = np.array([r[1] for r in rows])
+        bsp = np.array([r[2] for r in rows])
 
-        ax.fill_between([lo, hi], [lo, hi], [hi, hi], color=C_LLM, alpha=0.06, zorder=0)
-        ax.plot([lo, hi], [lo, hi], color="#8a8a8a", ls=(0, (4, 3)), lw=0.9, zorder=2)
-        above = yl > xb
-        ax.scatter(xb[above], yl[above], s=34, color=C_LLM, edgecolor="white", linewidth=0.6, zorder=3)
-        ax.scatter(xb[~above], yl[~above], s=34, color=C_TIE, edgecolor="white", linewidth=0.6, zorder=3)
+        ax.barh(y + h / 2, llm - BASE, h, left=BASE, color=C_LLM, edgecolor=C_LLM_E,
+                linewidth=0.5, label="LLM band-math bank", zorder=3)
+        ax.barh(y - h / 2, bsp - BASE, h, left=BASE, color=C_BSP, edgecolor=C_BSP_E,
+                linewidth=0.5, label="B-spline basis (10 feats)", zorder=3)
+        for yi, v in zip(y + h / 2, llm):
+            ax.text(v + 0.004, yi, "%.3f" % v, va="center", fontsize=5.6, color=C_LLM_E, zorder=4)
+        for yi, v in zip(y - h / 2, bsp):
+            ax.text(v + 0.004, yi, "%.3f" % v, va="center", fontsize=5.6, color=C_BSP_E, zorder=4)
 
-        # mark the best head on each representation
-        ib, il = int(np.argmax(xb)), int(np.argmax(yl))
-        for idx, col, tag in ((ib, C_BSP, "best B-spline"), (il, C_LLM, "best LLM bank")):
-            ax.scatter([xb[idx]], [yl[idx]], s=95, facecolor="none", edgecolor=col,
-                       linewidth=1.3, zorder=4)
-            ax.annotate("%s\n%s" % (tag, NICE.get(models[idx], models[idx])),
-                        (xb[idx], yl[idx]), textcoords="offset points",
-                        xytext=(6, -16 if tag.endswith("bank") else 8),
-                        fontsize=6.6, color=col, ha="left")
-
-        ax.text(0.035, 0.965, "LLM features better", transform=ax.transAxes, fontsize=7.0,
-                color=C_LLM, va="top")
-        ax.text(0.965, 0.035, "B-spline better", transform=ax.transAxes, fontsize=7.0,
-                color="#6b6b6b", ha="right")
-        ax.set_xlim(lo, hi); ax.set_ylim(lo, hi); ax.set_aspect("equal", adjustable="box")
-        ax.set_xlabel("head on B-spline basis (10 feats)")
-        ax.set_ylabel("head on LLM band-math bank")
-        ax.set_title("%s (%s): LLM better on %d/%d heads" % (
-            task, mname, int(above.sum()), len(models)))
+        hi = max(llm.max(), bsp.max())
+        ax.set_yticks(y)
+        ax.set_yticklabels([NICE.get(r[0], r[0]) + ("*" if (task, r[0]) in NONCOMP else "")
+                            for r in rows])
+        if any((task, r[0]) in NONCOMP for r in rows):
+            ax.text(0.0, -0.085, "* uncalibrated SVC scores make this AUC non-comparable",
+                    transform=ax.transAxes, fontsize=6.4, color="#8a3b3b")
+        ax.set_xlim(BASE, hi + 0.055)
+        ax.set_ylim(-0.75, len(rows) - 0.25)
+        ax.set_xlabel("cold-transfer %s  (axis starts at %.2f)" % (mname, BASE))
+        wins = int((llm > bsp).sum())
+        ax.set_title("%s: LLM features win on %d of %d heads" % (task, wins, len(rows)))
+        ax.legend(frameon=False, loc="lower right", handlelength=1.4, borderpad=0.3)
         for s in ("top", "right"):
             ax.spines[s].set_visible(False)
         for s in ("left", "bottom"):
             ax.spines[s].set_color("#555555")
         ax.tick_params(length=3, width=0.6, colors="#333333")
-        ax.grid(color="#9aa0a6", alpha=0.20, linewidth=0.5)
+        ax.grid(axis="x", color="#9aa0a6", alpha=0.22, linewidth=0.5)
         ax.set_axisbelow(True)
 
-    fig.suptitle("Same 23 downstream heads, two representations (cold transfer, 5 seeds)",
-                 fontsize=10.0, y=1.005)
-    fig.tight_layout(pad=0.5, w_pad=1.8)
+    fig.suptitle("Same 23 downstream heads, two representations (cold transfer, 5 seeds); "
+                 "heads ordered by the mean of their pair", fontsize=9.8, y=0.995)
+    fig.tight_layout(pad=0.6, w_pad=2.6, rect=(0, 0, 1, 0.985))
     os.makedirs(outdir, exist_ok=True)
     for ext in ("pdf", "png"):
         p = os.path.join(outdir, "fig_head_sweep_llm_vs_bspline.%s" % ext)
         fig.savefig(p); print("wrote", p)
     plt.close(fig)
     for task, pk, _ in TASKS:
-        models, xb, yl = load(task, pk)
-        print("%-7s LLM best %.4f (%s) | B-spline best %.4f (%s) | LLM wins %d/%d" % (
-            task, yl.max(), models[int(np.argmax(yl))], xb.max(), models[int(np.argmax(xb))],
-            int((yl > xb).sum()), len(models)))
+        rows = load(task, pk)
+        llm = [r[1] for r in rows]; bsp = [r[2] for r in rows]
+        bl = max(rows, key=lambda r: r[1]); bb = max(rows, key=lambda r: r[2])
+        print("%-7s LLM best %.4f (%s) | B-spline best %.4f (%s) | LLM wins %d/%d"
+              % (task, bl[1], bl[0], bb[2], bb[0], sum(1 for a, b in zip(llm, bsp) if a > b), len(rows)))
 
 
 if __name__ == "__main__":
