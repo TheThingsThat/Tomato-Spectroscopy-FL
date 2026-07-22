@@ -193,7 +193,9 @@ def fig_wall():
 def fig_modelsweep():
     bm = {r["model"]: r["cold_auc"] for r in load("exp_020_model_benchmark", "bench_milk_bspline.json")["rows"]}
     bt = {r["model"]: r["cold_acc"] for r in load("exp_020_model_benchmark", "bench_tomato_bspline.json")["rows"]}
-    # representative set (excludes svm_linear: its uncalibrated SVC scores make milk AUC non-comparable)
+    # representative set (excludes svm_linear: on milk it fits an all-negative solution with a
+    # near-constant decision function, so its AUC lands at chance -- a hinge-loss/imbalance failure
+    # of that head at default C, not the "uncalibrated scores" story, which does not survive checking)
     sel = [("plsda", "PLS-DA", "latent/linear"), ("lda", "LDA", "latent/linear"),
            ("ridge", "Ridge", "latent/linear"), ("logistic_l2", "Logistic", "latent/linear"),
            ("svm_rbf", "SVM-RBF", "kernel"),

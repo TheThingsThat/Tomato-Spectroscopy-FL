@@ -42,8 +42,12 @@ C_BSP, C_BSP_E = "#2f8f9d", "#1f6b74"
 
 TASKS = [("milk", "cold_auc", "AUC"), ("tomato", "cold_acc", "accuracy")]
 BASE = 0.50
-# SVC decision scores are uncalibrated, which breaks AUC (milk) but not accuracy (tomato);
-# exp_020/make_figs already treat this cell as non-comparable, so it is flagged rather than dropped.
+# Flagged, not dropped. On milk the linear SVM fits an all-negative solution (0 predicted positives on
+# every held-out client) and its decision function is near-constant (sd ~0.000), so there is no ranking
+# left and AUC lands at chance. Verified directly, not assumed: logistic_l2 on the SAME B-spline features
+# keeps score spread (sd 0.105) and reaches AUC 0.701. So this is a hinge-loss/class-imbalance failure of
+# that head at default C, not evidence about the representation -- and NOT the "uncalibrated SVC scores"
+# explanation asserted elsewhere in this repo, which does not survive checking.
 NONCOMP = {("milk", "svm_linear")}
 NICE = {"svm_linear": "linear SVM", "calibrated_svm": "calibrated SVM", "plsda": "PLS-DA",
         "lda": "LDA", "qda": "QDA", "ridge": "Ridge", "logistic_l1": "logistic L1",
@@ -86,8 +90,10 @@ def main(outdir=FIGS):
         ax.set_yticklabels([NICE.get(r[0], r[0]) + ("*" if (task, r[0]) in NONCOMP else "")
                             for r in rows])
         if any((task, r[0]) in NONCOMP for r in rows):
-            ax.text(0.0, -0.085, "* uncalibrated SVC scores make this AUC non-comparable",
-                    transform=ax.transAxes, fontsize=6.4, color="#8a3b3b")
+            ax.text(0.0, -0.085, "* SVM collapses to an all-negative fit here: near-constant decision "
+                                 "scores, so AUC falls to chance.\n   Not a feature effect -- other linear "
+                                 "heads on the same B-spline features reach 0.70-0.72.",
+                    transform=ax.transAxes, fontsize=6.2, color="#8a3b3b", va="top")
         ax.set_xlim(BASE, hi + 0.055)
         ax.set_ylim(-0.75, len(rows) - 0.25)
         ax.set_xlabel("cold-transfer %s  (axis starts at %.2f)" % (mname, BASE))
