@@ -31,8 +31,8 @@ BSP = os.path.join(ROOT, "research_loop", "experiments", "exp_020_model_benchmar
 FIGS = os.path.join(ROOT, "paper", "figures")
 
 plt.rcParams.update({
-    "font.family": "serif", "font.serif": ["Times New Roman", "STIXGeneral", "DejaVu Serif"],
-    "mathtext.fontset": "stix", "font.size": 8.5,
+    "font.family": "sans-serif", "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
+    "mathtext.fontset": "stixsans", "font.size": 8.5,
     "axes.linewidth": 0.6, "axes.labelsize": 8.8, "xtick.labelsize": 7.6, "ytick.labelsize": 7.4,
     "legend.fontsize": 7.8, "axes.titlesize": 9.6, "axes.axisbelow": True,
     "figure.dpi": 230, "savefig.bbox": "tight", "savefig.pad_inches": 0.04, "pdf.fonttype": 42,

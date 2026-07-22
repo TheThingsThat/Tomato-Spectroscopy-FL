@@ -35,8 +35,8 @@ CSV = os.path.join(ROOT, "research_loop", "inventory", "method_inventory_full.cs
 FIGS = os.path.join(ROOT, "paper", "figures")
 
 plt.rcParams.update({
-    "font.family": "serif", "font.serif": ["Times New Roman", "STIXGeneral", "DejaVu Serif"],
-    "mathtext.fontset": "stix", "font.size": 9,
+    "font.family": "sans-serif", "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
+    "mathtext.fontset": "stixsans", "font.size": 9,
     "axes.linewidth": 0.6, "axes.labelsize": 9.5, "xtick.labelsize": 8.5, "ytick.labelsize": 8.2,
     "legend.fontsize": 8.0, "axes.titlesize": 10.5, "axes.axisbelow": True,
     "figure.dpi": 230, "savefig.bbox": "tight", "savefig.pad_inches": 0.04, "pdf.fonttype": 42,

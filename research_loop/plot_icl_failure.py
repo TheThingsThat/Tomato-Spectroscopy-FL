@@ -26,8 +26,8 @@ EXP = os.path.join(ROOT, "research_loop", "experiments", "exp_006_classifiers_on
 EDA = os.path.join(ROOT, "00_eda")
 
 plt.rcParams.update({
-    "font.family": "serif", "font.serif": ["Times New Roman", "STIXGeneral", "DejaVu Serif"],
-    "mathtext.fontset": "stix", "font.size": 8,
+    "font.family": "sans-serif", "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
+    "mathtext.fontset": "stixsans", "font.size": 8,
     "axes.linewidth": 0.5, "axes.labelsize": 8, "xtick.labelsize": 7.4, "ytick.labelsize": 7.4,
     "legend.fontsize": 7.0, "axes.titlesize": 8.6, "axes.axisbelow": True,
     "figure.dpi": 220, "savefig.bbox": "tight", "savefig.pad_inches": 0.03, "pdf.fonttype": 42,
