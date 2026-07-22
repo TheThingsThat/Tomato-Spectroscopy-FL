@@ -1,0 +1,145 @@
+{
+  "head": "calibrated_svm",
+  "seed": 0,
+  "n_calls": 6,
+  "n_per": 16,
+  "prompt": "no physics block (physics=''), identical to exp_042 no_physics",
+  "protocol": "cold leave-one-tray-out, single seed, one shared generation",
+  "n_asked": 96,
+  "n_parsed_in_window": 96,
+  "n_parsed_ignoring_window": 96,
+  "arms": {
+    "all_filters": {
+      "n_features": 90,
+      "cold_acc": 0.7703,
+      "cold_auc": 0.84,
+      "per_tray": {
+        "Tray1": 0.5083,
+        "Tray3": 0.7117,
+        "Tray4": 0.9216,
+        "Tray5": 0.9394
+      },
+      "filters_off": [],
+      "would_have_cut": {
+        "duplicate": 4,
+        "constant": 2,
+        "row_dependent": 0,
+        "error": 0
+      }
+    },
+    "no_dedup": {
+      "n_features": 94,
+      "cold_acc": 0.7748,
+      "cold_auc": 0.842,
+      "per_tray": {
+        "Tray1": 0.5167,
+        "Tray3": 0.7117,
+        "Tray4": 0.9314,
+        "Tray5": 0.9394
+      },
+      "filters_off": [
+        "dedup"
+      ],
+      "would_have_cut": {
+        "duplicate": 0,
+        "constant": 2,
+        "row_dependent": 0,
+        "error": 0
+      },
+      "delta_vs_all_filters": 0.0045
+    },
+    "no_constant": {
+      "n_features": 92,
+      "cold_acc": 0.7703,
+      "cold_auc": 0.84,
+      "per_tray": {
+        "Tray1": 0.5083,
+        "Tray3": 0.7117,
+        "Tray4": 0.9216,
+        "Tray5": 0.9394
+      },
+      "filters_off": [
+        "constant"
+      ],
+      "would_have_cut": {
+        "duplicate": 4,
+        "constant": 2,
+        "row_dependent": 0,
+        "error": 0
+      },
+      "delta_vs_all_filters": 0.0
+    },
+    "no_rowindep": {
+      "n_features": 90,
+      "cold_acc": 0.7703,
+      "cold_auc": 0.84,
+      "per_tray": {
+        "Tray1": 0.5083,
+        "Tray3": 0.7117,
+        "Tray4": 0.9216,
+        "Tray5": 0.9394
+      },
+      "filters_off": [
+        "rowindep"
+      ],
+      "would_have_cut": {
+        "duplicate": 4,
+        "constant": 2,
+        "row_dependent": 0,
+        "error": 0
+      },
+      "delta_vs_all_filters": 0.0
+    },
+    "none": {
+      "n_features": 96,
+      "cold_acc": 0.7748,
+      "cold_auc": 0.842,
+      "per_tray": {
+        "Tray1": 0.5167,
+        "Tray3": 0.7117,
+        "Tray4": 0.9314,
+        "Tray5": 0.9394
+      },
+      "filters_off": [
+        "dedup",
+        "constant",
+        "rowindep"
+      ],
+      "would_have_cut": {
+        "duplicate": 0,
+        "constant": 2,
+        "row_dependent": 0,
+        "error": 0
+      },
+      "delta_vs_all_filters": 0.0045
+    },
+    "none_window": {
+      "n_features": 96,
+      "cold_acc": 0.7748,
+      "cold_auc": 0.842,
+      "per_tray": {
+        "Tray1": 0.5167,
+        "Tray3": 0.7117,
+        "Tray4": 0.9314,
+        "Tray5": 0.9394
+      },
+      "filters_off": [
+        "dedup",
+        "constant",
+        "rowindep"
+      ],
+      "would_have_cut": {
+        "duplicate": 0,
+        "constant": 2,
+        "row_dependent": 0,
+        "error": 0
+      },
+      "delta_vs_all_filters": 0.0045
+    }
+  },
+  "llm_calls": 6,
+  "exp_042_no_physics_same_prompt_different_draw": {
+    "cold_acc": 0.7458,
+    "n_features": 92
+  }
+}

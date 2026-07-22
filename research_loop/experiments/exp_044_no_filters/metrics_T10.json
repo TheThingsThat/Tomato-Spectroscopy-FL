@@ -1,0 +1,348 @@
+{
+  "temperature": 1.0,
+  "n_draws": 3,
+  "head": "calibrated_svm",
+  "seed": 0,
+  "prompt": "no physics block (physics=''), identical to exp_042 no_physics",
+  "protocol": "cold leave-one-tray-out, seed 0; each draw is a fresh 6x16 generation",
+  "filters": "off (no dedup, no constant-column drop, no row-independence check)",
+  "draws": [
+    {
+      "temperature": 1.0,
+      "draw": 0,
+      "llm_calls": 6,
+      "n_asked": 96,
+      "n_window_drops": 0,
+      "proposals": {
+        "n_parsed": 96,
+        "frac_unique": 0.9896,
+        "n_band_tokens": 421,
+        "n_distinct_bands": 68,
+        "band_sd_nm": 148.5,
+        "form_pct": {
+          "combine": 65,
+          "continuum": 12,
+          "curvature": 15,
+          "norm_diff": 7,
+          "ratio": 1
+        }
+      },
+      "arms": {
+        "all_filters": {
+          "n_features": 93,
+          "cold_acc": 0.7818,
+          "cold_auc": 0.7851,
+          "per_tray": {
+            "Tray1": 0.4583,
+            "Tray3": 0.8378,
+            "Tray4": 0.9118,
+            "Tray5": 0.9192
+          },
+          "would_have_cut": {
+            "duplicate": 1,
+            "constant": 2,
+            "row_dependent": 0,
+            "error": 0
+          }
+        },
+        "no_dedup": {
+          "n_features": 94,
+          "cold_acc": 0.7795,
+          "cold_auc": 0.7834,
+          "per_tray": {
+            "Tray1": 0.4583,
+            "Tray3": 0.8288,
+            "Tray4": 0.9118,
+            "Tray5": 0.9192
+          },
+          "would_have_cut": {
+            "duplicate": 1,
+            "constant": 2,
+            "row_dependent": 0,
+            "error": 0
+          }
+        },
+        "no_constant": {
+          "n_features": 95,
+          "cold_acc": 0.7818,
+          "cold_auc": 0.7851,
+          "per_tray": {
+            "Tray1": 0.4583,
+            "Tray3": 0.8378,
+            "Tray4": 0.9118,
+            "Tray5": 0.9192
+          },
+          "would_have_cut": {
+            "duplicate": 1,
+            "constant": 2,
+            "row_dependent": 0,
+            "error": 0
+          }
+        },
+        "no_rowindep": {
+          "n_features": 93,
+          "cold_acc": 0.7818,
+          "cold_auc": 0.7851,
+          "per_tray": {
+            "Tray1": 0.4583,
+            "Tray3": 0.8378,
+            "Tray4": 0.9118,
+            "Tray5": 0.9192
+          },
+          "would_have_cut": {
+            "duplicate": 1,
+            "constant": 2,
+            "row_dependent": 0,
+            "error": 0
+          }
+        },
+        "none": {
+          "n_features": 96,
+          "cold_acc": 0.7795,
+          "cold_auc": 0.7834,
+          "per_tray": {
+            "Tray1": 0.4583,
+            "Tray3": 0.8288,
+            "Tray4": 0.9118,
+            "Tray5": 0.9192
+          },
+          "would_have_cut": {
+            "duplicate": 1,
+            "constant": 2,
+            "row_dependent": 0,
+            "error": 0
+          }
+        }
+      }
+    },
+    {
+      "temperature": 1.0,
+      "draw": 1,
+      "llm_calls": 6,
+      "n_asked": 96,
+      "n_window_drops": 1,
+      "proposals": {
+        "n_parsed": 95,
+        "frac_unique": 1.0,
+        "n_band_tokens": 448,
+        "n_distinct_bands": 61,
+        "band_sd_nm": 159.2,
+        "form_pct": {
+          "combine": 74,
+          "continuum": 9,
+          "curvature": 14,
+          "norm_diff": 2,
+          "ratio": 1
+        }
+      },
+      "arms": {
+        "all_filters": {
+          "n_features": 94,
+          "cold_acc": 0.7701,
+          "cold_auc": 0.7904,
+          "per_tray": {
+            "Tray1": 0.4667,
+            "Tray3": 0.7838,
+            "Tray4": 0.9412,
+            "Tray5": 0.8889
+          },
+          "would_have_cut": {
+            "duplicate": 0,
+            "constant": 1,
+            "row_dependent": 0,
+            "error": 0
+          }
+        },
+        "no_dedup": {
+          "n_features": 94,
+          "cold_acc": 0.7701,
+          "cold_auc": 0.7904,
+          "per_tray": {
+            "Tray1": 0.4667,
+            "Tray3": 0.7838,
+            "Tray4": 0.9412,
+            "Tray5": 0.8889
+          },
+          "would_have_cut": {
+            "duplicate": 0,
+            "constant": 1,
+            "row_dependent": 0,
+            "error": 0
+          }
+        },
+        "no_constant": {
+          "n_features": 95,
+          "cold_acc": 0.7701,
+          "cold_auc": 0.7904,
+          "per_tray": {
+            "Tray1": 0.4667,
+            "Tray3": 0.7838,
+            "Tray4": 0.9412,
+            "Tray5": 0.8889
+          },
+          "would_have_cut": {
+            "duplicate": 0,
+            "constant": 1,
+            "row_dependent": 0,
+            "error": 0
+          }
+        },
+        "no_rowindep": {
+          "n_features": 94,
+          "cold_acc": 0.7701,
+          "cold_auc": 0.7904,
+          "per_tray": {
+            "Tray1": 0.4667,
+            "Tray3": 0.7838,
+            "Tray4": 0.9412,
+            "Tray5": 0.8889
+          },
+          "would_have_cut": {
+            "duplicate": 0,
+            "constant": 1,
+            "row_dependent": 0,
+            "error": 0
+          }
+        },
+        "none": {
+          "n_features": 95,
+          "cold_acc": 0.7701,
+          "cold_auc": 0.7904,
+          "per_tray": {
+            "Tray1": 0.4667,
+            "Tray3": 0.7838,
+            "Tray4": 0.9412,
+            "Tray5": 0.8889
+          },
+          "would_have_cut": {
+            "duplicate": 0,
+            "constant": 1,
+            "row_dependent": 0,
+            "error": 0
+          }
+        }
+      }
+    },
+    {
+      "temperature": 1.0,
+      "draw": 2,
+      "llm_calls": 6,
+      "n_asked": 96,
+      "n_window_drops": 0,
+      "proposals": {
+        "n_parsed": 96,
+        "frac_unique": 0.9688,
+        "n_band_tokens": 417,
+        "n_distinct_bands": 63,
+        "band_sd_nm": 139.7,
+        "form_pct": {
+          "combine": 64,
+          "continuum": 12,
+          "curvature": 14,
+          "norm_diff": 6,
+          "ratio": 4
+        }
+      },
+      "arms": {
+        "all_filters": {
+          "n_features": 92,
+          "cold_acc": 0.7788,
+          "cold_auc": 0.799,
+          "per_tray": {
+            "Tray1": 0.5417,
+            "Tray3": 0.7027,
+            "Tray4": 0.9314,
+            "Tray5": 0.9394
+          },
+          "would_have_cut": {
+            "duplicate": 3,
+            "constant": 1,
+            "row_dependent": 0,
+            "error": 0
+          }
+        },
+        "no_dedup": {
+          "n_features": 95,
+          "cold_acc": 0.7744,
+          "cold_auc": 0.8001,
+          "per_tray": {
+            "Tray1": 0.5333,
+            "Tray3": 0.6937,
+            "Tray4": 0.9314,
+            "Tray5": 0.9394
+          },
+          "would_have_cut": {
+            "duplicate": 3,
+            "constant": 1,
+            "row_dependent": 0,
+            "error": 0
+          }
+        },
+        "no_constant": {
+          "n_features": 93,
+          "cold_acc": 0.7788,
+          "cold_auc": 0.799,
+          "per_tray": {
+            "Tray1": 0.5417,
+            "Tray3": 0.7027,
+            "Tray4": 0.9314,
+            "Tray5": 0.9394
+          },
+          "would_have_cut": {
+            "duplicate": 3,
+            "constant": 1,
+            "row_dependent": 0,
+            "error": 0
+          }
+        },
+        "no_rowindep": {
+          "n_features": 92,
+          "cold_acc": 0.7788,
+          "cold_auc": 0.799,
+          "per_tray": {
+            "Tray1": 0.5417,
+            "Tray3": 0.7027,
+            "Tray4": 0.9314,
+            "Tray5": 0.9394
+          },
+          "would_have_cut": {
+            "duplicate": 3,
+            "constant": 1,
+            "row_dependent": 0,
+            "error": 0
+          }
+        },
+        "none": {
+          "n_features": 96,
+          "cold_acc": 0.7744,
+          "cold_auc": 0.8001,
+          "per_tray": {
+            "Tray1": 0.5333,
+            "Tray3": 0.6937,
+            "Tray4": 0.9314,
+            "Tray5": 0.9394
+          },
+          "would_have_cut": {
+            "duplicate": 3,
+            "constant": 1,
+            "row_dependent": 0,
+            "error": 0
+          }
+        }
+      }
+    }
+  ],
+  "none_acc_mean": 0.7747,
+  "none_acc_sd": 0.0047,
+  "none_acc_all": [
+    0.7795,
+    0.7701,
+    0.7744
+  ],
+  "none_auc_mean": 0.7913,
+  "none_auc_all": [
+    0.7834,
+    0.7904,
+    0.8001
+  ]
+}
