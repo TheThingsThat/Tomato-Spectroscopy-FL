@@ -78,48 +78,75 @@ def save(fig, name):
 
 # ---------------------------------------------------------------- Fig 1: pipeline
 def fig_pipeline():
-    fig, ax = plt.subplots(figsize=(7.1, 1.05))
-    ax.set_xlim(0, 100); ax.set_ylim(0, 30); ax.axis("off")
+    """Five blocks, the LLM on the critical path.
+
+    Title and subtitle sit at fixed offsets from the box centre rather than at fractions of the box
+    height, and every title is two lines, so the vertical rhythm is identical in all five blocks. A
+    measured pass at the end checks that no label crosses its own box edge or its sibling: the
+    earlier version placed subtitles at 0.24*h, which put them on the bottom border.
+    """
+    fig, ax = plt.subplots(figsize=(7.1, 1.5))
+    ax.set_xlim(0, 100); ax.set_ylim(0, 42); ax.axis("off")
     x0, w, gap = 2.0, 15.5, 3.625   # equal gaps between all five blocks
     xs = [x0 + i * (w + gap) for i in range(5)]
     boxes = [
-        (xs[0], "VIS/NIR\nspectra", "(per client)", C_BOX),
+        (xs[0], "VIS/NIR\nspectra", "per client", C_BOX),
         (xs[1], "SNV scatter\ncorrection", "row-wise", C_BOX),
         (xs[2], "LLM feature\ngenerator", "gpt-oss-120b", C_LLM),
-        (xs[3], "Feature bank", "train-fit only", C_BOX),
-        (xs[4], "Linear head", "SVM / PLS-DA", C_BOX),
+        (xs[3], "Feature\nbank", "train-fit only", C_BOX),
+        (xs[4], "Linear\nhead", "SVM / PLS-DA", C_BOX),
     ]
-    h, y = 13, 9
-    centers = []
+    h, y = 17, 13
+    cy = y + h / 2.0
+    probe = []
     for x, title, sub, col in boxes:
         fc = col; tc = "white" if col == C_LLM else "#1a1a1a"
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.4,rounding_size=1.2",
                                     linewidth=1.0 if col != C_LLM else 1.6,
                                     edgecolor=C_LLM if col == C_LLM else C_EDGE, facecolor=fc, zorder=2))
-        ax.text(x + w / 2, y + h * 0.60, title, ha="center", va="center", color=tc, fontsize=8.2,
-                fontweight="bold" if col == C_LLM else "normal", zorder=3)
-        ax.text(x + w / 2, y + h * 0.24, sub, ha="center", va="center", color=tc, fontsize=6.4,
-                style="italic", zorder=3)
-        centers.append((x + w, x, y + h / 2))
+        t = ax.text(x + w / 2, cy + 2.3, title, ha="center", va="center", color=tc, fontsize=8.2,
+                    linespacing=1.25, fontweight="bold" if col == C_LLM else "normal", zorder=3)
+        s = ax.text(x + w / 2, cy - 5.0, sub, ha="center", va="center", color=tc, fontsize=6.4,
+                    style="italic", zorder=3)
+        probe.append((title.replace("\n", " "), t, s))
     # arrows between boxes
-    xr = [b[0] for b in boxes]
     for i in range(len(boxes) - 1):
-        x0 = xr[i] + w; x1 = xr[i + 1]
-        ax.add_patch(FancyArrowPatch((x0, y + h / 2), (x1, y + h / 2), arrowstyle="-|>",
+        ax.add_patch(FancyArrowPatch((xs[i] + w, cy), (xs[i + 1], cy), arrowstyle="-|>",
                                      mutation_scale=9, linewidth=1.0, color=C_EDGE, zorder=1))
     # prompt annotation into the LLM box
-    lx = boxes[2][0] + w / 2
-    ax.add_patch(FancyArrowPatch((lx, y + h + 6.6), (lx, y + h + 0.4), arrowstyle="-|>",
+    lx = xs[2] + w / 2
+    ax.add_patch(FancyArrowPatch((lx, y + h + 5.8), (lx, y + h + 0.5), arrowstyle="-|>",
                                  mutation_scale=8, linewidth=0.9, color=C_LLM, zorder=1))
-    ax.text(lx, y + h + 7.6, "prompt: physics & task\n(data-independent)", ha="center", va="bottom",
+    ax.text(lx, y + h + 6.8, "prompt: physics & task (data-independent)", ha="center", va="bottom",
             fontsize=6.4, color=C_LLM)
     # output arrow to evaluation
-    ax.add_patch(FancyArrowPatch((xr[4] + w, y + h / 2), (98, y + h / 2), arrowstyle="-|>",
+    ax.add_patch(FancyArrowPatch((xs[4] + w, cy), (98, cy), arrowstyle="-|>",
                                  mutation_scale=9, linewidth=1.0, color=C_EDGE, zorder=1))
-    ax.text(98.4, y + h / 2, "cold-transfer\n& in-fed\nevaluation", ha="left", va="center", fontsize=6.6)
-    # classical-baseline note under the LLM box
-    ax.text(lx, y - 2.2, "classical baselines: fixed featurizers\n(B-spline, literature indices) in place of the LLM",
-            ha="center", va="top", fontsize=6.0, color="#555555")
+    ax.text(98.4, cy, "cold-transfer\n& in-fed\nevaluation", ha="left", va="center", fontsize=6.6,
+            linespacing=1.25)
+    # classical-baseline note under the boxes
+    ax.text(lx, y - 2.0, "classical baselines: fixed featurizers\n(B-spline, literature indices) in place of the LLM",
+            ha="center", va="top", fontsize=6.0, color="#555555", linespacing=1.25)
+
+    # ---- measured pass: every label must clear its own box edge and its sibling
+    fig.canvas.draw()
+    inv = ax.transData.inverted()
+
+    def yspan(t):
+        bb = t.get_window_extent(renderer=fig.canvas.get_renderer())
+        (_, y0), (_, y1) = inv.transform([(bb.x0, bb.y0), (bb.x1, bb.y1)])
+        return y0, y1
+
+    bad = []
+    for name, t, s in probe:
+        (t0, t1), (s0, s1) = yspan(t), yspan(s)
+        if t1 > y + h - 0.3:
+            bad.append("%s title top %.1f vs box top %.1f" % (name, t1, y + h))
+        if s0 < y + 0.3:
+            bad.append("%s subtitle bottom %.1f vs box bottom %.1f" % (name, s0, y))
+        if t0 - s1 < 0.4:
+            bad.append("%s title/subtitle gap %.2f" % (name, t0 - s1))
+    print("  fig_pipeline: %s" % ("; ".join(bad) if bad else "all 5 blocks clear"))
     save(fig, "fig_pipeline")
 
 
