@@ -37,8 +37,8 @@ plt.rcParams.update({
     "legend.fontsize": 7.8, "axes.titlesize": 9.6, "axes.axisbelow": True,
     "figure.dpi": 230, "savefig.bbox": "tight", "savefig.pad_inches": 0.04, "pdf.fonttype": 42,
 })
-C_LLM, C_LLM_E = "#8a63b8", "#5e3a8c"
-C_BSP, C_BSP_E = "#2f8f9d", "#1f6b74"
+C_LLM, C_LLM_E = "#b2182b", "#7c0f1c"      # LLM band-math bank -- red
+C_BSP, C_BSP_E = "#2166ac", "#14487c"      # B-spline basis     -- blue
 
 TASKS = [("milk", "cold_auc", "AUC"), ("tomato", "cold_acc", "accuracy")]
 BASE = 0.50
@@ -93,7 +93,7 @@ def main(outdir=FIGS):
             ax.text(0.0, -0.085, "* SVM collapses to an all-negative fit here: near-constant decision "
                                  "scores, so AUC falls to chance.\n   Not a feature effect -- other linear "
                                  "heads on the same B-spline features reach 0.70-0.72.",
-                    transform=ax.transAxes, fontsize=6.2, color="#8a3b3b", va="top")
+                    transform=ax.transAxes, fontsize=6.2, color="#4a4a4a", va="top")
         ax.set_xlim(BASE, hi + 0.055)
         ax.set_ylim(-0.75, len(rows) - 0.25)
         ax.set_xlabel("cold-transfer %s  (axis starts at %.2f)" % (mname, BASE))
