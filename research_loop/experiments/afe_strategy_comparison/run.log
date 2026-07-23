@@ -1,0 +1,43 @@
+tomato: 469 samples, trays ['Tray1', 'Tray3', 'Tray4', 'Tray5'], heads 10, backbone gpt-oss-120b, budget 16 calls/fold
+
+[references]
+  bspline  cold-transfer acc = 0.7672
+  raw      cold-transfer acc = 0.6941
+
+[knowledge_only]
+  held=Tray1  bank=15/16  dev_fit=0.770  cold_acc=0.3017  (16 calls, 91s)
+  held=Tray3  bank=16/16  dev_fit=0.560  cold_acc=0.5009  (16 calls, 89s)
+  held=Tray4  bank=15/16  dev_fit=0.456  cold_acc=0.7745  (16 calls, 96s)
+  held=Tray5  bank=16/16  dev_fit=0.451  cold_acc=0.6869  (16 calls, 89s)
+  => mean 0.5660 +/- 0.1818 | delta vs bspline -0.2013 -> worse | 64 calls, 366s
+
+[caafe]
+  held=Tray1  bank= 8/ 8  dev_fit=0.842  cold_acc=0.3150  (16 calls, 97s)
+  held=Tray3  bank= 6/ 6  dev_fit=0.611  cold_acc=0.4036  (16 calls, 100s)
+  held=Tray4  bank= 8/ 8  dev_fit=0.516  cold_acc=0.7775  (16 calls, 87s)
+  held=Tray5  bank= 9/ 9  dev_fit=0.632  cold_acc=0.8475  (16 calls, 99s)
+  => mean 0.5859 +/- 0.2301 | delta vs bspline -0.1814 -> worse | 64 calls, 384s
+
+[octree]
+  held=Tray1  bank= 5/ 5  dev_fit=0.822  cold_acc=0.2783  (16 calls, 91s)
+  held=Tray3  bank= 4/ 4  dev_fit=0.734  cold_acc=0.3559  (16 calls, 92s)
+  held=Tray4  bank= 4/ 4  dev_fit=0.536  cold_acc=0.7559  (16 calls, 107s)
+  held=Tray5  bank= 2/ 2  dev_fit=0.617  cold_acc=0.7354  (16 calls, 90s)
+  => mean 0.5314 +/- 0.2161 | delta vs bspline -0.2359 -> worse | 64 calls, 380s
+
+[llm_fe]
+  held=Tray1  bank= 2/16  dev_fit=0.830  cold_acc=0.3658  (16 calls, 155s)
+  held=Tray3  bank= 4/16  dev_fit=0.703  cold_acc=0.8117  (16 calls, 153s)
+  held=Tray4  bank= 5/16  dev_fit=0.703  cold_acc=0.7353  (16 calls, 153s)
+  held=Tray5  bank= 1/16  dev_fit=0.701  cold_acc=0.7364  (16 calls, 145s)
+  => mean 0.6623 +/- 0.1739 | delta vs bspline -0.1049 -> worse | 64 calls, 606s
+
+[drsr]
+  held=Tray1  bank= 1/15  dev_fit=0.851  cold_acc=0.2850  (16 calls, 143s)
+  held=Tray3  bank= 1/16  dev_fit=0.650  cold_acc=0.7171  (16 calls, 189s)
+  held=Tray4  bank= 2/16  dev_fit=0.769  cold_acc=0.7716  (16 calls, 131s)
+  held=Tray5  bank= 3/16  dev_fit=0.773  cold_acc=0.7384  (16 calls, 135s)
+  => mean 0.6280 +/- 0.1990 | delta vs bspline -0.1392 -> worse | 64 calls, 598s
+
+JSON  -> C:\Users\ziyou.tian\Desktop\Tomato Data FL\research_loop\experiments\afe_strategy_comparison\metrics.json
+SQLite-> C:\Users\ziyou.tian\Desktop\Tomato Data FL\research_loop\experiments\afe_strategy_comparison\afe_runs.sqlite

@@ -1,0 +1,115 @@
+{
+  "protocol": "nested leave-one-tray-out, single seed, tomato accuracy",
+  "backbone": "gpt-oss-120b",
+  "eval_heads": [
+    "logistic_l2",
+    "ridge",
+    "lda",
+    "plsda",
+    "calibrated_svm",
+    "svm_rbf",
+    "knn",
+    "rf",
+    "hgb",
+    "extra_trees"
+  ],
+  "budget_calls": 16,
+  "margin": 0.01,
+  "references": {
+    "bspline": {
+      "Tray1": 0.5833,
+      "Tray3": 0.6541,
+      "Tray4": 0.9235,
+      "Tray5": 0.9081
+    },
+    "raw": {
+      "Tray1": 0.4358,
+      "Tray3": 0.6712,
+      "Tray4": 0.8431,
+      "Tray5": 0.8263
+    }
+  },
+  "bspline_mean": 0.7672494018082253,
+  "strategies": {
+    "knowledge_only": {
+      "cold_acc_mean": 0.566,
+      "cold_acc_fold_sd": 0.1818,
+      "delta_vs_bspline": -0.2013,
+      "verdict": "worse",
+      "llm_calls": 64,
+      "candidates": 64,
+      "wall_s": 365.6,
+      "per_fold": {
+        "Tray1": 0.3017,
+        "Tray3": 0.5009,
+        "Tray4": 0.7745,
+        "Tray5": 0.6869
+      },
+      "delta_vs_knowledge_only": 0.0
+    },
+    "caafe": {
+      "cold_acc_mean": 0.5859,
+      "cold_acc_fold_sd": 0.2301,
+      "delta_vs_bspline": -0.1814,
+      "verdict": "worse",
+      "llm_calls": 64,
+      "candidates": 31,
+      "wall_s": 383.5,
+      "per_fold": {
+        "Tray1": 0.315,
+        "Tray3": 0.4036,
+        "Tray4": 0.7775,
+        "Tray5": 0.8475
+      },
+      "delta_vs_knowledge_only": 0.0199
+    },
+    "octree": {
+      "cold_acc_mean": 0.5314,
+      "cold_acc_fold_sd": 0.2161,
+      "delta_vs_bspline": -0.2359,
+      "verdict": "worse",
+      "llm_calls": 64,
+      "candidates": 15,
+      "wall_s": 379.9,
+      "per_fold": {
+        "Tray1": 0.2783,
+        "Tray3": 0.3559,
+        "Tray4": 0.7559,
+        "Tray5": 0.7354
+      },
+      "delta_vs_knowledge_only": -0.0346
+    },
+    "llm_fe": {
+      "cold_acc_mean": 0.6623,
+      "cold_acc_fold_sd": 0.1739,
+      "delta_vs_bspline": -0.1049,
+      "verdict": "worse",
+      "llm_calls": 64,
+      "candidates": 64,
+      "wall_s": 605.9,
+      "per_fold": {
+        "Tray1": 0.3658,
+        "Tray3": 0.8117,
+        "Tray4": 0.7353,
+        "Tray5": 0.7364
+      },
+      "delta_vs_knowledge_only": 0.0963
+    },
+    "drsr": {
+      "cold_acc_mean": 0.628,
+      "cold_acc_fold_sd": 0.199,
+      "delta_vs_bspline": -0.1392,
+      "verdict": "worse",
+      "llm_calls": 64,
+      "candidates": 63,
+      "wall_s": 598.1,
+      "per_fold": {
+        "Tray1": 0.285,
+        "Tray3": 0.7171,
+        "Tray4": 0.7716,
+        "Tray5": 0.7384
+      },
+      "delta_vs_knowledge_only": 0.062
+    }
+  }
+}
