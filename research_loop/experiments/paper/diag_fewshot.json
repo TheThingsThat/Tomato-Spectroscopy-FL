@@ -1,0 +1,53 @@
+{
+  "exp": "exp_017_tomato_fewshot",
+  "classifier": "bspline10+svm_linear",
+  "frozen_zeroshot_cold": 0.8887,
+  "by_k": {
+    "0": {
+      "perfold": {
+        "Tray1": 0.817,
+        "Tray3": 0.838,
+        "Tray4": 0.961,
+        "Tray5": 0.939
+      },
+      "mean": 0.8887
+    },
+    "3": {
+      "perfold": {
+        "Tray1": 0.826,
+        "Tray3": 0.847,
+        "Tray4": 0.961,
+        "Tray5": 0.942
+      },
+      "mean": 0.894
+    },
+    "5": {
+      "perfold": {
+        "Tray1": 0.838,
+        "Tray3": 0.858,
+        "Tray4": 0.96,
+        "Tray5": 0.943
+      },
+      "mean": 0.8997
+    },
+    "10": {
+      "perfold": {
+        "Tray1": 0.849,
+        "Tray3": 0.865,
+        "Tray4": 0.957,
+        "Tray5": 0.944
+      },
+      "mean": 0.9037
+    },
+    "20": {
+      "perfold": {
+        "Tray1": 0.851,
+        "Tray3": 0.865,
+        "Tray4": 0.961,
+        "Tray5": 0.943
+      },
+      "mean": 0.905
+    }
+  },
+  "note": "k>0 is a RELAXED few-shot FL protocol, not the frozen zero-label cold-LOTO"
+}

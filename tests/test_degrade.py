@@ -32,6 +32,20 @@ def test_mask_impute_finite_and_train_only():
     assert Xo[rows].std(0).mean() < X[rows].std(0).mean()
 
 
+def test_contiguous_band_dropout_is_one_block_and_train_only():
+    X, y, rng = _xy()
+    rows = np.arange(0, 100)                                                    # "train" rows
+    Xo = DG.mask_contiguous_bands(X, rows, 0.4, rng)
+    assert np.isfinite(Xo).all()
+    assert np.array_equal(Xo[100:], X[100:])                                    # test rows untouched
+    changed = np.where(~np.all(np.isclose(Xo[rows], X[rows]), axis=0))[0]
+    assert len(changed) > 0
+    assert np.array_equal(changed, np.arange(changed[0], changed[-1] + 1))      # ONE contiguous block
+    assert abs(len(changed) - int(round(0.4 * X.shape[1]))) <= 1                # ~40% of the band axis
+    assert np.allclose(Xo[rows][:, changed].std(0), 0.0)                        # region collapsed to per-band mean
+    assert np.array_equal(DG.mask_contiguous_bands(X, rows, 0.0, rng), X)       # p=0 -> unchanged
+
+
 def test_spectral_noise_scales_and_train_only():
     X, y, rng = _xy()
     rows = np.arange(0, 100)

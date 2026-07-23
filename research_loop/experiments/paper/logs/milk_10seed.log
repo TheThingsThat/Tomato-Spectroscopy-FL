@@ -1,0 +1,5 @@
+  llm_bank_svm   : 0.766 ± 0.048   <- LLM-CRITICAL
+  llm_bank_svm   : 0.777 ± 0.040   <- LLM-CRITICAL
+  llm_bank_svm   : 0.763 ± 0.058   <- LLM-CRITICAL
+  llm_bank_svm   : 0.765 ± 0.040   <- LLM-CRITICAL
+  llm_bank_svm   : 0.750 ± 0.046   <- LLM-CRITICAL

@@ -1,0 +1,25 @@
+{
+  "exp": "exp_025_perfold_msc",
+  "bars": {
+    "milk": [
+      "auc",
+      0.769
+    ],
+    "tomato": [
+      "acc",
+      0.889
+    ]
+  },
+  "results": {
+    "milk": {
+      "snv": 0.7877,
+      "msc": 0.7748,
+      "emsc": 0.7667
+    },
+    "tomato": {
+      "snv": 0.8677,
+      "msc": 0.8598,
+      "emsc": 0.8346
+    }
+  }
+}

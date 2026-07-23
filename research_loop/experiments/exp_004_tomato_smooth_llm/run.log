@@ -1,0 +1,6 @@
+=== exp_004 LLM-critical TOMATO smooth features (cold-LOTO acc) model=gpt-oss-120b ===
+LLM windows: 62   gpt-oss calls: 3
+  classical best  bspline+svm_linear : 0.889
+  LLM smooth + PLS-DA               : 0.837  (paired-t p=0.4374 vs best -> INDISTINGUISHABLE)
+  LLM smooth + logistic             : 0.836  (p=0.4386 -> INDISTINGUISHABLE)
+JSON -> C:\Users\ziyou.tian\Desktop\Tomato Data FL\research_loop\experiments\exp_004_tomato_smooth_llm\metrics.json

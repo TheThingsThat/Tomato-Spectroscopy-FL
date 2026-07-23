@@ -1,0 +1,701 @@
+{
+  "clean_anchors": [
+    "ARI",
+    "PRI",
+    "nir_ratio_930_860"
+  ],
+  "excluded": [
+    "CTR2",
+    "NDRE",
+    "nir_plateau_norm",
+    "WBI",
+    "nir_ratio_950_800",
+    "red_trough_depth",
+    "NDWI970"
+  ],
+  "n_ref": 3,
+  "axes": {
+    "noise": [
+      0.0,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "label": [
+      0.0,
+      0.1,
+      0.2,
+      0.3
+    ],
+    "band_drop": [
+      0.0,
+      0.2,
+      0.4,
+      0.6
+    ],
+    "few_data": [
+      1.0,
+      0.5,
+      0.25,
+      0.125
+    ]
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "cells": {
+    "noise|L0": {
+      "level": 0.0,
+      "recs": [
+        {
+          "anchors_kept": 3,
+          "admitted": [],
+          "pri": true,
+          "size": 3
+        },
+        {
+          "anchors_kept": 3,
+          "admitted": [],
+          "pri": true,
+          "size": 3
+        },
+        {
+          "anchors_kept": 3,
+          "admitted": [],
+          "pri": true,
+          "size": 3
+        },
+        {
+          "anchors_kept": 3,
+          "admitted": [],
+          "pri": true,
+          "size": 3
+        },
+        {
+          "anchors_kept": 3,
+          "admitted": [],
+          "pri": true,
+          "size": 3
+        }
+      ]
+    },
+    "noise|L1": {
+      "level": 0.05,
+      "recs": [
+        {
+          "anchors_kept": 3,
+          "admitted": [],
+          "pri": true,
+          "size": 3
+        },
+        {
+          "anchors_kept": 3,
+          "admitted": [],
+          "pri": true,
+          "size": 3
+        },
+        {
+          "anchors_kept": 3,
+          "admitted": [
+            "NDWI970",
+            "WBI",
+            "nir_ratio_950_800"
+          ],
+          "pri": true,
+          "size": 6
+        },
+        {
+          "anchors_kept": 3,
+          "admitted": [
+            "NDWI970",
+            "WBI"
+          ],
+          "pri": true,
+          "size": 5
+        },
+        {
+          "anchors_kept": 3,
+          "admitted": [
+            "nir_ratio_950_800"
+          ],
+          "pri": true,
+          "size": 4
+        }
+      ]
+    },
+    "noise|L2": {
+      "level": 0.1,
+      "recs": [
+        {
+          "anchors_kept": 2,
+          "admitted": [],
+          "pri": true,
+          "size": 2
+        },
+        {
+          "anchors_kept": 3,
+          "admitted": [],
+          "pri": true,
+          "size": 3
+        },
+        {
+          "anchors_kept": 3,
+          "admitted": [],
+          "pri": true,
+          "size": 3
+        },
+        {
+          "anchors_kept": 2,
+          "admitted": [
+            "nir_ratio_950_800"
+          ],
+          "pri": true,
+          "size": 3
+        },
+        {
+          "anchors_kept": 3,
+          "admitted": [
+            "nir_ratio_950_800"
+          ],
+          "pri": true,
+          "size": 4
+        }
+      ]
+    },
+    "noise|L3": {
+      "level": 0.2,
+      "recs": [
+        {
+          "anchors_kept": 3,
+          "admitted": [
+            "NDWI970",
+            "WBI",
+            "nir_ratio_950_800"
+          ],
+          "pri": true,
+          "size": 6
+        },
+        {
+          "anchors_kept": 3,
+          "admitted": [
+            "nir_ratio_950_800"
+          ],
+          "pri": true,
+          "size": 4
+        },
+        {
+          "anchors_kept": 2,
+          "admitted": [],
+          "pri": true,
+          "size": 2
+        },
+        {
+          "anchors_kept": 2,
+          "admitted": [],
+          "pri": true,
+          "size": 2
+        },
+        {
+          "anchors_kept": 3,
+          "admitted": [],
+          "pri": true,
+          "size": 3
+        }
+      ]
+    },
+    "label|L0": {
+      "level": 0.0,
+      "recs": [
+        {
+          "anchors_kept": 3,
+          "admitted": [],
+          "pri": true,
+          "size": 3
+        },
+        {
+          "anchors_kept": 3,
+          "admitted": [],
+          "pri": true,
+          "size": 3
+        },
+        {
+          "anchors_kept": 3,
+          "admitted": [],
+          "pri": true,
+          "size": 3
+        },
+        {
+          "anchors_kept": 3,
+          "admitted": [],
+          "pri": true,
+          "size": 3
+        },
+        {
+          "anchors_kept": 3,
+          "admitted": [],
+          "pri": true,
+          "size": 3
+        }
+      ]
+    },
+    "label|L1": {
+      "level": 0.1,
+      "recs": [
+        {
+          "anchors_kept": 2,
+          "admitted": [
+            "nir_ratio_950_800"
+          ],
+          "pri": true,
+          "size": 3
+        },
+        {
+          "anchors_kept": 3,
+          "admitted": [],
+          "pri": true,
+          "size": 3
+        },
+        {
+          "anchors_kept": 3,
+          "admitted": [],
+          "pri": true,
+          "size": 3
+        },
+        {
+          "anchors_kept": 3,
+          "admitted": [
+            "NDWI970",
+            "WBI"
+          ],
+          "pri": true,
+          "size": 5
+        },
+        {
+          "anchors_kept": 3,
+          "admitted": [
+            "nir_ratio_950_800"
+          ],
+          "pri": true,
+          "size": 4
+        }
+      ]
+    },
+    "label|L2": {
+      "level": 0.2,
+      "recs": [
+        {
+          "anchors_kept": 2,
+          "admitted": [],
+          "pri": true,
+          "size": 2
+        },
+        {
+          "anchors_kept": 2,
+          "admitted": [],
+          "pri": true,
+          "size": 2
+        },
+        {
+          "anchors_kept": 3,
+          "admitted": [
+            "nir_ratio_950_800"
+          ],
+          "pri": true,
+          "size": 4
+        },
+        {
+          "anchors_kept": 3,
+          "admitted": [],
+          "pri": true,
+          "size": 3
+        },
+        {
+          "anchors_kept": 2,
+          "admitted": [
+            "NDWI970",
+            "WBI"
+          ],
+          "pri": true,
+          "size": 4
+        }
+      ]
+    },
+    "label|L3": {
+      "level": 0.3,
+      "recs": [
+        {
+          "anchors_kept": 1,
+          "admitted": [
+            "nir_ratio_950_800"
+          ],
+          "pri": false,
+          "size": 2
+        },
+        {
+          "anchors_kept": 2,
+          "admitted": [],
+          "pri": true,
+          "size": 2
+        },
+        {
+          "anchors_kept": 2,
+          "admitted": [],
+          "pri": true,
+          "size": 2
+        },
+        {
+          "anchors_kept": 2,
+          "admitted": [
+            "NDWI970",
+            "WBI",
+            "nir_ratio_950_800"
+          ],
+          "pri": true,
+          "size": 5
+        },
+        {
+          "anchors_kept": 2,
+          "admitted": [],
+          "pri": true,
+          "size": 2
+        }
+      ]
+    },
+    "band_drop|L0": {
+      "level": 0.0,
+      "recs": [
+        {
+          "anchors_kept": 3,
+          "admitted": [],
+          "pri": true,
+          "size": 3
+        },
+        {
+          "anchors_kept": 3,
+          "admitted": [],
+          "pri": true,
+          "size": 3
+        },
+        {
+          "anchors_kept": 3,
+          "admitted": [],
+          "pri": true,
+          "size": 3
+        },
+        {
+          "anchors_kept": 3,
+          "admitted": [],
+          "pri": true,
+          "size": 3
+        },
+        {
+          "anchors_kept": 3,
+          "admitted": [],
+          "pri": true,
+          "size": 3
+        }
+      ]
+    },
+    "band_drop|L1": {
+      "level": 0.2,
+      "recs": [
+        {
+          "anchors_kept": 2,
+          "admitted": [
+            "nir_plateau_norm"
+          ],
+          "pri": true,
+          "size": 3
+        },
+        {
+          "anchors_kept": 1,
+          "admitted": [
+            "nir_plateau_norm"
+          ],
+          "pri": false,
+          "size": 2
+        },
+        {
+          "anchors_kept": 1,
+          "admitted": [
+            "nir_plateau_norm"
+          ],
+          "pri": false,
+          "size": 2
+        },
+        {
+          "anchors_kept": 2,
+          "admitted": [],
+          "pri": true,
+          "size": 2
+        },
+        {
+          "anchors_kept": 2,
+          "admitted": [],
+          "pri": true,
+          "size": 2
+        }
+      ]
+    },
+    "band_drop|L2": {
+      "level": 0.4,
+      "recs": [
+        {
+          "anchors_kept": 1,
+          "admitted": [],
+          "pri": false,
+          "size": 1
+        },
+        {
+          "anchors_kept": 2,
+          "admitted": [],
+          "pri": true,
+          "size": 2
+        },
+        {
+          "anchors_kept": 1,
+          "admitted": [],
+          "pri": true,
+          "size": 1
+        },
+        {
+          "anchors_kept": 1,
+          "admitted": [],
+          "pri": false,
+          "size": 1
+        },
+        {
+          "anchors_kept": 1,
+          "admitted": [],
+          "pri": false,
+          "size": 1
+        }
+      ]
+    },
+    "band_drop|L3": {
+      "level": 0.6,
+      "recs": [
+        {
+          "anchors_kept": 0,
+          "admitted": [],
+          "pri": false,
+          "size": 0
+        },
+        {
+          "anchors_kept": 0,
+          "admitted": [],
+          "pri": false,
+          "size": 0
+        },
+        {
+          "anchors_kept": 1,
+          "admitted": [],
+          "pri": true,
+          "size": 1
+        },
+        {
+          "anchors_kept": 0,
+          "admitted": [],
+          "pri": false,
+          "size": 0
+        },
+        {
+          "anchors_kept": 0,
+          "admitted": [],
+          "pri": false,
+          "size": 0
+        }
+      ]
+    },
+    "few_data|L0": {
+      "level": 1.0,
+      "recs": [
+        {
+          "anchors_kept": 3,
+          "admitted": [],
+          "pri": true,
+          "size": 3
+        },
+        {
+          "anchors_kept": 3,
+          "admitted": [],
+          "pri": true,
+          "size": 3
+        },
+        {
+          "anchors_kept": 3,
+          "admitted": [],
+          "pri": true,
+          "size": 3
+        },
+        {
+          "anchors_kept": 3,
+          "admitted": [],
+          "pri": true,
+          "size": 3
+        },
+        {
+          "anchors_kept": 3,
+          "admitted": [],
+          "pri": true,
+          "size": 3
+        }
+      ]
+    },
+    "few_data|L1": {
+      "level": 0.5,
+      "recs": [
+        {
+          "anchors_kept": 3,
+          "admitted": [
+            "NDWI970",
+            "WBI",
+            "nir_ratio_950_800"
+          ],
+          "pri": true,
+          "size": 6
+        },
+        {
+          "anchors_kept": 3,
+          "admitted": [
+            "NDWI970",
+            "WBI",
+            "nir_ratio_950_800"
+          ],
+          "pri": true,
+          "size": 6
+        },
+        {
+          "anchors_kept": 2,
+          "admitted": [
+            "NDWI970",
+            "WBI"
+          ],
+          "pri": true,
+          "size": 4
+        },
+        {
+          "anchors_kept": 3,
+          "admitted": [
+            "NDWI970",
+            "WBI"
+          ],
+          "pri": true,
+          "size": 5
+        },
+        {
+          "anchors_kept": 3,
+          "admitted": [
+            "nir_ratio_950_800"
+          ],
+          "pri": true,
+          "size": 4
+        }
+      ]
+    },
+    "few_data|L2": {
+      "level": 0.25,
+      "recs": [
+        {
+          "anchors_kept": 2,
+          "admitted": [
+            "nir_ratio_950_800"
+          ],
+          "pri": true,
+          "size": 3
+        },
+        {
+          "anchors_kept": 2,
+          "admitted": [
+            "NDWI970",
+            "WBI",
+            "nir_ratio_950_800"
+          ],
+          "pri": true,
+          "size": 5
+        },
+        {
+          "anchors_kept": 3,
+          "admitted": [],
+          "pri": true,
+          "size": 3
+        },
+        {
+          "anchors_kept": 2,
+          "admitted": [
+            "NDWI970",
+            "WBI",
+            "nir_ratio_950_800"
+          ],
+          "pri": false,
+          "size": 5
+        },
+        {
+          "anchors_kept": 3,
+          "admitted": [
+            "NDWI970",
+            "WBI",
+            "nir_ratio_950_800"
+          ],
+          "pri": true,
+          "size": 6
+        }
+      ]
+    },
+    "few_data|L3": {
+      "level": 0.125,
+      "recs": [
+        {
+          "anchors_kept": 3,
+          "admitted": [
+            "NDRE",
+            "nir_ratio_950_800"
+          ],
+          "pri": true,
+          "size": 5
+        },
+        {
+          "anchors_kept": 2,
+          "admitted": [
+            "NDWI970",
+            "WBI"
+          ],
+          "pri": true,
+          "size": 4
+        },
+        {
+          "anchors_kept": 3,
+          "admitted": [
+            "NDWI970",
+            "WBI",
+            "nir_ratio_950_800"
+          ],
+          "pri": true,
+          "size": 6
+        },
+        {
+          "anchors_kept": 2,
+          "admitted": [
+            "NDWI970",
+            "WBI"
+          ],
+          "pri": true,
+          "size": 4
+        },
+        {
+          "anchors_kept": 2,
+          "admitted": [
+            "NDWI970",
+            "WBI"
+          ],
+          "pri": true,
+          "size": 4
+        }
+      ]
+    }
+  }
+}

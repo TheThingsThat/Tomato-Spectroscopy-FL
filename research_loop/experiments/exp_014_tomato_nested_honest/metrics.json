@@ -1,0 +1,50 @@
+{
+  "exp": "exp_014_tomato_nested_honest",
+  "bars": {
+    "cold": 0.8887,
+    "infed": 0.9196
+  },
+  "classical_ref_alpha0": {
+    "cold": 0.8867,
+    "infed": 0.9369,
+    "perfold": {
+      "Tray1": 0.817,
+      "Tray3": 0.82,
+      "Tray4": 0.961,
+      "Tray5": 0.949
+    }
+  },
+  "nested_honest": {
+    "cold": 0.8877,
+    "infed": 0.9397,
+    "perfold": {
+      "Tray1": 0.842,
+      "Tray3": 0.829,
+      "Tray4": 0.951,
+      "Tray5": 0.929
+    },
+    "alpha_chosen_cold": {
+      "Tray1": 0.5,
+      "Tray3": 1.0,
+      "Tray4": 0.75,
+      "Tray5": 1.0
+    },
+    "alpha_chosen_infed_counts": {
+      "0.0": 2,
+      "0.25": 2,
+      "0.5": 2,
+      "0.75": 1,
+      "1.0": 3
+    },
+    "mcnemar_vs_ref": {
+      "n_ref_only": 5,
+      "n_alt_only": 6,
+      "p": 1.0
+    },
+    "beats_both": false
+  },
+  "oracle_alpha0.5_testtuned": {
+    "cold": 0.8977,
+    "infed": 0.9426
+  }
+}

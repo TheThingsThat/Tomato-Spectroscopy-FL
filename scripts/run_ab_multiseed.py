@@ -39,6 +39,21 @@ def _mean_sd(xs):
             "n": len(xs), "seeds": [round(float(x), 4) for x in xs]}
 
 
+def _permute(subset, mode, order_seed, pivot="PRI"):
+    """Reorder the SDAAP feature menu (feature-ordering confound test). The menu is shown to the LLM in
+    feature_subset() order (insight_prompt.py), so permuting here moves the pivot's position in the prompt."""
+    sub = list(subset)
+    if mode in ("pri-first", "pri-last") and pivot in sub:
+        rest = [f for f in sub if f != pivot]
+        return [pivot] + rest if mode == "pri-first" else rest + [pivot]
+    if mode == "reverse":
+        return sub[::-1]
+    if mode == "random":
+        rng = np.random.RandomState(order_seed)
+        return [sub[i] for i in rng.permutation(len(sub))]
+    return sub  # original
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
@@ -53,6 +68,11 @@ def main():
     ap.add_argument("--novel-only", action="store_true",
                     help="SDAAP arm: show the LLM ONLY the genuinely-new literature-synthesized indices "
                          "(drop the canonical/pre-existing indices the retrieval surfaced, e.g. NDVI/PRI/CTR2).")
+    ap.add_argument("--feature-order", default="original",
+                    choices=["original", "pri-first", "pri-last", "reverse", "random"],
+                    help="SDAAP arm: permute the feature-menu ORDER shown to the LLM (ordering-confound test). "
+                         "pri-first/pri-last move PRI to the extreme positions; random uses --order-seed.")
+    ap.add_argument("--order-seed", type=int, default=42, help="seed for --feature-order random")
     ap.add_argument("--mock", action="store_true")
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--skip-preflight", action="store_true")
@@ -80,10 +100,17 @@ def main():
         if not os.path.exists(rag):
             sys.exit(f"'sdaap' arm needs a RAG artifact ({rag}); run scripts/run_sdaap_bootstrap.py first.")
         sdom = SDAAPDomain(rag, novel_only=a.novel_only)
+        sdom.candidate_subset = _permute(sdom.candidate_subset, a.feature_order, a.order_seed)
         m = _core_matrix(sdom)
         ctx["sdaap"] = (sdom, m[3], m[2])
+        sdaap_menu_order = list(m[2])
+        print(f"[sdaap menu] order={a.feature_order} ({len(sdaap_menu_order)} feats) "
+              f"PRI@{sdaap_menu_order.index('PRI') if 'PRI' in sdaap_menu_order else 'n/a'}: {sdaap_menu_order}", flush=True)
 
     state = {"cells": {}, "config": vars(a)}
+    if "sdaap" in a.arms:                                   # audit trail: the exact menu order the LLM saw
+        state["config"]["sdaap_menu_order"] = sdaap_menu_order
+        state["config"]["pri_index"] = sdaap_menu_order.index("PRI") if "PRI" in sdaap_menu_order else None
     if a.resume and os.path.exists(out):
         state = json.load(open(out))
         print(f"[resume] {len(state['cells'])} cells already done", flush=True)

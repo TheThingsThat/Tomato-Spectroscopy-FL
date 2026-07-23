@@ -233,8 +233,10 @@ def cold_loto(learner, pool_F, pool_names, arm, y, cidx, clients, seed, K, gate,
         assert len(np.intersect1d(tr_pool, hi)) == 0 and len(np.intersect1d(val, hi)) == 0
         assert len(np.intersect1d(tr_pool, val)) == 0
         dual = {c: (pool_F[tr[c]], y[tr[c]]) for c in others if len(set(y[tr[c]].tolist())) == 2}
+        # deterministic fold offset: hash(str) is per-process salted (audit), so the
+        # random null-floor arm was non-reproducible. Index into the sorted client list.
         keep = select_features(arm, pool_F, pool_names, y, tr_pool, dual, K, gate,
-                               np.random.default_rng(seed * 100 + hash(held) % 97))
+                               np.random.default_rng(seed * 100 + sorted(clients).index(held)))
         keep_last = keep
         Xarm = _slice(pool_F, pool_names, keep)
         feat = {"Fc": Xarm, "subset": keep, "Xf": Xarm, "xnames": keep}

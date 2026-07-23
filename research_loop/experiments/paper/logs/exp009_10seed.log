@@ -1,0 +1,14 @@
+=== exp_009 LLM-critical Gaussian-window smooth features on TOMATO (cold-LOTO acc) ===
+classical best bspline+svm = 0.884   gpt-oss calls = 20
+  seed 0: 45 windows, cold_acc=0.857, McNemar p=0.052 -> INDISTINGUISHABLE
+  seed 1: 49 windows, cold_acc=0.854, McNemar p=0.031 -> bspline better
+  seed 2: 48 windows, cold_acc=0.857, McNemar p=0.052 -> INDISTINGUISHABLE
+  seed 3: 38 windows, cold_acc=0.857, McNemar p=0.052 -> INDISTINGUISHABLE
+  seed 4: 45 windows, cold_acc=0.852, McNemar p=0.018 -> bspline better
+  seed 5: 44 windows, cold_acc=0.847, McNemar p=0.010 -> bspline better
+  seed 6: 48 windows, cold_acc=0.857, McNemar p=0.052 -> INDISTINGUISHABLE
+  seed 7: 38 windows, cold_acc=0.857, McNemar p=0.052 -> INDISTINGUISHABLE
+  seed 8: 48 windows, cold_acc=0.859, McNemar p=0.082 -> INDISTINGUISHABLE
+  seed 9: 37 windows, cold_acc=0.859, McNemar p=0.082 -> INDISTINGUISHABLE
+mean=0.855 best=0.859  all-indistinguishable=False
+JSON -> C:\Users\ziyou.tian\Desktop\Tomato Data FL\research_loop\experiments\exp_009_tomato_gaussian_llm\metrics.json

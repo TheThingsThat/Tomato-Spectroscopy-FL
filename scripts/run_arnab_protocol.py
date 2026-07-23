@@ -83,7 +83,7 @@ def main():
     print(f"per-tray n = {{{', '.join(f'{t}:{len(cidx[t])}' for t in dual)}}};  "
           f"diseased frac = {{{', '.join(f'{t}:{y[cidx[t]].mean():.2f}' for t in dual)}}}\n")
 
-    for label, mat, C in [("CORE INDICES (8-dim, ~Arnab's 13 B-spline coeffs)", Fc, 10.0),
+    for label, mat, C in [("CORE INDICES (10-dim, ~Arnab's 13 B-spline coeffs)", Fc, 10.0),
                           ("FULL SPECTRUM (raw bands)", X, 1.0)]:
         print("=" * 78)
         print(f"FEATURES: {label}   (ridge logistic C={C}, mean over {R} stratified splits)")

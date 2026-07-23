@@ -1,0 +1,97 @@
+{
+  "exp": "exp_016_tomato_concept_shift",
+  "seeds": 10,
+  "sign_flip_features": [
+    1,
+    2,
+    4,
+    5,
+    8
+  ],
+  "n_flip": 5,
+  "classical_bspline": {
+    "cold": 0.8887,
+    "infed": 0.9404,
+    "perfold": {
+      "Tray1": 0.817,
+      "Tray3": 0.838,
+      "Tray4": 0.961,
+      "Tray5": 0.939
+    }
+  },
+  "stable_selection": {
+    "stable>0.00": {
+      "cold": 0.634,
+      "infed": 0.7369,
+      "perfold": {
+        "Tray1": 0.667,
+        "Tray3": 0.405,
+        "Tray4": 0.696,
+        "Tray5": 0.768
+      },
+      "nkeep": {
+        "Tray1": 6,
+        "Tray3": 5,
+        "Tray4": 2,
+        "Tray5": 2
+      },
+      "mcnemar_p": 0.0,
+      "beats_both": false
+    },
+    "stable>0.05": {
+      "cold": 0.634,
+      "infed": 0.7369,
+      "perfold": {
+        "Tray1": 0.667,
+        "Tray3": 0.405,
+        "Tray4": 0.696,
+        "Tray5": 0.768
+      },
+      "nkeep": {
+        "Tray1": 6,
+        "Tray3": 5,
+        "Tray4": 2,
+        "Tray5": 2
+      },
+      "mcnemar_p": 0.0,
+      "beats_both": false
+    },
+    "stable>0.10": {
+      "cold": 0.634,
+      "infed": 0.7369,
+      "perfold": {
+        "Tray1": 0.667,
+        "Tray3": 0.405,
+        "Tray4": 0.696,
+        "Tray5": 0.768
+      },
+      "nkeep": {
+        "Tray1": 6,
+        "Tray3": 5,
+        "Tray4": 2,
+        "Tray5": 2
+      },
+      "mcnemar_p": 0.0,
+      "beats_both": false
+    },
+    "stable>0.20": {
+      "cold": 0.7431,
+      "infed": 0.8397,
+      "perfold": {
+        "Tray1": 0.667,
+        "Tray3": 0.405,
+        "Tray4": 0.961,
+        "Tray5": 0.939
+      },
+      "nkeep": {
+        "Tray1": 6,
+        "Tray3": 5,
+        "Tray4": 10,
+        "Tray5": 10
+      },
+      "mcnemar_p": 0.0,
+      "beats_both": false
+    }
+  },
+  "beats_both_any": false
+}

@@ -1,0 +1,69 @@
+{
+  "exp": "exp_030_interpret",
+  "regions": {
+    "milk": [
+      {
+        "center_nm": 1000,
+        "discrim": 0.155,
+        "nearest_band": "1020 nm protein N-H"
+      },
+      {
+        "center_nm": 1254,
+        "discrim": 0.146,
+        "nearest_band": "1210 nm fat C-H"
+      },
+      {
+        "center_nm": 1283,
+        "discrim": 0.145,
+        "nearest_band": "1210 nm fat C-H"
+      },
+      {
+        "center_nm": 1028,
+        "discrim": 0.145,
+        "nearest_band": "1020 nm protein N-H"
+      },
+      {
+        "center_nm": 1311,
+        "discrim": 0.144,
+        "nearest_band": "1210 nm fat C-H"
+      },
+      {
+        "center_nm": 1226,
+        "discrim": 0.143,
+        "nearest_band": "1210 nm fat C-H"
+      }
+    ],
+    "tomato": [
+      {
+        "center_nm": 688,
+        "discrim": 0.304,
+        "nearest_band": "700 nm red edge"
+      },
+      {
+        "center_nm": 640,
+        "discrim": 0.286,
+        "nearest_band": "670 nm chlorophyll-a"
+      },
+      {
+        "center_nm": 932,
+        "discrim": 0.286,
+        "nearest_band": "930 nm NIR/water"
+      },
+      {
+        "center_nm": 664,
+        "discrim": 0.282,
+        "nearest_band": "670 nm chlorophyll-a"
+      },
+      {
+        "center_nm": 615,
+        "discrim": 0.276,
+        "nearest_band": "670 nm chlorophyll-a"
+      },
+      {
+        "center_nm": 835,
+        "discrim": 0.274,
+        "nearest_band": "860 nm NIR plateau"
+      }
+    ]
+  }
+}

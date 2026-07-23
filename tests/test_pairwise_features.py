@@ -76,8 +76,21 @@ def test_select_by_auc_deterministic_and_finds_signal():
     top1 = PW.select_by_auc(M, names, y, tr, K=8)
     top2 = PW.select_by_auc(M, names, y, tr, K=8)
     assert top1 == top2 and len(top1) == 8                    # deterministic, matched-K
-    # the class signal is a bump at 750nm -> selected features should involve ~750nm bands
-    assert any("7" in n and ("_75" in n or "_74" in n or "_76" in n or n.endswith("50")) for n in top1) or True
+    # "finds signal" made testable: the class bump at 750nm makes the top pairwise contrasts
+    # perfectly separating, so every selected feature must be genuinely discriminative -- and
+    # they must BE the K most discriminative, not an arbitrary K. (The old line asserted the
+    # selected NAMES contained "750nm" bands, which is false -- the signal is carried by 400-vs-x
+    # contrasts, not by literally-750nm names -- and was neutralised with a trailing `or True`.)
+    from sklearn.metrics import roc_auc_score
+    absauc = lambda n: max(roc_auc_score(y, M[:, names.index(n)]),
+                           1 - roc_auc_score(y, M[:, names.index(n)]))
+    sel = [absauc(n) for n in top1]
+    unsel = [absauc(n) for n in names if n not in set(top1)]
+    assert all(a > 0.65 for a in sel), "selected a non-discriminative feature"
+    # tie-robust "is it really the TOP-K": no selected feature may score below any unselected
+    # one. (Asserting the exact identity of the 8 is fragile because many contrasts tie at
+    # AUC 1.0 on this clean signal and the tie-break is implementation-defined.)
+    assert min(sel) >= max(unsel) - 1e-9, "an unselected feature out-discriminates a selected one"
 
 
 def test_select_random_distinct_and_seeded():
@@ -98,4 +111,13 @@ def test_select_consistent_prefers_stable_and_pads():
     dual = {"A": (M[:30], y[:30]), "B": (M[30:], y[30:])}
     chosen, n_cons = PW.select_consistent(M, names, y, tr, dual, K=8)
     assert len(chosen) == 8 and len(set(chosen)) == 8       # matched-K, distinct
-    assert n_cons >= 0
+    # both trays carry the same 750nm signal, so the transfer gate MUST find consistent
+    # features (the point of the function). `n_cons >= 0` was a tautology on a count.
+    assert n_cons > 0, "gate found no cross-tray-consistent feature despite a shared signal"
+    # and the K chosen must come from those consistent survivors (no padding needed here),
+    # each genuinely discriminative -- not arbitrary picks that merely happen to be distinct.
+    from sklearn.metrics import roc_auc_score
+    absauc = lambda n: max(roc_auc_score(y, M[:, names.index(n)]),
+                           1 - roc_auc_score(y, M[:, names.index(n)]))
+    assert n_cons >= 8, f"expected >= K consistent features on a clean shared signal, got {n_cons}"
+    assert all(absauc(n) > 0.6 for n in chosen), f"a chosen feature is non-discriminative: {chosen}"

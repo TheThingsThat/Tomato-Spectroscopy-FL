@@ -1,0 +1,9 @@
+=== MILK mastitis classical (0-API) ===
+=== Milk mastitis (SCC>200) classification — AUC, head fixed (L2 logistic) ===
+task caveat: NIR has NO band for somatic cells -> ~0.65 AUC is the documented ceiling
+n=1224, 20% mastitis, 8 weeks; leave-one-WEEK-out + in-fed
+
+representation        in-fed AUC   cold (leave-one-week-out) mean AUC
+  raw                   0.693        0.671
+  bspline               0.711        0.707
+  known_milk(15)        0.684        0.690

@@ -1,0 +1,43 @@
+{
+  "seed": 0,
+  "model": "gpt-oss-120b",
+  "protocol": "cold-LOTO, pooled-train L1-logistic (a ceiling vs FedAvg)",
+  "fedavg_logistic_cold_baseline": 0.738,
+  "per_tray": {
+    "Tray1": {
+      "known": 0.408,
+      "novel_only": 0.433,
+      "hybrid": 0.375,
+      "n_novel": 13
+    },
+    "Tray3": {
+      "known": 0.784,
+      "novel_only": 0.622,
+      "hybrid": 0.784,
+      "n_novel": 13
+    },
+    "Tray4": {
+      "known": 0.931,
+      "novel_only": 0.716,
+      "hybrid": 0.922,
+      "n_novel": 10
+    },
+    "Tray5": {
+      "known": 0.798,
+      "novel_only": 0.697,
+      "hybrid": 0.778,
+      "n_novel": 11
+    }
+  },
+  "cold_mean": {
+    "known": 0.73,
+    "novel_only": 0.617,
+    "hybrid": 0.715
+  },
+  "llm_query_calls": 24,
+  "operator_stats": {
+    "llm_parsed": 80,
+    "fallback": 0,
+    "calls": 24
+  }
+}

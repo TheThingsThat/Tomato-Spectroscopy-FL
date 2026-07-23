@@ -1,0 +1,11 @@
+=== exp_006 classifiers on the LLM feature bank (tomato, 90 LLM features, primary=acc cold) ===
+classifier      family     cold_acc  cold_auc  infed_acc infed_auc
+  logistic_l2   classical 0.712     0.785     0.872     0.923
+  logistic_l1   classical 0.709     0.818     0.861     0.936
+  svm_rbf       classical 0.703     0.768     0.842     0.939
+  svm_linear    classical 0.696     0.785     0.877     0.920
+  plsda         classical 0.682     0.822     0.865     0.928
+  hgb           classical 0.667     0.714     0.882     0.938
+  rf            classical 0.662     0.700     0.835     0.924
+  knn           classical 0.620     0.687     0.801     0.895
+JSON -> C:\Users\ziyou.tian\Desktop\Tomato Data FL\research_loop\experiments\exp_006_classifiers_on_llm_feats\metrics_tomato.json

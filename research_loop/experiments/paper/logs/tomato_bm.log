@@ -1,0 +1,86 @@
+[tomato_bm] seed 0 ...
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\svm\_base.py:1249: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\svm\_base.py:1249: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\svm\_base.py:1249: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\svm\_base.py:1249: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
+  warnings.warn(
+=== exp_005 MILK-WINNING APPROACH on TOMATO (LLM band-math -> LinearSVC, cold-LOTO acc) ===
+LLM band-math features: 88   gpt-oss calls: 6
+  llm_bank_svm   : 0.727   <- approach under test
+  bspline_svm    : 0.889   (classical best)
+  enum_bank_svm  : 0.684   (classical band-math)
+  per-fold paired-t p (vs best) = 0.1406 ; per-sample McNemar p = 0.0000 -> classical genuinely better
+  pooled cold acc: bspline 0.884  vs  llm 0.713
+JSON -> C:\Users\ziyou.tian\Desktop\Tomato Data FL\research_loop\experiments\exp_005_tomato_bandmath_llm\metrics.json
+[tomato_bm] seed 1 ...
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\svm\_base.py:1249: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\svm\_base.py:1249: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\svm\_base.py:1249: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\svm\_base.py:1249: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
+  warnings.warn(
+=== exp_005 MILK-WINNING APPROACH on TOMATO (LLM band-math -> LinearSVC, cold-LOTO acc) ===
+LLM band-math features: 92   gpt-oss calls: 6
+  llm_bank_svm   : 0.735   <- approach under test
+  bspline_svm    : 0.889   (classical best)
+  enum_bank_svm  : 0.668   (classical band-math)
+  per-fold paired-t p (vs best) = 0.0458 ; per-sample McNemar p = 0.0000 -> classical genuinely better
+  pooled cold acc: bspline 0.884  vs  llm 0.727
+JSON -> C:\Users\ziyou.tian\Desktop\Tomato Data FL\research_loop\experiments\exp_005_tomato_bandmath_llm\metrics.json
+[tomato_bm] seed 2 ...
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\svm\_base.py:1249: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\svm\_base.py:1249: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\svm\_base.py:1249: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\svm\_base.py:1249: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
+  warnings.warn(
+=== exp_005 MILK-WINNING APPROACH on TOMATO (LLM band-math -> LinearSVC, cold-LOTO acc) ===
+LLM band-math features: 86   gpt-oss calls: 6
+  llm_bank_svm   : 0.750   <- approach under test
+  bspline_svm    : 0.889   (classical best)
+  enum_bank_svm  : 0.665   (classical band-math)
+  per-fold paired-t p (vs best) = 0.0564 ; per-sample McNemar p = 0.0000 -> classical genuinely better
+  pooled cold acc: bspline 0.884  vs  llm 0.741
+JSON -> C:\Users\ziyou.tian\Desktop\Tomato Data FL\research_loop\experiments\exp_005_tomato_bandmath_llm\metrics.json
+[tomato_bm] seed 3 ...
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\svm\_base.py:1249: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\svm\_base.py:1249: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\svm\_base.py:1249: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\svm\_base.py:1249: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
+  warnings.warn(
+=== exp_005 MILK-WINNING APPROACH on TOMATO (LLM band-math -> LinearSVC, cold-LOTO acc) ===
+LLM band-math features: 88   gpt-oss calls: 6
+  llm_bank_svm   : 0.725   <- approach under test
+  bspline_svm    : 0.889   (classical best)
+  enum_bank_svm  : 0.665   (classical band-math)
+  per-fold paired-t p (vs best) = 0.0877 ; per-sample McNemar p = 0.0000 -> classical genuinely better
+  pooled cold acc: bspline 0.884  vs  llm 0.715
+JSON -> C:\Users\ziyou.tian\Desktop\Tomato Data FL\research_loop\experiments\exp_005_tomato_bandmath_llm\metrics.json
+[tomato_bm] seed 4 ...
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\svm\_base.py:1249: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\svm\_base.py:1249: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\svm\_base.py:1249: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\svm\_base.py:1249: ConvergenceWarning: Liblinear failed to converge, increase the number of iterations.
+  warnings.warn(
+=== exp_005 MILK-WINNING APPROACH on TOMATO (LLM band-math -> LinearSVC, cold-LOTO acc) ===
+LLM band-math features: 90   gpt-oss calls: 6
+  llm_bank_svm   : 0.728   <- approach under test
+  bspline_svm    : 0.889   (classical best)
+  enum_bank_svm  : 0.667   (classical band-math)
+  per-fold paired-t p (vs best) = 0.0606 ; per-sample McNemar p = 0.0000 -> classical genuinely better
+  pooled cold acc: bspline 0.884  vs  llm 0.720
+JSON -> C:\Users\ziyou.tian\Desktop\Tomato Data FL\research_loop\experiments\exp_005_tomato_bandmath_llm\metrics.json
+[tomato_bm] llm=0.7330±0.0093  vs classical bspline=0.8887  (loses; McNemar p per seed=[0.0, 0.0, 0.0, 0.0, 0.0])

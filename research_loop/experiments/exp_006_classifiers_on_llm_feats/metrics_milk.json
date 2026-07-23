@@ -1,0 +1,89 @@
+{
+  "exp": "exp_006",
+  "task": "milk",
+  "primary": "auc",
+  "n_llm_features": 89,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "rows": [
+    {
+      "classifier": "svm_linear",
+      "family": "classical",
+      "cold_acc": 0.8041,
+      "cold_auc": 0.755,
+      "infed_acc": 0.8065,
+      "infed_auc": 0.7519
+    },
+    {
+      "classifier": "logistic_l2",
+      "family": "classical",
+      "cold_acc": 0.8049,
+      "cold_auc": 0.7439,
+      "infed_acc": 0.8071,
+      "infed_auc": 0.7339
+    },
+    {
+      "classifier": "hgb",
+      "family": "classical",
+      "cold_acc": 0.7999,
+      "cold_auc": 0.7205,
+      "infed_acc": 0.8065,
+      "infed_auc": 0.704
+    },
+    {
+      "classifier": "logistic_l1",
+      "family": "classical",
+      "cold_acc": 0.8057,
+      "cold_auc": 0.7169,
+      "infed_acc": 0.812,
+      "infed_auc": 0.7064
+    },
+    {
+      "classifier": "rf",
+      "family": "classical",
+      "cold_acc": 0.8065,
+      "cold_auc": 0.7162,
+      "infed_acc": 0.8065,
+      "infed_auc": 0.6967
+    },
+    {
+      "classifier": "plsda",
+      "family": "classical",
+      "cold_acc": 0.8108,
+      "cold_auc": 0.7034,
+      "infed_acc": 0.8104,
+      "infed_auc": 0.6969
+    },
+    {
+      "classifier": "svm_rbf",
+      "family": "classical",
+      "cold_acc": 0.8009,
+      "cold_auc": 0.6947,
+      "infed_acc": 0.8033,
+      "infed_auc": 0.6987
+    },
+    {
+      "classifier": "knn",
+      "family": "classical",
+      "cold_acc": 0.7885,
+      "cold_auc": 0.6881,
+      "infed_acc": 0.7935,
+      "infed_auc": 0.6389
+    },
+    {
+      "classifier": "llm_icl_fewshot",
+      "family": "LLM",
+      "cold_acc": 0.7578,
+      "cold_auc": 0.5291,
+      "infed_acc": null,
+      "infed_auc": null,
+      "n_classified": 128,
+      "llm_calls": 8
+    }
+  ]
+}

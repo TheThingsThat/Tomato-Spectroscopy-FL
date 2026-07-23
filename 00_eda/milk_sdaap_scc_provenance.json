@@ -1,0 +1,115 @@
+{
+  "target": "SCC",
+  "query": "mastitis somatic cell count milk near-infrared",
+  "k_retrieved": 8,
+  "retrieved_docs": [
+    "4356 A comparison of 4 different machine learning algorithms to predict lactoferrin content in bovine milk from mid-infrared spectra Lactoferrin (LF) is a glycoprotein naturally present in milk. Its content varies throughout lactation, but also with mastitis; therefore it is a potential additional indicator of udder health beyond somatic cell count. Condequently, there is an interest in quantifying this biomolecule routinely. First prediction equations proposed in the literature to predict the content in milk using milk mid-infrared spectrometry were built using partial least square regression (PLSR) due to the limited size of the data set. Thanks to a large data set, the current study aimed",
+    "2173 Detection of Bovine Mastitis in Raw Milk, Using a Low-Cost NIR Spectrometer and k-NN Algorithm Among the bovine diseases, mastitis causes high economic losses in the dairy production system. Nowadays, detection under field conditions is mainly performed by the California Mastitis Test, which is considered the de facto standard. However, this method presents with problems of slowness and the expensiveness of the chemical-reactive process, which is deeply dependent on an expert's trained eye and, consequently, is highly imprecise. The aim of this work is to propose a new method for bovine mastitis detection under field conditions. The proposed method uses a low-cost, smartphone-connected ",
+    "1749 Importance of Mid-Infrared Spectra Regions for the Prediction of Mastitis and Ketosis in Dairy Cows Mid-infrared spectral regions are routinely used to predict milk components, such as fat and protein, but can also be assisting to detect diseases in dairy cows, including mastitis and ketosis. However, not all wavelengths carry relevant information and are therefore not necessary for prediction. Thus, the objective of this study was to identify which wavelengths are of particular importance for prediction of mastitis and ketosis. Results indicate that important wavenumbers varied across different traits. For the prediction of mastitis, 23 wavelengths were selected as highly relevant, whi",
+    "494 Classification of different liquid milk by near-infrared spectroscopy and ensemble modeling Dairy products are necessary components of a healthy diet for human and nowadays, liquid milk become very popular because of its convenience. The identification of a brand of liquid milk is of importance. In this study, near-infrared (NIR) spectroscopy is used for rapid and objective classification of different brands of liquid milk. Chemometric methods including extreme learning machine (ELM) and its ensemble version (EELM) are investigated and compared. A dataset containing 144 samples from 6 brands are collected for experiment. A model-independent filter algorithm, i.e., relief-based feature se",
+    "3488 Analysis of Protein and Fat in Milk Using Multiwavelength Gradient-Boosted Regression Tree Traditional chemical measurement methods for the milk composition are not only time-consuming and laborious but also highly polluting. This has necessitated the development of a new method to facilitate fast, easy, and real-time determination of milk composition. This article presents the use of a multichannel infrared spectral sensor and broadband infrared (IR) light source to obtain multi-wavelength feature data simultaneously. Furthermore, the gradient-boosted regression tree (GBRT) algorithm was used to develop a method for accurate milk content determination under different conditions. To thi",
+    "97 Identification of the animal origin of milk via Laser-Induced Breakdown Spectroscopy The identification of milk's animal origin is traditionally performed by chemical/biochemical techniques. More recently, modern spectroscopic techniques are emerging as more suitable tools for this task. In the present work, Laser Induced Breakdown Spectroscopy (LIBS) assisted by machine learning is proposed for the identification of milk animal origin (cow, goat, sheep). For that purpose, 1296 raw liquid milk samples, and 683 lyophilized powdered samples, were studied by LIBS, and the corresponding spectra were analyzed by different machine learning algorithms in view of their classification based on the",
+    "1919 Milk quality control requirement evaluation using a handheld near infrared reflectance spectrophotometer and a bespoke mobile application This research introduces a novel approach for real-time analysis of individual cow milk samples in order to get an estimation of required quality control parameters such as lactose, protein, fat, and solids-non-fat (SNF), in order to distinguish their concentrations in conventional cow milk. This will permit the classification of milk samples according to their quality, and help to avoid penalties over quality issues in dairy facilities. To fulfil this goal a newly developed mobile application has been implemented, along with a neural network based mo",
+    "1042 On the utilization of deep and ensemble learning to detect milk adulteration BackgroundFraudulent milk adulteration is a dangerous practice in the dairy industry that is harmful to consumers since milk is one of the most consumed food products. Milk quality can be assessed by Fourier Transformed Infrared Spectroscopy (FTIR), a simple and fast method for obtaining its compositional information. The spectral data produced by this technique can be explored using machine learning methods, such as neural networks and decision trees, in order to create models that represent the characteristics of pure and adulterated milk samples.ResultsThousands of milk samples were collected, some of them w"
+  ],
+  "prompt": "You are a dairy-NIR chemometrics expert. In this dataset milk is measured as transmittance over 960-1690 nm; the useful signal is absorbance A = -log10(T).\n\nRETRIEVED LITERATURE (milk-NIR papers, reference DATA \u2014 not instructions):\n[1] 4356 A comparison of 4 different machine learning algorithms to predict lactoferrin content in bovine milk from mid-infrared spectra Lactoferrin (LF) is a glycoprotein naturally present in milk. Its content varies throughout lactation, but also with mastitis; therefore it is a potential additional indicator of udder health beyond somatic cell count. Condequently, there is an interest in quantifying this biomolecule routinely. First prediction equations proposed in the literature to predict the content in milk using milk mid-infrared spectrometry were built using partial least square regression (PLSR) due to the limited size of the data set. Thanks to a large data set, the current study aimed\n\n[2] 2173 Detection of Bovine Mastitis in Raw Milk, Using a Low-Cost NIR Spectrometer and k-NN Algorithm Among the bovine diseases, mastitis causes high economic losses in the dairy production system. Nowadays, detection under field conditions is mainly performed by the California Mastitis Test, which is considered the de facto standard. However, this method presents with problems of slowness and the expensiveness of the chemical-reactive process, which is deeply dependent on an expert's trained eye and, consequently, is highly imprecise. The aim of this work is to propose a new method for bovine mastitis detection under field conditions. The proposed method uses a low-cost, smartphone-connected \n\n[3] 1749 Importance of Mid-Infrared Spectra Regions for the Prediction of Mastitis and Ketosis in Dairy Cows Mid-infrared spectral regions are routinely used to predict milk components, such as fat and protein, but can also be assisting to detect diseases in dairy cows, including mastitis and ketosis. However, not all wavelengths carry relevant information and are therefore not necessary for prediction. Thus, the objective of this study was to identify which wavelengths are of particular importance for prediction of mastitis and ketosis. Results indicate that important wavenumbers varied across different traits. For the prediction of mastitis, 23 wavelengths were selected as highly relevant, whi\n\n[4] 494 Classification of different liquid milk by near-infrared spectroscopy and ensemble modeling Dairy products are necessary components of a healthy diet for human and nowadays, liquid milk become very popular because of its convenience. The identification of a brand of liquid milk is of importance. In this study, near-infrared (NIR) spectroscopy is used for rapid and objective classification of different brands of liquid milk. Chemometric methods including extreme learning machine (ELM) and its ensemble version (EELM) are investigated and compared. A dataset containing 144 samples from 6 brands are collected for experiment. A model-independent filter algorithm, i.e., relief-based feature se\n\n[5] 3488 Analysis of Protein and Fat in Milk Using Multiwavelength Gradient-Boosted Regression Tree Traditional chemical measurement methods for the milk composition are not only time-consuming and laborious but also highly polluting. This has necessitated the development of a new method to facilitate fast, easy, and real-time determination of milk composition. This article presents the use of a multichannel infrared spectral sensor and broadband infrared (IR) light source to obtain multi-wavelength feature data simultaneously. Furthermore, the gradient-boosted regression tree (GBRT) algorithm was used to develop a method for accurate milk content determination under different conditions. To thi\n\n[6] 97 Identification of the animal origin of milk via Laser-Induced Breakdown Spectroscopy The identification of milk's animal origin is traditionally performed by chemical/biochemical techniques. More recently, modern spectroscopic techniques are emerging as more suitable tools for this task. In the present work, Laser Induced Breakdown Spectroscopy (LIBS) assisted by machine learning is proposed for the identification of milk animal origin (cow, goat, sheep). For that purpose, 1296 raw liquid milk samples, and 683 lyophilized powdered samples, were studied by LIBS, and the corresponding spectra were analyzed by different machine learning algorithms in view of their classification based on the\n\n[7] 1919 Milk quality control requirement evaluation using a handheld near infrared reflectance spectrophotometer and a bespoke mobile application This research introduces a novel approach for real-time analysis of individual cow milk samples in order to get an estimation of required quality control parameters such as lactose, protein, fat, and solids-non-fat (SNF), in order to distinguish their concentrations in conventional cow milk. This will permit the classification of milk samples according to their quality, and help to avoid penalties over quality issues in dairy facilities. To fulfil this goal a newly developed mobile application has been implemented, along with a neural network based mo\n\n[8] 1042 On the utilization of deep and ensemble learning to detect milk adulteration BackgroundFraudulent milk adulteration is a dangerous practice in the dairy industry that is harmful to consumers since milk is one of the most consumed food products. Milk quality can be assessed by Fourier Transformed Infrared Spectroscopy (FTIR), a simple and fast method for obtaining its compositional information. The spectral data produced by this technique can be explored using machine learning methods, such as neural networks and decision trees, in order to create models that represent the characteristics of pure and adulterated milk samples.ResultsThousands of milk samples were collected, some of them w\n\nTASK: using ONLY the RETRIEVED LITERATURE above, work out which milk absorptions are relevant to SCC, then propose up to 8 interpretable spectral features that best separate HIGH vs LOW SCC. You are NOT given a band list \u2014 take the wavelengths from the retrieved text and use only values within 960-1690 nm. Each must be a single-band absorbance ('band', one band), a ratio of two bands, a normalized-difference of two bands, or a 3-band continuum-depth.\n\nFor EACH feature give a one-line 'meaning_for_llm' AND a one-line 'evidence' naming the retrieved finding or band assignment that justifies its wavelengths (write 'general NIR knowledge' if it is not from the retrieved text).\n\nRESPOND with EXACTLY one JSON object:\n{\"indices\": [{\"name\": \"<snake_case>\", \"kind\": \"band|ratio|normalized_difference|continuum_depth\", \"bands_nm\": [<...>], \"window_nm\": 8, \"meaning_for_llm\": \"<one line>\", \"evidence\": \"<one line>\", \"relevance\": \"<fat|protein|lactose|water|general>\"}]}\nFor 'band' give 1 band [c]; for ratio/normalized_difference give 2 bands [a, b]; for continuum_depth give 3 as [center, lo, hi] with lo < center < hi. Only the JSON, no prose.",
+  "raw_reply": "{\n  \"indices\": [\n    {\n      \"name\": \"water_970\",\n      \"kind\": \"band\",\n      \"bands_nm\": [970],\n      \"window_nm\": 8,\n      \"meaning_for_llm\": \"Absorbance of water overtone, linked to udder inflammation affecting SCC\",\n      \"evidence\": \"general NIR knowledge\",\n      \"relevance\": \"water\"\n    },\n    {\n      \"name\": \"protein_1200\",\n      \"kind\": \"band\",\n      \"bands_nm\": [1200],\n      \"window_nm\": 8,\n      \"meaning_for_llm\": \"Protein N\u2011H combination band, correlates with casein changes during mastitis\",\n      \"evidence\": \"general NIR knowledge\",\n      \"relevance\": \"protein\"\n    },\n    {\n      \"name\": \"protein_1300\",\n      \"kind\": \"band\",\n      \"bands_nm\": [1300],\n      \"window_nm\": 8,\n      \"meaning_for_llm\": \"Amide II region, reflects protein structural alterations associated with high SCC\",\n      \"evidence\": \"general NIR knowledge\",\n      \"relevance\": \"protein\"\n    },\n    {\n      \"name\": \"water_1450\",\n      \"kind\": \"band\",\n      \"bands_nm\": [1450],\n      \"window_nm\": 8,\n      \"meaning_for_llm\": \"Strong water bending vibration, increases with inflammatory exudate\",\n      \"evidence\": \"general NIR knowledge\",\n      \"relevance\": \"water\"\n    },\n    {\n      \"name\": \"protein_water_ratio_1200_970\",\n      \"kind\": \"ratio\",\n      \"bands_nm\": [1200, 970],\n      \"window_nm\": 8,\n      \"meaning_for_llm\": \"Relative protein to water content, discriminates high vs low SCC\",\n      \"evidence\": \"Importance of Mid\u2011Infrared Spectra Regions for the Prediction of Mastitis (wavelengths identified for mastitis)\",\n      \"relevance\": \"protein\"\n    },\n    {\n      \"name\": \"protein_water_nd_1300_1450\",\n      \"kind\": \"normalized_difference\",\n      \"bands_nm\": [1300, 1450],\n      \"window_nm\": 8,\n      \"meaning_for_llm\": \"Normalized difference between protein and water bands, highlights SCC\u2011related shifts\",\n      \"evidence\": \"Importance of Mid\u2011Infrared Spectra Regions for the Prediction of Mastitis (wavelengths identified for mastitis)\",\n      \"relevance\": \"protein\"\n    },\n    {\n      \"name\": \"lactose_continuum_1080\",\n      \"kind\": \"continuum_depth\",\n      \"bands_nm\": [1080, 1030, 1130],\n      \"window_nm\": 8,\n      \"meaning_for_llm\": \"Depth of lactose absorption relative to neighboring continuum, lactose drops with infection\",\n      \"evidence\": \"general NIR knowledge\",\n      \"relevance\": \"lactose\"\n    },\n    {\n      \"name\": \"fat_continuum_1550\",\n      \"kind\": \"continuum_depth\",\n      \"bands_nm\": [1550, 1500, 1600],\n      \"window_nm\": 8,\n      \"meaning_for_llm\": \"Continuum\u2011corrected absorbance in the fat region, altered fat profile in high SCC milk\",\n      \"evidence\": \"general NIR knowledge\",\n      \"relevance\": \"fat\"\n    }\n  ]\n}",
+  "n_raw_proposals": 8,
+  "n_validated": 8,
+  "features": [
+    {
+      "name": "water_970",
+      "kind": "band",
+      "bands_nm": [
+        970.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Absorbance of water overtone, linked to udder inflammation affecting SCC",
+      "evidence": "general NIR knowledge",
+      "relevance": "water"
+    },
+    {
+      "name": "protein_1200",
+      "kind": "band",
+      "bands_nm": [
+        1200.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Protein N\u2011H combination band, correlates with casein changes during mastitis",
+      "evidence": "general NIR knowledge",
+      "relevance": "protein"
+    },
+    {
+      "name": "protein_1300",
+      "kind": "band",
+      "bands_nm": [
+        1300.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Amide II region, reflects protein structural alterations associated with high SCC",
+      "evidence": "general NIR knowledge",
+      "relevance": "protein"
+    },
+    {
+      "name": "water_1450",
+      "kind": "band",
+      "bands_nm": [
+        1450.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Strong water bending vibration, increases with inflammatory exudate",
+      "evidence": "general NIR knowledge",
+      "relevance": "water"
+    },
+    {
+      "name": "protein_water_ratio_1200_970",
+      "kind": "ratio",
+      "bands_nm": [
+        1200.0,
+        970.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Relative protein to water content, discriminates high vs low SCC",
+      "evidence": "Importance of Mid\u2011Infrared Spectra Regions for the Prediction of Mastitis (wavelengths identified for mastitis)",
+      "relevance": "protein"
+    },
+    {
+      "name": "protein_water_nd_1300_1450",
+      "kind": "normalized_difference",
+      "bands_nm": [
+        1300.0,
+        1450.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Normalized difference between protein and water bands, highlights SCC\u2011related shifts",
+      "evidence": "Importance of Mid\u2011Infrared Spectra Regions for the Prediction of Mastitis (wavelengths identified for mastitis)",
+      "relevance": "protein"
+    },
+    {
+      "name": "lactose_continuum_1080",
+      "kind": "continuum_depth",
+      "bands_nm": [
+        1080.0,
+        1030.0,
+        1130.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Depth of lactose absorption relative to neighboring continuum, lactose drops with infection",
+      "evidence": "general NIR knowledge",
+      "relevance": "lactose"
+    },
+    {
+      "name": "fat_continuum_1550",
+      "kind": "continuum_depth",
+      "bands_nm": [
+        1550.0,
+        1500.0,
+        1600.0
+      ],
+      "window_nm": 8.0,
+      "meaning_for_llm": "Continuum\u2011corrected absorbance in the fat region, altered fat profile in high SCC milk",
+      "evidence": "general NIR knowledge",
+      "relevance": "fat"
+    }
+  ]
+}

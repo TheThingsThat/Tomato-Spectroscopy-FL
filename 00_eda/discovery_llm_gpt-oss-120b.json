@@ -1,0 +1,134 @@
+{
+  "model": "gpt-oss-120b",
+  "llm_query_calls": 8,
+  "operator_stats": {
+    "llm_parsed": 40,
+    "fallback": 0,
+    "calls": 8
+  },
+  "n_discovered": 15,
+  "n_novel": 15,
+  "n_promoted": "14",
+  "rows": [
+    {
+      "describe": "curv(660,720,780)",
+      "fitness": 0.6968,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true
+    },
+    {
+      "describe": "depth(730;680,770)",
+      "fitness": 0.6957,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true
+    },
+    {
+      "describe": "ratio((R800-R970)/(R800+R970), (R680-R740)/(R680+R740))",
+      "fitness": 0.694,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true
+    },
+    {
+      "describe": "diff((R530-R570)/(R530+R570), depth(750;700,800))",
+      "fitness": 0.6907,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true
+    },
+    {
+      "describe": "diff((R800-R970)/(R800+R970), (R660-R710)/(R660+R710))",
+      "fitness": 0.6761,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true
+    },
+    {
+      "describe": "ratio(depth(970;950,990), depth(710;680,740))",
+      "fitness": 0.6739,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true
+    },
+    {
+      "describe": "ratio(depth(690;660,720), depth(970;950,990))",
+      "fitness": 0.6426,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true
+    },
+    {
+      "describe": "diff(depth(710;680,740), (R531-R570)/(R531+R570))",
+      "fitness": 0.6291,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true
+    },
+    {
+      "describe": "ratio(depth(510;470,560), depth(970;950,990))",
+      "fitness": 0.6242,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true
+    },
+    {
+      "describe": "ratio(curv(960,970,980), (R660-R720)/(R660+R720))",
+      "fitness": 0.6055,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true
+    },
+    {
+      "describe": "ratio(curv(660,690,730), curv(720,750,780))",
+      "fitness": 0.5846,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true
+    },
+    {
+      "describe": "ratio(curv(680,720,760), depth(970;950,990))",
+      "fitness": 0.5804,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true
+    },
+    {
+      "describe": "ratio((R820-R970)/(R820+R970), curv(800,860,920))",
+      "fitness": 0.5487,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true
+    },
+    {
+      "describe": "ratio(depth(720;680,760), curv(910,950,990))",
+      "fitness": 0.539,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true
+    },
+    {
+      "describe": "diff((R530-R570)/(R530+R570), curv(800,840,880))",
+      "fitness": 0.5351,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": false,
+      "grounded": true
+    }
+  ]
+}

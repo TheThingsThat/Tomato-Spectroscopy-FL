@@ -12,6 +12,7 @@ Reused essentially verbatim from C:/Users/ziyou.tian/Desktop/LLM-Federated-Learn
 
 from __future__ import annotations
 
+import hashlib
 import os
 from typing import Optional
 
@@ -85,13 +86,13 @@ class BlackBoxLLM:
         return self._ollama_chat(prompt) if self.provider == "ollama" else self._openai_chat(prompt)
 
     def _mock_complete(self, prompt: str) -> str:
-        # Deterministic stub: weakly correlated with the rendered features so the
-        # mock pipeline produces non-trivial (but meaningless) accuracy. Looks for
-        # a couple of NIR cues a real model might use; falls back to a hash bit.
-        low = prompt.lower()
-        if "answer:" in low:
-            low = low.split("answer:")[-1]
-        return "diseased" if (hash(prompt) & 1) else "healthy"
+        # A DETERMINISTIC stub. It does NOT read the features -- an earlier comment claimed
+        # it was "weakly correlated with the rendered features", but it never was, and it
+        # used hash(prompt) which is per-process salted (so "deterministic" was also false).
+        # Its only job is to let the pipeline run offline with ZERO live queries; the label
+        # it returns is meaningless and any accuracy from mock mode must not be reported.
+        h = int(hashlib.sha1(prompt.encode("utf-8")).hexdigest(), 16)
+        return "diseased" if (h & 1) else "healthy"
 
     def _ollama_chat(self, prompt: str) -> str:
         from ollama import chat

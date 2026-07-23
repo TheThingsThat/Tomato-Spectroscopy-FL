@@ -1,0 +1,70 @@
+{
+  "exp": "exp_023_nested_ensemble",
+  "members": {
+    "A": {
+      "kind": "plsda",
+      "model": "plsda",
+      "rep": "snv:bspline",
+      "hp": {
+        "n_comp": 12
+      }
+    },
+    "B": {
+      "kind": "plsda",
+      "model": "plsda",
+      "rep": "snv:bspline+smooth",
+      "hp": {
+        "n_comp": 16
+      }
+    }
+  },
+  "wa_grid": [
+    0.4,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.8
+  ],
+  "results": {
+    "milk": {
+      "cold": 0.7852,
+      "cold_std": 0.0,
+      "bar": 0.769,
+      "gap": 0.0162,
+      "beats": true,
+      "wa_hist": {
+        "0.4": 40,
+        "0.5": 0,
+        "0.55": 0,
+        "0.6": 0,
+        "0.65": 0,
+        "0.7": 0,
+        "0.8": 0
+      }
+    },
+    "tomato": {
+      "cold": 0.8655,
+      "cold_std": 0.0,
+      "bar": 0.889,
+      "gap": -0.0235,
+      "beats": false,
+      "wa_hist": {
+        "0.4": 5,
+        "0.5": 0,
+        "0.55": 0,
+        "0.6": 0,
+        "0.65": 0,
+        "0.7": 0,
+        "0.8": 15
+      }
+    },
+    "tomato_mcnemar_vs_classical": {
+      "classical_only": 21,
+      "ensemble_only": 11,
+      "p": 0.1116
+    }
+  },
+  "beats_both_honest": false
+}

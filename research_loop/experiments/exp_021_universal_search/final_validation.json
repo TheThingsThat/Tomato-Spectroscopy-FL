@@ -1,0 +1,48 @@
+{
+  "milk": {
+    "metric": "auc",
+    "bar": 0.769,
+    "universal_cold": 0.7877,
+    "universal_cold_auc": 0.7671,
+    "universal_cold_acc": 0.8194,
+    "universal_infed": 0.7526,
+    "corner_snv_bspline_cold": 0.7485,
+    "beats_classical": true,
+    "perfold_universal": {
+      "W1": 0.832,
+      "W2": 0.847,
+      "W3": 0.823,
+      "W4": 0.864,
+      "W5": 0.777,
+      "W6": 0.81,
+      "W7": 0.827,
+      "W8": 0.784
+    },
+    "mcnemar_vs_classical": {
+      "classical_only": 34,
+      "universal_only": 61,
+      "p": 0.0076
+    }
+  },
+  "tomato": {
+    "metric": "acc",
+    "bar": 0.889,
+    "universal_cold": 0.8677,
+    "universal_cold_auc": 0.9148,
+    "universal_cold_acc": 0.8588,
+    "universal_infed": 0.9319,
+    "corner_snv_bspline_cold": 0.8835,
+    "beats_classical": false,
+    "perfold_universal": {
+      "Tray1": 0.65,
+      "Tray3": 0.91,
+      "Tray4": 0.941,
+      "Tray5": 0.97
+    },
+    "mcnemar_vs_classical": {
+      "classical_only": 27,
+      "universal_only": 16,
+      "p": 0.1273
+    }
+  }
+}

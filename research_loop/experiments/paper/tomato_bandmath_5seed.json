@@ -1,0 +1,92 @@
+{
+  "exp": "exp_005_tomato_bandmath_llm",
+  "seeds": [
+    {
+      "seed": 0,
+      "n_features": 88,
+      "llm_bank_svm": 0.7274,
+      "bspline_svm": 0.8887,
+      "enum_bank_svm": 0.6842,
+      "mcnemar_p": 0.0,
+      "verdict": "classical genuinely better"
+    },
+    {
+      "seed": 1,
+      "n_features": 92,
+      "llm_bank_svm": 0.7345,
+      "bspline_svm": 0.8887,
+      "enum_bank_svm": 0.6676,
+      "mcnemar_p": 0.0,
+      "verdict": "classical genuinely better"
+    },
+    {
+      "seed": 2,
+      "n_features": 86,
+      "llm_bank_svm": 0.7505,
+      "bspline_svm": 0.8887,
+      "enum_bank_svm": 0.6653,
+      "mcnemar_p": 0.0,
+      "verdict": "classical genuinely better"
+    },
+    {
+      "seed": 3,
+      "n_features": 88,
+      "llm_bank_svm": 0.7251,
+      "bspline_svm": 0.8887,
+      "enum_bank_svm": 0.6653,
+      "mcnemar_p": 0.0,
+      "verdict": "classical genuinely better"
+    },
+    {
+      "seed": 4,
+      "n_features": 90,
+      "llm_bank_svm": 0.7277,
+      "bspline_svm": 0.8887,
+      "enum_bank_svm": 0.6674,
+      "mcnemar_p": 0.0,
+      "verdict": "classical genuinely better"
+    }
+  ],
+  "llm_bank_svm": {
+    "mean": 0.733,
+    "std": 0.0093,
+    "min": 0.7251,
+    "max": 0.7505,
+    "n": 5,
+    "per_seed": [
+      0.7274,
+      0.7345,
+      0.7505,
+      0.7251,
+      0.7277
+    ]
+  },
+  "bspline_svm": {
+    "mean": 0.8887,
+    "std": 0.0,
+    "min": 0.8887,
+    "max": 0.8887,
+    "n": 5,
+    "per_seed": [
+      0.8887,
+      0.8887,
+      0.8887,
+      0.8887,
+      0.8887
+    ]
+  },
+  "enum_bank_svm": {
+    "mean": 0.67,
+    "std": 0.0072,
+    "min": 0.6653,
+    "max": 0.6842,
+    "n": 5,
+    "per_seed": [
+      0.6842,
+      0.6676,
+      0.6653,
+      0.6653,
+      0.6674
+    ]
+  }
+}

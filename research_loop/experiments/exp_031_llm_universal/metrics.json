@@ -1,0 +1,25 @@
+{
+  "exp": "exp_031_llm_universal",
+  "model": "gpt-oss-120b",
+  "classical_smooth_universal": {
+    "milk": 0.788,
+    "tomato": 0.868
+  },
+  "results": {
+    "milk": {
+      "n_windows": 40,
+      "cold": 0.7817,
+      "metric": "auc",
+      "classical_smooth": 0.788,
+      "matches": true
+    },
+    "tomato": {
+      "n_windows": 40,
+      "cold": 0.8351,
+      "metric": "acc",
+      "classical_smooth": 0.868,
+      "matches": false
+    }
+  },
+  "llm_calls": 4
+}

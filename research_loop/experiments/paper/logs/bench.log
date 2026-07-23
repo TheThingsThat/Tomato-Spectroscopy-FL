@@ -1,0 +1,275 @@
+########## BENCH tomato bspline  07:43:15 ##########
+=== exp_020 benchmark task=tomato rep=bspline (10 feats) primary=acc, 5 seeds ===
+  logistic_l2        cold_acc=0.862±0.000 cold_auc=0.927 infed_acc=0.925 infed_auc=0.958  [0s]  primary=0.862
+  logistic_l1        cold_acc=0.848±0.000 cold_auc=0.920 infed_acc=0.921 infed_auc=0.957  [0s]  primary=0.848
+  ridge              cold_acc=0.881±0.000 cold_auc=0.957 infed_acc=0.930 infed_auc=0.965  [0s]  primary=0.881
+  svm_linear         cold_acc=0.889±0.000 cold_auc=0.943 infed_acc=0.929 infed_auc=0.960  [0s]  primary=0.889
+  svm_rbf            cold_acc=0.727±0.000 cold_auc=0.790 infed_acc=0.899 infed_auc=0.964  [0s]  primary=0.727
+  knn                cold_acc=0.644±0.000 cold_auc=0.683 infed_acc=0.855 infed_auc=0.931  [0s]  primary=0.644
+  lda                cold_acc=0.885±0.000 cold_auc=0.960 infed_acc=0.926 infed_auc=0.967  [0s]  primary=0.885
+  qda                cold_acc=0.724±0.000 cold_auc=0.713 infed_acc=0.903 infed_auc=0.925  [0s]  primary=0.724
+  gaussian_nb        cold_acc=0.545±0.000 cold_auc=0.571 infed_acc=0.723 infed_auc=0.796  [0s]  primary=0.545
+  plsda              cold_acc=0.878±0.000 cold_auc=0.958 infed_acc=0.929 infed_auc=0.968  [0s]  primary=0.878
+  rf                 cold_acc=0.615±0.004 cold_auc=0.660 infed_acc=0.871 infed_auc=0.940  [14s]  primary=0.615
+  extra_trees        cold_acc=0.641±0.006 cold_auc=0.665 infed_acc=0.875 infed_auc=0.943  [12s]  primary=0.641
+  gradient_boosting  cold_acc=0.662±0.004 cold_auc=0.709 infed_acc=0.889 infed_auc=0.947  [4s]  primary=0.662
+  hgb                cold_acc=0.651±0.000 cold_auc=0.700 infed_acc=0.877 infed_auc=0.941  [4s]  primary=0.651
+  adaboost           cold_acc=0.673±0.000 cold_auc=0.726 infed_acc=0.894 infed_auc=0.939  [9s]  primary=0.673
+  mlp_torch          cold_acc=0.762±0.028 cold_auc=0.816 infed_acc=0.921 infed_auc=0.968  [18s]  primary=0.762
+  cnn1d_torch        cold_acc=0.671±0.009 cold_auc=0.746 infed_acc=0.895 infed_auc=0.957  [30s]  primary=0.671
+ranked by cold_acc: [('svm_linear', 0.8887), ('lda', 0.8848), ('ridge', 0.8808), ('plsda', 0.8784), ('logistic_l2', 0.8622)]
+JSON -> C:\Users\ziyou.tian\Desktop\Tomato Data FL\research_loop\experiments\exp_020_model_benchmark\bench_tomato_bspline.json
+########## BENCH milk bspline  07:44:50 ##########
+=== exp_020 benchmark task=milk rep=bspline (10 feats) primary=auc, 5 seeds ===
+  logistic_l2        cold_acc=0.797±0.000 cold_auc=0.701 infed_acc=0.799 infed_auc=0.667  [0s]  primary=0.701
+  logistic_l1        cold_acc=0.793±0.000 cold_auc=0.683 infed_acc=0.796 infed_auc=0.647  [0s]  primary=0.683
+  ridge              cold_acc=0.808±0.000 cold_auc=0.717 infed_acc=0.807 infed_auc=0.681  [0s]  primary=0.717
+  svm_linear         cold_acc=0.796±0.000 cold_auc=0.511 infed_acc=0.798 infed_auc=0.476  [2s]  primary=0.511
+  svm_rbf            cold_acc=0.803±0.000 cold_auc=0.702 infed_acc=0.800 infed_auc=0.694  [2s]  primary=0.702
+  knn                cold_acc=0.778±0.000 cold_auc=0.666 infed_acc=0.783 infed_auc=0.679  [0s]  primary=0.666
+  lda                cold_acc=0.808±0.000 cold_auc=0.718 infed_acc=0.806 infed_auc=0.682  [0s]  primary=0.718
+  qda                cold_acc=0.800±0.000 cold_auc=0.711 infed_acc=0.804 infed_auc=0.685  [0s]  primary=0.711
+  gaussian_nb        cold_acc=0.713±0.000 cold_auc=0.657 infed_acc=0.701 infed_auc=0.629  [0s]  primary=0.657
+  plsda              cold_acc=0.806±0.000 cold_auc=0.720 infed_acc=0.810 infed_auc=0.683  [0s]  primary=0.720
+  rf                 cold_acc=0.788±0.003 cold_auc=0.668 infed_acc=0.775 infed_auc=0.657  [32s]  primary=0.668
+  extra_trees        cold_acc=0.774±0.002 cold_auc=0.661 infed_acc=0.772 infed_auc=0.665  [25s]  primary=0.661
+  gradient_boosting  cold_acc=0.795±0.002 cold_auc=0.692 infed_acc=0.785 infed_auc=0.662  [16s]  primary=0.692
+  hgb                cold_acc=0.778±0.000 cold_auc=0.660 infed_acc=0.754 infed_auc=0.634  [11s]  primary=0.660
+  adaboost           cold_acc=0.782±0.000 cold_auc=0.705 infed_acc=0.796 infed_auc=0.687  [23s]  primary=0.705
+  mlp_torch          cold_acc=0.633±0.032 cold_auc=0.714 infed_acc=0.640 infed_auc=0.695  [75s]  primary=0.714
+  cnn1d_torch        cold_acc=0.663±0.015 cold_auc=0.715 infed_acc=0.654 infed_auc=0.684  [103s]  primary=0.715
+ranked by cold_auc: [('plsda', 0.72), ('lda', 0.7179), ('ridge', 0.7172), ('cnn1d_torch', 0.7147), ('mlp_torch', 0.714)]
+JSON -> C:\Users\ziyou.tian\Desktop\Tomato Data FL\research_loop\experiments\exp_020_model_benchmark\bench_milk_bspline.json
+########## BENCH tomato raw  07:49:46 ##########
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 0 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 0 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 0 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 0 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 0 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 0 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 0 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 0 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 0 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 0 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 0 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 0 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 0 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 0 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 0 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 0 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 0 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 0 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 0 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 0 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 0 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 0 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 0 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 0 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 0 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+=== exp_020 benchmark task=tomato rep=raw (300 feats) primary=acc, 5 seeds ===
+  logistic_l2        cold_acc=0.803±0.000 cold_auc=0.885 infed_acc=0.922 infed_auc=0.979  [0s]  primary=0.803
+  logistic_l1        cold_acc=0.775±0.001 cold_auc=0.848 infed_acc=0.919 infed_auc=0.964  [0s]  primary=0.775
+  ridge              cold_acc=0.818±0.000 cold_auc=0.916 infed_acc=0.928 infed_auc=0.979  [0s]  primary=0.818
+  svm_linear         cold_acc=0.818±0.000 cold_auc=0.896 infed_acc=0.921 infed_auc=0.975  [0s]  primary=0.818
+  svm_rbf            cold_acc=0.631±0.000 cold_auc=0.694 infed_acc=0.844 infed_auc=0.922  [0s]  primary=0.631
+  knn                cold_acc=0.520±0.000 cold_auc=0.564 infed_acc=0.729 infed_auc=0.815  [2s]  primary=0.520
+  lda                cold_acc=0.706±0.000 cold_auc=0.759 infed_acc=0.766 infed_auc=0.804  [1s]  primary=0.706
+  qda                cold_acc=0.683±0.000 cold_auc=0.684 infed_acc=0.553 infed_auc=0.942  [2s]  primary=0.683
+  gaussian_nb        cold_acc=0.385±0.000 cold_auc=0.436 infed_acc=0.644 infed_auc=0.719  [0s]  primary=0.385
+  plsda              cold_acc=0.853±0.000 cold_auc=0.925 infed_acc=0.921 infed_auc=0.973  [0s]  primary=0.853
+  rf                 cold_acc=0.584±0.002 cold_auc=0.612 infed_acc=0.797 infed_auc=0.874  [15s]  primary=0.584
+  extra_trees        cold_acc=0.568±0.004 cold_auc=0.603 infed_acc=0.783 infed_auc=0.872  [12s]  primary=0.568
+  gradient_boosting  cold_acc=0.599±0.004 cold_auc=0.627 infed_acc=0.797 infed_auc=0.877  [71s]  primary=0.599
+  hgb                cold_acc=0.627±0.000 cold_auc=0.657 infed_acc=0.817 infed_auc=0.887  [18s]  primary=0.627
+  adaboost           cold_acc=0.606±0.000 cold_auc=0.676 infed_acc=0.817 infed_auc=0.882  [60s]  primary=0.606
+  mlp_torch          cold_acc=0.753±0.015 cold_auc=0.825 infed_acc=0.911 infed_auc=0.975  [17s]  primary=0.753
+  cnn1d_torch        cold_acc=0.702±0.023 cold_auc=0.757 infed_acc=0.902 infed_auc=0.960  [50s]  primary=0.702
+ranked by cold_acc: [('plsda', 0.8533), ('ridge', 0.8184), ('svm_linear', 0.8175), ('logistic_l2', 0.8029), ('logistic_l1', 0.7754)]
+JSON -> C:\Users\ziyou.tian\Desktop\Tomato Data FL\research_loop\experiments\exp_020_model_benchmark\bench_tomato_raw.json
+########## BENCH milk raw  07:54:00 ##########
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+C:\Users\ziyou.tian\Desktop\Tomato Data FL\.venv-nvflare\lib\site-packages\sklearn\discriminant_analysis.py:1024: LinAlgWarning: The covariance matrix of class 1 is not full rank. Increasing the value of parameter `reg_param` might help reducing the collinearity.
+  warnings.warn(
+=== exp_020 benchmark task=milk rep=raw (256 feats) primary=auc, 5 seeds ===
+  logistic_l2        cold_acc=0.796±0.000 cold_auc=0.672 infed_acc=0.798 infed_auc=0.664  [1s]  primary=0.672
+  logistic_l1        cold_acc=0.794±0.000 cold_auc=0.645 infed_acc=0.798 infed_auc=0.612  [5s]  primary=0.645
+  ridge              cold_acc=0.802±0.000 cold_auc=0.676 infed_acc=0.805 infed_auc=0.667  [0s]  primary=0.676
+  svm_linear         cold_acc=0.796±0.000 cold_auc=0.687 infed_acc=0.798 infed_auc=0.675  [81s]  primary=0.687
+  svm_rbf            cold_acc=0.802±0.000 cold_auc=0.625 infed_acc=0.800 infed_auc=0.629  [4s]  primary=0.625
+  knn                cold_acc=0.786±0.000 cold_auc=0.602 infed_acc=0.793 infed_auc=0.604  [3s]  primary=0.602
+  lda                cold_acc=0.717±0.000 cold_auc=0.656 infed_acc=0.747 infed_auc=0.686  [3s]  primary=0.656
+  qda                cold_acc=0.796±0.000 cold_auc=0.664 infed_acc=0.798 infed_auc=0.654  [5s]  primary=0.664
+  gaussian_nb        cold_acc=0.618±0.000 cold_auc=0.618 infed_acc=0.590 infed_auc=0.571  [0s]  primary=0.618
+  plsda              cold_acc=0.799±0.000 cold_auc=0.660 infed_acc=0.805 infed_auc=0.658  [0s]  primary=0.660
+  rf                 cold_acc=0.784±0.002 cold_auc=0.607 infed_acc=0.777 infed_auc=0.601  [43s]  primary=0.607
+  extra_trees        cold_acc=0.764±0.002 cold_auc=0.604 infed_acc=0.755 infed_auc=0.605  [26s]  primary=0.604
+  gradient_boosting  cold_acc=0.783±0.002 cold_auc=0.573 infed_acc=0.778 infed_auc=0.595  [297s]  primary=0.573
+  hgb                cold_acc=0.781±0.000 cold_auc=0.579 infed_acc=0.763 infed_auc=0.576  [82s]  primary=0.579
+  adaboost           cold_acc=0.804±0.000 cold_auc=0.602 infed_acc=0.800 infed_auc=0.624  [231s]  primary=0.602
+  mlp_torch          cold_acc=0.666±0.020 cold_auc=0.677 infed_acc=0.665 infed_auc=0.659  [72s]  primary=0.677
+  cnn1d_torch        cold_acc=0.648±0.012 cold_auc=0.639 infed_acc=0.653 infed_auc=0.629  [234s]  primary=0.639
+ranked by cold_auc: [('svm_linear', 0.6868), ('mlp_torch', 0.6772), ('ridge', 0.6762), ('logistic_l2', 0.6724), ('qda', 0.6645)]
+JSON -> C:\Users\ziyou.tian\Desktop\Tomato Data FL\research_loop\experiments\exp_020_model_benchmark\bench_milk_raw.json
+########## ALL BENCHMARKS DONE 08:12:10 ##########

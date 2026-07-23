@@ -1,0 +1,603 @@
+{
+  "exp": "exp_021_universal_search",
+  "tag": "round9",
+  "bars": {
+    "milk": {
+      "cold": 0.769,
+      "infed": 0.75,
+      "metric": "auc"
+    },
+    "tomato": {
+      "cold": 0.889,
+      "infed": 0.929,
+      "metric": "acc"
+    }
+  },
+  "results": [
+    {
+      "spec": {
+        "name": "plsda12_snv:bspline+smooth+wavelet",
+        "kind": "plsda",
+        "model": "plsda",
+        "rep": "snv:bspline+smooth+wavelet",
+        "hp": {
+          "n_comp": 12
+        }
+      },
+      "milk": {
+        "cold": 0.7097,
+        "cold_std": 0.0,
+        "infed": 0.6812,
+        "infed_std": 0.0236,
+        "metric": "auc"
+      },
+      "tomato": {
+        "cold": 0.7881,
+        "cold_std": 0.0,
+        "infed": 0.9191,
+        "infed_std": 0.0231,
+        "metric": "acc"
+      },
+      "milk_cold_gap": -0.0593,
+      "tomato_cold_gap": -0.1009,
+      "universal_cold_min_gap": -0.1009,
+      "beats_both_cold": false,
+      "sec": 1.0
+    },
+    {
+      "spec": {
+        "name": "plsda16_snv:wavelet",
+        "kind": "plsda",
+        "model": "plsda",
+        "rep": "snv:wavelet",
+        "hp": {
+          "n_comp": 16
+        }
+      },
+      "milk": {
+        "cold": 0.702,
+        "cold_std": 0.0,
+        "infed": 0.698,
+        "infed_std": 0.0249,
+        "metric": "auc"
+      },
+      "tomato": {
+        "cold": 0.7855,
+        "cold_std": 0.0,
+        "infed": 0.8936,
+        "infed_std": 0.0155,
+        "metric": "acc"
+      },
+      "milk_cold_gap": -0.067,
+      "tomato_cold_gap": -0.1035,
+      "universal_cold_min_gap": -0.1035,
+      "beats_both_cold": false,
+      "sec": 1.2
+    },
+    {
+      "spec": {
+        "name": "plsda16_snv:bspline+wavelet",
+        "kind": "plsda",
+        "model": "plsda",
+        "rep": "snv:bspline+wavelet",
+        "hp": {
+          "n_comp": 16
+        }
+      },
+      "milk": {
+        "cold": 0.7036,
+        "cold_std": 0.0,
+        "infed": 0.6982,
+        "infed_std": 0.024,
+        "metric": "auc"
+      },
+      "tomato": {
+        "cold": 0.7849,
+        "cold_std": 0.0,
+        "infed": 0.8965,
+        "infed_std": 0.0146,
+        "metric": "acc"
+      },
+      "milk_cold_gap": -0.0654,
+      "tomato_cold_gap": -0.1041,
+      "universal_cold_min_gap": -0.1041,
+      "beats_both_cold": false,
+      "sec": 1.3
+    },
+    {
+      "spec": {
+        "name": "plsda16_snv:bspline+smooth+wavelet",
+        "kind": "plsda",
+        "model": "plsda",
+        "rep": "snv:bspline+smooth+wavelet",
+        "hp": {
+          "n_comp": 16
+        }
+      },
+      "milk": {
+        "cold": 0.7089,
+        "cold_std": 0.0,
+        "infed": 0.7043,
+        "infed_std": 0.0251,
+        "metric": "auc"
+      },
+      "tomato": {
+        "cold": 0.7833,
+        "cold_std": 0.0,
+        "infed": 0.8965,
+        "infed_std": 0.0146,
+        "metric": "acc"
+      },
+      "milk_cold_gap": -0.0601,
+      "tomato_cold_gap": -0.1057,
+      "universal_cold_min_gap": -0.1057,
+      "beats_both_cold": false,
+      "sec": 1.2
+    },
+    {
+      "spec": {
+        "name": "plsda12_snv:bspline+wavelet",
+        "kind": "plsda",
+        "model": "plsda",
+        "rep": "snv:bspline+wavelet",
+        "hp": {
+          "n_comp": 12
+        }
+      },
+      "milk": {
+        "cold": 0.7065,
+        "cold_std": 0.0,
+        "infed": 0.6786,
+        "infed_std": 0.0243,
+        "metric": "auc"
+      },
+      "tomato": {
+        "cold": 0.7801,
+        "cold_std": 0.0,
+        "infed": 0.9177,
+        "infed_std": 0.0213,
+        "metric": "acc"
+      },
+      "milk_cold_gap": -0.0625,
+      "tomato_cold_gap": -0.1089,
+      "universal_cold_min_gap": -0.1089,
+      "beats_both_cold": false,
+      "sec": 1.1
+    },
+    {
+      "spec": {
+        "name": "plsda12_bspline+wavelet",
+        "kind": "plsda",
+        "model": "plsda",
+        "rep": "bspline+wavelet",
+        "hp": {
+          "n_comp": 12
+        }
+      },
+      "milk": {
+        "cold": 0.6863,
+        "cold_std": 0.0,
+        "infed": 0.6678,
+        "infed_std": 0.032,
+        "metric": "auc"
+      },
+      "tomato": {
+        "cold": 0.7776,
+        "cold_std": 0.0,
+        "infed": 0.905,
+        "infed_std": 0.0279,
+        "metric": "acc"
+      },
+      "milk_cold_gap": -0.0827,
+      "tomato_cold_gap": -0.1114,
+      "universal_cold_min_gap": -0.1114,
+      "beats_both_cold": false,
+      "sec": 0.8
+    },
+    {
+      "spec": {
+        "name": "plsda12_snv:wavelet",
+        "kind": "plsda",
+        "model": "plsda",
+        "rep": "snv:wavelet",
+        "hp": {
+          "n_comp": 12
+        }
+      },
+      "milk": {
+        "cold": 0.7061,
+        "cold_std": 0.0,
+        "infed": 0.6769,
+        "infed_std": 0.0246,
+        "metric": "auc"
+      },
+      "tomato": {
+        "cold": 0.7742,
+        "cold_std": 0.0,
+        "infed": 0.9149,
+        "infed_std": 0.0196,
+        "metric": "acc"
+      },
+      "milk_cold_gap": -0.0629,
+      "tomato_cold_gap": -0.1148,
+      "universal_cold_min_gap": -0.1148,
+      "beats_both_cold": false,
+      "sec": 0.8
+    },
+    {
+      "spec": {
+        "name": "plsda16_bspline+wavelet",
+        "kind": "plsda",
+        "model": "plsda",
+        "rep": "bspline+wavelet",
+        "hp": {
+          "n_comp": 16
+        }
+      },
+      "milk": {
+        "cold": 0.701,
+        "cold_std": 0.0,
+        "infed": 0.6892,
+        "infed_std": 0.0297,
+        "metric": "auc"
+      },
+      "tomato": {
+        "cold": 0.7733,
+        "cold_std": 0.0,
+        "infed": 0.8809,
+        "infed_std": 0.0176,
+        "metric": "acc"
+      },
+      "milk_cold_gap": -0.068,
+      "tomato_cold_gap": -0.1157,
+      "universal_cold_min_gap": -0.1157,
+      "beats_both_cold": false,
+      "sec": 1.5
+    },
+    {
+      "spec": {
+        "name": "plsda20_snv:bspline+smooth+wavelet",
+        "kind": "plsda",
+        "model": "plsda",
+        "rep": "snv:bspline+smooth+wavelet",
+        "hp": {
+          "n_comp": 20
+        }
+      },
+      "milk": {
+        "cold": 0.7147,
+        "cold_std": 0.0,
+        "infed": 0.708,
+        "infed_std": 0.0206,
+        "metric": "auc"
+      },
+      "tomato": {
+        "cold": 0.7696,
+        "cold_std": 0.0,
+        "infed": 0.878,
+        "infed_std": 0.0207,
+        "metric": "acc"
+      },
+      "milk_cold_gap": -0.0543,
+      "tomato_cold_gap": -0.1194,
+      "universal_cold_min_gap": -0.1194,
+      "beats_both_cold": false,
+      "sec": 1.4
+    },
+    {
+      "spec": {
+        "name": "plsda20_snv:wavelet",
+        "kind": "plsda",
+        "model": "plsda",
+        "rep": "snv:wavelet",
+        "hp": {
+          "n_comp": 20
+        }
+      },
+      "milk": {
+        "cold": 0.7062,
+        "cold_std": 0.0,
+        "infed": 0.6973,
+        "infed_std": 0.0215,
+        "metric": "auc"
+      },
+      "tomato": {
+        "cold": 0.7648,
+        "cold_std": 0.0,
+        "infed": 0.8794,
+        "infed_std": 0.0246,
+        "metric": "acc"
+      },
+      "milk_cold_gap": -0.0628,
+      "tomato_cold_gap": -0.1242,
+      "universal_cold_min_gap": -0.1242,
+      "beats_both_cold": false,
+      "sec": 1.5
+    },
+    {
+      "spec": {
+        "name": "plsda20_snv:bspline+wavelet",
+        "kind": "plsda",
+        "model": "plsda",
+        "rep": "snv:bspline+wavelet",
+        "hp": {
+          "n_comp": 20
+        }
+      },
+      "milk": {
+        "cold": 0.7064,
+        "cold_std": 0.0,
+        "infed": 0.6989,
+        "infed_std": 0.0222,
+        "metric": "auc"
+      },
+      "tomato": {
+        "cold": 0.7622,
+        "cold_std": 0.0,
+        "infed": 0.878,
+        "infed_std": 0.0235,
+        "metric": "acc"
+      },
+      "milk_cold_gap": -0.0626,
+      "tomato_cold_gap": -0.1268,
+      "universal_cold_min_gap": -0.1268,
+      "beats_both_cold": false,
+      "sec": 1.6
+    },
+    {
+      "spec": {
+        "name": "plsda12_wavelet",
+        "kind": "plsda",
+        "model": "plsda",
+        "rep": "wavelet",
+        "hp": {
+          "n_comp": 12
+        }
+      },
+      "milk": {
+        "cold": 0.6867,
+        "cold_std": 0.0,
+        "infed": 0.6672,
+        "infed_std": 0.0324,
+        "metric": "auc"
+      },
+      "tomato": {
+        "cold": 0.7608,
+        "cold_std": 0.0,
+        "infed": 0.9092,
+        "infed_std": 0.0222,
+        "metric": "acc"
+      },
+      "milk_cold_gap": -0.0823,
+      "tomato_cold_gap": -0.1282,
+      "universal_cold_min_gap": -0.1282,
+      "beats_both_cold": false,
+      "sec": 1.1
+    },
+    {
+      "spec": {
+        "name": "plsda16_wavelet",
+        "kind": "plsda",
+        "model": "plsda",
+        "rep": "wavelet",
+        "hp": {
+          "n_comp": 16
+        }
+      },
+      "milk": {
+        "cold": 0.6995,
+        "cold_std": 0.0,
+        "infed": 0.6889,
+        "infed_std": 0.03,
+        "metric": "auc"
+      },
+      "tomato": {
+        "cold": 0.756,
+        "cold_std": 0.0,
+        "infed": 0.8837,
+        "infed_std": 0.0124,
+        "metric": "acc"
+      },
+      "milk_cold_gap": -0.0695,
+      "tomato_cold_gap": -0.133,
+      "universal_cold_min_gap": -0.133,
+      "beats_both_cold": false,
+      "sec": 1.0
+    },
+    {
+      "spec": {
+        "name": "plsda20_bspline+wavelet",
+        "kind": "plsda",
+        "model": "plsda",
+        "rep": "bspline+wavelet",
+        "hp": {
+          "n_comp": 20
+        }
+      },
+      "milk": {
+        "cold": 0.6996,
+        "cold_std": 0.0,
+        "infed": 0.6885,
+        "infed_std": 0.0279,
+        "metric": "auc"
+      },
+      "tomato": {
+        "cold": 0.74,
+        "cold_std": 0.0,
+        "infed": 0.8681,
+        "infed_std": 0.0322,
+        "metric": "acc"
+      },
+      "milk_cold_gap": -0.0694,
+      "tomato_cold_gap": -0.149,
+      "universal_cold_min_gap": -0.149,
+      "beats_both_cold": false,
+      "sec": 1.6
+    },
+    {
+      "spec": {
+        "name": "plsda20_wavelet",
+        "kind": "plsda",
+        "model": "plsda",
+        "rep": "wavelet",
+        "hp": {
+          "n_comp": 20
+        }
+      },
+      "milk": {
+        "cold": 0.6984,
+        "cold_std": 0.0,
+        "infed": 0.6875,
+        "infed_std": 0.028,
+        "metric": "auc"
+      },
+      "tomato": {
+        "cold": 0.7331,
+        "cold_std": 0.0,
+        "infed": 0.8624,
+        "infed_std": 0.0293,
+        "metric": "acc"
+      },
+      "milk_cold_gap": -0.0706,
+      "tomato_cold_gap": -0.1559,
+      "universal_cold_min_gap": -0.1559,
+      "beats_both_cold": false,
+      "sec": 1.4
+    },
+    {
+      "spec": {
+        "name": "lda_snv:wavelet",
+        "kind": "sklearn",
+        "model": "lda",
+        "rep": "snv:wavelet"
+      },
+      "milk": {
+        "cold": 0.6646,
+        "cold_std": 0.0,
+        "infed": 0.6844,
+        "infed_std": 0.0203,
+        "metric": "auc"
+      },
+      "tomato": {
+        "cold": 0.7078,
+        "cold_std": 0.0,
+        "infed": 0.7943,
+        "infed_std": 0.0237,
+        "metric": "acc"
+      },
+      "milk_cold_gap": -0.1044,
+      "tomato_cold_gap": -0.1812,
+      "universal_cold_min_gap": -0.1812,
+      "beats_both_cold": false,
+      "sec": 64.3
+    },
+    {
+      "spec": {
+        "name": "lda_bspline+wavelet",
+        "kind": "sklearn",
+        "model": "lda",
+        "rep": "bspline+wavelet"
+      },
+      "milk": {
+        "cold": 0.659,
+        "cold_std": 0.0,
+        "infed": 0.6826,
+        "infed_std": 0.0224,
+        "metric": "auc"
+      },
+      "tomato": {
+        "cold": 0.6978,
+        "cold_std": 0.0,
+        "infed": 0.7745,
+        "infed_std": 0.0207,
+        "metric": "acc"
+      },
+      "milk_cold_gap": -0.11,
+      "tomato_cold_gap": -0.1912,
+      "universal_cold_min_gap": -0.1912,
+      "beats_both_cold": false,
+      "sec": 66.3
+    },
+    {
+      "spec": {
+        "name": "lda_wavelet",
+        "kind": "sklearn",
+        "model": "lda",
+        "rep": "wavelet"
+      },
+      "milk": {
+        "cold": 0.659,
+        "cold_std": 0.0,
+        "infed": 0.6826,
+        "infed_std": 0.0224,
+        "metric": "auc"
+      },
+      "tomato": {
+        "cold": 0.6941,
+        "cold_std": 0.0,
+        "infed": 0.7844,
+        "infed_std": 0.0146,
+        "metric": "acc"
+      },
+      "milk_cold_gap": -0.11,
+      "tomato_cold_gap": -0.1949,
+      "universal_cold_min_gap": -0.1949,
+      "beats_both_cold": false,
+      "sec": 65.2
+    },
+    {
+      "spec": {
+        "name": "lda_snv:bspline+wavelet",
+        "kind": "sklearn",
+        "model": "lda",
+        "rep": "snv:bspline+wavelet"
+      },
+      "milk": {
+        "cold": 0.6646,
+        "cold_std": 0.0,
+        "infed": 0.6844,
+        "infed_std": 0.0203,
+        "metric": "auc"
+      },
+      "tomato": {
+        "cold": 0.693,
+        "cold_std": 0.0,
+        "infed": 0.7745,
+        "infed_std": 0.023,
+        "metric": "acc"
+      },
+      "milk_cold_gap": -0.1044,
+      "tomato_cold_gap": -0.196,
+      "universal_cold_min_gap": -0.196,
+      "beats_both_cold": false,
+      "sec": 65.9
+    },
+    {
+      "spec": {
+        "name": "lda_snv:bspline+smooth+wavelet",
+        "kind": "sklearn",
+        "model": "lda",
+        "rep": "snv:bspline+smooth+wavelet"
+      },
+      "milk": {
+        "cold": 0.6646,
+        "cold_std": 0.0,
+        "infed": 0.6844,
+        "infed_std": 0.0203,
+        "metric": "auc"
+      },
+      "tomato": {
+        "cold": 0.693,
+        "cold_std": 0.0,
+        "infed": 0.7745,
+        "infed_std": 0.023,
+        "metric": "acc"
+      },
+      "milk_cold_gap": -0.1044,
+      "tomato_cold_gap": -0.196,
+      "universal_cold_min_gap": -0.196,
+      "beats_both_cold": false,
+      "sec": 74.1
+    }
+  ]
+}

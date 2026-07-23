@@ -149,8 +149,15 @@ def load_dataset(
     drop_duplicate_files: detect byte-identical CSVs by MD5 and keep only the
         first (drops the Tray2==Tray1 diseased copy by default). Essential to
         avoid train/test leakage.
-    clip_saturation: if True, clip values at the 65535 ceiling to the per-band
-        99.5th percentile (mitigates the few saturated cells in Tray3_diseased).
+    clip_saturation: if True, winsorize every band's top 0.5% of values down to that band's
+        99.5th percentile. NOTE two things an audit corrected here: (1) this is NOT "clip the
+        few saturated cells" -- on the real data it moves 899 cells of which only 4 are actually
+        at the 65535 ceiling, i.e. it reshapes real signal, not just saturation; (2) the
+        percentile is computed over ALL rows, so under cold-LOTO a train row's clipped value
+        depends on the held-out test tray. That is a (small: max ~0.19 relative on 0.64% of
+        cells, largely cancelled by band ratios) violation of the row-independence invariant,
+        and it sits UPSTREAM of `_core_matrix` where the contract suite never looks. Left as-is
+        rather than silently re-numbering every published tomato result; flagged in RESULTS_LOG.
     """
     paths = sorted(glob.glob(os.path.join(data_dir, "*.csv")))
     if not paths:

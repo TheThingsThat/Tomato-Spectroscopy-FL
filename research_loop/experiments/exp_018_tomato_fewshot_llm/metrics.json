@@ -1,0 +1,60 @@
+{
+  "exp": "exp_018_tomato_fewshot_llm",
+  "protocol": "RELAXED few-shot FL (k=10 target labels)",
+  "note": "NOT the frozen zero-label cold-LOTO; does not overturn the frozen-protocol negative",
+  "classical_fewshot_ref": {
+    "cold": 0.9037,
+    "infed": 0.9404
+  },
+  "rows": [
+    {
+      "pipeline": "classical bspline (few-shot)",
+      "cold": 0.9037,
+      "infed": 0.9404,
+      "perfold": {
+        "Tray1": 0.849,
+        "Tray3": 0.865,
+        "Tray4": 0.957,
+        "Tray5": 0.944
+      },
+      "beats_classical_both": false
+    },
+    {
+      "pipeline": "concept-correct bspline (few-shot)",
+      "cold": 0.9037,
+      "infed": 0.9404,
+      "perfold": {
+        "Tray1": 0.849,
+        "Tray3": 0.865,
+        "Tray4": 0.957,
+        "Tray5": 0.944
+      },
+      "beats_classical_both": false
+    },
+    {
+      "pipeline": "LLM-emittable gauss (few-shot)",
+      "cold": 0.8753,
+      "infed": 0.9369,
+      "perfold": {
+        "Tray1": 0.711,
+        "Tray3": 0.896,
+        "Tray4": 0.958,
+        "Tray5": 0.937
+      },
+      "beats_classical_both": false
+    },
+    {
+      "pipeline": "concept-correct gauss (few-shot)",
+      "cold": 0.8753,
+      "infed": 0.9369,
+      "perfold": {
+        "Tray1": 0.711,
+        "Tray3": 0.896,
+        "Tray4": 0.958,
+        "Tray5": 0.937
+      },
+      "beats_classical_both": false
+    }
+  ],
+  "llm_beats_classical_both": []
+}

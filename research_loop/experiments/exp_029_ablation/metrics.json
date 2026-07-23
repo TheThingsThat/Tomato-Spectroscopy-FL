@@ -1,0 +1,61 @@
+{
+  "exp": "exp_029_ablation",
+  "rows": [
+    {
+      "snv": false,
+      "smooth": false,
+      "head": "plsda",
+      "milk_auc": 0.7193,
+      "tomato_acc": 0.8871
+    },
+    {
+      "snv": false,
+      "smooth": false,
+      "head": "lda",
+      "milk_auc": 0.7179,
+      "tomato_acc": 0.8848
+    },
+    {
+      "snv": false,
+      "smooth": true,
+      "head": "plsda",
+      "milk_auc": 0.7721,
+      "tomato_acc": 0.8578
+    },
+    {
+      "snv": false,
+      "smooth": true,
+      "head": "lda",
+      "milk_auc": 0.773,
+      "tomato_acc": 0.8466
+    },
+    {
+      "snv": true,
+      "smooth": false,
+      "head": "plsda",
+      "milk_auc": 0.7484,
+      "tomato_acc": 0.8935
+    },
+    {
+      "snv": true,
+      "smooth": false,
+      "head": "lda",
+      "milk_auc": 0.7483,
+      "tomato_acc": 0.8888
+    },
+    {
+      "snv": true,
+      "smooth": true,
+      "head": "plsda",
+      "milk_auc": 0.7877,
+      "tomato_acc": 0.8677
+    },
+    {
+      "snv": true,
+      "smooth": true,
+      "head": "lda",
+      "milk_auc": 0.7931,
+      "tomato_acc": 0.8647
+    }
+  ]
+}

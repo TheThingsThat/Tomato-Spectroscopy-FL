@@ -1,0 +1,22 @@
+{
+  "milk": {
+    "n_programs": 89,
+    "n_band_tokens": 461,
+    "frac_near_known": 0.768,
+    "null_known_mean": 0.49,
+    "null_known_p95": 0.495,
+    "frac_near_datadisc": 0.308,
+    "null_datadisc_mean": 0.264,
+    "null_datadisc_p95": 0.265
+  },
+  "tomato": {
+    "n_programs": 40,
+    "n_band_tokens": 226,
+    "frac_near_known": 0.677,
+    "null_known_mean": 0.452,
+    "null_known_p95": 0.456,
+    "frac_near_datadisc": 0.283,
+    "null_datadisc_mean": 0.301,
+    "null_datadisc_p95": 0.305
+  }
+}

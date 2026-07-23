@@ -1,0 +1,23 @@
+=== exp_021 universal search [round6] — milk AUC & tomato acc, 5 seeds ===
+bars: milk cold AUC 0.769 | tomato cold acc 0.889
+  plsda12_bspline+gsmooth milk cold=0.730(-0.039) infed=0.696 | tomato cold=0.855(-0.034) infed=0.929 | min-gap=-0.039  [1s]
+  plsda16_bspline+gsmooth milk cold=0.760(-0.009) infed=0.731 | tomato cold=0.833(-0.056) infed=0.935 | min-gap=-0.056  [0s]
+  plsda20_bspline+gsmooth milk cold=0.779(+0.010) infed=0.754 | tomato cold=0.832(-0.057) infed=0.930 | min-gap=-0.057  [0s]
+  lda_bspline+gsmooth    milk cold=0.761(-0.008) infed=0.730 | tomato cold=0.829(-0.060) infed=0.929 | min-gap=-0.060  [2s]
+  plsda12_gsmooth        milk cold=0.745(-0.024) infed=0.704 | tomato cold=0.843(-0.046) infed=0.928 | min-gap=-0.046  [0s]
+  plsda16_gsmooth        milk cold=0.767(-0.002) infed=0.738 | tomato cold=0.839(-0.050) infed=0.932 | min-gap=-0.050  [0s]
+  plsda20_gsmooth        milk cold=0.779(+0.010) infed=0.758 | tomato cold=0.843(-0.046) infed=0.928 | min-gap=-0.046  [0s]
+  lda_gsmooth            milk cold=0.761(-0.008) infed=0.728 | tomato cold=0.843(-0.046) infed=0.928 | min-gap=-0.046  [1s]
+  plsda12_snv:bspline+gsmooth milk cold=0.772(+0.003) infed=0.743 | tomato cold=0.860(-0.029) infed=0.923 | min-gap=-0.029  [0s]
+  plsda16_snv:bspline+gsmooth milk cold=0.782(+0.013) infed=0.749 | tomato cold=0.839(-0.050) infed=0.938 | min-gap=-0.050  [0s]
+  plsda20_snv:bspline+gsmooth milk cold=0.789(+0.020) infed=0.760 | tomato cold=0.838(-0.051) infed=0.928 | min-gap=-0.051  [0s]
+  lda_snv:bspline+gsmooth milk cold=0.779(+0.010) infed=0.744 | tomato cold=0.829(-0.060) infed=0.930 | min-gap=-0.060  [2s]
+  plsda12_snv:gsmooth    milk cold=0.777(+0.008) infed=0.746 | tomato cold=0.842(-0.047) infed=0.926 | min-gap=-0.047  [0s]
+  plsda16_snv:gsmooth    milk cold=0.791(+0.022) infed=0.758 | tomato cold=0.838(-0.051) infed=0.929 | min-gap=-0.051  [0s]
+  plsda20_snv:gsmooth    milk cold=0.792(+0.023) infed=0.767 | tomato cold=0.833(-0.056) infed=0.930 | min-gap=-0.056  [0s]
+  lda_snv:gsmooth        milk cold=0.780(+0.011) infed=0.755 | tomato cold=0.833(-0.056) infed=0.930 | min-gap=-0.056  [1s]
+  plsda12_snv:bspline+gsmooth+smooth milk cold=0.781(+0.012) infed=0.750 | tomato cold=0.851(-0.038) infed=0.935 | min-gap=-0.038  [0s]
+  plsda16_snv:bspline+gsmooth+smooth milk cold=0.788(+0.019) infed=0.753 | tomato cold=0.860(-0.029) infed=0.929 | min-gap=-0.029  [0s]
+  plsda20_snv:bspline+gsmooth+smooth milk cold=0.790(+0.021) infed=0.762 | tomato cold=0.864(-0.025) infed=0.926 | min-gap=-0.025  [0s]
+  lda_snv:bspline+gsmooth+smooth milk cold=0.782(+0.013) infed=0.761 | tomato cold=0.832(-0.057) infed=0.923 | min-gap=-0.057  [9s]
+JSON -> C:\Users\ziyou.tian\Desktop\Tomato Data FL\research_loop\experiments\exp_021_universal_search\search_round6.json

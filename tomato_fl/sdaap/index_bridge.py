@@ -67,23 +67,11 @@ KNOWN_INDEX_LEXICON: Dict[str, str] = {
     "wbi": "WBI", "water band index": "WBI", "water index": "WBI",
 }
 
-# ---- mechanism / technique keyword -> family of our existing features ----
-MECHANISM_FAMILIES: Dict[str, List[str]] = {
-    "red edge": ["NDRE", "Cl_rededge", "REP_nm", "mNDVI705"],
-    "red-edge": ["NDRE", "Cl_rededge", "REP_nm", "mNDVI705"],
-    "chlorophyll": ["CTR2", "red_trough_depth", "CIgreen", "Cl_rededge", "NDRE"],
-    "photochem": ["PRI"],
-    "xanthophyll": ["PRI"],
-    "senescence": ["PSRI"],
-    "greenness": ["NDVI", "GNDVI", "GI", "SR"],
-    "vigor": ["NDVI", "SR"],
-    "water": ["WBI", "water970_depth"],
-    "near-infrared": ["nir_ratio_930_860", "nir_ratio_950_800", "nir_plateau_norm", "WBI"],
-    "near infrared": ["nir_ratio_930_860", "nir_ratio_950_800", "nir_plateau_norm", "WBI"],
-    "nir": ["nir_ratio_930_860", "nir_ratio_950_800", "nir_plateau_norm"],
-    "visible": ["NDVI", "GI", "PRI"],
-    "reflectance": ["NDVI", "NDRE", "PRI", "CTR2"],
-}
+# NOTE (Phase B): the old MECHANISM_FAMILIES keyword->family fan-out was REMOVED. It mapped a
+# mechanism keyword in a recommendation's NAME to a whole family of existing features, which on
+# the real run fanned "...Chlorophyll...(TCARI)" into [CTR2, red_trough_depth, CIgreen,
+# Cl_rededge, NDRE] — silently injecting CTR2 and NDRE, the Tray1 INVERTERS. Canonical-form
+# resolution now lives in `tomato_fl.sdaap.index_library.match_named` (grid-independent).
 
 _TEMPLATES = ("ratio", "norm_diff", "difference", "continuum_depth")
 
@@ -165,11 +153,17 @@ def _clean_template(formula: str, wls_field: Sequence[float], explicit: Optional
     return None, wls
 
 
-def _family_for(text: str) -> List[str]:
-    for kw, fam in MECHANISM_FAMILIES.items():
-        if kw in text:
-            return fam
-    return []
+def _canonical_named(template: str, wls: Sequence[float]) -> Optional[str]:
+    """Map a (template, wavelengths) recommendation to a NAMED catalogue index by canonical
+    band-math form, else None (Phase B — replaces the substring/mechanism resolution). Lazy
+    import keeps index_bridge free of the discovery/catalogue import at module load.
+
+    Uses a TIGHT 5 nm tolerance for ROUTING: replacing a formula's bands with a named index's
+    bands is only safe for a near-exact alias. A larger offset (esp. in the steep red edge,
+    700-730 nm, where 12 nm is spectrally meaningful) is kept as its own 'new' index rather than
+    silently recomputed on the named index's bands."""
+    from tomato_fl.sdaap.index_library import match_named
+    return match_named(template, wls, tol_nm=5.0)
 
 
 def _template_fn(template: str, wls: Sequence[float]):
@@ -239,6 +233,10 @@ def finalize_candidates(raw_indices: Sequence[dict], wavelengths: Sequence[float
         template, wls = _clean_template(formula, ri.get("wavelengths_nm") or [], ri.get("template"))
         if template and len(wls) == _n_operands(template):
             if all(wl_min - 1e-6 <= w <= wl_max + 1e-6 for w in wls):
+                canon = _canonical_named(template, wls)   # Phase B: a formula whose canonical form
+                if canon:                                 # is a NAMED index routes to that feature
+                    add_existing(canon, rationale, source)  # (no near-duplicate 'new' column)
+                    continue
                 cname = _safe_name(name, fallback=f"{template}_" + "_".join(str(int(round(w))) for w in wls))
                 if cname in featmod.FEATURE_NAMES:
                     add_existing(cname, rationale, source)
@@ -259,18 +257,14 @@ def finalize_candidates(raw_indices: Sequence[dict], wavelengths: Sequence[float
             add_existing(mapped, rationale, source)
             continue
 
-        # 4) mechanism / technique keyword -> family of existing features
-        fam = _family_for(low)
-        if fam:
-            for f in fam:
-                add_existing(f, rationale=f"mechanism:{low}", source=source)
-        else:
-            dropped.append({"name": name, "reason": "unmappable / no clean computable formula"})
+        # 4) Phase B: no computable index -> DROP (logged). The old MECHANISM_FAMILIES fan-out is
+        #    gone; a mechanism keyword must never be turned into a family of features.
+        dropped.append({"name": name, "reason": "mechanism/technique-only; no computable index"})
 
-    # techniques (Label A / mechanism-level) -> families
+    # Phase B: technique-level (Label A) recommendations are CONTEXT, not computable indices, so
+    # they are NOT fanned into features. They remain on RagResult.techniques for the prompt.
     for tech in (techniques or []):
-        for f in _family_for(_normalize(tech).lower()):
-            add_existing(f, rationale=f"technique:{tech}")
+        dropped.append({"name": _normalize(tech), "reason": "technique-level context; no fan-out (Phase B)"})
 
     return specs, dropped
 

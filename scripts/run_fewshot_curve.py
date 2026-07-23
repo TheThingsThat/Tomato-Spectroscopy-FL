@@ -3,7 +3,8 @@
 Feed k labeled examples FROM the held-out concept-inverted tray to each method and measure recovery
 on the REMAINING held-tray points. Answers the open question: does in-context few-shot from the TARGET
 regime let the LLM override its wrong prior — and does it beat the classical local-logistic router that
-already recovers Tray1 to ~0.785 at k=10 (R23)?
+already recovers Tray1 to ~0.83 at k=5 (R52: the plain local logistic recovers — 0.754@k2, 0.826@k5,
+0.827±0.060@k10; the PSH router is fragile at 0.687±0.159@k10)?
 
 Arms (given the SAME k demos + scored on the SAME remaining held-tray points per (k,seed)):
   global       FedAvg-consensus logistic trained on the OTHER trays (label-free; ~chance on Tray1)   [0-API]
@@ -234,7 +235,9 @@ def main():
     curve("Tray1", [m for m in a.methods])
     for t in [t for t in trays if t != "Tray1"]:
         curve(t, [m for m in a.methods if m != "llm_icl"])
-    print(f"\nAnchor: PSH few-label k=10 → Tray1 0.785 (R23). Label-free floor ≈ 0.51–0.54.")
+    print(f"\nAnchor (R52): local_logit few-label RECOVERS Tray1 → 0.754 (k=2), 0.826 (k=5), 0.827±0.060 (k=10); "
+          f"PSH router FRAGILE (0.687±0.159 @k=10); llm_icl NEVER recovers (~0.48-0.57, 0.500±0.000 all-healthy @k=20). "
+          f"Old PSH 0.785 (R23) STALE. Label-free floor ≈ 0.51–0.54.")
     print(f"wrote {out}  ({time.time()-t0:.0f}s)", flush=True)
 
 

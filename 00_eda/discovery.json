@@ -1,0 +1,429 @@
+{
+  "seed": 0,
+  "generations": 8,
+  "n_discovered": 20,
+  "n_novel": 19,
+  "n_promoted": 19,
+  "categories": {
+    "novel": 19,
+    "family": 1
+  },
+  "rows": [
+    {
+      "describe": "ratio(diff((R970-R930)/(R970+R930), R531/R700), diff(R570/R531, R940/R531))",
+      "fitness": 0.8968,
+      "simple": false,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true,
+      "complexity": 7,
+      "grounding": {
+        "970.0": "water_970",
+        "930.0": "nir_scatter_dip",
+        "531.0": "xanthophyll_531",
+        "700.0": "anthocyanin_700",
+        "570.0": "green_peak",
+        "940.0": "nir_scatter_dip"
+      },
+      "provenance": "ratio(diff((R970-R930)/(R970+R930), R531/R700), diff(R570/R531, R940/R531)): 970 nm->water_970, 930 nm->nir_scatter_dip, 531 nm->xanthophyll_531, 700 nm->anthocyanin_700, 570 nm->green_peak, 940 nm->nir_scatter_dip",
+      "bh_q": 0.001,
+      "nested_cv_auc": 0.8968,
+      "replicates": "True",
+      "n_agree": 4
+    },
+    {
+      "describe": "ratio(diff((R970-R930)/(R970+R930), R531/R700), nd(R930/R700, R700/R930))",
+      "fitness": 0.8868,
+      "simple": false,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true,
+      "complexity": 7,
+      "grounding": {
+        "970.0": "water_970",
+        "930.0": "nir_scatter_dip",
+        "531.0": "xanthophyll_531",
+        "700.0": "anthocyanin_700"
+      },
+      "provenance": "ratio(diff((R970-R930)/(R970+R930), R531/R700), nd(R930/R700, R700/R930)): 970 nm->water_970, 930 nm->nir_scatter_dip, 531 nm->xanthophyll_531, 700 nm->anthocyanin_700",
+      "bh_q": 0.001,
+      "nested_cv_auc": 0.8868,
+      "replicates": "True",
+      "n_agree": 4
+    },
+    {
+      "describe": "diff(R570/R531, ratio(R940/R531, R705/R900))",
+      "fitness": 0.8813,
+      "simple": false,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true,
+      "complexity": 5,
+      "grounding": {
+        "570.0": "green_peak",
+        "531.0": "xanthophyll_531",
+        "940.0": "nir_scatter_dip",
+        "705.0": "anthocyanin_700",
+        "900.0": "nir_scatter_dip"
+      },
+      "provenance": "diff(R570/R531, ratio(R940/R531, R705/R900)): 570 nm->green_peak, 531 nm->xanthophyll_531, 940 nm->nir_scatter_dip, 705 nm->anthocyanin_700, 900 nm->nir_scatter_dip",
+      "bh_q": 0.001,
+      "nested_cv_auc": 0.8813,
+      "replicates": "True",
+      "n_agree": 4
+    },
+    {
+      "describe": "ratio(diff((R970-R930)/(R970+R930), (R531-R700)/(R531+R700)), diff(R570/R531, R940/R531))",
+      "fitness": 0.8794,
+      "simple": false,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true,
+      "complexity": 7,
+      "grounding": {
+        "970.0": "water_970",
+        "930.0": "nir_scatter_dip",
+        "531.0": "xanthophyll_531",
+        "700.0": "anthocyanin_700",
+        "570.0": "green_peak",
+        "940.0": "nir_scatter_dip"
+      },
+      "provenance": "ratio(diff((R970-R930)/(R970+R930), (R531-R700)/(R531+R700)), diff(R570/R531, R940/R531)): 970 nm->water_970, 930 nm->nir_scatter_dip, 531 nm->xanthophyll_531, 700 nm->anthocyanin_700, 570 nm->green_peak, 940 nm->nir_scatter_dip",
+      "bh_q": 0.001,
+      "nested_cv_auc": 0.8794,
+      "replicates": "True",
+      "n_agree": 4
+    },
+    {
+      "describe": "nd(nd(R930/R700, (R700-R930)/(R700+R930)), diff((R970-R930)/(R970+R930), R531/R700))",
+      "fitness": 0.8736,
+      "simple": false,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true,
+      "complexity": 7,
+      "grounding": {
+        "930.0": "nir_scatter_dip",
+        "700.0": "anthocyanin_700",
+        "970.0": "water_970",
+        "531.0": "xanthophyll_531"
+      },
+      "provenance": "nd(nd(R930/R700, (R700-R930)/(R700+R930)), diff((R970-R930)/(R970+R930), R531/R700)): 930 nm->nir_scatter_dip, 700 nm->anthocyanin_700, 970 nm->water_970, 531 nm->xanthophyll_531",
+      "bh_q": 0.001,
+      "nested_cv_auc": 0.8736,
+      "replicates": "True",
+      "n_agree": 4
+    },
+    {
+      "describe": "diff(R570/R531, R940/R531)",
+      "fitness": 0.868,
+      "simple": false,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true,
+      "complexity": 3,
+      "grounding": {
+        "570.0": "green_peak",
+        "531.0": "xanthophyll_531",
+        "940.0": "nir_scatter_dip"
+      },
+      "provenance": "diff(R570/R531, R940/R531): 570 nm->green_peak, 531 nm->xanthophyll_531, 940 nm->nir_scatter_dip",
+      "bh_q": 0.001,
+      "nested_cv_auc": 0.868,
+      "replicates": "True",
+      "n_agree": 4
+    },
+    {
+      "describe": "diff((R970-R930)/(R970+R930), R531/R700)",
+      "fitness": 0.8669,
+      "simple": false,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true,
+      "complexity": 3,
+      "grounding": {
+        "970.0": "water_970",
+        "930.0": "nir_scatter_dip",
+        "531.0": "xanthophyll_531",
+        "700.0": "anthocyanin_700"
+      },
+      "provenance": "diff((R970-R930)/(R970+R930), R531/R700): 970 nm->water_970, 930 nm->nir_scatter_dip, 531 nm->xanthophyll_531, 700 nm->anthocyanin_700",
+      "bh_q": 0.001,
+      "nested_cv_auc": 0.8669,
+      "replicates": "True",
+      "n_agree": 4
+    },
+    {
+      "describe": "diff(R970/R930, R531/R700)",
+      "fitness": 0.8647,
+      "simple": false,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true,
+      "complexity": 3,
+      "grounding": {
+        "970.0": "water_970",
+        "930.0": "nir_scatter_dip",
+        "531.0": "xanthophyll_531",
+        "700.0": "anthocyanin_700"
+      },
+      "provenance": "diff(R970/R930, R531/R700): 970 nm->water_970, 930 nm->nir_scatter_dip, 531 nm->xanthophyll_531, 700 nm->anthocyanin_700",
+      "bh_q": 0.001,
+      "nested_cv_auc": 0.8647,
+      "replicates": "True",
+      "n_agree": 4
+    },
+    {
+      "describe": "ratio(R970/R930, R531/R700)",
+      "fitness": 0.8592,
+      "simple": false,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true,
+      "complexity": 3,
+      "grounding": {
+        "970.0": "water_970",
+        "930.0": "nir_scatter_dip",
+        "531.0": "xanthophyll_531",
+        "700.0": "anthocyanin_700"
+      },
+      "provenance": "ratio(R970/R930, R531/R700): 970 nm->water_970, 930 nm->nir_scatter_dip, 531 nm->xanthophyll_531, 700 nm->anthocyanin_700",
+      "bh_q": 0.001,
+      "nested_cv_auc": 0.8592,
+      "replicates": "True",
+      "n_agree": 4
+    },
+    {
+      "describe": "diff((R970-R930)/(R970+R930), (R531-R700)/(R531+R700))",
+      "fitness": 0.8591,
+      "simple": false,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true,
+      "complexity": 3,
+      "grounding": {
+        "970.0": "water_970",
+        "930.0": "nir_scatter_dip",
+        "531.0": "xanthophyll_531",
+        "700.0": "anthocyanin_700"
+      },
+      "provenance": "diff((R970-R930)/(R970+R930), (R531-R700)/(R531+R700)): 970 nm->water_970, 930 nm->nir_scatter_dip, 531 nm->xanthophyll_531, 700 nm->anthocyanin_700",
+      "bh_q": 0.001,
+      "nested_cv_auc": 0.8591,
+      "replicates": "True",
+      "n_agree": 4
+    },
+    {
+      "describe": "diff(R570/R531, (R940-R531)/(R940+R531))",
+      "fitness": 0.8533,
+      "simple": false,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true,
+      "complexity": 3,
+      "grounding": {
+        "570.0": "green_peak",
+        "531.0": "xanthophyll_531",
+        "940.0": "nir_scatter_dip"
+      },
+      "provenance": "diff(R570/R531, (R940-R531)/(R940+R531)): 570 nm->green_peak, 531 nm->xanthophyll_531, 940 nm->nir_scatter_dip",
+      "bh_q": 0.001,
+      "nested_cv_auc": 0.8533,
+      "replicates": "True",
+      "n_agree": 4
+    },
+    {
+      "describe": "nd(diff((R970-R930)/(R970+R930), (R531-R700)/(R531+R700)), diff((R970-R930)/(R970+R930), R531/R700))",
+      "fitness": 0.8528,
+      "simple": false,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true,
+      "complexity": 7,
+      "grounding": {
+        "970.0": "water_970",
+        "930.0": "nir_scatter_dip",
+        "531.0": "xanthophyll_531",
+        "700.0": "anthocyanin_700"
+      },
+      "provenance": "nd(diff((R970-R930)/(R970+R930), (R531-R700)/(R531+R700)), diff((R970-R930)/(R970+R930), R531/R700)): 970 nm->water_970, 930 nm->nir_scatter_dip, 531 nm->xanthophyll_531, 700 nm->anthocyanin_700",
+      "bh_q": 0.001,
+      "nested_cv_auc": 0.8528,
+      "replicates": "True",
+      "n_agree": 4
+    },
+    {
+      "describe": "diff(R900/R700, R700/R930)",
+      "fitness": 0.8507,
+      "simple": false,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true,
+      "complexity": 3,
+      "grounding": {
+        "900.0": "nir_scatter_dip",
+        "700.0": "anthocyanin_700",
+        "930.0": "nir_scatter_dip"
+      },
+      "provenance": "diff(R900/R700, R700/R930): 900 nm->nir_scatter_dip, 700 nm->anthocyanin_700, 930 nm->nir_scatter_dip",
+      "bh_q": 0.001,
+      "nested_cv_auc": 0.8507,
+      "replicates": "True",
+      "n_agree": 4
+    },
+    {
+      "describe": "nd(nd(R930/R700, R700/R930), diff(R900/R700, R700/R930))",
+      "fitness": 0.8505,
+      "simple": false,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true,
+      "complexity": 7,
+      "grounding": {
+        "930.0": "nir_scatter_dip",
+        "700.0": "anthocyanin_700",
+        "900.0": "nir_scatter_dip"
+      },
+      "provenance": "nd(nd(R930/R700, R700/R930), diff(R900/R700, R700/R930)): 930 nm->nir_scatter_dip, 700 nm->anthocyanin_700, 900 nm->nir_scatter_dip",
+      "bh_q": 0.001,
+      "nested_cv_auc": 0.8505,
+      "replicates": "True",
+      "n_agree": 4
+    },
+    {
+      "describe": "ratio(diff((R970-R930)/(R970+R930), R531/R700), R690/R940)",
+      "fitness": 0.8494,
+      "simple": false,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true,
+      "complexity": 5,
+      "grounding": {
+        "970.0": "water_970",
+        "930.0": "nir_scatter_dip",
+        "531.0": "xanthophyll_531",
+        "700.0": "anthocyanin_700",
+        "690.0": "anthocyanin_700",
+        "940.0": "nir_scatter_dip"
+      },
+      "provenance": "ratio(diff((R970-R930)/(R970+R930), R531/R700), R690/R940): 970 nm->water_970, 930 nm->nir_scatter_dip, 531 nm->xanthophyll_531, 700 nm->anthocyanin_700, 690 nm->anthocyanin_700, 940 nm->nir_scatter_dip",
+      "bh_q": 0.001,
+      "nested_cv_auc": 0.8494,
+      "replicates": "True",
+      "n_agree": 4
+    },
+    {
+      "describe": "nd(R930/R700, diff(R700/R930, R950/R930))",
+      "fitness": 0.8475,
+      "simple": false,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true,
+      "complexity": 5,
+      "grounding": {
+        "930.0": "nir_scatter_dip",
+        "700.0": "anthocyanin_700",
+        "950.0": "nir_scatter_dip"
+      },
+      "provenance": "nd(R930/R700, diff(R700/R930, R950/R930)): 930 nm->nir_scatter_dip, 700 nm->anthocyanin_700, 950 nm->nir_scatter_dip",
+      "bh_q": 0.001,
+      "nested_cv_auc": 0.8475,
+      "replicates": "True",
+      "n_agree": 4
+    },
+    {
+      "describe": "nd(R930/R700, R700/R930)",
+      "fitness": 0.8474,
+      "simple": true,
+      "category": "family",
+      "is_novel": false,
+      "promoted": false,
+      "grounded": true,
+      "complexity": 3,
+      "grounding": {
+        "930.0": "nir_scatter_dip",
+        "700.0": "anthocyanin_700"
+      },
+      "provenance": "nd(R930/R700, R700/R930): 930 nm->nir_scatter_dip, 700 nm->anthocyanin_700",
+      "bh_q": 0.001,
+      "nested_cv_auc": 0.8474,
+      "replicates": "True",
+      "n_agree": 4
+    },
+    {
+      "describe": "nd(R930/R700, (R700-R930)/(R700+R930))",
+      "fitness": 0.8474,
+      "simple": false,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true,
+      "complexity": 3,
+      "grounding": {
+        "930.0": "nir_scatter_dip",
+        "700.0": "anthocyanin_700"
+      },
+      "provenance": "nd(R930/R700, (R700-R930)/(R700+R930)): 930 nm->nir_scatter_dip, 700 nm->anthocyanin_700",
+      "bh_q": 0.001,
+      "nested_cv_auc": 0.8474,
+      "replicates": "True",
+      "n_agree": 4
+    },
+    {
+      "describe": "ratio(R950/R700, R700/R930)",
+      "fitness": 0.8458,
+      "simple": false,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true,
+      "complexity": 3,
+      "grounding": {
+        "950.0": "nir_scatter_dip",
+        "700.0": "anthocyanin_700",
+        "930.0": "nir_scatter_dip"
+      },
+      "provenance": "ratio(R950/R700, R700/R930): 950 nm->nir_scatter_dip, 700 nm->anthocyanin_700, 930 nm->nir_scatter_dip",
+      "bh_q": 0.001,
+      "nested_cv_auc": 0.8458,
+      "replicates": "True",
+      "n_agree": 4
+    },
+    {
+      "describe": "nd((R570-R531)/(R570+R531), R940/R531)",
+      "fitness": 0.8434,
+      "simple": false,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true,
+      "complexity": 3,
+      "grounding": {
+        "570.0": "green_peak",
+        "531.0": "xanthophyll_531",
+        "940.0": "nir_scatter_dip"
+      },
+      "provenance": "nd((R570-R531)/(R570+R531), R940/R531): 570 nm->green_peak, 531 nm->xanthophyll_531, 940 nm->nir_scatter_dip",
+      "bh_q": 0.001,
+      "nested_cv_auc": 0.8434,
+      "replicates": "True",
+      "n_agree": 4
+    }
+  ]
+}

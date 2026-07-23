@@ -47,6 +47,28 @@ def mask_and_impute_bands(X: np.ndarray, rows: np.ndarray, p: float,
     return Xo
 
 
+def mask_contiguous_bands(X: np.ndarray, rows: np.ndarray, p: float,
+                          rng: np.random.Generator) -> np.ndarray:
+    """STRUCTURED missingness: blank ONE contiguous band region covering fraction `p` of the band
+    axis (a dead detector / spectrometer segment) on `rows`, at a random start, imputing every masked
+    band with its per-band mean over `rows` (so the region collapses to a flat mean curve — all
+    band-SHAPE information there is destroyed). Contrast with the cell-level MCAR of
+    `mask_and_impute_bands`, which mean-imputation shrugs off. Returns a COPY (test rows untouched)."""
+    Xo = np.array(X, dtype=float, copy=True)
+    if p <= 0:
+        return Xo
+    rows = np.asarray(rows)
+    nb = Xo.shape[1]
+    w = min(nb, int(round(p * nb)))
+    if w <= 0:
+        return Xo
+    start = int(rng.integers(0, nb - w + 1)) if nb - w > 0 else 0
+    band_mean = Xo[rows].mean(axis=0)                                  # per-band train mean (pre-mask)
+    cols = np.arange(start, start + w)
+    Xo[np.ix_(rows, cols)] = np.broadcast_to(band_mean[cols], (len(rows), w))
+    return Xo
+
+
 def add_spectral_noise(X: np.ndarray, rows: np.ndarray, sigma_frac: float,
                        rng: np.random.Generator) -> np.ndarray:
     """Additive Gaussian noise on `rows`, scaled to `sigma_frac` x the per-band train std. COPY."""

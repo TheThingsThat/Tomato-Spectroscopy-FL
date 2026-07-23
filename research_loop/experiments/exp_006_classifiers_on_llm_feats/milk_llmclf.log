@@ -1,0 +1,13 @@
+=== exp_006 classifiers on the LLM feature bank (milk, 87 LLM features, primary=auc cold) ===
+  [api] 502 from proxy, retrying (attempt 1/6)
+classifier      family     cold_acc  cold_auc  infed_acc infed_auc
+  svm_linear    classical 0.808     0.772     0.807     0.751
+  logistic_l2   classical 0.817     0.768     0.811     0.746
+  logistic_l1   classical 0.812     0.748     0.811     0.723
+  hgb           classical 0.803     0.714     0.801     0.711
+  rf            classical 0.800     0.713     0.800     0.697
+  svm_rbf       classical 0.803     0.712     0.802     0.669
+  plsda         classical 0.805     0.699     0.808     0.688
+  knn           classical 0.785     0.674     0.791     0.637
+  llm_icl_fewshot LLM       0.766     0.574     n/a       n/a
+JSON -> C:\Users\ziyou.tian\Desktop\Tomato Data FL\research_loop\experiments\exp_006_classifiers_on_llm_feats\metrics_milk.json

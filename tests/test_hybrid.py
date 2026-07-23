@@ -76,6 +76,33 @@ def test_infed_routing_recovers_tray1():
     assert ens.route_labels_infed(["Tray1", "Tray3"]) == ["personal:Tray1", "consensus"]
 
 
+# ---- regression: rule_proba's argmax must AGREE with the rule set it represents ----
+def test_rule_proba_argmax_agrees_with_ruleset_default_cls():
+    """An audit found rule_proba returned [0.5, 0.5] for no-fire rows, and np.argmax sent them
+    to class 0 -- while the rule set's own predict/predict_one send them to default_cls. On the
+    inverted trays class 0 is right more often, so the bug INFLATED the published cold PSH
+    'safe_rules_acc' (e.g. Tray5 0.85 reported vs the rule set's true 0.61). Pin the agreement:
+    proba.argmax must equal the rule set's own prediction, for BOTH default classes."""
+    Fc, y, subset, cidx, clients = _real()
+    normal = [c for c in clients if c != "Tray1"]
+    dual = {c: (Fc[cidx[c]], y[cidx[c]]) for c in normal}
+    cv = {c: (Fc[cidx[c]], y[cidx[c]]) for c in normal}
+    safe = consistent_features(dual, subset, subset)
+    te = cidx["Tray5"]                                         # a fold with many no-fire rows
+    for dc in (0, 1):
+        # build the ruleset with the SAME default as the ensemble -- production
+        # (run_hybrid.build_hybrid) always sets both to the train-majority class.
+        rs = build_anchor_ruleset(safe, dual, cv, subset, dc)
+        ens = PSHEnsemble(subset=subset, gmean=np.zeros(len(subset)), gstd=np.ones(len(subset)),
+                          consensus_coef=np.zeros(len(subset)), consensus_intercept=0.0,
+                          transfer_safe_rules=rs, per_client_models={}, flagged=[], default_cls=dc)
+        proba_pred = ens.predict_proba_cold_safe(Fc[te]).argmax(1)
+        rules_pred = np.asarray(rs.predict(Fc[te], subset))
+        assert np.array_equal(proba_pred, rules_pred), (
+            f"default_cls={dc}: proba.argmax disagrees with the rule set on "
+            f"{int((proba_pred != rules_pred).sum())} rows")
+
+
 # ---- transfer-safe rules -> valid probabilities; cold-safe path works ----
 def test_rule_proba_and_conformal_wrap():
     from tomato_fl.conformal import calibrate, coverage, predict_sets, prob_nonconformity_matrix

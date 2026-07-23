@@ -1,0 +1,153 @@
+{
+  "model": "regate:mock_seed0.jsonl",
+  "llm_query_calls": 0,
+  "source_ledger": "C:\\Users\\ziyou.tian\\Desktop\\Tomato Data FL\\00_eda\\discovery_cache\\mock_seed0.jsonl",
+  "dataset": "tomato",
+  "run_meta": {
+    "operator": "mock",
+    "seed": 0
+  },
+  "objective": "nested_cv_auc",
+  "n_evaluated_in_ledger": 223,
+  "top_k": 15,
+  "n_discovered": 15,
+  "n_novel": 15,
+  "n_promoted": "15",
+  "rows": [
+    {
+      "describe": "ratio(diff((R970-R930)/(R970+R930), R531/R700), diff(R570/R531, R940/R531))",
+      "fitness": 0.8968,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true,
+      "complexity": 7
+    },
+    {
+      "describe": "ratio(diff((R970-R930)/(R970+R930), R531/R700), nd(R930/R700, R700/R930))",
+      "fitness": 0.8868,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true,
+      "complexity": 7
+    },
+    {
+      "describe": "diff(R570/R531, ratio(R940/R531, R705/R900))",
+      "fitness": 0.8813,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true,
+      "complexity": 5
+    },
+    {
+      "describe": "ratio(diff((R970-R930)/(R970+R930), (R531-R700)/(R531+R700)), diff(R570/R531, R940/R531))",
+      "fitness": 0.8794,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true,
+      "complexity": 7
+    },
+    {
+      "describe": "nd(nd(R930/R700, (R700-R930)/(R700+R930)), diff((R970-R930)/(R970+R930), R531/R700))",
+      "fitness": 0.8736,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true,
+      "complexity": 7
+    },
+    {
+      "describe": "diff(R570/R531, R940/R531)",
+      "fitness": 0.868,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true,
+      "complexity": 3
+    },
+    {
+      "describe": "diff((R970-R930)/(R970+R930), R531/R700)",
+      "fitness": 0.8669,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true,
+      "complexity": 3
+    },
+    {
+      "describe": "diff(R970/R930, R531/R700)",
+      "fitness": 0.8647,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true,
+      "complexity": 3
+    },
+    {
+      "describe": "ratio(R970/R930, R531/R700)",
+      "fitness": 0.8592,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true,
+      "complexity": 3
+    },
+    {
+      "describe": "diff((R970-R930)/(R970+R930), (R531-R700)/(R531+R700))",
+      "fitness": 0.8591,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true,
+      "complexity": 3
+    },
+    {
+      "describe": "diff(R570/R531, (R940-R531)/(R940+R531))",
+      "fitness": 0.8533,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true,
+      "complexity": 3
+    },
+    {
+      "describe": "nd(diff((R970-R930)/(R970+R930), (R531-R700)/(R531+R700)), diff((R970-R930)/(R970+R930), R531/R700))",
+      "fitness": 0.8528,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true,
+      "complexity": 7
+    },
+    {
+      "describe": "diff(R900/R700, R700/R930)",
+      "fitness": 0.8507,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true,
+      "complexity": 3
+    },
+    {
+      "describe": "nd(nd(R930/R700, R700/R930), diff(R900/R700, R700/R930))",
+      "fitness": 0.8505,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true,
+      "complexity": 7
+    },
+    {
+      "describe": "ratio(diff((R970-R930)/(R970+R930), R531/R700), R690/R940)",
+      "fitness": 0.8494,
+      "category": "novel",
+      "is_novel": true,
+      "promoted": "True",
+      "grounded": true,
+      "complexity": 5
+    }
+  ]
+}

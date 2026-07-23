@@ -1,0 +1,57 @@
+{
+  "exp": "exp_009_tomato_gaussian_llm",
+  "model": "gpt-oss-120b",
+  "n_seeds": 5,
+  "classical_best_bspline_svm": 0.8843,
+  "llm_calls": 10,
+  "cold_acc_mean": 0.8551,
+  "cold_acc_best": 0.8588,
+  "all_indistinguishable": false,
+  "seed_results": [
+    {
+      "seed": 0,
+      "n_windows": 45,
+      "cold_acc": 0.8588,
+      "mcnemar_p_vs_bspline": 0.0725,
+      "n_bspline_only": 21,
+      "n_llm_only": 10,
+      "indistinguishable": true
+    },
+    {
+      "seed": 1,
+      "n_windows": 45,
+      "cold_acc": 0.8495,
+      "mcnemar_p_vs_bspline": 0.0148,
+      "n_bspline_only": 24,
+      "n_llm_only": 9,
+      "indistinguishable": false
+    },
+    {
+      "seed": 2,
+      "n_windows": 40,
+      "cold_acc": 0.8588,
+      "mcnemar_p_vs_bspline": 0.0725,
+      "n_bspline_only": 21,
+      "n_llm_only": 10,
+      "indistinguishable": true
+    },
+    {
+      "seed": 3,
+      "n_windows": 38,
+      "cold_acc": 0.8542,
+      "mcnemar_p_vs_bspline": 0.0311,
+      "n_bspline_only": 22,
+      "n_llm_only": 9,
+      "indistinguishable": false
+    },
+    {
+      "seed": 4,
+      "n_windows": 48,
+      "cold_acc": 0.8542,
+      "mcnemar_p_vs_bspline": 0.0311,
+      "n_bspline_only": 22,
+      "n_llm_only": 9,
+      "indistinguishable": false
+    }
+  ]
+}

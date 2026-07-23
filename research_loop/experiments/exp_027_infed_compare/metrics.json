@@ -1,0 +1,19 @@
+{
+  "milk": {
+    "metric": "auc",
+    "universal": 0.7526,
+    "universal_std": 0.0293,
+    "classical": 0.7464,
+    "classical_std": 0.0312,
+    "universal_beats": true
+  },
+  "tomato": {
+    "metric": "acc",
+    "universal": 0.9319,
+    "universal_std": 0.0208,
+    "classical": 0.9291,
+    "classical_std": 0.0179,
+    "universal_beats": true
+  },
+  "universal_beats_both_infed": true
+}

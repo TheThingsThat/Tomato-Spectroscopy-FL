@@ -1,0 +1,539 @@
+{
+  "exp": "exp_013_tomato_tune_ensemble",
+  "bar_cold": 0.8887,
+  "bar_infed": 0.9196,
+  "n_configs": 129,
+  "beat_both": [
+    "a=0.40 nb=10 svm:2.0",
+    "a=0.50 nb=10 svm:1.0",
+    "a=0.60 nb=10 svm:1.0",
+    "a=0.40 nb=10 svm:1.0",
+    "a=0.60 nb=10 svm:2.0",
+    "a=0.75 nb=10 svm:0.5",
+    "a=0.75 nb=10 lda",
+    "a=1.00 nb=10 lda",
+    "ensemble(snv+mean) nb=10"
+  ],
+  "rows": [
+    {
+      "kind": "a=0.40 nb=10 svm:2.0",
+      "cold_acc": 0.8969,
+      "infed_acc": 0.922,
+      "perfold": {
+        "Tray1": 0.858,
+        "Tray3": 0.829,
+        "Tray4": 0.951,
+        "Tray5": 0.949
+      },
+      "mcnemar_p": 0.1824,
+      "beats_both": true
+    },
+    {
+      "kind": "a=0.50 nb=10 svm:1.0",
+      "cold_acc": 0.8977,
+      "infed_acc": 0.922,
+      "perfold": {
+        "Tray1": 0.842,
+        "Tray3": 0.829,
+        "Tray4": 0.961,
+        "Tray5": 0.96
+      },
+      "mcnemar_p": 0.1824,
+      "beats_both": true
+    },
+    {
+      "kind": "a=0.60 nb=10 svm:1.0",
+      "cold_acc": 0.8953,
+      "infed_acc": 0.922,
+      "perfold": {
+        "Tray1": 0.842,
+        "Tray3": 0.829,
+        "Tray4": 0.951,
+        "Tray5": 0.96
+      },
+      "mcnemar_p": 0.2888,
+      "beats_both": true
+    },
+    {
+      "kind": "a=0.40 nb=10 svm:1.0",
+      "cold_acc": 0.8977,
+      "infed_acc": 0.9196,
+      "perfold": {
+        "Tray1": 0.842,
+        "Tray3": 0.829,
+        "Tray4": 0.961,
+        "Tray5": 0.96
+      },
+      "mcnemar_p": 0.1824,
+      "beats_both": true
+    },
+    {
+      "kind": "a=0.60 nb=10 svm:2.0",
+      "cold_acc": 0.8988,
+      "infed_acc": 0.9196,
+      "perfold": {
+        "Tray1": 0.867,
+        "Tray3": 0.838,
+        "Tray4": 0.941,
+        "Tray5": 0.949
+      },
+      "mcnemar_p": 0.1489,
+      "beats_both": true
+    },
+    {
+      "kind": "a=0.75 nb=10 svm:0.5",
+      "cold_acc": 0.891,
+      "infed_acc": 0.9196,
+      "perfold": {
+        "Tray1": 0.825,
+        "Tray3": 0.829,
+        "Tray4": 0.961,
+        "Tray5": 0.949
+      },
+      "mcnemar_p": 0.4795,
+      "beats_both": true
+    },
+    {
+      "kind": "a=0.75 nb=10 lda",
+      "cold_acc": 0.8905,
+      "infed_acc": 0.9196,
+      "perfold": {
+        "Tray1": 0.85,
+        "Tray3": 0.892,
+        "Tray4": 0.931,
+        "Tray5": 0.889
+      },
+      "mcnemar_p": 0.7194,
+      "beats_both": true
+    },
+    {
+      "kind": "a=1.00 nb=10 lda",
+      "cold_acc": 0.8888,
+      "infed_acc": 0.9196,
+      "perfold": {
+        "Tray1": 0.833,
+        "Tray3": 0.892,
+        "Tray4": 0.941,
+        "Tray5": 0.889
+      },
+      "mcnemar_p": 0.8501,
+      "beats_both": true
+    },
+    {
+      "kind": "ensemble(snv+mean) nb=10",
+      "cold_acc": 0.8923,
+      "infed_acc": 0.9196,
+      "perfold": {
+        "Tray1": 0.85,
+        "Tray3": 0.829,
+        "Tray4": 0.951,
+        "Tray5": 0.939
+      },
+      "mcnemar_p": 0.505,
+      "beats_both": true
+    },
+    {
+      "kind": "a=0.25 nb=10 svm:2.0",
+      "cold_acc": 0.8885,
+      "infed_acc": 0.9196,
+      "perfold": {
+        "Tray1": 0.825,
+        "Tray3": 0.829,
+        "Tray4": 0.961,
+        "Tray5": 0.939
+      },
+      "mcnemar_p": 1.0,
+      "beats_both": false
+    },
+    {
+      "kind": "a=1.00 nb=10 svm:2.0",
+      "cold_acc": 0.8868,
+      "infed_acc": 0.9196,
+      "perfold": {
+        "Tray1": 0.858,
+        "Tray3": 0.829,
+        "Tray4": 0.951,
+        "Tray5": 0.909
+      },
+      "mcnemar_p": 1.0,
+      "beats_both": false
+    },
+    {
+      "kind": "a=0.60 nb=10 svm:0.5",
+      "cold_acc": 0.8865,
+      "infed_acc": 0.9196,
+      "perfold": {
+        "Tray1": 0.817,
+        "Tray3": 0.829,
+        "Tray4": 0.951,
+        "Tray5": 0.949
+      },
+      "mcnemar_p": 0.4795,
+      "beats_both": false
+    },
+    {
+      "kind": "a=0.00 nb=10 svm:1.0",
+      "cold_acc": 0.8867,
+      "infed_acc": 0.9173,
+      "perfold": {
+        "Tray1": 0.817,
+        "Tray3": 0.82,
+        "Tray4": 0.961,
+        "Tray5": 0.949
+      },
+      "mcnemar_p": 0.3173,
+      "beats_both": false
+    },
+    {
+      "kind": "a=0.00 nb=10 svm:2.0",
+      "cold_acc": 0.891,
+      "infed_acc": 0.9173,
+      "perfold": {
+        "Tray1": 0.825,
+        "Tray3": 0.829,
+        "Tray4": 0.961,
+        "Tray5": 0.949
+      },
+      "mcnemar_p": 0.7518,
+      "beats_both": false
+    },
+    {
+      "kind": "a=0.25 nb=10 svm:1.0",
+      "cold_acc": 0.8868,
+      "infed_acc": 0.9173,
+      "perfold": {
+        "Tray1": 0.817,
+        "Tray3": 0.82,
+        "Tray4": 0.951,
+        "Tray5": 0.96
+      },
+      "mcnemar_p": 0.4795,
+      "beats_both": false
+    },
+    {
+      "kind": "a=0.50 nb=10 svm:2.0",
+      "cold_acc": 0.8967,
+      "infed_acc": 0.9173,
+      "perfold": {
+        "Tray1": 0.858,
+        "Tray3": 0.838,
+        "Tray4": 0.941,
+        "Tray5": 0.949
+      },
+      "mcnemar_p": 0.2673,
+      "beats_both": false
+    },
+    {
+      "kind": "a=1.00 nb=10 svm:1.0",
+      "cold_acc": 0.8898,
+      "infed_acc": 0.9173,
+      "perfold": {
+        "Tray1": 0.85,
+        "Tray3": 0.829,
+        "Tray4": 0.951,
+        "Tray5": 0.929
+      },
+      "mcnemar_p": 0.7728,
+      "beats_both": false
+    },
+    {
+      "kind": "a=1.00 nb=10 svm:0.5",
+      "cold_acc": 0.8862,
+      "infed_acc": 0.9196,
+      "perfold": {
+        "Tray1": 0.817,
+        "Tray3": 0.838,
+        "Tray4": 0.951,
+        "Tray5": 0.939
+      },
+      "mcnemar_p": 0.7518,
+      "beats_both": false
+    },
+    {
+      "kind": "a=1.00 nb=10 pls:8",
+      "cold_acc": 0.8859,
+      "infed_acc": 0.9196,
+      "perfold": {
+        "Tray1": 0.842,
+        "Tray3": 0.892,
+        "Tray4": 0.931,
+        "Tray5": 0.879
+      },
+      "mcnemar_p": 1.0,
+      "beats_both": false
+    },
+    {
+      "kind": "a=0.60 nb=10 lda",
+      "cold_acc": 0.8858,
+      "infed_acc": 0.9196,
+      "perfold": {
+        "Tray1": 0.85,
+        "Tray3": 0.883,
+        "Tray4": 0.922,
+        "Tray5": 0.889
+      },
+      "mcnemar_p": 1.0,
+      "beats_both": false
+    },
+    {
+      "kind": "a=0.75 nb=10 svm:1.0",
+      "cold_acc": 0.8948,
+      "infed_acc": 0.9149,
+      "perfold": {
+        "Tray1": 0.85,
+        "Tray3": 0.829,
+        "Tray4": 0.951,
+        "Tray5": 0.949
+      },
+      "mcnemar_p": 0.3428,
+      "beats_both": false
+    },
+    {
+      "kind": "a=0.00 nb=10 pls:8",
+      "cold_acc": 0.884,
+      "infed_acc": 0.9173,
+      "perfold": {
+        "Tray1": 0.842,
+        "Tray3": 0.874,
+        "Tray4": 0.922,
+        "Tray5": 0.899
+      },
+      "mcnemar_p": 0.8551,
+      "beats_both": false
+    },
+    {
+      "kind": "a=0.25 nb=10 lda",
+      "cold_acc": 0.8838,
+      "infed_acc": 0.9173,
+      "perfold": {
+        "Tray1": 0.842,
+        "Tray3": 0.883,
+        "Tray4": 0.922,
+        "Tray5": 0.889
+      },
+      "mcnemar_p": 0.8551,
+      "beats_both": false
+    },
+    {
+      "kind": "a=0.40 nb=10 lda",
+      "cold_acc": 0.8838,
+      "infed_acc": 0.9196,
+      "perfold": {
+        "Tray1": 0.842,
+        "Tray3": 0.883,
+        "Tray4": 0.922,
+        "Tray5": 0.889
+      },
+      "mcnemar_p": 0.8501,
+      "beats_both": false
+    },
+    {
+      "kind": "a=0.50 nb=10 lda",
+      "cold_acc": 0.8838,
+      "infed_acc": 0.922,
+      "perfold": {
+        "Tray1": 0.842,
+        "Tray3": 0.883,
+        "Tray4": 0.922,
+        "Tray5": 0.889
+      },
+      "mcnemar_p": 0.8551,
+      "beats_both": false
+    },
+    {
+      "kind": "a=0.50 nb=12 lda",
+      "cold_acc": 0.8837,
+      "infed_acc": 0.9196,
+      "perfold": {
+        "Tray1": 0.717,
+        "Tray3": 0.937,
+        "Tray4": 0.922,
+        "Tray5": 0.96
+      },
+      "mcnemar_p": 0.8774,
+      "beats_both": false
+    },
+    {
+      "kind": "a=0.75 nb=10 pls:8",
+      "cold_acc": 0.8819,
+      "infed_acc": 0.9173,
+      "perfold": {
+        "Tray1": 0.833,
+        "Tray3": 0.874,
+        "Tray4": 0.922,
+        "Tray5": 0.899
+      },
+      "mcnemar_p": 1.0,
+      "beats_both": false
+    },
+    {
+      "kind": "a=0.00 nb=10 lda",
+      "cold_acc": 0.8817,
+      "infed_acc": 0.9196,
+      "perfold": {
+        "Tray1": 0.833,
+        "Tray3": 0.883,
+        "Tray4": 0.922,
+        "Tray5": 0.889
+      },
+      "mcnemar_p": 1.0,
+      "beats_both": false
+    },
+    {
+      "kind": "a=0.60 nb=12 lda",
+      "cold_acc": 0.8816,
+      "infed_acc": 0.9196,
+      "perfold": {
+        "Tray1": 0.708,
+        "Tray3": 0.937,
+        "Tray4": 0.922,
+        "Tray5": 0.96
+      },
+      "mcnemar_p": 0.7604,
+      "beats_both": false
+    },
+    {
+      "kind": "a=0.75 nb=10 svm:2.0",
+      "cold_acc": 0.8917,
+      "infed_acc": 0.9125,
+      "perfold": {
+        "Tray1": 0.858,
+        "Tray3": 0.838,
+        "Tray4": 0.941,
+        "Tray5": 0.929
+      },
+      "mcnemar_p": 0.6056,
+      "beats_both": false
+    },
+    {
+      "kind": "a=0.50 nb=10 svm:0.5",
+      "cold_acc": 0.8814,
+      "infed_acc": 0.9196,
+      "perfold": {
+        "Tray1": 0.817,
+        "Tray3": 0.829,
+        "Tray4": 0.951,
+        "Tray5": 0.929
+      },
+      "mcnemar_p": 0.6171,
+      "beats_both": false
+    },
+    {
+      "kind": "a=0.75 nb=12 lda",
+      "cold_acc": 0.8797,
+      "infed_acc": 0.9173,
+      "perfold": {
+        "Tray1": 0.7,
+        "Tray3": 0.928,
+        "Tray4": 0.931,
+        "Tray5": 0.96
+      },
+      "mcnemar_p": 0.6434,
+      "beats_both": false
+    },
+    {
+      "kind": "a=0.25 nb=10 pls:8",
+      "cold_acc": 0.8794,
+      "infed_acc": 0.9149,
+      "perfold": {
+        "Tray1": 0.833,
+        "Tray3": 0.874,
+        "Tray4": 0.922,
+        "Tray5": 0.889
+      },
+      "mcnemar_p": 0.8597,
+      "beats_both": false
+    },
+    {
+      "kind": "a=0.40 nb=12 lda",
+      "cold_acc": 0.8792,
+      "infed_acc": 0.9196,
+      "perfold": {
+        "Tray1": 0.717,
+        "Tray3": 0.919,
+        "Tray4": 0.922,
+        "Tray5": 0.96
+      },
+      "mcnemar_p": 0.6434,
+      "beats_both": false
+    },
+    {
+      "kind": "a=0.60 nb=10 pls:8",
+      "cold_acc": 0.8791,
+      "infed_acc": 0.9149,
+      "perfold": {
+        "Tray1": 0.833,
+        "Tray3": 0.883,
+        "Tray4": 0.922,
+        "Tray5": 0.879
+      },
+      "mcnemar_p": 0.8676,
+      "beats_both": false
+    },
+    {
+      "kind": "a=0.40 nb=10 svm:0.5",
+      "cold_acc": 0.8773,
+      "infed_acc": 0.9173,
+      "perfold": {
+        "Tray1": 0.8,
+        "Tray3": 0.829,
+        "Tray4": 0.951,
+        "Tray5": 0.929
+      },
+      "mcnemar_p": 0.2207,
+      "beats_both": false
+    },
+    {
+      "kind": "a=0.40 nb=10 pls:8",
+      "cold_acc": 0.8769,
+      "infed_acc": 0.9173,
+      "perfold": {
+        "Tray1": 0.833,
+        "Tray3": 0.874,
+        "Tray4": 0.922,
+        "Tray5": 0.879
+      },
+      "mcnemar_p": 0.7277,
+      "beats_both": false
+    },
+    {
+      "kind": "a=0.50 nb=10 pls:8",
+      "cold_acc": 0.8769,
+      "infed_acc": 0.9173,
+      "perfold": {
+        "Tray1": 0.833,
+        "Tray3": 0.874,
+        "Tray4": 0.922,
+        "Tray5": 0.879
+      },
+      "mcnemar_p": 0.7353,
+      "beats_both": false
+    },
+    {
+      "kind": "a=0.25 nb=12 lda",
+      "cold_acc": 0.8767,
+      "infed_acc": 0.9173,
+      "perfold": {
+        "Tray1": 0.717,
+        "Tray3": 0.919,
+        "Tray4": 0.922,
+        "Tray5": 0.949
+      },
+      "mcnemar_p": 0.5419,
+      "beats_both": false
+    },
+    {
+      "kind": "a=0.40 nb=12 pls:8",
+      "cold_acc": 0.8751,
+      "infed_acc": 0.9173,
+      "perfold": {
+        "Tray1": 0.692,
+        "Tray3": 0.928,
+        "Tray4": 0.931,
+        "Tray5": 0.949
+      },
+      "mcnemar_p": 0.451,
+      "beats_both": false
+    }
+  ]
+}

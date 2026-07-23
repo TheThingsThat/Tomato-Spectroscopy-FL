@@ -1,0 +1,83 @@
+{
+  "seed": 0,
+  "model": "gpt-oss-120b",
+  "data_grounded": true,
+  "head": "StandardScaler + LogisticRegression (L2)",
+  "infed": {
+    "raw": 0.908,
+    "bspline": 0.936,
+    "novel_only": 0.773,
+    "llm_all": 0.73
+  },
+  "cold_per_tray": {
+    "raw": {
+      "Tray1": 0.567,
+      "Tray3": 0.865,
+      "Tray4": 0.922,
+      "Tray5": 0.859
+    },
+    "bspline": {
+      "Tray1": 0.792,
+      "Tray3": 0.757,
+      "Tray4": 0.961,
+      "Tray5": 0.939
+    },
+    "novel_only": {
+      "Tray1": 0.45,
+      "Tray3": 0.685,
+      "Tray4": 0.667,
+      "Tray5": 0.556
+    },
+    "llm_all": {
+      "Tray1": 0.45,
+      "Tray3": 0.685,
+      "Tray4": 0.667,
+      "Tray5": 0.556
+    }
+  },
+  "cold_mean": {
+    "raw": 0.803,
+    "bspline": 0.862,
+    "novel_only": 0.59,
+    "llm_all": 0.59
+  },
+  "dims": {
+    "raw": 300,
+    "bspline": 10,
+    "novel_only": 5,
+    "llm_all": 6
+  },
+  "gate_effect_per_fold": [
+    {
+      "held": "Tray1",
+      "n_novel_only": 3,
+      "n_llm_all": 3,
+      "n_rediscovery_removed_by_gate": 0
+    },
+    {
+      "held": "Tray3",
+      "n_novel_only": 15,
+      "n_llm_all": 15,
+      "n_rediscovery_removed_by_gate": 0
+    },
+    {
+      "held": "Tray4",
+      "n_novel_only": 4,
+      "n_llm_all": 4,
+      "n_rediscovery_removed_by_gate": 0
+    },
+    {
+      "held": "Tray5",
+      "n_novel_only": 2,
+      "n_llm_all": 2,
+      "n_rediscovery_removed_by_gate": 0
+    }
+  ],
+  "fedavg_raw_cold_baseline": 0.738,
+  "llm_query_calls": 30,
+  "operator_stats": {
+    "llm_parsed": 100,
+    "fallback": 0,
+    "calls": 30
+  }
+}

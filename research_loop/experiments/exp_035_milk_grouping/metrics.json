@@ -1,0 +1,56 @@
+{
+  "n": 1224,
+  "n_cows": 41,
+  "pos_rate": 0.203,
+  "protocol": "cold AUC, LinearSVC; fixed banks",
+  "reps": {
+    "raw": {
+      "dims": 256,
+      "week": 0.6715,
+      "week_std": 0.0385,
+      "cow": 0.6118,
+      "cow_std": 0.1464,
+      "drop": 0.0597
+    },
+    "known": {
+      "dims": 15,
+      "week": 0.6884,
+      "week_std": 0.0556,
+      "cow": 0.599,
+      "cow_std": 0.1467,
+      "drop": 0.0894
+    },
+    "smooth": {
+      "dims": 31,
+      "week": 0.7572,
+      "week_std": 0.0538,
+      "cow": 0.6727,
+      "cow_std": 0.1583,
+      "drop": 0.0845
+    },
+    "bspline": {
+      "dims": 10,
+      "week": 0.7185,
+      "week_std": 0.0559,
+      "cow": 0.6363,
+      "cow_std": 0.1699,
+      "drop": 0.0822
+    },
+    "dsl_bank": {
+      "dims": 576,
+      "week": 0.7895,
+      "week_std": 0.056,
+      "cow": 0.7059,
+      "cow_std": 0.1051,
+      "drop": 0.0836
+    },
+    "llm_bandmath": {
+      "dims": 89,
+      "week": 0.7505,
+      "week_std": 0.0463,
+      "cow": 0.662,
+      "cow_std": 0.13,
+      "drop": 0.0885
+    }
+  }
+}

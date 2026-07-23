@@ -1,0 +1,43 @@
+=== TOMATO classical baselines (0-API) ===
+SpectraDataset: 469 spectra (252 diseased / 217 healthy), 300 bands [380.3-1020.9 nm], trays=['Tray1', 'Tray2', 'Tray3', 'Tray4', 'Tray5'], dropped=['Tray2_day5_diseased.csv'], saturated_cells=4
+notes: All files share an identical wavelength grid; no resampling.
+
+Engineered 30 features (28 scale-invariant).
+
+=== IID StratifiedKFold (k=5) vs LEAVE-ONE-TRAY-OUT ===
+model                                      IID cv   LOTO mean   LOTO min
+logistic_raw                           0.938±0.02      0.847      0.600
+randomforest_raw                       0.817±0.03      0.619      0.233
+pca95_logistic_raw                     0.904±0.05      0.813      0.558
+logistic_features                      0.881±0.02      0.778      0.408
+logistic_features_scale_invariant      0.870±0.03      0.786      0.417
+tree_d3_features                       0.808±0.03      0.704      0.325
+
+  LOTO per-tray [logistic_raw]: Tray1=0.600  Tray2=0.973  Tray3=0.874  Tray4=0.912  Tray5=0.879   | MEAN=0.847 MIN=0.600
+  LOTO per-tray [logistic_features_scale_invariant]: Tray1=0.417  Tray2=0.973  Tray3=0.802  Tray4=0.912  Tray5=0.828   | MEAN=0.786 MIN=0.417
+
+=== Interpretable bar: depth-3 decision tree on engineered features ===
+|--- PRI <= -0.01
+|   |--- nir_ratio_930_860 <= 0.27
+|   |   |--- CTR2 <= 0.59
+|   |   |   |--- class: 0
+|   |   |--- CTR2 >  0.59
+|   |   |   |--- class: 1
+|   |--- nir_ratio_930_860 >  0.27
+|   |   |--- ARI <= 0.02
+|   |   |   |--- class: 0
+|   |   |--- ARI >  0.02
+|   |   |   |--- class: 1
+|--- PRI >  -0.01
+|   |--- nir_ratio_950_800 <= 0.13
+|   |   |--- NDRE <= 0.01
+|   |   |   |--- class: 1
+|   |   |--- NDRE >  0.01
+|   |   |   |--- class: 0
+|   |--- nir_ratio_950_800 >  0.13
+|   |   |--- CTR2 <= 0.81
+|   |   |   |--- class: 0
+|   |   |--- CTR2 >  0.81
+|   |   |   |--- class: 1
+
+Wrote C:\Users\ziyou.tian\Desktop\Tomato Data FL\00_eda\baselines.json

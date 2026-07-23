@@ -1,0 +1,43 @@
+{
+  "exp": "exp_024_stacking",
+  "members": {
+    "A": {
+      "kind": "plsda",
+      "model": "plsda",
+      "rep": "snv:bspline",
+      "hp": {
+        "n_comp": 12
+      }
+    },
+    "B": {
+      "kind": "plsda",
+      "model": "plsda",
+      "rep": "snv:bspline+smooth",
+      "hp": {
+        "n_comp": 16
+      }
+    }
+  },
+  "results": {
+    "milk": {
+      "cold": 0.7858,
+      "std": 0.0,
+      "bar": 0.769,
+      "gap": 0.0168,
+      "beats": true
+    },
+    "tomato": {
+      "cold": 0.841,
+      "std": 0.0,
+      "bar": 0.889,
+      "gap": -0.048,
+      "beats": false
+    },
+    "tomato_mcnemar_vs_classical": {
+      "classical_only": 28,
+      "stack_only": 7,
+      "p": 0.0007
+    },
+    "beats_both_honest": false
+  }
+}

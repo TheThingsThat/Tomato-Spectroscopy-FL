@@ -1,0 +1,9 @@
+=== exp_021 universal search [round3] — milk AUC & tomato acc, 3 seeds ===
+bars: milk cold AUC 0.769 | tomato cold acc 0.889
+  cnn_raw_aug0.00        milk cold=0.639(-0.130) infed=0.633 | tomato cold=0.705(-0.184) infed=0.886 | min-gap=-0.184  [101s]
+  mlp_bspline_aug0.00    milk cold=0.714(-0.055) infed=0.694 | tomato cold=0.740(-0.149) infed=0.905 | min-gap=-0.149  [22s]
+  cnn_raw_aug0.05        milk cold=0.651(-0.118) infed=0.636 | tomato cold=0.723(-0.166) infed=0.891 | min-gap=-0.166  [111s]
+  mlp_bspline_aug0.05    milk cold=0.711(-0.058) infed=0.698 | tomato cold=0.723(-0.166) infed=0.903 | min-gap=-0.166  [22s]
+  cnn_raw_aug0.10        milk cold=0.649(-0.120) infed=0.635 | tomato cold=0.724(-0.165) infed=0.903 | min-gap=-0.165  [115s]
+  mlp_bspline_aug0.10    milk cold=0.708(-0.061) infed=0.698 | tomato cold=0.742(-0.147) infed=0.908 | min-gap=-0.147  [21s]
+JSON -> C:\Users\ziyou.tian\Desktop\Tomato Data FL\research_loop\experiments\exp_021_universal_search\search_round3.json

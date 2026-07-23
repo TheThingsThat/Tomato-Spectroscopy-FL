@@ -59,9 +59,17 @@ class PSHEnsemble:
 
     # -- rule proba (vote-margin -> probability) ----------------------------
     def rule_proba(self, Fc_rows: np.ndarray) -> np.ndarray:
+        # No-fire rows must fall back to default_cls, NOT to [0.5, 0.5]. An audit caught the
+        # bug: emitting 0.5 and letting np.argmax break the tie sent every no-fire row to
+        # class 0, while RuleSet.predict_one (and the rendered "ELSE diseased" text) send them
+        # to default_cls (train-majority = 1 on these folds). On the inverted trays that
+        # accidentally *helped* -- Tray5 scored 0.85 by argmax vs the rule set's true 0.61 --
+        # so this reported a number the rule set does not produce. p1 = default_cls makes the
+        # proba's argmax agree with predict_one exactly; all no-fire rows tie at one extreme,
+        # which is the honest meaning of a hard fallback.
         S = self.transfer_safe_rules.predict_scores_batch(np.asarray(Fc_rows, float), self.subset)  # (n,2)
-        tot = S.sum(axis=1, keepdims=True)
-        p1 = np.where(tot[:, 0] > 0, S[:, 1] / np.maximum(tot[:, 0], EPS), 0.5)
+        tot = S[:, 0] + S[:, 1]
+        p1 = np.where(tot > 0, S[:, 1] / np.maximum(tot, EPS), float(self.default_cls))
         return np.stack([1 - p1, p1], axis=1)
 
     # -- IN-FED routing: per-row, flagged client uses its own model ----------

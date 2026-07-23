@@ -130,6 +130,41 @@ def build_worked_example(name: str, meaning: str, threshold: float,
             f"WHY: {why}")
 
 
+def gate_flagged_inverters(rag_path: str, *, min_margin: float = 0.05) -> List[str]:
+    """Names of RAG-recommended indices whose cross-tray AUC-SIGN INVERTS on the current federation
+    (the transfer gate flags them 'inverted/inconsistent') — the evidence-based AVOID signal for the
+    discovery prompt (#8, docs/12 §7.7). 0-API (cached RAG + pure-numpy gate). MONOTONE by contract:
+    it returns ONLY inverters, so the caller can append them to the avoid-list and never re-list a
+    surviving index FORM (which would invite rediscoveries / anchor the generator on generic
+    vegetation-index priors that R42/R30/R40 show the LLM ignores)."""
+    from tomato_fl.domain import SDAAPDomain
+    from tomato_fl.evaluation import _core_matrix
+    dom = SDAAPDomain(rag_path)
+    F, names, subset, _Fc, y, groups, _ci = _core_matrix(dom)
+    train_idx = {t: np.where(groups == t)[0] for t in sorted(set(groups.tolist()))}
+    _surv, _we, _thr, report = gate_and_template(subset, F, y, names, train_idx, dom.meanings(),
+                                                 min_margin=min_margin)
+    return [r["feature"] for r in report if r["verdict"] != "survived"]
+
+
+def augment_avoid_list(base: str, inverters: Sequence[str], catalogued: Sequence[str]
+                       ) -> Tuple[str, List[str]]:
+    """Pure MONOTONE augmentation of the discovery prompt's avoid-slot (#8): append every
+    gate-flagged inverter that is NOT already catalogued (and not already in ``base``) to ``base``.
+    Returns ``(new_avoid_string, added_names)``. It can ONLY expand the avoid-list — never remove a
+    name and never add a copyable index MENU — so it cannot introduce rediscoveries."""
+    have = {n.strip().lower() for n in base.split(",") if n.strip()}
+    cat_lower = {c.strip().lower() for c in catalogued}
+    added = []
+    for n in inverters:
+        key = n.strip().lower()
+        if key and key not in have and key not in cat_lower:
+            have.add(key)
+            added.append(n.strip())
+    new = base + (", " + ", ".join(added) if added else "")
+    return new, added
+
+
 def gate_and_template(candidate_subset: Sequence[str], F: np.ndarray, y: np.ndarray,
                       names: Sequence[str], train_idx: Dict[str, np.ndarray],
                       meanings: Dict[str, str], min_margin: float = 0.05,

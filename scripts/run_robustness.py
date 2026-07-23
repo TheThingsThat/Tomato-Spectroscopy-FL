@@ -2,8 +2,8 @@
 ML under few-data, missing bands, spectral noise, and label noise? (plan did-we-ever-try-...)
 
 Base: tomato RANDOM partition (no concept shift). Fixed per-client stratified split -> a FIXED CLEAN
-test set; degradation touches TRAIN rows only; every method scores on the same clean test. Four axes,
-each swept vs a clean level-0 baseline. Metric: clean-test accuracy (+F1, +AUC) -> degradation curves
+test set; degradation touches TRAIN rows only; every method scores on the same clean test. FIVE axes
+(few-data, missing, noise, label, band_drop), each swept vs a clean level-0 baseline. Metric: clean-test accuracy (+F1, +AUC) -> degradation curves
 and RETENTION = acc(level)/acc(clean).
 
 Methods (all recompute their representation from the SAME degraded raw spectrum):
@@ -40,10 +40,11 @@ from tomato_fl.rules import RuleSet                                 # noqa: E402
 CLASSICAL = ["fedavg_logistic", "nn_fedprox", "rulefit_linear", "rulefit_sdaap"]
 ALL_METHODS = CLASSICAL + ["rb_showwork"]
 AXES = {                                            # index 0 = clean baseline in every axis
-    "few_data": [1.0, 0.5, 0.25, 0.125],           # fraction of train kept
-    "missing":  [0.0, 0.2, 0.4, 0.6],              # fraction of band-cells masked (+mean-impute)
-    "noise":    [0.0, 0.05, 0.1, 0.2],             # Gaussian sigma x per-band train std
-    "label":    [0.0, 0.1, 0.2, 0.3],              # fraction of train labels flipped
+    "few_data":  [1.0, 0.5, 0.25, 0.125],          # fraction of train kept
+    "missing":   [0.0, 0.2, 0.4, 0.6],             # fraction of band-cells masked MCAR (+mean-impute)
+    "noise":     [0.0, 0.05, 0.1, 0.2],            # Gaussian sigma x per-band train std
+    "label":     [0.0, 0.1, 0.2, 0.3],             # fraction of train labels flipped
+    "band_drop": [0.0, 0.2, 0.4, 0.6],             # fraction of band axis blanked as ONE contiguous region
 }
 AXIS_ID = {a: i for i, a in enumerate(AXES)}
 RF_ARGS = Namespace(C=1.0, threshold_grid=4, mock=False)
@@ -98,9 +99,13 @@ def degrade_cell(axis, li, level, ctx, sdom, seed):
         tr = {c: DG.subsample_balanced(ctx["tr"][c], y, level, rng) for c in ctx["clients"]}
     elif axis == "label":
         y_fit = DG.flip_labels(y, tp, level, rng)
-    elif axis in ("missing", "noise"):
-        X_rep = (DG.mask_and_impute_bands(X, tp, level, rng) if axis == "missing"
-                 else DG.add_spectral_noise(X, tp, level, rng))
+    elif axis in ("missing", "noise", "band_drop"):
+        if axis == "missing":
+            X_rep = DG.mask_and_impute_bands(X, tp, level, rng)
+        elif axis == "noise":
+            X_rep = DG.add_spectral_noise(X, tp, level, rng)
+        else:
+            X_rep = DG.mask_contiguous_bands(X, tp, level, rng)
         Cbs, _ = bspline_features.compute_bspline_matrix(X_rep, wl, n_basis=10, spectrum_norm="mean")
         F30, names = features.compute_feature_matrix(X_rep, wl)
         Fs, snames = sdom.compute_features(X_rep, {"wavelengths": wl})

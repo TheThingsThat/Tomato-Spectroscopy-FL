@@ -1,0 +1,163 @@
+{
+  "exp": "exp_007_tomato_smooth_ceiling",
+  "ref": "bspline10+svm_linear",
+  "ref_cold_acc": 0.8843,
+  "best_smooth": {
+    "bank": "sm_win24",
+    "head": "svm_linear",
+    "acc": 0.8425925925925926
+  },
+  "mcnemar_best_vs_bspline": {
+    "n_bspline_only": 28,
+    "n_smooth_only": 10,
+    "chi2": 7.605,
+    "p": 0.00582,
+    "verdict": "bspline better"
+  },
+  "rows": [
+    {
+      "bank": "bspline10",
+      "nfeat": 10,
+      "head": "svm_linear",
+      "cold_acc": 0.8843
+    },
+    {
+      "bank": "bspline10",
+      "nfeat": 10,
+      "head": "plsda",
+      "cold_acc": 0.8843
+    },
+    {
+      "bank": "bspline10",
+      "nfeat": 10,
+      "head": "logistic",
+      "cold_acc": 0.8565
+    },
+    {
+      "bank": "sm_win24",
+      "nfeat": 24,
+      "head": "svm_linear",
+      "cold_acc": 0.8426
+    },
+    {
+      "bank": "sm_multiscale",
+      "nfeat": 120,
+      "head": "logistic",
+      "cold_acc": 0.8403
+    },
+    {
+      "bank": "bspline16",
+      "nfeat": 16,
+      "head": "plsda",
+      "cold_acc": 0.838
+    },
+    {
+      "bank": "bspline24",
+      "nfeat": 24,
+      "head": "plsda",
+      "cold_acc": 0.8356
+    },
+    {
+      "bank": "sm_win24+slope",
+      "nfeat": 48,
+      "head": "logistic",
+      "cold_acc": 0.8356
+    },
+    {
+      "bank": "sm_win24",
+      "nfeat": 24,
+      "head": "plsda",
+      "cold_acc": 0.8333
+    },
+    {
+      "bank": "sm_win24",
+      "nfeat": 24,
+      "head": "logistic",
+      "cold_acc": 0.831
+    },
+    {
+      "bank": "bspline16",
+      "nfeat": 16,
+      "head": "svm_linear",
+      "cold_acc": 0.8264
+    },
+    {
+      "bank": "bspline16",
+      "nfeat": 16,
+      "head": "logistic",
+      "cold_acc": 0.8264
+    },
+    {
+      "bank": "sm_multiscale",
+      "nfeat": 120,
+      "head": "plsda",
+      "cold_acc": 0.8264
+    },
+    {
+      "bank": "sm_win24+slope",
+      "nfeat": 48,
+      "head": "plsda",
+      "cold_acc": 0.8241
+    },
+    {
+      "bank": "sm_win24+slope",
+      "nfeat": 48,
+      "head": "svm_linear",
+      "cold_acc": 0.8218
+    },
+    {
+      "bank": "sm_deriv2",
+      "nfeat": 72,
+      "head": "svm_linear",
+      "cold_acc": 0.8218
+    },
+    {
+      "bank": "sm_deriv2",
+      "nfeat": 72,
+      "head": "logistic",
+      "cold_acc": 0.8218
+    },
+    {
+      "bank": "sm_deriv2",
+      "nfeat": 72,
+      "head": "plsda",
+      "cold_acc": 0.8171
+    },
+    {
+      "bank": "bspline24",
+      "nfeat": 24,
+      "head": "logistic",
+      "cold_acc": 0.8125
+    },
+    {
+      "bank": "sm_multiscale",
+      "nfeat": 120,
+      "head": "svm_linear",
+      "cold_acc": 0.8056
+    },
+    {
+      "bank": "sm_rich",
+      "nfeat": 216,
+      "head": "plsda",
+      "cold_acc": 0.8056
+    },
+    {
+      "bank": "sm_rich",
+      "nfeat": 216,
+      "head": "logistic",
+      "cold_acc": 0.8056
+    },
+    {
+      "bank": "bspline24",
+      "nfeat": 24,
+      "head": "svm_linear",
+      "cold_acc": 0.8032
+    },
+    {
+      "bank": "sm_rich",
+      "nfeat": 216,
+      "head": "svm_linear",
+      "cold_acc": 0.7824
+    }
+  ]
+}

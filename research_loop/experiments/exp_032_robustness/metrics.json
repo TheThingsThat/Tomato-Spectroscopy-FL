@@ -1,0 +1,60 @@
+{
+  "exp": "exp_032_robustness",
+  "grid": {
+    "n_win": [
+      12,
+      16,
+      20,
+      24
+    ],
+    "n_comp": [
+      12,
+      16,
+      20
+    ]
+  },
+  "results": {
+    "milk": {
+      "metric": "auc",
+      "grid_values": {
+        "nwin12_ncomp12": 0.7475,
+        "nwin12_ncomp16": 0.7868,
+        "nwin12_ncomp20": 0.7882,
+        "nwin16_ncomp12": 0.7696,
+        "nwin16_ncomp16": 0.7833,
+        "nwin16_ncomp20": 0.7865,
+        "nwin20_ncomp12": 0.772,
+        "nwin20_ncomp16": 0.7818,
+        "nwin20_ncomp20": 0.7887,
+        "nwin24_ncomp12": 0.7746,
+        "nwin24_ncomp16": 0.7845,
+        "nwin24_ncomp20": 0.7889
+      },
+      "mean": 0.7794,
+      "std": 0.0115,
+      "min": 0.7475,
+      "max": 0.7889
+    },
+    "tomato": {
+      "metric": "acc",
+      "grid_values": {
+        "nwin12_ncomp12": 0.8702,
+        "nwin12_ncomp16": 0.8631,
+        "nwin12_ncomp20": 0.8401,
+        "nwin16_ncomp12": 0.8661,
+        "nwin16_ncomp16": 0.8463,
+        "nwin16_ncomp20": 0.8375,
+        "nwin20_ncomp12": 0.8596,
+        "nwin20_ncomp16": 0.8393,
+        "nwin20_ncomp20": 0.8377,
+        "nwin24_ncomp12": 0.8562,
+        "nwin24_ncomp16": 0.8466,
+        "nwin24_ncomp20": 0.8354
+      },
+      "mean": 0.8498,
+      "std": 0.012,
+      "min": 0.8354,
+      "max": 0.8702
+    }
+  }
+}

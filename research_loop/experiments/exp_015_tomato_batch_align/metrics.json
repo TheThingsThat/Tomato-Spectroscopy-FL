@@ -1,0 +1,31 @@
+{
+  "exp": "exp_015_tomato_batch_align",
+  "seeds": 10,
+  "classical_bspline": {
+    "cold": 0.8887,
+    "infed": 0.9404,
+    "perfold": {
+      "Tray1": 0.817,
+      "Tray3": 0.838,
+      "Tray4": 0.961,
+      "Tray5": 0.939
+    }
+  },
+  "pertray_aligned": {
+    "cold": 0.8294,
+    "infed": 0.8823,
+    "perfold": {
+      "Tray1": 0.6,
+      "Tray3": 0.847,
+      "Tray4": 0.931,
+      "Tray5": 0.939
+    },
+    "mcnemar_vs_ref": {
+      "n_ref_only": 35,
+      "n_alt_only": 7,
+      "p": 0.0
+    }
+  },
+  "beats_both_honest": false,
+  "note": "cold alignment is transductive (label-free target features); in-fed alignment is inductive"
+}

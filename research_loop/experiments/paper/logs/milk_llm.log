@@ -1,0 +1,36 @@
+[milk_llm] seed 0 ...
+=== exp_003 LLM-critical MILK (leave-one-week-out cold AUC, LinearSVC) model=gpt-oss-120b ===
+LLM band-math features: 86   gpt-oss calls: 6
+  llm_bank_svm   : 0.777 ± 0.046   <- LLM-CRITICAL
+  bspline_svm    : 0.719 ± 0.056   (classical baseline 0.707)
+  enum_bank_svm  : 0.796 ± 0.051   (classical band-math ceiling 0.769)
+JSON -> C:\Users\ziyou.tian\Desktop\Tomato Data FL\research_loop\experiments\exp_003_milk_llm\metrics.json
+[milk_llm] seed 1 ...
+=== exp_003 LLM-critical MILK (leave-one-week-out cold AUC, LinearSVC) model=gpt-oss-120b ===
+LLM band-math features: 90   gpt-oss calls: 6
+  llm_bank_svm   : 0.774 ± 0.043   <- LLM-CRITICAL
+  bspline_svm    : 0.719 ± 0.056   (classical baseline 0.707)
+  enum_bank_svm  : 0.796 ± 0.051   (classical band-math ceiling 0.769)
+JSON -> C:\Users\ziyou.tian\Desktop\Tomato Data FL\research_loop\experiments\exp_003_milk_llm\metrics.json
+[milk_llm] seed 2 ...
+=== exp_003 LLM-critical MILK (leave-one-week-out cold AUC, LinearSVC) model=gpt-oss-120b ===
+LLM band-math features: 87   gpt-oss calls: 6
+  llm_bank_svm   : 0.781 ± 0.037   <- LLM-CRITICAL
+  bspline_svm    : 0.719 ± 0.056   (classical baseline 0.707)
+  enum_bank_svm  : 0.796 ± 0.051   (classical band-math ceiling 0.769)
+JSON -> C:\Users\ziyou.tian\Desktop\Tomato Data FL\research_loop\experiments\exp_003_milk_llm\metrics.json
+[milk_llm] seed 3 ...
+=== exp_003 LLM-critical MILK (leave-one-week-out cold AUC, LinearSVC) model=gpt-oss-120b ===
+LLM band-math features: 82   gpt-oss calls: 6
+  llm_bank_svm   : 0.754 ± 0.052   <- LLM-CRITICAL
+  bspline_svm    : 0.719 ± 0.056   (classical baseline 0.707)
+  enum_bank_svm  : 0.796 ± 0.051   (classical band-math ceiling 0.769)
+JSON -> C:\Users\ziyou.tian\Desktop\Tomato Data FL\research_loop\experiments\exp_003_milk_llm\metrics.json
+[milk_llm] seed 4 ...
+=== exp_003 LLM-critical MILK (leave-one-week-out cold AUC, LinearSVC) model=gpt-oss-120b ===
+LLM band-math features: 89   gpt-oss calls: 6
+  llm_bank_svm   : 0.760 ± 0.054   <- LLM-CRITICAL
+  bspline_svm    : 0.719 ± 0.056   (classical baseline 0.707)
+  enum_bank_svm  : 0.796 ± 0.051   (classical band-math ceiling 0.769)
+JSON -> C:\Users\ziyou.tian\Desktop\Tomato Data FL\research_loop\experiments\exp_003_milk_llm\metrics.json
+[milk_llm] llm=0.7691±0.0104  bspline=0.7185  (classical 0.707)

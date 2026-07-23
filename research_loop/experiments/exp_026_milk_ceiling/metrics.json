@@ -1,0 +1,222 @@
+{
+  "exp": "exp_026_milk_ceiling",
+  "classical_bar": 0.769,
+  "rows": [
+    {
+      "config": "plsda20_snv:bspline+smooth",
+      "milk_cold_auc": 0.794
+    },
+    {
+      "config": "lda_snv:bspline+smooth",
+      "milk_cold_auc": 0.7931
+    },
+    {
+      "config": "plsda24_snv:smooth+dsl_bank",
+      "milk_cold_auc": 0.7904
+    },
+    {
+      "config": "plsda24_snv:bspline+smooth+dsl_bank",
+      "milk_cold_auc": 0.7902
+    },
+    {
+      "config": "plsda24_snv:bspline+smooth",
+      "milk_cold_auc": 0.7887
+    },
+    {
+      "config": "plsda16_snv:bspline+smooth",
+      "milk_cold_auc": 0.7877
+    },
+    {
+      "config": "plsda24_smooth+dsl_bank",
+      "milk_cold_auc": 0.7851
+    },
+    {
+      "config": "plsda24_snv:dsl_bank",
+      "milk_cold_auc": 0.785
+    },
+    {
+      "config": "plsda24_dsl_bank",
+      "milk_cold_auc": 0.7846
+    },
+    {
+      "config": "plsda24_bspline+smooth+dsl_bank",
+      "milk_cold_auc": 0.7845
+    },
+    {
+      "config": "plsda24_snv:bspline+dsl_bank",
+      "milk_cold_auc": 0.7838
+    },
+    {
+      "config": "plsda20_snv:smooth+dsl_bank",
+      "milk_cold_auc": 0.7827
+    },
+    {
+      "config": "plsda10_snv:bspline+smooth",
+      "milk_cold_auc": 0.7826
+    },
+    {
+      "config": "plsda20_snv:bspline+smooth+dsl_bank",
+      "milk_cold_auc": 0.7824
+    },
+    {
+      "config": "plsda20_bspline+smooth+dsl_bank",
+      "milk_cold_auc": 0.7804
+    },
+    {
+      "config": "plsda20_smooth+dsl_bank",
+      "milk_cold_auc": 0.7799
+    },
+    {
+      "config": "plsda20_dsl_bank",
+      "milk_cold_auc": 0.7783
+    },
+    {
+      "config": "plsda20_snv:dsl_bank",
+      "milk_cold_auc": 0.774
+    },
+    {
+      "config": "svm_snv:bspline+smooth",
+      "milk_cold_auc": 0.7738
+    },
+    {
+      "config": "plsda20_snv:bspline+dsl_bank",
+      "milk_cold_auc": 0.7733
+    },
+    {
+      "config": "plsda20_bspline+smooth",
+      "milk_cold_auc": 0.7731
+    },
+    {
+      "config": "lda_bspline+smooth",
+      "milk_cold_auc": 0.773
+    },
+    {
+      "config": "svm_bspline+smooth+dsl_bank",
+      "milk_cold_auc": 0.7729
+    },
+    {
+      "config": "plsda24_bspline+smooth",
+      "milk_cold_auc": 0.7725
+    },
+    {
+      "config": "plsda16_bspline+smooth",
+      "milk_cold_auc": 0.7721
+    },
+    {
+      "config": "svm_smooth+dsl_bank",
+      "milk_cold_auc": 0.7711
+    },
+    {
+      "config": "plsda16_bspline+smooth+dsl_bank",
+      "milk_cold_auc": 0.7696
+    },
+    {
+      "config": "svm_dsl_bank",
+      "milk_cold_auc": 0.7689
+    },
+    {
+      "config": "svm_snv:smooth+dsl_bank",
+      "milk_cold_auc": 0.7687
+    },
+    {
+      "config": "plsda16_dsl_bank",
+      "milk_cold_auc": 0.7685
+    },
+    {
+      "config": "plsda16_smooth+dsl_bank",
+      "milk_cold_auc": 0.7685
+    },
+    {
+      "config": "plsda16_snv:smooth+dsl_bank",
+      "milk_cold_auc": 0.7681
+    },
+    {
+      "config": "plsda16_snv:bspline+smooth+dsl_bank",
+      "milk_cold_auc": 0.7674
+    },
+    {
+      "config": "svm_snv:bspline+smooth+dsl_bank",
+      "milk_cold_auc": 0.7673
+    },
+    {
+      "config": "svm_snv:bspline+dsl_bank",
+      "milk_cold_auc": 0.7669
+    },
+    {
+      "config": "plsda16_snv:bspline+dsl_bank",
+      "milk_cold_auc": 0.7665
+    },
+    {
+      "config": "plsda16_snv:dsl_bank",
+      "milk_cold_auc": 0.7663
+    },
+    {
+      "config": "svm_snv:dsl_bank",
+      "milk_cold_auc": 0.7646
+    },
+    {
+      "config": "lda_snv:dsl_bank",
+      "milk_cold_auc": 0.7605
+    },
+    {
+      "config": "lda_snv:bspline+smooth+dsl_bank",
+      "milk_cold_auc": 0.7593
+    },
+    {
+      "config": "lda_snv:bspline+dsl_bank",
+      "milk_cold_auc": 0.7593
+    },
+    {
+      "config": "lda_snv:smooth+dsl_bank",
+      "milk_cold_auc": 0.7571
+    },
+    {
+      "config": "svm_bspline+smooth",
+      "milk_cold_auc": 0.7556
+    },
+    {
+      "config": "lda_dsl_bank",
+      "milk_cold_auc": 0.7531
+    },
+    {
+      "config": "plsda10_bspline+smooth",
+      "milk_cold_auc": 0.7506
+    },
+    {
+      "config": "lda_smooth+dsl_bank",
+      "milk_cold_auc": 0.7493
+    },
+    {
+      "config": "lda_bspline+smooth+dsl_bank",
+      "milk_cold_auc": 0.7486
+    },
+    {
+      "config": "plsda10_snv:bspline+smooth+dsl_bank",
+      "milk_cold_auc": 0.739
+    },
+    {
+      "config": "plsda10_snv:smooth+dsl_bank",
+      "milk_cold_auc": 0.7381
+    },
+    {
+      "config": "plsda10_snv:bspline+dsl_bank",
+      "milk_cold_auc": 0.7376
+    },
+    {
+      "config": "plsda10_snv:dsl_bank",
+      "milk_cold_auc": 0.7364
+    },
+    {
+      "config": "plsda10_bspline+smooth+dsl_bank",
+      "milk_cold_auc": 0.6973
+    },
+    {
+      "config": "plsda10_smooth+dsl_bank",
+      "milk_cold_auc": 0.6964
+    },
+    {
+      "config": "plsda10_dsl_bank",
+      "milk_cold_auc": 0.6941
+    }
+  ]
+}

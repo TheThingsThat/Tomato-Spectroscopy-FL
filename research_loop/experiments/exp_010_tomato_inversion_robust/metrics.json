@@ -1,0 +1,235 @@
+{
+  "exp": "exp_010_tomato_inversion_robust",
+  "ref": "bspline10+svm_linear",
+  "cold_ref": 0.8887,
+  "infed_ref": 0.9196,
+  "perfold_ref": {
+    "Tray1": 0.817,
+    "Tray3": 0.838,
+    "Tray4": 0.961,
+    "Tray5": 0.939
+  },
+  "rows": [
+    {
+      "family": "bspline (REF)",
+      "nfeat": 10,
+      "cold_acc": 0.8887,
+      "infed_acc": 0.9196,
+      "perfold": {
+        "Tray1": 0.817,
+        "Tray3": 0.838,
+        "Tray4": 0.961,
+        "Tray5": 0.939
+      },
+      "mcnemar_vs_ref": {
+        "n_ref_only": 0,
+        "n_alt_only": 0,
+        "p": 0.3173
+      },
+      "beats_cold": false,
+      "beats_infed": false,
+      "beats_both": false
+    },
+    {
+      "family": "gauss_sq",
+      "nfeat": 32,
+      "cold_acc": 0.8668,
+      "infed_acc": 0.9173,
+      "perfold": {
+        "Tray1": 0.675,
+        "Tray3": 0.892,
+        "Tray4": 0.951,
+        "Tray5": 0.949
+      },
+      "mcnemar_vs_ref": {
+        "n_ref_only": 22,
+        "n_alt_only": 11,
+        "p": 0.0817
+      },
+      "beats_cold": false,
+      "beats_infed": false,
+      "beats_both": false
+    },
+    {
+      "family": "gauss16",
+      "nfeat": 16,
+      "cold_acc": 0.8639,
+      "infed_acc": 0.9196,
+      "perfold": {
+        "Tray1": 0.683,
+        "Tray3": 0.892,
+        "Tray4": 0.951,
+        "Tray5": 0.929
+      },
+      "mcnemar_vs_ref": {
+        "n_ref_only": 22,
+        "n_alt_only": 10,
+        "p": 0.0518
+      },
+      "beats_cold": false,
+      "beats_infed": false,
+      "beats_both": false
+    },
+    {
+      "family": "bspline+gaussprod",
+      "nfeat": 54,
+      "cold_acc": 0.8637,
+      "infed_acc": 0.9173,
+      "perfold": {
+        "Tray1": 0.708,
+        "Tray3": 0.856,
+        "Tray4": 0.941,
+        "Tray5": 0.949
+      },
+      "mcnemar_vs_ref": {
+        "n_ref_only": 19,
+        "n_alt_only": 7,
+        "p": 0.031
+      },
+      "beats_cold": false,
+      "beats_infed": false,
+      "beats_both": false
+    },
+    {
+      "family": "bspline+contrem",
+      "nfeat": 26,
+      "cold_acc": 0.8562,
+      "infed_acc": 0.948,
+      "perfold": {
+        "Tray1": 0.667,
+        "Tray3": 0.838,
+        "Tray4": 0.961,
+        "Tray5": 0.96
+      },
+      "mcnemar_vs_ref": {
+        "n_ref_only": 30,
+        "n_alt_only": 14,
+        "p": 0.0237
+      },
+      "beats_cold": false,
+      "beats_infed": true,
+      "beats_both": false
+    },
+    {
+      "family": "bspline_prod",
+      "nfeat": 65,
+      "cold_acc": 0.8516,
+      "infed_acc": 0.9125,
+      "perfold": {
+        "Tray1": 0.733,
+        "Tray3": 0.793,
+        "Tray4": 0.951,
+        "Tray5": 0.929
+      },
+      "mcnemar_vs_ref": {
+        "n_ref_only": 21,
+        "n_alt_only": 4,
+        "p": 0.0014
+      },
+      "beats_cold": false,
+      "beats_infed": false,
+      "beats_both": false
+    },
+    {
+      "family": "gauss_prod",
+      "nfeat": 90,
+      "cold_acc": 0.8508,
+      "infed_acc": 0.9078,
+      "perfold": {
+        "Tray1": 0.65,
+        "Tray3": 0.883,
+        "Tray4": 0.951,
+        "Tray5": 0.919
+      },
+      "mcnemar_vs_ref": {
+        "n_ref_only": 27,
+        "n_alt_only": 9,
+        "p": 0.0046
+      },
+      "beats_cold": false,
+      "beats_infed": false,
+      "beats_both": false
+    },
+    {
+      "family": "bspline_sq",
+      "nfeat": 20,
+      "cold_acc": 0.8503,
+      "infed_acc": 0.9173,
+      "perfold": {
+        "Tray1": 0.675,
+        "Tray3": 0.856,
+        "Tray4": 0.951,
+        "Tray5": 0.919
+      },
+      "mcnemar_vs_ref": {
+        "n_ref_only": 23,
+        "n_alt_only": 5,
+        "p": 0.0013
+      },
+      "beats_cold": false,
+      "beats_infed": false,
+      "beats_both": false
+    },
+    {
+      "family": "absderiv",
+      "nfeat": 36,
+      "cold_acc": 0.8472,
+      "infed_acc": 0.9054,
+      "perfold": {
+        "Tray1": 0.667,
+        "Tray3": 0.892,
+        "Tray4": 0.941,
+        "Tray5": 0.889
+      },
+      "mcnemar_vs_ref": {
+        "n_ref_only": 29,
+        "n_alt_only": 10,
+        "p": 0.0039
+      },
+      "beats_cold": false,
+      "beats_infed": false,
+      "beats_both": false
+    },
+    {
+      "family": "bspline+absderiv",
+      "nfeat": 46,
+      "cold_acc": 0.8418,
+      "infed_acc": 0.9078,
+      "perfold": {
+        "Tray1": 0.642,
+        "Tray3": 0.865,
+        "Tray4": 0.931,
+        "Tray5": 0.929
+      },
+      "mcnemar_vs_ref": {
+        "n_ref_only": 31,
+        "n_alt_only": 9,
+        "p": 0.0009
+      },
+      "beats_cold": false,
+      "beats_infed": false,
+      "beats_both": false
+    },
+    {
+      "family": "contrem",
+      "nfeat": 16,
+      "cold_acc": 0.7388,
+      "infed_acc": 0.8605,
+      "perfold": {
+        "Tray1": 0.442,
+        "Tray3": 0.802,
+        "Tray4": 0.843,
+        "Tray5": 0.869
+      },
+      "mcnemar_vs_ref": {
+        "n_ref_only": 85,
+        "n_alt_only": 17,
+        "p": 0.0
+      },
+      "beats_cold": false,
+      "beats_infed": false,
+      "beats_both": false
+    }
+  ],
+  "beat_both_families": []
+}

@@ -1,0 +1,26 @@
+=== exp_006 classifiers on the LLM feature bank (milk, 89 LLM features, primary=auc cold) ===
+classifier      family     cold_acc  cold_auc  infed_acc infed_auc
+  svm_linear    classical 0.804     0.755     0.806     0.752
+  logistic_l2   classical 0.805     0.744     0.807     0.734
+  hgb           classical 0.800     0.721     0.806     0.704
+  logistic_l1   classical 0.806     0.717     0.812     0.706
+  rf            classical 0.806     0.716     0.806     0.697
+  plsda         classical 0.811     0.703     0.810     0.697
+  svm_rbf       classical 0.801     0.695     0.803     0.699
+  knn           classical 0.788     0.688     0.793     0.639
+  llm_icl_fewshot LLM       0.758     0.529     n/a       n/a
+JSON -> C:\Users\ziyou.tian\Desktop\Tomato Data FL\research_loop\experiments\exp_006_classifiers_on_llm_feats\metrics_milk.json
+[clf_sweep milk] best head = svm_linear (0.755)
+=== exp_006 classifiers on the LLM feature bank (tomato, 476 LLM features, primary=acc cold) ===
+classifier      family     cold_acc  cold_auc  infed_acc infed_auc
+  logistic_l1   classical 0.745     0.795     0.884     0.945
+  logistic_l2   classical 0.744     0.800     0.881     0.932
+  plsda         classical 0.743     0.832     0.877     0.913
+  svm_rbf       classical 0.708     0.761     0.845     0.932
+  svm_linear    classical 0.705     0.802     0.862     0.913
+  hgb           classical 0.692     0.741     0.879     0.953
+  rf            classical 0.668     0.713     0.860     0.923
+  knn           classical 0.619     0.666     0.787     0.874
+  llm_icl_fewshot LLM       0.578     0.587     n/a       n/a
+JSON -> C:\Users\ziyou.tian\Desktop\Tomato Data FL\research_loop\experiments\exp_006_classifiers_on_llm_feats\metrics_tomato.json
+[clf_sweep tomato] best head = logistic_l1 (0.7452)

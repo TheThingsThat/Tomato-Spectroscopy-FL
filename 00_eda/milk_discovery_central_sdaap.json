@@ -1,0 +1,34 @@
+{
+  "seed": 0,
+  "model": "gpt-oss-120b",
+  "task": "milk mastitis SCC>200",
+  "central": true,
+  "sdaap": true,
+  "known_source": "sdaap_SCC_bank(8)",
+  "known_features": [
+    "mastitis_water_band",
+    "water_ratio_970_1450",
+    "protein_fat_ratio_1020_1150",
+    "lactose_fat_ratio_1060_1210",
+    "bound_free_water_normdiff_1472_1412",
+    "protein_band_1500",
+    "fat_band_1150",
+    "continuum_depth_1300"
+  ],
+  "metric": "AUC",
+  "head": "balanced L2 logistic",
+  "infed": {
+    "raw": 0.693,
+    "bspline": 0.711,
+    "known_milk": 0.684,
+    "novel_llm": 0.674
+  },
+  "cold_mean_leave_one_week_out": {
+    "raw": null,
+    "bspline": null,
+    "known_milk": null,
+    "novel_llm": null
+  },
+  "avg_n_novel": 12.0,
+  "llm_query_calls": 4
+}
