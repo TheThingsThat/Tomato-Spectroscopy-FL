@@ -1,0 +1,49 @@
+{
+  "exp": "b3_matched_k",
+  "task": "tomato",
+  "primary": "acc",
+  "head": "logistic_l2",
+  "seeds": [
+    0
+  ],
+  "k_values": [
+    10
+  ],
+  "selection": "top-k by |AUC-0.5| re-selected per fold on TRAINING ROWS ONLY",
+  "elapsed_sec": 1.4,
+  "rows": [
+    {
+      "rep": "bspline",
+      "k": 10,
+      "n_features_native": 10,
+      "bank_hash": null,
+      "cold_acc": 0.8622,
+      "cold_acc_std": 0.0,
+      "cold_auc": 0.9268,
+      "infed_acc": 0.9362,
+      "infed_auc": 0.9603
+    },
+    {
+      "rep": "known",
+      "k": 10,
+      "n_features_native": 30,
+      "bank_hash": null,
+      "cold_acc": 0.6818,
+      "cold_acc_std": 0.0,
+      "cold_auc": 0.7526,
+      "infed_acc": 0.8298,
+      "infed_auc": 0.9192
+    },
+    {
+      "rep": "llm_bandmath",
+      "k": 10,
+      "n_features_native": 476,
+      "bank_hash": "3d494b60351541e1",
+      "cold_acc": 0.7143,
+      "cold_acc_std": 0.0,
+      "cold_auc": 0.7514,
+      "infed_acc": 0.844,
+      "infed_auc": 0.9144
+    }
+  ]
+}

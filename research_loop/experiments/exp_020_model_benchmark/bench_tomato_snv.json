@@ -129,6 +129,54 @@
       "infed_auc": 0.9909,
       "infed_auc_std": 0.0073,
       "sec": 0.2
+    },
+    {
+      "model": "rf",
+      "cold_acc": 0.6123,
+      "cold_acc_std": 0.0035,
+      "cold_auc": 0.642,
+      "cold_auc_std": 0.0027,
+      "infed_acc": 0.834,
+      "infed_acc_std": 0.0146,
+      "infed_auc": 0.9189,
+      "infed_auc_std": 0.019,
+      "sec": 25.0
+    },
+    {
+      "model": "extra_trees",
+      "cold_acc": 0.6003,
+      "cold_acc_std": 0.0055,
+      "cold_auc": 0.6332,
+      "cold_auc_std": 0.0031,
+      "infed_acc": 0.8482,
+      "infed_acc_std": 0.0139,
+      "infed_auc": 0.9194,
+      "infed_auc_std": 0.0208,
+      "sec": 19.1
+    },
+    {
+      "model": "gradient_boosting",
+      "cold_acc": 0.6736,
+      "cold_acc_std": 0.0025,
+      "cold_auc": 0.7112,
+      "cold_auc_std": 0.0022,
+      "infed_acc": 0.8723,
+      "infed_acc_std": 0.0342,
+      "infed_auc": 0.9289,
+      "infed_auc_std": 0.0185,
+      "sec": 72.1
+    },
+    {
+      "model": "hgb",
+      "cold_acc": 0.6692,
+      "cold_acc_std": 0.0,
+      "cold_auc": 0.7026,
+      "cold_auc_std": 0.0,
+      "infed_acc": 0.8794,
+      "infed_acc_std": 0.0314,
+      "infed_auc": 0.9316,
+      "infed_auc_std": 0.0194,
+      "sec": 42.2
     }
   ]
 }
