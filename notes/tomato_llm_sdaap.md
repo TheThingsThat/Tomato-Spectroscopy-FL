@@ -657,7 +657,7 @@ defaults (scripts shrink to 2/6/2), ring migration, returns top_k unique program
 - **Goal:** one pipeline that (1) retrieves literature indices, (2) proposes novel LLM features,
   (3) runs both through one validation+selection path, (4) federated, (5) verifies novelty
   (`:11-19`).
-- **Already exists (reuse):** SDAAP subsystem (literature → computed indices — already discovered GRR);
+- **Already exists (reuse):** SDAAP subsystem (literature → computed indices — GRR was claimed as a discovery here but R69 convicted it as a rediscovery);
   agent package (`tomato_fl/agent/`: codegen + sandbox + contracts); `evaluation._core_matrix` +
   federated_eval; `anchors.consistent_features` transfer gate; rulefit L1 selection; conformal
   (`:26-37`). "~70% already present."
