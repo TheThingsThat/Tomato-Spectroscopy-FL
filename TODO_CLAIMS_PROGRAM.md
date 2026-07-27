@@ -425,6 +425,39 @@ Also: this run has **no R-number**. Assign one (see C3).
 
 ---
 
+# ⚠️ READ FIRST — the A3 truncation finding changes Phase 2
+
+**Every published LLM-as-classifier number in this repo was produced with `max_tokens=6000`, and
+`gpt-oss-120b` needs ~13,551 completion tokens for a 16-question batch.** The model was cut off
+mid-reasoning and returned **empty content**; the parser saw nothing; every row fell back to
+`p=0.5`, which scores as class 0. On milk's 20%-positive target that manufactures acc ≈ 0.80 and
+AUC ≈ 0.50 — **exactly the published 0.7578 / 0.5291**.
+
+Measured, not inferred:
+
+```
+max_tokens=6000    finish_reason=length   completion=6000    content_len=0
+max_tokens=16000   finish_reason=stop     completion=13551   content_len=149  (all 16 answers)
+```
+
+`REASONING_MAX_TOKENS = 20000` in `research_loop/llm_classifier.py` now carries the derivation.
+
+**Scope of the damage — checked, do not over-generalize.** The DISCOVERY runs are **unaffected**:
+`operator_stats` shows 98–100% LLM-authored with near-zero grammar fallback across every live
+discovery artifact, because those prompts need only a few short program strings. **R93, R95 and
+R97 stand.** The bug is specific to the classifier path, where the output is 16 answers requiring
+long reasoning.
+
+**Consequences for the tasks below:**
+- **A5 is partly pre-answered.** *Both* 0.719 and 0.578 were produced at 6000 tokens, so both are
+  candidate truncation artifacts and their difference may be nothing but how much text survived.
+  Re-run both banks at the corrected budget before treating either as a measurement.
+- **A6 becomes mandatory rather than optional.** The budget bug is exactly the failure the ladder
+  would hit silently on any reasoning model. Check `parse_rate` per model, per run.
+- **Any Claim-A sentence in the paper is currently unsupported** and must wait for the re-run.
+
+---
+
 # PHASE 2 — Claim A: the classifier result
 
 ---
