@@ -339,7 +339,21 @@ def main():
 
     state = {"config": vars(a), "pools": pinfo, "cells": {}}
     if a.resume and os.path.exists(out):
-        state = json.load(open(out)); print(f"[resume] {len(state['cells'])} cells", flush=True)
+        prev = json.load(open(out))
+        # A resumed run must not inherit cells computed under a DIFFERENT ablation. `--drop` is not
+        # part of the cell key, so without this check `--resume --drop GreenRed` would reuse
+        # non-ablated cells inside an artifact claiming the ablation was applied, and the new
+        # post-drop `pinfo` would be silently discarded along with the new config.
+        prev_drop = list((prev.get("config") or {}).get("drop") or [])
+        if prev_drop != list(a.drop):
+            raise SystemExit(
+                "refusing to resume %s: it was built with --drop %s but this run uses --drop %s. "
+                "Resuming would mix ablated and non-ablated cells. Use a different --out."
+                % (out, prev_drop or "(none)", list(a.drop) or "(none)"))
+        state = prev
+        state["config"] = vars(a)          # keep the CURRENT config, not the stale one
+        state["pools"] = pinfo             # and the CURRENT post-drop pool contents
+        print(f"[resume] {len(state['cells'])} cells", flush=True)
 
     t0 = time.time()
     for learner in a.learners:

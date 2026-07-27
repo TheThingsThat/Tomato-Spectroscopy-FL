@@ -162,14 +162,24 @@ def main(model="gpt-oss-120b", seed=0, data_mode=None, out_path=None):
     return summary
 
 
+def _take_flag(args, name):
+    """Pop `--name VALUE` out of `args` and return VALUE (or None).
+
+    Flags MUST be consumed before positionals are parsed. P0.4 appended flag scans AFTER the
+    existing positional parse, which made `--out PATH` land in `int(sys.argv[2])` (crash) and made
+    a flag VALUE become the model id in run_repr_comparison. Consume first, then parse positionals.
+    """
+    if name in args:
+        i = args.index(name)
+        val = args[i + 1] if i + 1 < len(args) else None
+        del args[i:i + 2]
+        return val
+    return None
+
 if __name__ == "__main__":
     _args = sys.argv[1:]
+    _seed = _take_flag(_args, "--seed")             # consume flags BEFORE the model positional,
+    _out = _take_flag(_args, "--out")               # else a flag VALUE becomes the model id
     _mode = "curves" if "curves" in _args else ("profile" if "data" in _args else None)
-    _m = next((a for a in _args if a not in ("data", "curves", "--seed", "--out")), "gpt-oss-120b")
-    def _f(n):
-        if n in _args:
-            i = _args.index(n); v = _args[i + 1] if i + 1 < len(_args) else None
-            del _args[i:i + 2]; return v
-        return None
-    _seed = _f("--seed"); _out = _f("--out")          # seed was previously unreachable from the CLI
+    _m = next((a for a in _args if a not in ("data", "curves")), "gpt-oss-120b")
     main(model=_m, data_mode=_mode, seed=int(_seed) if _seed is not None else 0, out_path=_out)

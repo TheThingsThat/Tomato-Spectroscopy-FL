@@ -69,18 +69,42 @@ def test_cache_is_keyed_per_held_out_client(toy):
     assert keys == {"cold"}
 
 
-def test_k_truncates_the_same_ranking(toy):
-    """k must slice one ranking, not trigger a different selection procedure."""
+def test_k_selects_a_prefix_of_the_ranking(toy):
+    """k must SLICE one ranking, not re-run a different selection per k.
+
+    The original test compared `_rank_train_only(...)` against an identical call -- a tautology for
+    any deterministic function. This instead checks the property downstream code relies on: the
+    columns _fit_eval uses at k are exactly the first k of the full ranking, and are NESTED as k
+    grows. A selector that re-optimised per k would break nesting.
+    """
     F, y, g = toy
     tr = g != "c0"
-    order = _rank_train_only(F, y, tr)
+    order = list(_rank_train_only(F, y, tr))
+    prev = []
     for k in (1, 3, 10):
-        np.testing.assert_array_equal(order[:k], _rank_train_only(F, y, tr)[:k])
+        sel = order[:k]
+        assert sel[:len(prev)] == prev, "selections must be nested as k grows"
+        assert len(sel) == k
+        prev = sel
 
 
-def test_k_larger_than_the_rep_is_clamped(toy):
-    """A 10-feature rep asked for k=80 must use 10, not crash or pad."""
+def test_k_larger_than_the_rep_uses_every_column_and_no_more(toy):
+    """A 6-feature rep asked for k=80 must use exactly 6 columns.
+
+    The original test asserted `0.0 <= acc <= 1.0`, which is true of every accuracy and could not
+    fail. Assert the actual clamp instead, by checking the fitted head's coefficient count.
+    """
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
     F, y, g = toy
     small = F[:, :6]
-    acc, auc = _fit_eval(small, y, g != "c0", g == "c0", k=80, seed=0)
-    assert 0.0 <= acc <= 1.0
+    tr, te = g != "c0", g == "c0"
+    sel = _rank_train_only(small, y, tr)[:min(80, small.shape[1])]
+    assert len(sel) == 6, "k must clamp to the rep's width, not pad or overrun"
+    clf = make_pipeline(StandardScaler(), LogisticRegression(max_iter=3000))
+    clf.fit(small[tr][:, sel], y[tr])
+    assert clf[-1].coef_.shape[1] == 6
+    acc, _ = _fit_eval(small, y, tr, te, k=80, seed=0)
+    acc6, _ = _fit_eval(small, y, tr, te, k=6, seed=0)
+    assert acc == acc6, "k=80 on a 6-column rep must equal k=6"

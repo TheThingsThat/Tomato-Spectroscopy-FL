@@ -129,9 +129,23 @@ def main(model="gpt-oss-120b", seed=0, n_basis_smooth=16, out_path=None):
     return summary
 
 
+def _take_flag(args, name):
+    """Pop `--name VALUE` out of `args` and return VALUE (or None).
+
+    Flags MUST be consumed before positionals are parsed. P0.4 appended flag scans AFTER the
+    existing positional parse, which made `--out PATH` land in `int(sys.argv[2])` (crash) and made
+    a flag VALUE become the model id in run_repr_comparison. Consume first, then parse positionals.
+    """
+    if name in args:
+        i = args.index(name)
+        val = args[i + 1] if i + 1 < len(args) else None
+        del args[i:i + 2]
+        return val
+    return None
+
 if __name__ == "__main__":
-    m = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].isdigit() else "gpt-oss-120b"
-    s = int(sys.argv[2]) if len(sys.argv) > 2 else (
-        int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 0)
-    out = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else None
-    main(model=m, seed=s, out_path=out)
+    args = sys.argv[1:]
+    out = _take_flag(args, "--out")                 # consume flags BEFORE positionals
+    m = next((a for a in args if not a.isdigit()), "gpt-oss-120b")
+    s_ = next((int(a) for a in args if a.isdigit()), 0)
+    main(model=m, seed=s_, out_path=out)

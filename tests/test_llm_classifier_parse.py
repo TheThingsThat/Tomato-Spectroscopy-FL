@@ -163,8 +163,17 @@ def test_paired_head_is_scored_on_the_identical_rows(fake_llm):
     r = llm_icl_cold("tomato", X, y, g, names, model="fake", n_per_fold=8)
     assert r["paired_head"] == "logistic_l2"
     assert r["paired_head_acc"] is not None
-    # b + c are the discordant pairs; they can only be counted if both arms scored the same rows
-    assert r["mcnemar_b_llm_only_right"] + r["mcnemar_c_head_only_right"] <= r["n_classified"]
+    # `b + c <= n_classified` is a TAUTOLOGY (disjoint subsets of one n-length vector) and was
+    # the original assertion here -- it could not fail. Test the property that actually matters:
+    # the discordance counts must be CONSISTENT with the two reported accuracies. On identical
+    # rows, (#LLM correct) - (#head correct) == b - c exactly. Scrambled pairing breaks this.
+    n = r["n_classified"]
+    b, c = r["mcnemar_b_llm_only_right"], r["mcnemar_c_head_only_right"]
+    llm_right = round(r["cold_acc"] * n)
+    head_right = round(r["paired_head_acc"] * n)
+    assert llm_right - head_right == b - c, (
+        f"b-c={b-c} contradicts the accuracies ({llm_right} vs {head_right}) -- "
+        "the two arms were not scored on the same rows")
 
 
 def test_paired_head_can_be_disabled(fake_llm):
