@@ -425,6 +425,28 @@ Also: this run has **no R-number**. Assign one (see C3).
 
 ---
 
+# ⚠️ READ FIRST (2) — R100/R101: four of this program's own results overstated their evidence
+
+An adversarial audit (31 agents, 27 candidate defects, 13 confirmed) found that **R93, R94, R95 and
+R98 all claimed more than their data supports**. R100 records the audit; R101 re-analyses R93 and
+R95 and **retracts both headlines**. Read those two rows before quoting anything produced by tasks
+B3, B6, B7 or A3.
+
+**The governing methodological rule, now established twice:**
+
+> Cold-LOTO folds and the head are deterministic, so seeds contribute NO variance. The only
+> uncertainty is **across folds**, and there are **4 tomato trays / 8 milk weeks**. A paired fold
+> test needs roughly **|Δ| > 0.05 AUC** to reach p<0.05 at the observed fold SD (~0.035).
+> **Every representation contrast in the B1/B3 panel is smaller than that.**
+> Report representation comparisons paired-on-folds with a CI, or do not report them.
+
+**This does NOT apply to the LLM-classifier tasks.** Those are paired per ROW (n=141 tomato, n=367
+milk) and McNemar returns p=0.049 and p=2.0e-10 — real power. **A5 and A6 are worth running; it is
+B3-style fold-level contrasts that are unresolvable at this n.** I over-generalized the power
+caveat once; do not repeat it.
+
+---
+
 # ⚠️ READ FIRST — the A3 truncation finding changes Phase 2
 
 **Every published LLM-as-classifier number in this repo was produced with `max_tokens=6000`, and
