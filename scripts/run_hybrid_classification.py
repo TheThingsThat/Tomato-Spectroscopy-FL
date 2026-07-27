@@ -30,6 +30,7 @@ from tomato_fl.discovery.evolve import DiscoveryConfig, evolve
 from tomato_fl.discovery.gate import Candidate, NoveltyGate
 from tomato_fl.discovery.program import column
 from tomato_fl import run_io as RIO
+from tomato_fl import llm_budget as LB
 
 
 def _dual(y, groups):
@@ -80,9 +81,9 @@ def main(seed: int = 0, model: str = None, out_path: str = None):
     if model:
         from tomato_fl.black_box_llm import BlackBoxLLM
         from tomato_fl.discovery.llm_operator import LLMOperator
-        reasoning = "oss" in model.lower()
+        reasoning = LB.is_reasoning_model(model)
         llm = BlackBoxLLM(mock=False, model=model, temperature=0.8,
-                          max_tokens=6000 if reasoning else 2000, timeout=150 if reasoning else 90)
+                          max_tokens=LB.REASONING_MAX_TOKENS if reasoning else 2000, timeout=LB.REASONING_TIMEOUT if reasoning else 90)
         operator = LLMOperator(llm)
         cfg = DiscoveryConfig(n_islands=2, pop=6, generations=2, seed=seed)   # bounded LLM budget
         print("LLM operator: model=%s (per-fold discovery, bounded 2x6x2)" % llm.model)

@@ -42,6 +42,7 @@ from tomato_fl.discovery.canonicalize import RediscoveryScreen
 from tomato_fl.discovery.evolve import DiscoveryConfig, evolve
 from tomato_fl.discovery.ledger import RunLedger, parse_describe, read_records
 from tomato_fl.discovery.program import column, grounded_bands
+from tomato_fl import llm_budget as LB
 
 GENERIC_TASK = "distinguish the two sample classes"
 CELLS = [
@@ -118,9 +119,9 @@ def main(model=None, n_seeds=5, islands=1, pop=8, generations=2):
 
     from tomato_fl.black_box_llm import BlackBoxLLM
     mock = model is None
-    reasoning = bool(model and "oss" in model.lower())
+    reasoning = LB.is_reasoning_model(model)
     llm = BlackBoxLLM(mock=mock, model=model, temperature=0.8,
-                      max_tokens=6000 if reasoning else 2000, timeout=150 if reasoning else 90)
+                      max_tokens=LB.REASONING_MAX_TOKENS if reasoning else 2000, timeout=LB.REASONING_TIMEOUT if reasoning else 90)
 
     if not mock and n_seeds < 5:
         print("WARNING: docs/12 §7.6 requires multiseed >= 5 for an interpretable blinding result; "

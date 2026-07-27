@@ -24,6 +24,7 @@ from tomato_fl.discovery.gate import Candidate, NoveltyGate, provenance_line
 from tomato_fl.discovery.ledger import RunLedger
 from tomato_fl.discovery.llm_operator import LLMOperator
 from tomato_fl import run_io as RIO
+from tomato_fl import llm_budget as LB
 
 
 def main(model: str = None, islands: int = 2, pop: int = 8, generations: int = 3, seed: int = 0,
@@ -129,7 +130,7 @@ if __name__ == "__main__":
     m = next((a for a in args if a not in ("data", "curves")), None)
     # reasoning models (gpt-oss) emit separate reasoning tokens, so `content` comes back empty
     # unless max_tokens is large; they are also slower -> bump both.
-    reasoning = bool(m and "oss" in m.lower())
-    main(model=m, max_tokens=6000 if reasoning else 2000, timeout=150 if reasoning else 90,
+    reasoning = LB.is_reasoning_model(m)
+    main(model=m, max_tokens=LB.REASONING_MAX_TOKENS if reasoning else 2000, timeout=LB.REASONING_TIMEOUT if reasoning else 90,
          data_mode=mode, ledger_path=ledger_path, sdaap_avoid=sdaap_avoid,
          seed=int(_seed) if _seed is not None else 0, variant=variant, out_path=out_path)

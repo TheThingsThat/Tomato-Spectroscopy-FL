@@ -13,6 +13,66 @@
   ],
   "rows": [
     {
+      "model": "calibrated_svm",
+      "cold_acc": 0.773,
+      "cold_acc_std": 0.0,
+      "cold_auc": 0.7753,
+      "cold_auc_std": 0.0,
+      "infed_acc": 0.8965,
+      "infed_acc_std": 0.0153,
+      "infed_auc": 0.9637,
+      "infed_auc_std": 0.0134,
+      "sec": 1.5
+    },
+    {
+      "model": "ridge",
+      "cold_acc": 0.7467,
+      "cold_acc_std": 0.0,
+      "cold_auc": 0.8478,
+      "cold_auc_std": 0.0,
+      "infed_acc": 0.878,
+      "infed_acc_std": 0.023,
+      "infed_auc": 0.9493,
+      "infed_auc_std": 0.0121,
+      "sec": 0.3
+    },
+    {
+      "model": "plsda",
+      "cold_acc": 0.7364,
+      "cold_acc_std": 0.0,
+      "cold_auc": 0.8238,
+      "cold_auc_std": 0.0,
+      "infed_acc": 0.9135,
+      "infed_acc_std": 0.0259,
+      "infed_auc": 0.9664,
+      "infed_auc_std": 0.014,
+      "sec": 0.2
+    },
+    {
+      "model": "sgd_log",
+      "cold_acc": 0.7294,
+      "cold_acc_std": 0.0105,
+      "cold_auc": 0.7714,
+      "cold_auc_std": 0.0109,
+      "infed_acc": 0.8695,
+      "infed_acc_std": 0.0231,
+      "infed_auc": 0.9086,
+      "infed_auc_std": 0.0188,
+      "sec": 1.5
+    },
+    {
+      "model": "svm_rbf",
+      "cold_acc": 0.7211,
+      "cold_acc_std": 0.0,
+      "cold_auc": 0.765,
+      "cold_auc_std": 0.0,
+      "infed_acc": 0.8936,
+      "infed_acc_std": 0.01,
+      "infed_auc": 0.9583,
+      "infed_auc_std": 0.0157,
+      "sec": 1.4
+    },
+    {
       "model": "logistic_l2",
       "cold_acc": 0.7206,
       "cold_acc_std": 0.0,
@@ -37,16 +97,28 @@
       "sec": 0.7
     },
     {
-      "model": "ridge",
-      "cold_acc": 0.7467,
+      "model": "lda",
+      "cold_acc": 0.7109,
       "cold_acc_std": 0.0,
-      "cold_auc": 0.8478,
+      "cold_auc": 0.7493,
       "cold_auc_std": 0.0,
-      "infed_acc": 0.878,
-      "infed_acc_std": 0.023,
-      "infed_auc": 0.9493,
-      "infed_auc_std": 0.0121,
-      "sec": 0.3
+      "infed_acc": 0.8043,
+      "infed_acc_std": 0.0165,
+      "infed_auc": 0.8581,
+      "infed_auc_std": 0.0219,
+      "sec": 0.9
+    },
+    {
+      "model": "passive_aggressive",
+      "cold_acc": 0.71,
+      "cold_acc_std": 0.0035,
+      "cold_auc": 0.796,
+      "cold_auc_std": 0.0034,
+      "infed_acc": 0.9135,
+      "infed_acc_std": 0.0295,
+      "infed_auc": 0.9625,
+      "infed_auc_std": 0.0164,
+      "sec": 0.5
     },
     {
       "model": "svm_linear",
@@ -61,86 +133,40 @@
       "sec": 0.7
     },
     {
-      "model": "svm_rbf",
-      "cold_acc": 0.7211,
+      "model": "mlp_torch",
+      "cold_acc": 0.7015,
+      "cold_acc_std": 0.0164,
+      "cold_auc": 0.7888,
+      "cold_auc_std": 0.0246,
+      "infed_acc": 0.8865,
+      "infed_acc_std": 0.0215,
+      "infed_auc": 0.9526,
+      "infed_auc_std": 0.0161,
+      "sec": 28.4
+    },
+    {
+      "model": "voting_soft",
+      "cold_acc": 0.6999,
       "cold_acc_std": 0.0,
-      "cold_auc": 0.765,
+      "cold_auc": 0.7384,
       "cold_auc_std": 0.0,
-      "infed_acc": 0.8936,
-      "infed_acc_std": 0.01,
-      "infed_auc": 0.9583,
-      "infed_auc_std": 0.0157,
+      "infed_acc": 0.8851,
+      "infed_acc_std": 0.0217,
+      "infed_auc": 0.9469,
+      "infed_auc_std": 0.0118,
       "sec": 1.4
     },
     {
-      "model": "knn",
-      "cold_acc": 0.5783,
-      "cold_acc_std": 0.0,
-      "cold_auc": 0.6803,
-      "cold_auc_std": 0.0,
-      "infed_acc": 0.8014,
-      "infed_acc_std": 0.0185,
-      "infed_auc": 0.8892,
-      "infed_auc_std": 0.0087,
-      "sec": 0.3
-    },
-    {
-      "model": "lda",
-      "cold_acc": 0.7109,
-      "cold_acc_std": 0.0,
-      "cold_auc": 0.7493,
-      "cold_auc_std": 0.0,
-      "infed_acc": 0.8043,
-      "infed_acc_std": 0.0165,
-      "infed_auc": 0.8581,
-      "infed_auc_std": 0.0219,
-      "sec": 0.9
-    },
-    {
-      "model": "qda",
-      "failed": true,
-      "error": "LinAlgError: The covariance matrix of class 0 is not full rank. When using `solver='svd'` the number of samples in each class should be more than the number of features, but class 0 has 157 samples and 300 features. Try using `solver='eigen'` and setting the parameter `shrinkage` for regularization.",
-      "cold_acc": null,
-      "cold_auc": null,
-      "infed_acc": null,
-      "infed_auc": null,
-      "sec": 0.0
-    },
-    {
-      "model": "gaussian_nb",
-      "cold_acc": 0.5674,
-      "cold_acc_std": 0.0,
-      "cold_auc": 0.6202,
-      "cold_auc_std": 0.0,
-      "infed_acc": 0.7248,
-      "infed_acc_std": 0.0217,
-      "infed_auc": 0.811,
-      "infed_auc_std": 0.0351,
-      "sec": 0.3
-    },
-    {
-      "model": "plsda",
-      "cold_acc": 0.7364,
-      "cold_acc_std": 0.0,
-      "cold_auc": 0.8238,
-      "cold_auc_std": 0.0,
-      "infed_acc": 0.9135,
-      "infed_acc_std": 0.0259,
-      "infed_auc": 0.9664,
-      "infed_auc_std": 0.014,
-      "sec": 0.2
-    },
-    {
-      "model": "rf",
-      "cold_acc": 0.6586,
-      "cold_acc_std": 0.0022,
-      "cold_auc": 0.6914,
-      "cold_auc_std": 0.0021,
-      "infed_acc": 0.8369,
-      "infed_acc_std": 0.0174,
-      "infed_auc": 0.925,
-      "infed_auc_std": 0.0204,
-      "sec": 23.9
+      "model": "cnn1d_torch",
+      "cold_acc": 0.6722,
+      "cold_acc_std": 0.0076,
+      "cold_auc": 0.7408,
+      "cold_auc_std": 0.0146,
+      "infed_acc": 0.8709,
+      "infed_acc_std": 0.0492,
+      "infed_auc": 0.949,
+      "infed_auc_std": 0.0229,
+      "sec": 387.8
     },
     {
       "model": "extra_trees",
@@ -155,16 +181,16 @@
       "sec": 18.9
     },
     {
-      "model": "gradient_boosting",
-      "cold_acc": 0.6548,
-      "cold_acc_std": 0.0018,
-      "cold_auc": 0.7236,
-      "cold_auc_std": 0.0015,
-      "infed_acc": 0.8567,
-      "infed_acc_std": 0.0235,
-      "infed_auc": 0.941,
-      "infed_auc_std": 0.018,
-      "sec": 55.2
+      "model": "rf",
+      "cold_acc": 0.6586,
+      "cold_acc_std": 0.0022,
+      "cold_auc": 0.6914,
+      "cold_auc_std": 0.0021,
+      "infed_acc": 0.8369,
+      "infed_acc_std": 0.0174,
+      "infed_auc": 0.925,
+      "infed_auc_std": 0.0204,
+      "sec": 23.9
     },
     {
       "model": "hgb",
@@ -177,6 +203,89 @@
       "infed_auc": 0.9423,
       "infed_auc_std": 0.017,
       "sec": 41.4
+    },
+    {
+      "model": "gradient_boosting",
+      "cold_acc": 0.6548,
+      "cold_acc_std": 0.0018,
+      "cold_auc": 0.7236,
+      "cold_auc_std": 0.0015,
+      "infed_acc": 0.8567,
+      "infed_acc_std": 0.0235,
+      "infed_auc": 0.941,
+      "infed_auc_std": 0.018,
+      "sec": 55.2
+    },
+    {
+      "model": "adaboost",
+      "cold_acc": 0.6539,
+      "cold_acc_std": 0.0,
+      "cold_auc": 0.7388,
+      "cold_auc_std": 0.0,
+      "infed_acc": 0.8638,
+      "infed_acc_std": 0.0274,
+      "infed_auc": 0.9361,
+      "infed_auc_std": 0.0172,
+      "sec": 77.1
+    },
+    {
+      "model": "bagging",
+      "cold_acc": 0.6459,
+      "cold_acc_std": 0.0067,
+      "cold_auc": 0.7193,
+      "cold_auc_std": 0.0021,
+      "infed_acc": 0.8454,
+      "infed_acc_std": 0.0069,
+      "infed_auc": 0.9181,
+      "infed_auc_std": 0.0205,
+      "sec": 65.9
+    },
+    {
+      "model": "nearest_centroid",
+      "cold_acc": 0.5854,
+      "cold_acc_std": 0.0,
+      "cold_auc": 0.6651,
+      "cold_auc_std": 0.0,
+      "infed_acc": 0.773,
+      "infed_acc_std": 0.0233,
+      "infed_auc": 0.8495,
+      "infed_auc_std": 0.0265,
+      "sec": 0.3
+    },
+    {
+      "model": "knn",
+      "cold_acc": 0.5783,
+      "cold_acc_std": 0.0,
+      "cold_auc": 0.6803,
+      "cold_auc_std": 0.0,
+      "infed_acc": 0.8014,
+      "infed_acc_std": 0.0185,
+      "infed_auc": 0.8892,
+      "infed_auc_std": 0.0087,
+      "sec": 0.3
+    },
+    {
+      "model": "gaussian_nb",
+      "cold_acc": 0.5674,
+      "cold_acc_std": 0.0,
+      "cold_auc": 0.6202,
+      "cold_auc_std": 0.0,
+      "infed_acc": 0.7248,
+      "infed_acc_std": 0.0217,
+      "infed_auc": 0.811,
+      "infed_auc_std": 0.0351,
+      "sec": 0.3
+    },
+    {
+      "model": "qda",
+      "failed": true,
+      "error": "LinAlgError: The covariance matrix of class 0 is not full rank. When using `solver='svd'` the number of samples in each class should be more than the number of features, but class 0 has 157 samples and 300 features. Try using `solver='eigen'` and setting the parameter `shrinkage` for regularization.",
+      "cold_acc": null,
+      "cold_auc": null,
+      "infed_acc": null,
+      "infed_auc": null,
+      "sec": 0.0
     }
-  ]
+  ],
+  "n_failed": 1
 }

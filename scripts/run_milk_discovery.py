@@ -34,6 +34,7 @@ from tomato_fl.domain import MilkNIRDomain
 from tomato_fl.discovery.evolve import DiscoveryConfig, evolve
 from tomato_fl.discovery.program import column
 from tomato_fl.paths import MILK_CSV as CSV
+from tomato_fl import llm_budget as LB
 
 
 TASK = "distinguish milk with MASTITIS (elevated somatic cell count, SCC>200) from healthy milk"
@@ -107,9 +108,9 @@ def main(model="gpt-oss-120b", seed=0, central=False, sdaap=False, fresh_sdaap=F
     llm = None
     if model and model != "mock":
         from tomato_fl.black_box_llm import BlackBoxLLM
-        reasoning = "oss" in model.lower()
+        reasoning = LB.is_reasoning_model(model)
         llm = BlackBoxLLM(mock=False, model=model, temperature=0.8,
-                          max_tokens=6000 if reasoning else 2000, timeout=150 if reasoning else 90)
+                          max_tokens=LB.REASONING_MAX_TOKENS if reasoning else 2000, timeout=LB.REASONING_TIMEOUT if reasoning else 90)
 
     # --- known / literature arm ---
     Fk, knames = dom.compute_features(X, meta)       # 15 HARDCODED literature MILK_FEATURES (default)
