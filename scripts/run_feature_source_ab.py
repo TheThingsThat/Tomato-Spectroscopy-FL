@@ -164,8 +164,19 @@ def faithful_llm_compile(raw_indices, X, wl):
 
 
 # --------------------------------------------------------------------------- per-arm candidate pools
-def build_pools(X, wl, y, F30, names30, raw_indices, step):
-    """Fold-INDEPENDENT candidate materialization (values don't leak; only SELECTION is train-only)."""
+def build_pools(X, wl, y, F30, names30, raw_indices, step, drop=()):
+    """Fold-INDEPENDENT candidate materialization (values don't leak; only SELECTION is train-only).
+
+    `drop` removes named candidates from EVERY pool before selection (B7). It generalises the
+    hardcoded `E_expert_ablate` arm below into a parameterized ablation, so a single feature can be
+    added/removed and re-scored -- e.g. `--drop GreenRed` takes GRR out of the LLM pools.
+
+    Ablate on the DOWNSTREAM feature matrix, holding the novelty gate's candidate set fixed.
+    Stage-4 BH-FDR (`discovery/gate.py:209`) runs across the whole candidate set in one shot, so
+    adding or removing a candidate there shifts every other candidate's bh_q and can flip
+    `promoted` -- that is R92's confirmed bug A, and it is why this drops from the pools rather
+    than from the gate.
+    """
     Cbs, bn = bspline_features.compute_bspline_matrix(X, wl, n_basis=10, spectrum_norm="mean")
     specs, brute_names = PW.enumerate_pairwise(wl, step=step)
     Mbrute, _ = PW.materialize(specs, X, wl)
@@ -174,6 +185,12 @@ def build_pools(X, wl, y, F30, names30, raw_indices, step):
     # E_expert ablated of the LLM's own disease proposals (paired confound control)
     keep_ab = [n for n in names30 if n not in LLM_PROPOSED_IN_BANK]
     Fab = F30[:, [names30.index(n) for n in keep_ab]]
+    def _drop(F, names):
+        if not drop:
+            return F, list(names)
+        keep = [i for i, n in enumerate(names) if n not in set(drop)]
+        return F[:, keep], [names[i] for i in keep]
+
     pools = {
         "A0_raw":          (Cbs, list(bn)),
         "Rn_random":       (Mbrute, list(brute_names)),
@@ -183,7 +200,16 @@ def build_pools(X, wl, y, F30, names30, raw_indices, step):
         "E_expert":        (F30, list(names30)),
         "E_expert_ablate": (Fab, list(keep_ab)),
     }
-    return pools, {"n_brute": len(brute_names), "n_llm": len(llm_names), "llm_dropped": n_drop,
+    if drop:
+        pools = {k: _drop(F, nm) for k, (F, nm) in pools.items()}
+        # record the POST-drop pool contents: an artifact that still advertises an ablated feature
+        # misreports the very thing the ablation is measuring.
+        llm_names = pools["L_llm"][1]
+        fair_names = pools["L_llm_fair"][1]
+        brute_names = pools["Br_brute"][1]
+    return pools, {"dropped_by_request": list(drop),
+                   "pool_widths_after_drop": {k: int(F.shape[1]) for k, (F, _) in pools.items()},
+                   "n_brute": len(brute_names), "n_llm": len(llm_names), "llm_dropped": n_drop,
                    "llm_names": list(llm_names), "n_llm_fair": len(fair_names), "llm_fair_names": list(fair_names),
                    "llm_fair_bad": n_bad, "ablated_from_expert": LLM_PROPOSED_IN_BANK}
 
@@ -278,6 +304,9 @@ def main():
     ap.add_argument("--mock", action="store_true", help="use MOCK_LLM_COMPOSITES for L_llm (0-API)")
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--drop", nargs="*", default=[],
+                    help="feature NAMES to remove from every pool before selection (B7 ablation), "
+                         "e.g. --drop GreenRed  (GreenRed == GRR == R573/R696)")
     a = ap.parse_args()
     out = a.out or os.path.join(os.path.dirname(_HERE), "00_eda", "feature_source_ab.json")
     tune = not a.no_tune
@@ -298,7 +327,9 @@ def main():
     elif not a.mock:
         print(f"[warn] no --llm-artifact; using MOCK_LLM_COMPOSITES for L_llm (pass --mock to silence)", flush=True)
 
-    pools, pinfo = build_pools(X, wl, y, F30, names30, raw_indices, a.step)
+    pools, pinfo = build_pools(X, wl, y, F30, names30, raw_indices, a.step, drop=tuple(a.drop))
+    if a.drop:
+        print("ABLATION: dropped %s from every pool" % list(a.drop))
     print(f"[data] clients={clients} n={len(y)} pos={y.mean():.3f} | brute={pinfo['n_brute']} "
           f"L_llm(synth)={pinfo['n_llm']} L_llm_fair={pinfo['n_llm_fair']} (bad {pinfo['llm_fair_bad']}, "
           f"src={llm_src}) K={a.K}", flush=True)

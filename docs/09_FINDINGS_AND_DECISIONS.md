@@ -253,6 +253,7 @@ This subsystem is the *read side* of a tight loop: **runner → JSON artifact �
 
 **LIVE vs STALE/OVERTURNED ledger — read before quoting any number:**
 
+| R94 | **GRR ablation** closes R69: removing GRR costs nothing where transfer works (cold ex-Tray1 0.8543 → **0.8566**, better without it). Structurally a rediscovery AND contributes no measurable accuracy. |
 | claim | status | correct current statement |
 |---|---|---|
 | "P(y\|x) is globally inverted on Tray1" / "Tray1 is a global label inversion" | **REFUTED (R60)** | Tray1 inverts on a **feature subset** (red-edge/chlorophyll family) and agrees on {PRI, ARI, nir_ratio_930_860}. Flipping all labels backfires. |

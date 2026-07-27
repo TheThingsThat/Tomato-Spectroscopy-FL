@@ -1,0 +1,106 @@
+{
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "K": 6,
+    "step": 18.0,
+    "learners": [
+      "dense_logistic"
+    ],
+    "arms": [
+      "L_llm_fair"
+    ],
+    "gates": [
+      1
+    ],
+    "C": 1.0,
+    "threshold_grid": 4,
+    "no_tune": false,
+    "llm_artifact": null,
+    "mock": true,
+    "resume": false,
+    "out": "00_eda/b7_grr_with.json",
+    "drop": []
+  },
+  "pools": {
+    "dropped_by_request": [],
+    "n_brute": 1890,
+    "n_llm": 5,
+    "llm_dropped": 0,
+    "llm_names": [
+      "WaterSoak970",
+      "RedEdgeND",
+      "GreenRed",
+      "BlueGreen",
+      "CarotBand"
+    ],
+    "n_llm_fair": 8,
+    "llm_fair_names": [
+      "WaterSoak970",
+      "Browning415",
+      "PigChlB",
+      "SenescPig",
+      "RedEdgeND",
+      "GreenRed",
+      "BlueGreen",
+      "CarotBand"
+    ],
+    "llm_fair_bad": 0,
+    "ablated_from_expert": [
+      "ARI",
+      "CRI",
+      "WBI",
+      "NDWI970"
+    ]
+  },
+  "cells": {
+    "dense_logistic|L_llm_fair|g1": {
+      "insample_auc": {
+        "mean": 0.7695,
+        "sd": 0.0282,
+        "n": 5
+      },
+      "cold_mean_auc": {
+        "mean": 0.6752,
+        "sd": 0.0112,
+        "n": 5
+      },
+      "cold_mean_ex_t1_auc": {
+        "mean": 0.8543,
+        "sd": 0.0095,
+        "n": 5
+      },
+      "cold_per_tray": {
+        "Tray1": {
+          "mean": 0.1378,
+          "sd": 0.023,
+          "n": 5
+        },
+        "Tray3": {
+          "mean": 0.8555,
+          "sd": 0.0223,
+          "n": 5
+        },
+        "Tray4": {
+          "mean": 0.8324,
+          "sd": 0.018,
+          "n": 5
+        },
+        "Tray5": {
+          "mean": 0.875,
+          "sd": 0.0058,
+          "n": 5
+        }
+      },
+      "eff_rank": 3.61,
+      "mean_abs_corr": 0.298,
+      "n_active": 6.0,
+      "drop": 0.094
+    }
+  }
+}

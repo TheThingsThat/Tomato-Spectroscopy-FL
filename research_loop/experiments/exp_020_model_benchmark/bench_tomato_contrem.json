@@ -95,6 +95,88 @@
       "infed_auc": 0.8126,
       "infed_auc_std": 0.0327,
       "sec": 0.9
+    },
+    {
+      "model": "qda",
+      "failed": true,
+      "error": "LinAlgError: The covariance matrix of class 0 is not full rank. When using `solver='svd'` the number of samples in each class should be more than the number of features, but class 0 has 157 samples and 300 features. Try using `solver='eigen'` and setting the parameter `shrinkage` for regularization.",
+      "cold_acc": null,
+      "cold_auc": null,
+      "infed_acc": null,
+      "infed_auc": null,
+      "sec": 0.0
+    },
+    {
+      "model": "gaussian_nb",
+      "cold_acc": 0.4993,
+      "cold_acc_std": 0.0,
+      "cold_auc": 0.6298,
+      "cold_auc_std": 0.0,
+      "infed_acc": 0.6894,
+      "infed_acc_std": 0.0357,
+      "infed_auc": 0.7847,
+      "infed_auc_std": 0.0318,
+      "sec": 0.3
+    },
+    {
+      "model": "plsda",
+      "cold_acc": 0.7986,
+      "cold_acc_std": 0.0,
+      "cold_auc": 0.9074,
+      "cold_auc_std": 0.0,
+      "infed_acc": 0.9262,
+      "infed_acc_std": 0.0193,
+      "infed_auc": 0.9741,
+      "infed_auc_std": 0.0139,
+      "sec": 0.2
+    },
+    {
+      "model": "rf",
+      "cold_acc": 0.6027,
+      "cold_acc_std": 0.0046,
+      "cold_auc": 0.6641,
+      "cold_auc_std": 0.0011,
+      "infed_acc": 0.8355,
+      "infed_acc_std": 0.0285,
+      "infed_auc": 0.9137,
+      "infed_auc_std": 0.0223,
+      "sec": 13.9
+    },
+    {
+      "model": "extra_trees",
+      "cold_acc": 0.6079,
+      "cold_acc_std": 0.0043,
+      "cold_auc": 0.6479,
+      "cold_auc_std": 0.0028,
+      "infed_acc": 0.8482,
+      "infed_acc_std": 0.0306,
+      "infed_auc": 0.9222,
+      "infed_auc_std": 0.0214,
+      "sec": 6.1
+    },
+    {
+      "model": "gradient_boosting",
+      "cold_acc": 0.6526,
+      "cold_acc_std": 0.0025,
+      "cold_auc": 0.7118,
+      "cold_auc_std": 0.0013,
+      "infed_acc": 0.8681,
+      "infed_acc_std": 0.0204,
+      "infed_auc": 0.9318,
+      "infed_auc_std": 0.0156,
+      "sec": 23.0
+    },
+    {
+      "model": "hgb",
+      "cold_acc": 0.6465,
+      "cold_acc_std": 0.0,
+      "cold_auc": 0.6895,
+      "cold_auc_std": 0.0,
+      "infed_acc": 0.8667,
+      "infed_acc_std": 0.0368,
+      "infed_auc": 0.93,
+      "infed_auc_std": 0.0185,
+      "sec": 14.5
     }
   ]
 }
