@@ -129,6 +129,30 @@
       "infed_auc": 0.9668,
       "infed_auc_std": 0.0117,
       "sec": 0.2
+    },
+    {
+      "model": "rf",
+      "cold_acc": 0.6316,
+      "cold_acc_std": 0.0076,
+      "cold_auc": 0.6687,
+      "cold_auc_std": 0.0047,
+      "infed_acc": 0.8454,
+      "infed_acc_std": 0.0122,
+      "infed_auc": 0.9242,
+      "infed_auc_std": 0.0155,
+      "sec": 22.7
+    },
+    {
+      "model": "extra_trees",
+      "cold_acc": 0.6162,
+      "cold_acc_std": 0.006,
+      "cold_auc": 0.648,
+      "cold_auc_std": 0.0022,
+      "infed_acc": 0.8596,
+      "infed_acc_std": 0.0192,
+      "infed_auc": 0.933,
+      "infed_auc_std": 0.0137,
+      "sec": 17.7
     }
   ]
 }
