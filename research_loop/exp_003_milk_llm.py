@@ -31,8 +31,8 @@ from tomato_fl.domain import MilkNIRDomain
 from tomato_fl.discovery.ledger import RunLedger
 from tomato_fl.discovery.llm_operator import LLMOperator, parse_programs
 from tomato_fl.discovery.program import column, is_row_independent
+from tomato_fl.paths import MILK_CSV as CSV
 
-CSV = r"C:/Users/ziyou.tian/Desktop/Milk Near Infared Data/data_table.csv"
 TASK = "distinguish milk with MASTITIS (elevated somatic cell count, SCC>200) from healthy milk"
 MODALITY = "milk NIR transmittance spectra (960-1690 nm)"
 PHYSICS = ("NIR window absorptions: fat C-H ~1150/1210 nm; protein N-H ~1500 & 1020 nm; lactose O-H "

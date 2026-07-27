@@ -35,7 +35,7 @@ def _spec(p):
 def _load(dataset: str):
     if dataset == "milk":
         from tomato_fl.domain import MilkNIRDomain
-        CSV = r"C:/Users/ziyou.tian/Desktop/Milk Near Infared Data/data_table.csv"
+        from tomato_fl.paths import MILK_CSV as CSV
         dom = MilkNIRDomain(CSV, group="SET", target="SCC", scc_thresh=200.0, feature_mode="named")
         X, y, groups, meta = dom.load()
     else:

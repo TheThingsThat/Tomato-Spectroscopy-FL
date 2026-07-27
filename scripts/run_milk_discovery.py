@@ -33,8 +33,8 @@ from tomato_fl.bspline_features import compute_bspline_matrix
 from tomato_fl.domain import MilkNIRDomain
 from tomato_fl.discovery.evolve import DiscoveryConfig, evolve
 from tomato_fl.discovery.program import column
+from tomato_fl.paths import MILK_CSV as CSV
 
-CSV = r"C:/Users/ziyou.tian/Desktop/Milk Near Infared Data/data_table.csv"
 
 TASK = "distinguish milk with MASTITIS (elevated somatic cell count, SCC>200) from healthy milk"
 MODALITY = "milk NIR transmittance spectra (960-1690 nm)"

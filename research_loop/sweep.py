@@ -26,8 +26,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 
 from tomato_fl import pairwise_features as pw
-
-MILK_CSV = r"C:/Users/ziyou.tian/Desktop/Milk Near Infared Data/data_table.csv"
+from tomato_fl.paths import MILK_CSV
 
 
 # --------------------------------------------------------------------------- data
