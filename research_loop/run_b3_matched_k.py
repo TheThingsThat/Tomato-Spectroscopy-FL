@@ -97,13 +97,22 @@ def _fit_eval(F, y, tr, te, k, seed, cache=None, key=None):
 
 
 def cold_loto(F, y, g, k, seed, cache=None):
+    """Returns (mean_acc, mean_auc, per_fold) with per_fold carrying BOTH metrics.
+
+    R100/N1: this used to persist per-fold ACCURACY only. Cold-LOTO folds and the head are
+    deterministic, so the seed contributes no variance -- the ONLY uncertainty available is the
+    spread ACROSS FOLDS, and for the AUC headline that spread was never written to the artifact.
+    R93 therefore reported a +0.0107 AUC gap as decisive when the paired fold test gives p=0.415.
+    Persist both, so any comparison can be tested on its real replication unit.
+    """
     dual = [c for c in np.unique(g) if len(np.unique(y[g == c])) == 2]
     accs, aucs, per = [], [], {}
     for h in dual:
         tr, te = g != h, g == h
         # cache key is the held-out client: the cold training mask is the same for every seed and k
         a, u = _fit_eval(F, y, tr, te, k, seed, cache, ("cold", str(h)))
-        accs.append(a); aucs.append(u); per[str(h)] = round(a, 4)
+        accs.append(a); aucs.append(u)
+        per[str(h)] = {"acc": round(a, 4), "auc": (round(u, 4) if u == u else None)}
     return float(np.mean(accs)), float(np.nanmean(aucs)), per
 
 
@@ -134,9 +143,12 @@ def run(task, seeds=(0, 1, 2, 3, 4)):
         for k in K_VALUES:
             if k > native:                       # a rep cannot be padded up to a budget it lacks
                 continue
-            c = np.array([cold_loto(F, y, g, k, s, cache)[:2] for s in seeds])
+            folds = [cold_loto(F, y, g, k, s, cache) for s in seeds]
+            c = np.array([f[:2] for f in folds])
             i = np.array([infed(F, y, g, k, s, cache=cache) for s in seeds])
             row = {"rep": rep, "k": k, "n_features_native": int(native), "bank_hash": bank_hash,
+                   "per_fold": folds[0][2],          # deterministic across seeds; see cold_loto
+                   "n_folds": len(folds[0][2]),
                    "cold_acc": round(float(c[:, 0].mean()), 4),
                    "cold_acc_std": round(float(c[:, 0].std()), 4),
                    "cold_auc": round(float(np.nanmean(c[:, 1])), 4),

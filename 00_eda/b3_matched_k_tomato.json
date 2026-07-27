@@ -18,13 +18,32 @@
     80
   ],
   "selection": "top-k by |AUC-0.5| re-selected per fold on TRAINING ROWS ONLY",
-  "elapsed_sec": 21.7,
+  "elapsed_sec": 7.5,
   "rows": [
     {
       "rep": "bspline",
       "k": 5,
       "n_features_native": 10,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.625,
+          "auc": 0.6389
+        },
+        "Tray3": {
+          "acc": 0.4054,
+          "auc": 0.443
+        },
+        "Tray4": {
+          "acc": 0.9608,
+          "auc": 0.9971
+        },
+        "Tray5": {
+          "acc": 0.9091,
+          "auc": 0.9547
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.7251,
       "cold_acc_std": 0.0,
       "cold_auc": 0.7584,
@@ -36,6 +55,25 @@
       "k": 10,
       "n_features_native": 10,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.7917,
+          "auc": 0.8944
+        },
+        "Tray3": {
+          "acc": 0.7568,
+          "auc": 0.8589
+        },
+        "Tray4": {
+          "acc": 0.9608,
+          "auc": 0.9871
+        },
+        "Tray5": {
+          "acc": 0.9394,
+          "auc": 0.9667
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.8622,
       "cold_acc_std": 0.0,
       "cold_auc": 0.9268,
@@ -47,6 +85,25 @@
       "k": 5,
       "n_features_native": 300,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.1667,
+          "auc": 0.0878
+        },
+        "Tray3": {
+          "acc": 0.4505,
+          "auc": 0.4566
+        },
+        "Tray4": {
+          "acc": 0.6373,
+          "auc": 0.6923
+        },
+        "Tray5": {
+          "acc": 0.697,
+          "auc": 0.7863
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.4878,
       "cold_acc_std": 0.0,
       "cold_auc": 0.5057,
@@ -58,6 +115,25 @@
       "k": 10,
       "n_features_native": 300,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.15,
+          "auc": 0.0878
+        },
+        "Tray3": {
+          "acc": 0.4505,
+          "auc": 0.4261
+        },
+        "Tray4": {
+          "acc": 0.6569,
+          "auc": 0.689
+        },
+        "Tray5": {
+          "acc": 0.7172,
+          "auc": 0.8957
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.4936,
       "cold_acc_std": 0.0,
       "cold_auc": 0.5246,
@@ -69,6 +145,25 @@
       "k": 20,
       "n_features_native": 300,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.1417,
+          "auc": 0.0961
+        },
+        "Tray3": {
+          "acc": 0.4595,
+          "auc": 0.4539
+        },
+        "Tray4": {
+          "acc": 0.7059,
+          "auc": 0.7904
+        },
+        "Tray5": {
+          "acc": 0.7778,
+          "auc": 0.8962
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.5212,
       "cold_acc_std": 0.0,
       "cold_auc": 0.5591,
@@ -80,6 +175,25 @@
       "k": 40,
       "n_features_native": 300,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.2833,
+          "auc": 0.1914
+        },
+        "Tray3": {
+          "acc": 0.5225,
+          "auc": 0.5176
+        },
+        "Tray4": {
+          "acc": 0.7941,
+          "auc": 0.8985
+        },
+        "Tray5": {
+          "acc": 0.7576,
+          "auc": 0.9184
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.5894,
       "cold_acc_std": 0.0,
       "cold_auc": 0.6315,
@@ -91,6 +205,25 @@
       "k": 80,
       "n_features_native": 300,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.375,
+          "auc": 0.3325
+        },
+        "Tray3": {
+          "acc": 0.5315,
+          "auc": 0.5197
+        },
+        "Tray4": {
+          "acc": 0.8431,
+          "auc": 0.9156
+        },
+        "Tray5": {
+          "acc": 0.8081,
+          "auc": 0.9615
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.6394,
       "cold_acc_std": 0.0,
       "cold_auc": 0.6823,
@@ -102,6 +235,25 @@
       "k": 5,
       "n_features_native": 300,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.3,
+          "auc": 0.2019
+        },
+        "Tray3": {
+          "acc": 0.6396,
+          "auc": 0.7887
+        },
+        "Tray4": {
+          "acc": 0.8922,
+          "auc": 0.9127
+        },
+        "Tray5": {
+          "acc": 0.7778,
+          "auc": 0.8765
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.6524,
       "cold_acc_std": 0.0,
       "cold_auc": 0.6949,
@@ -113,6 +265,25 @@
       "k": 10,
       "n_features_native": 300,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.3833,
+          "auc": 0.1953
+        },
+        "Tray3": {
+          "acc": 0.6036,
+          "auc": 0.7195
+        },
+        "Tray4": {
+          "acc": 0.9118,
+          "auc": 0.9189
+        },
+        "Tray5": {
+          "acc": 0.7172,
+          "auc": 0.8983
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.654,
       "cold_acc_std": 0.0,
       "cold_auc": 0.683,
@@ -124,6 +295,25 @@
       "k": 20,
       "n_features_native": 300,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.3833,
+          "auc": 0.2014
+        },
+        "Tray3": {
+          "acc": 0.6036,
+          "auc": 0.6625
+        },
+        "Tray4": {
+          "acc": 0.9216,
+          "auc": 0.941
+        },
+        "Tray5": {
+          "acc": 0.7172,
+          "auc": 0.9047
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.6564,
       "cold_acc_std": 0.0,
       "cold_auc": 0.6774,
@@ -135,6 +325,25 @@
       "k": 40,
       "n_features_native": 300,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.4583,
+          "auc": 0.2592
+        },
+        "Tray3": {
+          "acc": 0.5946,
+          "auc": 0.6808
+        },
+        "Tray4": {
+          "acc": 0.9314,
+          "auc": 0.9443
+        },
+        "Tray5": {
+          "acc": 0.6667,
+          "auc": 0.897
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.6627,
       "cold_acc_std": 0.0,
       "cold_auc": 0.6953,
@@ -146,6 +355,25 @@
       "k": 80,
       "n_features_native": 300,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.4917,
+          "auc": 0.3217
+        },
+        "Tray3": {
+          "acc": 0.7477,
+          "auc": 0.902
+        },
+        "Tray4": {
+          "acc": 0.902,
+          "auc": 0.9568
+        },
+        "Tray5": {
+          "acc": 0.7879,
+          "auc": 0.9778
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.7323,
       "cold_acc_std": 0.0,
       "cold_auc": 0.7895,
@@ -157,6 +385,25 @@
       "k": 5,
       "n_features_native": 300,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.3,
+          "auc": 0.0861
+        },
+        "Tray3": {
+          "acc": 0.5766,
+          "auc": 0.7086
+        },
+        "Tray4": {
+          "acc": 0.7255,
+          "auc": 0.8545
+        },
+        "Tray5": {
+          "acc": 0.7071,
+          "auc": 0.9171
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.5773,
       "cold_acc_std": 0.0,
       "cold_auc": 0.6416,
@@ -168,6 +415,25 @@
       "k": 10,
       "n_features_native": 300,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.3167,
+          "auc": 0.1103
+        },
+        "Tray3": {
+          "acc": 0.5225,
+          "auc": 0.6011
+        },
+        "Tray4": {
+          "acc": 0.7843,
+          "auc": 0.9048
+        },
+        "Tray5": {
+          "acc": 0.697,
+          "auc": 0.9342
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.5801,
       "cold_acc_std": 0.0,
       "cold_auc": 0.6376,
@@ -179,6 +445,25 @@
       "k": 20,
       "n_features_native": 300,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.5167,
+          "auc": 0.3492
+        },
+        "Tray3": {
+          "acc": 0.6216,
+          "auc": 0.7134
+        },
+        "Tray4": {
+          "acc": 0.8529,
+          "auc": 0.9468
+        },
+        "Tray5": {
+          "acc": 0.697,
+          "auc": 0.9457
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.672,
       "cold_acc_std": 0.0,
       "cold_auc": 0.7388,
@@ -190,6 +475,25 @@
       "k": 40,
       "n_features_native": 300,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.5167,
+          "auc": 0.3853
+        },
+        "Tray3": {
+          "acc": 0.7568,
+          "auc": 0.806
+        },
+        "Tray4": {
+          "acc": 0.7843,
+          "auc": 0.9035
+        },
+        "Tray5": {
+          "acc": 0.7475,
+          "auc": 0.9466
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.7013,
       "cold_acc_std": 0.0,
       "cold_auc": 0.7603,
@@ -201,6 +505,25 @@
       "k": 80,
       "n_features_native": 300,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.5,
+          "auc": 0.4164
+        },
+        "Tray3": {
+          "acc": 0.7928,
+          "auc": 0.885
+        },
+        "Tray4": {
+          "acc": 0.8039,
+          "auc": 0.9089
+        },
+        "Tray5": {
+          "acc": 0.7778,
+          "auc": 0.9709
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.7186,
       "cold_acc_std": 0.0,
       "cold_auc": 0.7953,
@@ -212,6 +535,25 @@
       "k": 5,
       "n_features_native": 300,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.2583,
+          "auc": 0.1425
+        },
+        "Tray3": {
+          "acc": 0.4865,
+          "auc": 0.5295
+        },
+        "Tray4": {
+          "acc": 0.7255,
+          "auc": 0.8012
+        },
+        "Tray5": {
+          "acc": 0.6364,
+          "auc": 0.7936
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.5267,
       "cold_acc_std": 0.0,
       "cold_auc": 0.5667,
@@ -223,6 +565,25 @@
       "k": 10,
       "n_features_native": 300,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.2333,
+          "auc": 0.1375
+        },
+        "Tray3": {
+          "acc": 0.4955,
+          "auc": 0.4949
+        },
+        "Tray4": {
+          "acc": 0.7647,
+          "auc": 0.8748
+        },
+        "Tray5": {
+          "acc": 0.697,
+          "auc": 0.9162
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.5476,
       "cold_acc_std": 0.0,
       "cold_auc": 0.6059,
@@ -234,6 +595,25 @@
       "k": 20,
       "n_features_native": 300,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.2417,
+          "auc": 0.15
+        },
+        "Tray3": {
+          "acc": 0.5586,
+          "auc": 0.5868
+        },
+        "Tray4": {
+          "acc": 0.7647,
+          "auc": 0.904
+        },
+        "Tray5": {
+          "acc": 0.7576,
+          "auc": 0.9325
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.5806,
       "cold_acc_std": 0.0,
       "cold_auc": 0.6433,
@@ -245,6 +625,25 @@
       "k": 40,
       "n_features_native": 300,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.2833,
+          "auc": 0.1814
+        },
+        "Tray3": {
+          "acc": 0.5856,
+          "auc": 0.597
+        },
+        "Tray4": {
+          "acc": 0.8725,
+          "auc": 0.9497
+        },
+        "Tray5": {
+          "acc": 0.798,
+          "auc": 0.9577
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.6349,
       "cold_acc_std": 0.0,
       "cold_auc": 0.6714,
@@ -256,6 +655,25 @@
       "k": 80,
       "n_features_native": 300,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.2833,
+          "auc": 0.2222
+        },
+        "Tray3": {
+          "acc": 0.7297,
+          "auc": 0.7459
+        },
+        "Tray4": {
+          "acc": 0.9118,
+          "auc": 0.9588
+        },
+        "Tray5": {
+          "acc": 0.8384,
+          "auc": 0.9761
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.6908,
       "cold_acc_std": 0.0,
       "cold_auc": 0.7258,
@@ -267,6 +685,25 @@
       "k": 5,
       "n_features_native": 30,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.3333,
+          "auc": 0.2747
+        },
+        "Tray3": {
+          "acc": 0.7477,
+          "auc": 0.8043
+        },
+        "Tray4": {
+          "acc": 0.8725,
+          "auc": 0.9243
+        },
+        "Tray5": {
+          "acc": 0.8081,
+          "auc": 0.95
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.6904,
       "cold_acc_std": 0.0,
       "cold_auc": 0.7383,
@@ -278,6 +715,25 @@
       "k": 10,
       "n_features_native": 30,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.3417,
+          "auc": 0.3544
+        },
+        "Tray3": {
+          "acc": 0.7658,
+          "auc": 0.7883
+        },
+        "Tray4": {
+          "acc": 0.8824,
+          "auc": 0.9293
+        },
+        "Tray5": {
+          "acc": 0.7374,
+          "auc": 0.9385
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.6818,
       "cold_acc_std": 0.0,
       "cold_auc": 0.7526,
@@ -289,6 +745,25 @@
       "k": 20,
       "n_features_native": 30,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.5,
+          "auc": 0.5467
+        },
+        "Tray3": {
+          "acc": 0.8378,
+          "auc": 0.8752
+        },
+        "Tray4": {
+          "acc": 0.9314,
+          "auc": 0.941
+        },
+        "Tray5": {
+          "acc": 0.8081,
+          "auc": 0.9534
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.7693,
       "cold_acc_std": 0.0,
       "cold_auc": 0.8291,
@@ -300,6 +775,25 @@
       "k": 5,
       "n_features_native": 298,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.3667,
+          "auc": 0.3808
+        },
+        "Tray3": {
+          "acc": 0.5766,
+          "auc": 0.6727
+        },
+        "Tray4": {
+          "acc": 0.7353,
+          "auc": 0.8299
+        },
+        "Tray5": {
+          "acc": 0.6768,
+          "auc": 0.9274
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.5888,
       "cold_acc_std": 0.0,
       "cold_auc": 0.7027,
@@ -311,6 +805,25 @@
       "k": 10,
       "n_features_native": 298,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.3417,
+          "auc": 0.2294
+        },
+        "Tray3": {
+          "acc": 0.5946,
+          "auc": 0.7073
+        },
+        "Tray4": {
+          "acc": 0.8627,
+          "auc": 0.9222
+        },
+        "Tray5": {
+          "acc": 0.7273,
+          "auc": 0.9432
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.6316,
       "cold_acc_std": 0.0,
       "cold_auc": 0.7005,
@@ -322,6 +835,25 @@
       "k": 20,
       "n_features_native": 298,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.5,
+          "auc": 0.5514
+        },
+        "Tray3": {
+          "acc": 0.7477,
+          "auc": 0.8416
+        },
+        "Tray4": {
+          "acc": 0.8333,
+          "auc": 0.9131
+        },
+        "Tray5": {
+          "acc": 0.6061,
+          "auc": 0.9385
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.6718,
       "cold_acc_std": 0.0,
       "cold_auc": 0.8111,
@@ -333,6 +865,25 @@
       "k": 40,
       "n_features_native": 298,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.5167,
+          "auc": 0.6522
+        },
+        "Tray3": {
+          "acc": 0.7207,
+          "auc": 0.808
+        },
+        "Tray4": {
+          "acc": 0.8333,
+          "auc": 0.8919
+        },
+        "Tray5": {
+          "acc": 0.8283,
+          "auc": 0.9778
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.7248,
       "cold_acc_std": 0.0,
       "cold_auc": 0.8325,
@@ -344,6 +895,25 @@
       "k": 80,
       "n_features_native": 298,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.55,
+          "auc": 0.6728
+        },
+        "Tray3": {
+          "acc": 0.8108,
+          "auc": 0.8609
+        },
+        "Tray4": {
+          "acc": 0.9118,
+          "auc": 0.9617
+        },
+        "Tray5": {
+          "acc": 0.7677,
+          "auc": 0.9735
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.7601,
       "cold_acc_std": 0.0,
       "cold_auc": 0.8672,
@@ -355,6 +925,25 @@
       "k": 5,
       "n_features_native": 486,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.3083,
+          "auc": 0.2597
+        },
+        "Tray3": {
+          "acc": 0.7838,
+          "auc": 0.8345
+        },
+        "Tray4": {
+          "acc": 0.8431,
+          "auc": 0.9131
+        },
+        "Tray5": {
+          "acc": 0.7778,
+          "auc": 0.915
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.6783,
       "cold_acc_std": 0.0,
       "cold_auc": 0.7306,
@@ -366,6 +955,25 @@
       "k": 10,
       "n_features_native": 486,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.3583,
+          "auc": 0.2769
+        },
+        "Tray3": {
+          "acc": 0.7477,
+          "auc": 0.7754
+        },
+        "Tray4": {
+          "acc": 0.8725,
+          "auc": 0.9243
+        },
+        "Tray5": {
+          "acc": 0.7475,
+          "auc": 0.9252
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.6815,
       "cold_acc_std": 0.0,
       "cold_auc": 0.7255,
@@ -377,6 +985,25 @@
       "k": 20,
       "n_features_native": 486,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.375,
+          "auc": 0.2308
+        },
+        "Tray3": {
+          "acc": 0.7117,
+          "auc": 0.7493
+        },
+        "Tray4": {
+          "acc": 0.8431,
+          "auc": 0.9293
+        },
+        "Tray5": {
+          "acc": 0.8182,
+          "auc": 0.9517
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.687,
       "cold_acc_std": 0.0,
       "cold_auc": 0.7153,
@@ -388,6 +1015,25 @@
       "k": 40,
       "n_features_native": 486,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.325,
+          "auc": 0.2283
+        },
+        "Tray3": {
+          "acc": 0.7207,
+          "auc": 0.7466
+        },
+        "Tray4": {
+          "acc": 0.8627,
+          "auc": 0.9543
+        },
+        "Tray5": {
+          "acc": 0.8283,
+          "auc": 0.9491
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.6842,
       "cold_acc_std": 0.0,
       "cold_auc": 0.7196,
@@ -399,6 +1045,25 @@
       "k": 80,
       "n_features_native": 486,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.4333,
+          "auc": 0.44
+        },
+        "Tray3": {
+          "acc": 0.7387,
+          "auc": 0.8185
+        },
+        "Tray4": {
+          "acc": 0.9412,
+          "auc": 0.9696
+        },
+        "Tray5": {
+          "acc": 0.8182,
+          "auc": 0.9551
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.7329,
       "cold_acc_std": 0.0,
       "cold_auc": 0.7958,
@@ -410,6 +1075,25 @@
       "k": 5,
       "n_features_native": 1890,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.275,
+          "auc": 0.2342
+        },
+        "Tray3": {
+          "acc": 0.6486,
+          "auc": 0.7069
+        },
+        "Tray4": {
+          "acc": 0.8431,
+          "auc": 0.852
+        },
+        "Tray5": {
+          "acc": 0.8485,
+          "auc": 0.9085
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.6538,
       "cold_acc_std": 0.0,
       "cold_auc": 0.6754,
@@ -421,6 +1105,25 @@
       "k": 10,
       "n_features_native": 1890,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.275,
+          "auc": 0.2286
+        },
+        "Tray3": {
+          "acc": 0.6847,
+          "auc": 0.7585
+        },
+        "Tray4": {
+          "acc": 0.8235,
+          "auc": 0.8528
+        },
+        "Tray5": {
+          "acc": 0.8485,
+          "auc": 0.9132
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.6579,
       "cold_acc_std": 0.0,
       "cold_auc": 0.6883,
@@ -432,6 +1135,25 @@
       "k": 20,
       "n_features_native": 1890,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.2917,
+          "auc": 0.2144
+        },
+        "Tray3": {
+          "acc": 0.6667,
+          "auc": 0.7368
+        },
+        "Tray4": {
+          "acc": 0.8431,
+          "auc": 0.8815
+        },
+        "Tray5": {
+          "acc": 0.8384,
+          "auc": 0.9081
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.66,
       "cold_acc_std": 0.0,
       "cold_auc": 0.6852,
@@ -443,6 +1165,25 @@
       "k": 40,
       "n_features_native": 1890,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.425,
+          "auc": 0.4147
+        },
+        "Tray3": {
+          "acc": 0.7027,
+          "auc": 0.8165
+        },
+        "Tray4": {
+          "acc": 0.8235,
+          "auc": 0.9143
+        },
+        "Tray5": {
+          "acc": 0.7778,
+          "auc": 0.9017
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.6823,
       "cold_acc_std": 0.0,
       "cold_auc": 0.7618,
@@ -454,6 +1195,25 @@
       "k": 80,
       "n_features_native": 1890,
       "bank_hash": null,
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.4083,
+          "auc": 0.4083
+        },
+        "Tray3": {
+          "acc": 0.7568,
+          "auc": 0.8806
+        },
+        "Tray4": {
+          "acc": 0.8333,
+          "auc": 0.9214
+        },
+        "Tray5": {
+          "acc": 0.8283,
+          "auc": 0.9295
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.7067,
       "cold_acc_std": 0.0,
       "cold_auc": 0.785,
@@ -465,6 +1225,25 @@
       "k": 5,
       "n_features_native": 476,
       "bank_hash": "3d494b60351541e1",
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.3583,
+          "auc": 0.2442
+        },
+        "Tray3": {
+          "acc": 0.7207,
+          "auc": 0.8307
+        },
+        "Tray4": {
+          "acc": 0.8137,
+          "auc": 0.8894
+        },
+        "Tray5": {
+          "acc": 0.8384,
+          "auc": 0.9248
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.6828,
       "cold_acc_std": 0.0,
       "cold_auc": 0.7223,
@@ -476,6 +1255,25 @@
       "k": 10,
       "n_features_native": 476,
       "bank_hash": "3d494b60351541e1",
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.4,
+          "auc": 0.2975
+        },
+        "Tray3": {
+          "acc": 0.7658,
+          "auc": 0.8331
+        },
+        "Tray4": {
+          "acc": 0.8431,
+          "auc": 0.9135
+        },
+        "Tray5": {
+          "acc": 0.8485,
+          "auc": 0.9615
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.7143,
       "cold_acc_std": 0.0,
       "cold_auc": 0.7514,
@@ -487,6 +1285,25 @@
       "k": 20,
       "n_features_native": 476,
       "bank_hash": "3d494b60351541e1",
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.4417,
+          "auc": 0.3672
+        },
+        "Tray3": {
+          "acc": 0.7387,
+          "auc": 0.8046
+        },
+        "Tray4": {
+          "acc": 0.8725,
+          "auc": 0.9218
+        },
+        "Tray5": {
+          "acc": 0.8687,
+          "auc": 0.9509
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.7304,
       "cold_acc_std": 0.0,
       "cold_auc": 0.7611,
@@ -498,6 +1315,25 @@
       "k": 40,
       "n_features_native": 476,
       "bank_hash": "3d494b60351541e1",
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.4,
+          "auc": 0.3219
+        },
+        "Tray3": {
+          "acc": 0.7387,
+          "auc": 0.8426
+        },
+        "Tray4": {
+          "acc": 0.8922,
+          "auc": 0.9322
+        },
+        "Tray5": {
+          "acc": 0.8485,
+          "auc": 0.9564
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.7198,
       "cold_acc_std": 0.0,
       "cold_auc": 0.7633,
@@ -509,6 +1345,25 @@
       "k": 80,
       "n_features_native": 476,
       "bank_hash": "3d494b60351541e1",
+      "per_fold": {
+        "Tray1": {
+          "acc": 0.475,
+          "auc": 0.3592
+        },
+        "Tray3": {
+          "acc": 0.6937,
+          "auc": 0.8009
+        },
+        "Tray4": {
+          "acc": 0.9314,
+          "auc": 0.9405
+        },
+        "Tray5": {
+          "acc": 0.798,
+          "auc": 0.9637
+        }
+      },
+      "n_folds": 4,
       "cold_acc": 0.7245,
       "cold_acc_std": 0.0,
       "cold_auc": 0.7661,

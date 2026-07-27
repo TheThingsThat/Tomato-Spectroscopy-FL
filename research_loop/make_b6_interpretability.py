@@ -29,6 +29,8 @@ from __future__ import annotations
 import json
 import os
 
+import numpy as np
+
 from tomato_fl.run_io import atomic_write
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -59,6 +61,22 @@ FROM_LOG = {
 }
 
 
+#: novelty tiers ordered from "most a rediscovery" to "most novel", for the rank correlation
+TIER_ORDER = ["named_structural", "named_numeric", "family", "novel"]
+
+
+def _discriminative(auc):
+    """|AUC - 0.5|: the SIGN-CORRECTED discriminative power of a single feature.
+
+    R100/N3: R95's headline range "0.3292-0.6741" read as near-chance, but a single-feature AUC
+    below 0.5 is a SIGN CONVENTION -- the feature discriminates just as well with its direction
+    flipped, which is exactly what a fitted linear head does. 13 of the 45 candidates in
+    gate_acceptance.json sit below 0.5. `curv940_dip`, the "0.3292" R95 led with, has
+    |AUC-0.5| = 0.171 -- ABOVE the novel-tier mean. Ranking raw AUC manufactured the finding.
+    """
+    return None if auc is None else abs(auc - 0.5)
+
+
 def gate_table():
     p = os.path.join(EDA, "gate_acceptance.json")
     if not os.path.exists(p):
@@ -76,7 +94,48 @@ def gate_table():
 
     named = {r["name"]: r for r in rows}
     refs = {k: named[k]["nested_cv_auc"] for k in ("PRI", "ARI", "GRR") if k in named}
-    return {
+
+    # --- R100/N3: the statistics R95 asserted but never computed ---
+    stats_block = {"note": "R95 claimed novelty and usefulness are ANTI-correlated but reported no "
+                           "correlation and no test. Both are computed here, on raw AUC and on the "
+                           "sign-corrected |AUC-0.5|."}
+    try:
+        from scipy.stats import mannwhitneyu, spearmanr
+        tiered = [(TIER_ORDER.index(r["category"]), r["nested_cv_auc"])
+                  for r in rows if r.get("category") in TIER_ORDER
+                  and r.get("nested_cv_auc") is not None]
+        if len(tiered) > 5:
+            ranks = [t for t, _ in tiered]
+            raw = [a for _, a in tiered]
+            disc = [abs(a - 0.5) for _, a in tiered]
+            sr = spearmanr(ranks, raw); sd_ = spearmanr(ranks, disc)
+            stats_block["spearman_tier_vs_raw_auc"] = {
+                "rho": round(float(sr.statistic), 4), "p": round(float(sr.pvalue), 4), "n": len(tiered)}
+            stats_block["spearman_tier_vs_discriminative"] = {
+                "rho": round(float(sd_.statistic), 4), "p": round(float(sd_.pvalue), 4), "n": len(tiered)}
+            nv = [abs(r["nested_cv_auc"] - 0.5) for r in rows
+                  if r.get("category") == "novel" and r.get("nested_cv_auc") is not None]
+            non = [abs(r["nested_cv_auc"] - 0.5) for r in rows
+                   if r.get("category") in TIER_ORDER and r.get("category") != "novel"
+                   and r.get("nested_cv_auc") is not None]
+            if nv and non:
+                mw = mannwhitneyu(nv, non)
+                stats_block["novel_vs_nonnovel_discriminative"] = {
+                    "novel_mean": round(float(np.mean(nv)), 4), "n_novel": len(nv),
+                    "nonnovel_mean": round(float(np.mean(non)), 4), "n_nonnovel": len(non),
+                    "mannwhitney_p": round(float(mw.pvalue), 4)}
+        stats_block["n_below_half_auc"] = sum(
+            1 for r in rows if (r.get("nested_cv_auc") or 1) < 0.5)
+    except Exception as exc:
+        stats_block["error"] = str(exc)[:150]
+
+    return {"stats": stats_block,
+            "by_category_discriminative": {
+                c: {"n": len(rs),
+                    "mean_abs_auc_minus_half": round(float(np.mean(
+                        [abs(r["nested_cv_auc"] - 0.5) for r in rs
+                         if r.get("nested_cv_auc") is not None])), 4)}
+                for c, rs in sorted(by_cat.items()) if rs},
         "n_candidates": len(rows),
         "n_promoted": len(promoted),
         "promoted": [{"name": r["name"], "nested_cv_auc": r.get("nested_cv_auc"),
