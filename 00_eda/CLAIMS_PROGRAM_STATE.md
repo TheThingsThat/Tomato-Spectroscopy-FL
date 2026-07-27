@@ -14,3 +14,4 @@ Program spec: [`TODO_CLAIMS_PROGRAM.md`](../TODO_CLAIMS_PROGRAM.md).
 
 P0.1 | DONE | d76f241 | 5 fwd-slash Windows paths fixed; load_task('milk')=(1224,256) OK, tomato (469,300) unchanged; suite 392/1
 P0.2 | DONE | b6bec12 | ICL parser fixed: Q required + line-anchored, n now drops out-of-range, arrow form recovered; parse_rate/n_fallback/n_api_errors/folds added to output; +14 tests, suite 406/1
+P0.3 | DONE | d370a01 | feature_banks.py: named+hashed banks (tomato_union 476, tomato_persisted 40, milk_bank 89). FINDING: gated-90 + milk-87 are UNRECOVERABLE (exp_005 persisted 40/90; no 'evaluated' ledger records) -> constrains A5. exp_006 gained --bank/--nseeds/--force + downgrade guard. +11 tests, suite 417/1
