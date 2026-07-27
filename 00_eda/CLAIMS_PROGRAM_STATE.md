@@ -12,4 +12,5 @@ Program spec: [`TODO_CLAIMS_PROGRAM.md`](../TODO_CLAIMS_PROGRAM.md).
 
 ## Log
 
-P0.1 | DONE | eb59dd6 | 5 fwd-slash Windows paths fixed; load_task('milk')=(1224,256) OK, tomato (469,300) unchanged; suite 392/1
+P0.1 | DONE | d76f241 | 5 fwd-slash Windows paths fixed; load_task('milk')=(1224,256) OK, tomato (469,300) unchanged; suite 392/1
+P0.2 | DONE | eabfccf | ICL parser fixed: Q required + line-anchored, n now drops out-of-range, arrow form recovered; parse_rate/n_fallback/n_api_errors/folds added to output; +14 tests, suite 406/1
