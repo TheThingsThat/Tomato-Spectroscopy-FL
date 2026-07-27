@@ -1,0 +1,67 @@
+{
+  "classifier": "llm_icl_fewshot",
+  "family": "LLM",
+  "cold_acc": 0.6406,
+  "cold_auc": 0.6564,
+  "infed_acc": null,
+  "infed_auc": null,
+  "n_classified": 64,
+  "llm_calls": 4,
+  "model": "gpt-oss-120b",
+  "seed": 2,
+  "reasoning_model": true,
+  "k_feats": 10,
+  "k_shot": 10,
+  "n_per_fold": 16,
+  "n_asked": 64,
+  "n_parsed": 48,
+  "n_fallback": 16,
+  "parse_rate": 0.75,
+  "n_api_errors": 1,
+  "folds": [
+    {
+      "client": "Tray1",
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.10\nQ1: 0.40\nQ2: 0.90\nQ3: 0.20\nQ4: 0.60\nQ5: 0.15\nQ6: 0.85\nQ7: 0.25\nQ8: 0.50\nQ9: 0.60\nQ10: 0.10\nQ11: 0.95\nQ12: 0.15\nQ13: 0.20\nQ14: 0.90\nQ15: 0.85"
+    },
+    {
+      "client": "Tray3",
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.17\nQ1: 0.42\nQ2: 0.59\nQ3: 0.69\nQ4: 0.23\nQ5: 0.82\nQ6: 0.17\nQ7: 0.51\nQ8: 0.18\nQ9: 0.53\nQ10: 0.28\nQ11: 0.59\nQ12: 0.56\nQ13: 0.74\nQ14: 0.83\nQ15: 0.68"
+    },
+    {
+      "client": "Tray4",
+      "n_asked": 16,
+      "n_parsed": 0,
+      "parse_rate": 0.0,
+      "api_error": "RuntimeError: NaviGator request failed after 6 retries: HTTP 400: {\"error\":{\"message\":\"Budget has been exceeded! Current cost: 125.3431149399926, Max budget: 25.0\",\"type\":\"budget_exceeded\",\"param\":null,\"code\":\"400\"}}",
+      "reply_head": ""
+    },
+    {
+      "client": "Tray5",
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.758  \nQ1: 0.849  \nQ2: 0.834  \nQ3: 0.837  \nQ4: 0.582  \nQ5: 0.190  \nQ6: 0.413  \nQ7: 0.323  \nQ8: 0.067  \nQ9: 0.306  \nQ10: 0.069  \nQ11: 0.822  \nQ12: 0.582  \nQ13: 0.281  \nQ14: 0.928  \nQ15: 0.615"
+    }
+  ],
+  "paired_head": "logistic_l2",
+  "paired_head_acc": 0.7188,
+  "paired_head_auc": 0.7621,
+  "paired_delta_acc": -0.0781,
+  "mcnemar_b_llm_only_right": 6,
+  "mcnemar_c_head_only_right": 11,
+  "mcnemar_p": 0.332306,
+  "bank": "tomato_union",
+  "bank_task": "tomato",
+  "bank_size": 476,
+  "bank_hash": "3d494b60351541e1",
+  "bank_provenance": "programs_from_ledger(exp_005 ledger.jsonl) -- union incl. over-emission and unevaluated offspring"
+}
