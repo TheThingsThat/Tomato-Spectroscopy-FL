@@ -138,22 +138,102 @@ def wavelet_bank(task, X, wl, levels=5):
     return F, names
 
 
+# ------------------------------------------------- standard chemometric preprocessing (B1)
+#
+# EVERY function below is ROW-INDEPENDENT: the output for row i is a function of X[i] alone. That
+# is the invariant that makes `_base_set`'s featurize-all-then-split protocol leakage-clean
+# (docs/05). MSC and PCA are deliberately NOT here -- both fit state (a reference spectrum, a
+# basis) and must be fitted per fold on training rows only; see `fitted_reps` in the benchmark.
+# If you add a rep here, prove it is row-independent first -- tests/test_reps.py checks it.
+
+def snv_bank(task, X, wl):
+    """Standard Normal Variate: per-spectrum centre and scale.
+
+    The workhorse NIR scatter correction. Removes multiplicative path-length and additive
+    baseline effects one spectrum at a time, which is exactly why it is row-independent.
+    """
+    mu = X.mean(axis=1, keepdims=True)
+    sd = X.std(axis=1, keepdims=True) + 1e-9
+    F = np.nan_to_num((X - mu) / sd, nan=0.0, posinf=0.0, neginf=0.0)
+    return F, ["snv%d" % i for i in range(F.shape[1])]
+
+
+def savgol_bank(task, X, wl, deriv=1, window=11, poly=3):
+    """Savitzky-Golay smoothed derivative along the wavelength axis.
+
+    1st derivative removes additive baseline, 2nd removes a linear baseline -- the standard
+    alternative to SNV/MSC in NIR chemometrics. Applied per row, so row-independent.
+    """
+    from scipy.signal import savgol_filter
+    w = int(window)
+    if w % 2 == 0:
+        w += 1
+    w = max(poly + 2 + (poly % 2), min(w, X.shape[1] - (1 - X.shape[1] % 2)))
+    F = savgol_filter(X, window_length=w, polyorder=min(poly, w - 1), deriv=deriv, axis=1)
+    F = np.nan_to_num(F, nan=0.0, posinf=0.0, neginf=0.0)
+    return F, ["sg%d_%d" % (deriv, i) for i in range(F.shape[1])]
+
+
+def contrem_bank(task, X, wl):
+    """Continuum removal: divide each spectrum by its own upper convex hull.
+
+    Isolates absorption-feature DEPTH from overall brightness. The hull is computed per spectrum,
+    so this is row-independent.
+    """
+    n, m = X.shape
+    out = np.empty_like(X, dtype=float)
+    for r in range(n):
+        y = X[r].astype(float)
+        # upper convex hull over (wl, y) by a monotone-chain scan
+        hull = []
+        for i in range(m):
+            while len(hull) >= 2:
+                (x1, y1), (x2, y2) = hull[-2], hull[-1]
+                # drop the middle point if it lies below the chord -- keeps the UPPER hull
+                if (y2 - y1) * (wl[i] - x1) <= (y[i] - y1) * (x2 - x1):
+                    hull.pop()
+                else:
+                    break
+            hull.append((float(wl[i]), float(y[i])))
+        hx = np.array([p[0] for p in hull]); hy = np.array([p[1] for p in hull])
+        cont = np.interp(wl, hx, hy)
+        out[r] = y / (cont + 1e-9)
+    F = np.nan_to_num(out, nan=1.0, posinf=1.0, neginf=1.0)
+    return F, ["cr%d" % i for i in range(F.shape[1])]
+
+
+def pairwise_brute_bank(task, X, wl, step=18.0):
+    """Brute-force enumeration of 2-band ratios and normalized differences.
+
+    The `Br_brute` arm of R41/R43, where dumb enumeration BEAT the LLM's composites on 3/4 trays.
+    It belongs in the panel as the control the LLM must clear. Band math is per-row.
+    """
+    specs, _ = pw.enumerate_pairwise(wl, step=step)
+    F, names = pw.materialize(specs, X, wl)
+    return np.nan_to_num(F, nan=0.0, posinf=0.0, neginf=0.0), names
+
+
+_BASE_SETS = {
+    "raw": lambda t, X, wl: (X, ["b%d" % i for i in range(X.shape[1])]),
+    "wavelet": wavelet_bank,
+    "bspline": lambda t, X, wl: bspline_features(X, wl),
+    "known": known_features,
+    "dsl_bank": dsl_bank,
+    "smooth": smooth_bank,
+    "gsmooth": gsmooth_bank,
+    # --- B1 additions: standard chemometric baselines ---
+    "snv": snv_bank,
+    "sg1": lambda t, X, wl: savgol_bank(t, X, wl, deriv=1),
+    "sg2": lambda t, X, wl: savgol_bank(t, X, wl, deriv=2),
+    "contrem": contrem_bank,
+    "pairwise_brute": pairwise_brute_bank,
+}
+
+
 def _base_set(task, X, wl, w):
-    if w == "raw":
-        return (X, ["b%d" % i for i in range(X.shape[1])])
-    if w == "wavelet":
-        return wavelet_bank(task, X, wl)
-    if w == "bspline":
-        return bspline_features(X, wl)
-    if w == "known":
-        return known_features(task, X, wl)
-    if w == "dsl_bank":
-        return dsl_bank(task, X, wl)
-    if w == "smooth":
-        return smooth_bank(task, X, wl)
-    if w == "gsmooth":
-        return gsmooth_bank(task, X, wl)
-    raise ValueError("unknown feature set %r" % w)
+    if w not in _BASE_SETS:
+        raise ValueError("unknown feature set %r; known: %s" % (w, sorted(_BASE_SETS)))
+    return _BASE_SETS[w](task, X, wl)
 
 
 def feature_sets(task, X, wl, which):

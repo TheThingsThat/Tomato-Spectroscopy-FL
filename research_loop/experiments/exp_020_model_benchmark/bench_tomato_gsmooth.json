@@ -1,0 +1,148 @@
+{
+  "exp": "exp_020_model_benchmark",
+  "task": "tomato",
+  "rep": "gsmooth",
+  "primary": "acc",
+  "n_features": 20,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "rows": [
+    {
+      "model": "logistic_l2",
+      "cold_acc": 0.8418,
+      "cold_acc_std": 0.0,
+      "cold_auc": 0.8889,
+      "cold_auc_std": 0.0,
+      "infed_acc": 0.9106,
+      "infed_acc_std": 0.0146,
+      "infed_auc": 0.9555,
+      "infed_auc_std": 0.0122,
+      "sec": 0.3
+    },
+    {
+      "model": "logistic_l1",
+      "cold_acc": 0.8423,
+      "cold_acc_std": 0.0,
+      "cold_auc": 0.8858,
+      "cold_auc_std": 0.0006,
+      "infed_acc": 0.9121,
+      "infed_acc_std": 0.0159,
+      "infed_auc": 0.9566,
+      "infed_auc_std": 0.0119,
+      "sec": 0.4
+    },
+    {
+      "model": "ridge",
+      "cold_acc": 0.8567,
+      "cold_acc_std": 0.0,
+      "cold_auc": 0.9185,
+      "cold_auc_std": 0.0,
+      "infed_acc": 0.9305,
+      "infed_acc_std": 0.0151,
+      "infed_auc": 0.9696,
+      "infed_auc_std": 0.0074,
+      "sec": 0.2
+    },
+    {
+      "model": "svm_linear",
+      "cold_acc": 0.8639,
+      "cold_acc_std": 0.0,
+      "cold_auc": 0.9271,
+      "cold_auc_std": 0.0,
+      "infed_acc": 0.9305,
+      "infed_acc_std": 0.0212,
+      "infed_auc": 0.9645,
+      "infed_auc_std": 0.0108,
+      "sec": 0.3
+    },
+    {
+      "model": "svm_rbf",
+      "cold_acc": 0.5999,
+      "cold_acc_std": 0.0,
+      "cold_auc": 0.6649,
+      "cold_auc_std": 0.0,
+      "infed_acc": 0.8255,
+      "infed_acc_std": 0.0165,
+      "infed_auc": 0.8968,
+      "infed_auc_std": 0.0277,
+      "sec": 0.4
+    },
+    {
+      "model": "knn",
+      "cold_acc": 0.559,
+      "cold_acc_std": 0.0,
+      "cold_auc": 0.5939,
+      "cold_auc_std": 0.0,
+      "infed_acc": 0.7589,
+      "infed_acc_std": 0.0367,
+      "infed_auc": 0.8371,
+      "infed_auc_std": 0.0259,
+      "sec": 0.3
+    },
+    {
+      "model": "lda",
+      "cold_acc": 0.8433,
+      "cold_acc_std": 0.0,
+      "cold_auc": 0.9027,
+      "cold_auc_std": 0.0,
+      "infed_acc": 0.9277,
+      "infed_acc_std": 0.0217,
+      "infed_auc": 0.9752,
+      "infed_auc_std": 0.0042,
+      "sec": 0.2
+    },
+    {
+      "model": "qda",
+      "cold_acc": 0.6385,
+      "cold_acc_std": 0.0,
+      "cold_auc": 0.6657,
+      "cold_auc_std": 0.0,
+      "infed_acc": 0.8383,
+      "infed_acc_std": 0.0239,
+      "infed_auc": 0.894,
+      "infed_auc_std": 0.0121,
+      "sec": 0.2
+    },
+    {
+      "model": "gaussian_nb",
+      "cold_acc": 0.5921,
+      "cold_acc_std": 0.0,
+      "cold_auc": 0.6406,
+      "cold_auc_std": 0.0,
+      "infed_acc": 0.7248,
+      "infed_acc_std": 0.0104,
+      "infed_auc": 0.7718,
+      "infed_auc_std": 0.0199,
+      "sec": 0.2
+    },
+    {
+      "model": "plsda",
+      "cold_acc": 0.8504,
+      "cold_acc_std": 0.0,
+      "cold_auc": 0.9116,
+      "cold_auc_std": 0.0,
+      "infed_acc": 0.9248,
+      "infed_acc_std": 0.0248,
+      "infed_auc": 0.9714,
+      "infed_auc_std": 0.0068,
+      "sec": 0.1
+    },
+    {
+      "model": "rf",
+      "cold_acc": 0.5666,
+      "cold_acc_std": 0.0086,
+      "cold_auc": 0.6013,
+      "cold_auc_std": 0.0035,
+      "infed_acc": 0.7858,
+      "infed_acc_std": 0.023,
+      "infed_auc": 0.8694,
+      "infed_auc_std": 0.0364,
+      "sec": 23.4
+    }
+  ]
+}
