@@ -30,6 +30,7 @@ from tomato_fl.discovery.evolve import DiscoveryConfig, evolve
 from tomato_fl.discovery.gate import Candidate, NoveltyGate
 from tomato_fl.discovery.llm_operator import spectral_summary
 from tomato_fl.discovery.program import column
+from tomato_fl import run_io as RIO
 
 
 def bspline_smooth(X, wl, n_basis=16, degree=3):
@@ -70,7 +71,7 @@ def discover_novel_on(Xdisc, wl, ytr, gtr, operator, cfg, seed=0, n_perm=400):
     return [d.program for d, r in zip(disc, reps) if r.is_novel and r.grounding.passed]
 
 
-def main(model="gpt-oss-120b", seed=0, n_basis_smooth=16):
+def main(model="gpt-oss-120b", seed=0, n_basis_smooth=16, out_path=None):
     dom = TomatoSpectraDomain(clip_saturation=False)
     X, y, groups, meta = dom.load()
     X = np.asarray(X, dtype=float); y = np.asarray(y).astype(int); groups = np.asarray(groups)
@@ -108,9 +109,12 @@ def main(model="gpt-oss-120b", seed=0, n_basis_smooth=16):
                "n_basis_smooth": n_basis_smooth, "head": "StandardScaler + LogisticRegression (L2)",
                "cold_per_tray": cold, "cold_mean": cold_mean, "avg_n_novel": float(np.mean(n_novel)),
                "llm_query_calls": (llm.n_calls if llm else 0)}
-    out = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "00_eda", "bspline_integration.json"))
-    with open(out, "w") as f:
-        json.dump(summary, f, indent=2, default=str)
+    # R84 wrote all 3 seeds to this one path; only the last survived, which is exactly how the
+    # seed-0 "win" (0.880 > 0.862) came to look robust. Model+seed are in the tag now.
+    out = RIO.resolve_out("bspline_integration",
+                          RIO.run_tag(model=(llm.model if llm else "mock"), seed=seed),
+                          out_override=out_path)
+    RIO.atomic_write(out, summary, default=str)
 
     print("=== B-spline integration into LLM discovery (cold-LOTO, head fixed), seed=%d ===" % seed)
     print("novel arm: features on B-spline-SMOOTHED spectra (n_basis=%d), (a)-profile grounded; op=%s%s"
@@ -128,4 +132,5 @@ if __name__ == "__main__":
     m = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].isdigit() else "gpt-oss-120b"
     s = int(sys.argv[2]) if len(sys.argv) > 2 else (
         int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 0)
-    main(model=m, seed=s)
+    out = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else None
+    main(model=m, seed=s, out_path=out)

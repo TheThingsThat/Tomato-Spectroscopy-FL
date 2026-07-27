@@ -39,7 +39,7 @@ Read `CLAUDE.md`, then `docs/10_LANDMINES_AND_CONSTRAINTS.md`. Non-negotiables t
 ```bash
 .venv/bin/python -m pytest -q
 ```
-→ **417 passed, 1 skipped** (program start was 392/1; +14 P0.2 parser, +11 P0.3 banks). The 1 skip is
+→ **431 passed, 1 skipped** (start 392/1; +14 P0.2 parser, +11 P0.3 banks, +14 P0.4 run_io). The 1 skip is
 the LUMIR-repro cache test; that is correct. **This count grows as tasks add tests** — the gate is
 "no pre-existing test regressed," not a fixed number. Update this line whenever you add tests, and
 record the new count in `00_eda/CLAIMS_PROGRAM_STATE.md`.

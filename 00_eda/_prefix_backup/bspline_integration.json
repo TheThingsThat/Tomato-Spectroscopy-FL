@@ -1,0 +1,41 @@
+{
+  "seed": 2,
+  "model": "gpt-oss-120b",
+  "grounding": "profile (a)",
+  "n_basis_smooth": 16,
+  "head": "StandardScaler + LogisticRegression (L2)",
+  "cold_per_tray": {
+    "raw": {
+      "Tray1": 0.567,
+      "Tray3": 0.865,
+      "Tray4": 0.922,
+      "Tray5": 0.859
+    },
+    "bspline": {
+      "Tray1": 0.792,
+      "Tray3": 0.757,
+      "Tray4": 0.961,
+      "Tray5": 0.939
+    },
+    "novel_smooth": {
+      "Tray1": 0.283,
+      "Tray3": 0.541,
+      "Tray4": 0.853,
+      "Tray5": 0.727
+    },
+    "bspline+novel": {
+      "Tray1": 0.767,
+      "Tray3": 0.82,
+      "Tray4": 0.961,
+      "Tray5": 0.939
+    }
+  },
+  "cold_mean": {
+    "raw": 0.803,
+    "bspline": 0.862,
+    "novel_smooth": 0.601,
+    "bspline+novel": 0.872
+  },
+  "avg_n_novel": 4.25,
+  "llm_query_calls": 24
+}

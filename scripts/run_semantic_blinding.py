@@ -72,7 +72,14 @@ def _cell_op(llm, cell, ledger):
 def run_cell(name, cell, llm, X, wl, y, groups, screen, seed, islands, pop, generations, cache_dir):
     path = os.path.join(cache_dir, "blind_%s_s%d.jsonl" % (name, seed))
     if os.path.exists(path):
-        os.remove(path)
+        # Do NOT delete: these ledgers are the ONLY record of a paid run's prompts and replies, and
+        # re-gating (R85) reconstructs results from them 0-API. Roll the old one aside instead --
+        # unconditional os.remove here would destroy the mock ledgers on any live re-run (P0.4).
+        n = 1
+        while os.path.exists("%s.bak%d" % (path, n)):
+            n += 1
+        os.rename(path, "%s.bak%d" % (path, n))
+        print("  (rolled existing ledger aside -> %s.bak%d)" % (os.path.basename(path), n))
     ledger = RunLedger(path, meta={"cell": name, "seed": seed})
     op = _cell_op(llm, cell, ledger)
     # require_grounded=False: measure the LLM's OWN grounding tendency, do not cull it (§7.6)

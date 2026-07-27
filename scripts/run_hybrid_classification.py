@@ -29,6 +29,7 @@ from tomato_fl.domain import TomatoSpectraDomain
 from tomato_fl.discovery.evolve import DiscoveryConfig, evolve
 from tomato_fl.discovery.gate import Candidate, NoveltyGate
 from tomato_fl.discovery.program import column
+from tomato_fl import run_io as RIO
 
 
 def _dual(y, groups):
@@ -66,7 +67,7 @@ def novel_columns_from_train(X, wl, y, groups, held, *, cfg=None, operator=None,
     return M, [d.describe for d, r in zip(disc, reports) if r.is_novel and r.grounding.passed]
 
 
-def main(seed: int = 0, model: str = None):
+def main(seed: int = 0, model: str = None, out_path: str = None):
     dom = TomatoSpectraDomain(clip_saturation=False)
     X, y, groups, meta = dom.load()
     X = np.asarray(X, dtype=float); y = np.asarray(y).astype(int); groups = np.asarray(groups)
@@ -102,11 +103,11 @@ def main(seed: int = 0, model: str = None):
                "fedavg_logistic_cold_baseline": 0.738, "per_tray": per_tray, "cold_mean": means,
                "llm_query_calls": (llm.n_calls if llm else 0),
                "operator_stats": (operator.stats if operator else None)}
-    tag = ("_" + str(llm.model).replace("/", "_").replace(":", "_")) if llm else ""
-    out = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "00_eda",
-                                       "hybrid_classification%s.json" % tag))
-    with open(out, "w") as f:
-        json.dump(summary, f, indent=2, default=str)
+    # R74 ran 3 seeds into ONE filename, so only the last survived. Seed is in the tag now.
+    out = RIO.resolve_out("hybrid_classification",
+                          RIO.run_tag(model=(llm.model if llm else "mock"), seed=seed),
+                          out_override=out_path)
+    RIO.atomic_write(out, summary, default=str)
 
     print("=== Hybrid pipeline classification - cold-LOTO (pooled-train L1-logistic), seed=%d ===" % seed)
     print("discovery operator: %s%s" % (
@@ -129,4 +130,5 @@ if __name__ == "__main__":
     import sys
     model = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].isdigit() else None
     seed = int(sys.argv[2]) if len(sys.argv) > 2 else (int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 0)
-    main(seed=seed, model=model)
+    out = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else None
+    main(seed=seed, model=model, out_path=out)
