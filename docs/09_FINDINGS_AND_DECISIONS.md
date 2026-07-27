@@ -8,7 +8,7 @@
 - `00_eda/DATA_FINDINGS.md` — raw-data characterization (dedup, NIR signal window, LOTO shift).
 - `00_eda/PHASE2_FINDINGS.md` — semantic rule clustering + personalization (sharing vs personalizing).
 - `00_eda/PHASE3_LIVE_FINDINGS.md` — first *live* NaviGator cold-transfer runs + multiseed error bars.
-- `paper/RESEARCH_PLAN.md` — the forward-looking narrative spine (Thesis A/B, six-act structure, roadmap).
+- ~~`paper/RESEARCH_PLAN.md`~~ — **FILE DELETED** (confirmed absent 2026-07-27). Its Thesis A/B framing survives in [`00_ORIENTATION.md`](00_ORIENTATION.md) §1 and in `paper/sections/*.tex`; the section below is a summary of a file that no longer exists.
 
 **Read this when:**
 - You are about to design a new experiment and need to know whether it is novel or a confirmatory trap.
@@ -31,7 +31,7 @@
 
 This subsystem is **the project's memory**. It carries no executable code; it carries the *conclusions* — which levers move the cross-client-shift wall and which are dead ends, what each baseline scores, and which historical claims have since been corrected. `RESULTS_LOG.md` is explicitly the **single living results document** ("when in doubt, append — don't overwrite", `00_eda/RESULTS_LOG.md:4-5`); the paper drafts under `paper/` are **throwaway** and will be rewritten, so durable findings must land here and in code, not in draft prose.
 
-The whole program reduces to one honest thesis (`paper/RESEARCH_PLAN.md:18-19, 32-42`):
+The whole program reduces to one honest thesis (was `paper/RESEARCH_PLAN.md:18-19, 32-42`; **that file has since been deleted** — the framing now lives in `docs/00_ORIENTATION.md` §1):
 
 > **Federation is free; the shift is the wall.** Under honest leave-one-site-out evaluation the entire difficulty collapses onto **cross-site shift**, invariant to classifier, representation, capacity, and prediction head, and invisible to any label-free detector. The LLM's value is **not accuracy** — it is representation-bound and never out-predicts a trained classifier on the same features — but **interpretability-for-free** and **transfer-safe, literature-grounded feature selection**.
 
@@ -141,6 +141,30 @@ One line per experiment. **LIVE** unless flagged. Grounded in `00_eda/RESULTS_LO
 | R68a | **CORRECTION**: the published PSH cold "transfer-safe rules" accuracy was **inflated by a tie-break bug** (`hybrid_ensemble.rule_proba`); corrected toward **~0.60**. |
 | R68b | **CORRECTION**: `clip_saturation` (default `True`) is a small **row-dependent leak** in the load path (winsorizes over all rows pre-split); impact small, all numbers stand, but it violates row-independence. |
 | R68c | **CORRECTION**: the prompt-opt experiment (R12/R13, §10) is backed by `tomato_fl/prompt_opt.py` + `run_promptopt_matrix.py` which **do not exist in the repo** → R12/R13 are **unverifiable**. |
+| R69 | **5-stage novelty-verification gate** (0-API) — and it **convicts the project's own "discovery" GRR as a rediscovery** (`family`, a band-offset twin of the catalogued GI). The LLM proposes rediscoveries, not novelties. |
+| R70 | `index_bridge` substring/mechanism lexicon replaced by canonical-form resolution; the TCARI→Tray1-inverter fan-out is gone. |
+| R71 | Evolutionary (LLM-FE/FunSearch-style) discovery loop proposes structurally-rich transfer-safe composites, with winner's-curse optimism made explicit. |
+| R72 | Cross-site **survival rate** of discovered novels *is* the shift wall: ~1.0 on normal trays, ~0.0 on inverted Tray1 — the failure is the KNOWN inversion. |
+| R73 | **CORRECTION**: R72's "1.0/0.0" was seed-fragile and inflated (**effective rank ~2**, not ~22 independent signals) → honest 0.945 / 0.083 over 3 seeds; 3 real bugs fixed. |
+| R74 | End-to-end hybrid pipeline on tomato: known-only cold **0.730** ≈ the FedAvg baseline **0.738**; adding evolved novels does not move it. |
+| R75 | First genuine LLM-driven discovery run (llama-3.3-70b operator): 88% of proposals LLM-authored. |
+| R76 | gpt-oss-120b operator: 100% LLM-authored, and the gate **catches rediscoveries in live LLM output**. ⚠️ artifact later overwritten by R78. |
+| R77 | LLM-discovered features through the real classifier: hybrid cold **0.715** vs known **0.730** (Δ −0.015 — novels marginally HURT); novel-only 0.617. |
+| R78 | Domain-specific prompting **steers** proposals (BST pathophysiology → water-soaking/necrosis bands). Qualitative shift, not an accuracy gain. |
+| R79 | Head fixed, 3 representations: **B-spline 0.862 > raw 0.803 ≫ novel-LLM 0.604** (cold). LLM novels are the worst representation tested. |
+| R80 | **CORRECTS R79's explanation**: disabling the gate changes nothing (0.618 vs 0.616) — the LLM arm is weak from representational NARROWNESS, not gate filtering. |
+| R81 | Given a data-derived discriminability profile the LLM **re-derives KNOWN features** — its best proposal is literally PRI (`R531/R570`), flagged `named_numeric`. |
+| R82 | Data-grounding does **not** help classification: grounded novel cold 0.590 vs non-grounded 0.618. |
+| R83 | Class-mean-curve grounding gives the highest single-feature *fitness* (0.908) and the best novel classification (0.637) — still ≪ raw 0.803 / B-spline 0.862. **Fitness ≠ accuracy.** |
+| R84 | B-spline ∪ novel hybrid does **not** robustly beat B-splines: 0.869 [0.855–0.880] vs 0.862 over 3 seeds — the seed-0 "win" was noise. |
+| R85 | Discovery **run-ledger + 0-API re-gate**: a paid run becomes re-scorable for free. |
+| R86 | Algebraic simplification before canonicalization: planted disguised ratios escaping as "novel" went **3/4 → 0/4**. |
+| R87 | `Program.complexity()` surfaced next to every promoted feature (3–7 vs 300 opaque weights) — interpretability as a reported quantity. |
+| R88 | Deterministic machine-checked physics provenance: every promoted feature ships a `{band → chromophore}` audit line. |
+| R89 | Complementarity-aware transfer fitness: of 43 gate-passing novels, 17 carry positive marginal AUC but magnitudes are **+0.0002…+0.005** — a fair Thesis-B null. |
+| R90 | Evidence-based avoid-list from SDAAP (gate-flagged inverters appended to the prompt; monotone, cannot introduce rediscoveries). |
+| R91 | Semantic-blinding ablation harness **built and plumbing-validated 0-API**; the publishable multi-seed live run was never done. |
+| R92 | **CORRECTION**: adversarial review of the 7 `docs/12` improvements found 2 MAJOR bugs, both in the #2 re-gate (BH-FDR ran over a larger candidate set, flipping promoted→rejected); both fixed. |
 
 ### `00_eda/PHASE0_FINDINGS.md`
 
@@ -183,7 +207,9 @@ One line per experiment. **LIVE** unless flagged. Grounded in `00_eda/RESULTS_LO
 - **Invariants / gotchas:** The takeaway (`:129-137`): the interpretable loop's defensible value is **interpretability + Tray1 robustness, not accuracy**; no method recovers Tray1 to a usable level cold. Single-seed LLM numbers are noisy (expel seed-0 swung 0.65↔0.68) — **error bars were necessary**; always multiseed a mover.
 - **Depends on / used by:** Produced by `scripts/run_live_experiment.py` / `scripts/run_multiseed.py` → `00_eda/live_*.json`, `multiseed.json`. Establishes the aggregator ordering and the 0.738 bar reused everywhere later.
 
-### `paper/RESEARCH_PLAN.md`
+### `paper/RESEARCH_PLAN.md` — ⚠️ FILE DELETED
+
+> **This file is gone** (confirmed absent 2026-07-27). Everything below is a *summary of a deleted document*, retained because it records decisions nothing else captures — but every `:NN-NN` line reference in it is now unresolvable, and no claim here can be verified against a source. Treat it as historical narrative, not as a citable document. The live prose is `paper/sections/*.tex`.
 
 - **What it does:** The forward-looking planning document (written 2026-07-15, synthesizing R1–R49 + a five-agent assessment). Not results of record — those stay in `RESULTS_LOG.md` — but the **narrative spine** and the prioritized roadmap.
 - **Key contents / numbers:**
@@ -234,11 +260,16 @@ This subsystem is the *read side* of a tight loop: **runner → JSON artifact �
 | "ExpeL is the best aggregator" | **NOT SUPPORTED (R3/multiseed)** | `llm ≈ expel` tied within error; ordering `llm ≈ expel > hybrid > cluster`. ExpeL's only unique edge is inverted Tray1. |
 | prompt-opt track (R12/R13, §10) "IMPLEMENTED + LIVE-EVALUATED" | **CODE GONE / UNVERIFIABLE (R68c)** | `tomato_fl/prompt_opt.py`, `RoundConfig.prompt_opt`, `scripts/run_promptopt_matrix.py` **do not exist in the repo** (confirmed: 0 matches for `prompt_opt` anywhere in `tomato_fl/`). Those numbers cannot be regenerated. |
 | PSH cold "transfer-safe rules" general accuracy (pre-R68a) | **INFLATED (R68a)** | A `hybrid_ensemble.rule_proba` tie-break bug sent no-fire rows to class 0 instead of `default_cls`; corrected cold numbers drop toward **~0.60** (Tray4 0.814→0.637 etc.). |
-| SDAAP "competitive in-fed / recovers hand-picked" (R26 single-seed; `intro_methods_draft.md` H1 "0.766 vs 0.773") | **OVERTURNED (R27)** | With the parse bug fixed + multiseed, **static-PRI beats SDAAP-gated** on tomato (in-fed 0.812 vs 0.676; cold 0.749 vs 0.520). SDAAP wins only on **milk fat** (R44, +0.066). Reframe as a conditional, not a leading result. |
+| SDAAP "competitive in-fed / recovers hand-picked" (R26 single-seed; formerly cited to `intro_methods_draft.md` H1 "0.766 vs 0.773" — **that file no longer exists**; the numbers themselves are live and R48-sourced) | **OVERTURNED (R27)** | With the parse bug fixed + multiseed, **static-PRI beats SDAAP-gated** on tomato (in-fed 0.812 vs 0.676; cold 0.749 vs 0.520). SDAAP wins only on **milk fat** (R44, +0.066). Reframe as a conditional, not a leading result. |
 | matrix-clustered regime (R9) numbers | **superseded; code reverted** | Backfired (expel 0.30); the JSON/results remain for the record but the code path was removed. |
 | novelty gate (regime "gated", R4) | **removed; strictly harmful** | Concept shift can't be detected label-free, so the gate mis-fires; plain nearest-regime routing (R5) is the better design. |
 | a paper-draft §6 conformal sentence (logistic 0.48/0.05/0.67, reasoningbank 0.85/0.79/0.24) — the source names it only as "§6's conformal sentence / the draft", the specific draft filename is *(unverified)* | **STALE (R54 reconcile, `RESULTS_LOG.md:673`)** | Those are R24-protocol numbers on a different split; standardize on `conformal_full.json` (logistic coverage/abstain/sel-acc 0.289/0.022/0.291). |
-| `Report 7-13.md` few-label 0.785 | **STALE** | Same as the 0.785 row above; the report is a dated snapshot, not corrected in place. |
+| `Report 7-13.md` few-label 0.785 (**file no longer exists**) | **STALE** | Same as the 0.785 row above; the report is a dated snapshot, not corrected in place. |
+| **GRR "discovered a new transfer-safe index"** (R26; asserted in 7 live docs incl. `docs/00` and R26's own Run-Log row) | **REFUTED (R69)** | R69's gate classifies GRR (`R573/R696`) as `family` — trivially enumerable, categorised identically to a randomly generated ratio, and a band-offset twin of the already-catalogued **GI (`R550/R670`)**. Nested-CV AUC **0.709** vs PRI **0.820** (11th of 45). Never ablated, so no accuracy is attributable to it. All 7 sites corrected 2026-07-27. |
+| **"LLMs are good feature generators"** in its strong form (`research_loop/LEADERBOARD.md:69` "the paper's real LLM win") | **NOT SUPPORTED on accuracy** | R43 (5 seeds, pre-registered, adversarially reviewed) is titled "the confound-free **Claim B** verdict" and concludes the synthesis/selection role "is NOT justified on accuracy": L_llm 0.665 ≈ random 0.644 < brute-force 0.679 < expert 0.713. R77 (hybrid 0.715 < known 0.730), R79 (novel 0.604 ≪ bspline 0.862), R89 (+0.0002…+0.005) agree. `paper/sections/*.tex` has already retreated ("only match, never beat"; "buys interpretability, not lift") — the markdown has not. Defensible claim: **parity at lower dimensionality + interpretability**, modality-dependent. |
+| survival rate "1.0 normal / 0.0 Tray1" with ~22 independent novel signals (R72) | **INFLATED (R73)** | Seed-fragile; honest figures are **0.945 / 0.083** over 3 seeds, and the ~22 programs have **effective rank ≈ 2**. The qualitative split is robust; the exact numbers were a seed-0 artifact. |
+| R79's explanation that novel-only loses *because the gate excludes good indices* | **REFUTED (R80)** | Gate on vs off is indistinguishable (0.618 vs 0.616). The cause is representational narrowness, not filtering. |
+| R76 "the gate caught 2 live rediscoveries" | **UNREPRODUCIBLE (artifact overwritten)** | R78 wrote to the same path (`00_eda/discovery_llm_gpt-oss-120b.json`); the file on disk is R78's run. Claim survives only as prose. Output paths are seed/variant-tagged as of P0.4. |
 
 **Other landmines:**
 - **`clip_saturation` (default `True`) is a small row-dependent leak** in `data_spectra.load_dataset` — it winsorizes each band's top 0.5% over *all* rows before the split (R68b, `:1004-1010`). Impact is measured-small (every tomato number stands), but it sits upstream of where the contract suite checks row-independence.

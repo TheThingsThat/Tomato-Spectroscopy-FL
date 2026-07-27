@@ -13,7 +13,7 @@ We classify tomato leaves (**diseased vs healthy**) and milk quality/mastitis fr
 - **Accuracy is already saturated.** Simple classical models on good features hit ~0.90+ *when train and test come from the same distribution*. Adding LLMs, deep nets, or fancier features does **not** move the ceiling. (Established in Phase 0 — see [`09_FINDINGS_AND_DECISIONS.md`](09_FINDINGS_AND_DECISIONS.md).)
 - **The real wall is cross-client shift.** Each tomato **tray** (and each milk collection week or cow) is a federated **client** with a different distribution. Train on trays 2–5, test on tray 1, and accuracy collapses toward chance. This "cold" transfer gap is the protagonist of the whole project.
 
-The narrative spine (from `paper/RESEARCH_PLAN.md`):
+The narrative spine (originally from `paper/RESEARCH_PLAN.md`, **a file that has since been deleted** — this section is now the canonical statement of it):
 
 - **Thesis A — "federation is free; the shift is the wall."** Federated aggregation reproduces pooled performance almost exactly; what actually limits us is distribution shift across clients. The head (logistic / rules / LLM) is secondary to the shift.
 - **Thesis B — the LLM is representation-bound.** On these spectra the LLM is a *representation-not-reasoner*: its in-context classification collapses well below classical baselines. Its genuine value is **interpretability for free** (it emits human-readable rules) and **transfer-safe feature selection** (it can name *which* index is stable across sites), not predictive lift.

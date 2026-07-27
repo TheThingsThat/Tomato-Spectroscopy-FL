@@ -25,6 +25,30 @@
       "sec": 0.1
     },
     {
+      "model": "passive_aggressive",
+      "cold_acc": 0.8256,
+      "cold_acc_std": 0.007,
+      "cold_auc": 0.9032,
+      "cold_auc_std": 0.0192,
+      "infed_acc": 0.9248,
+      "infed_acc_std": 0.0222,
+      "infed_auc": 0.9715,
+      "infed_auc_std": 0.015,
+      "sec": 0.6
+    },
+    {
+      "model": "calibrated_svm",
+      "cold_acc": 0.8254,
+      "cold_acc_std": 0.0,
+      "cold_auc": 0.8774,
+      "cold_auc_std": 0.0,
+      "infed_acc": 0.9121,
+      "infed_acc_std": 0.0204,
+      "infed_auc": 0.9783,
+      "infed_auc_std": 0.0061,
+      "sec": 1.7
+    },
+    {
       "model": "ridge",
       "cold_acc": 0.8184,
       "cold_acc_std": 0.0,
@@ -73,6 +97,18 @@
       "sec": 0.4
     },
     {
+      "model": "sgd_log",
+      "cold_acc": 0.7735,
+      "cold_acc_std": 0.0281,
+      "cold_auc": 0.8162,
+      "cold_auc_std": 0.024,
+      "infed_acc": 0.8993,
+      "infed_acc_std": 0.0182,
+      "infed_auc": 0.9395,
+      "infed_auc_std": 0.0202,
+      "sec": 0.6
+    },
+    {
       "model": "mlp_torch",
       "cold_acc": 0.7535,
       "cold_acc_std": 0.0151,
@@ -107,6 +143,18 @@
       "infed_auc": 0.9603,
       "infed_auc_std": 0.012,
       "sec": 50.5
+    },
+    {
+      "model": "voting_soft",
+      "cold_acc": 0.6944,
+      "cold_acc_std": 0.0,
+      "cold_auc": 0.7093,
+      "cold_auc_std": 0.0,
+      "infed_acc": 0.8738,
+      "infed_acc_std": 0.0198,
+      "infed_auc": 0.9172,
+      "infed_auc_std": 0.0108,
+      "sec": 1.7
     },
     {
       "model": "qda",
@@ -169,6 +217,18 @@
       "sec": 71.2
     },
     {
+      "model": "bagging",
+      "cold_acc": 0.5953,
+      "cold_acc_std": 0.005,
+      "cold_auc": 0.64,
+      "cold_auc_std": 0.0064,
+      "infed_acc": 0.8028,
+      "infed_acc_std": 0.0407,
+      "infed_auc": 0.8785,
+      "infed_auc_std": 0.0334,
+      "sec": 40.9
+    },
+    {
       "model": "rf",
       "cold_acc": 0.5838,
       "cold_acc_std": 0.0023,
@@ -203,6 +263,18 @@
       "infed_auc": 0.8147,
       "infed_auc_std": 0.0379,
       "sec": 1.9
+    },
+    {
+      "model": "nearest_centroid",
+      "cold_acc": 0.4241,
+      "cold_acc_std": 0.0,
+      "cold_auc": 0.4478,
+      "cold_auc_std": 0.0,
+      "infed_acc": 0.6894,
+      "infed_acc_std": 0.0357,
+      "infed_auc": 0.7475,
+      "infed_auc_std": 0.0293,
+      "sec": 0.5
     },
     {
       "model": "gaussian_nb",
