@@ -112,3 +112,102 @@ def test_all_fallback_is_distinguishable_from_a_confident_all_negative_reply():
     silent = _parse_probs("", n)                                    # parser saw nothing
     answered = _parse_probs("\n".join(f"Q{i}: 0.1" for i in range(n)), n)
     assert len(silent) == 0 and len(answered) == n
+
+
+# ============================================================== A6 reasoning-model budget guard
+def test_reasoning_models_are_detected_beyond_just_oss():
+    """Every caller sized `max_tokens` by `"oss" in model.lower()`. A non-`oss` reasoning model
+    then gets a small budget, returns empty content, and EVERY row falls back to 0.5 -- which is
+    indistinguishable from "the model is bad at this task". The ladder in A6 walks straight into
+    this, so the predicate must cover the models it will actually use."""
+    from research_loop.llm_classifier import is_reasoning_model
+    for m in ("gpt-oss-120b", "gpt-oss-20b", "nemotron-3-super-120b-a12b", "deepseek-r1", "QwQ-32B"):
+        assert is_reasoning_model(m), m
+    for m in ("llama-3.3-70b-instruct", "gemma-3-27b-it", "mistral-small-3.1"):
+        assert not is_reasoning_model(m), m
+
+
+# ============================================================== A2 paired comparison
+@pytest.fixture
+def fake_llm(monkeypatch):
+    """Stub the transport so the paired path is testable with zero API calls."""
+    class FakeLLM:
+        n_calls = 0
+        model = "fake"
+
+        def __init__(self, **kw):
+            pass
+
+        def complete(self, prompt):
+            FakeLLM.n_calls += 1
+            return "\n".join("Q%d: 0.6" % i for i in range(prompt.count("\nQ")))
+
+    import tomato_fl.black_box_llm as BB
+    monkeypatch.setattr(BB, "BlackBoxLLM", FakeLLM)
+    return FakeLLM
+
+
+def _toy(seed=0, n=120, d=12):
+    rng = np.random.default_rng(seed)
+    X = rng.normal(size=(n, d))
+    y = (X[:, 0] + 0.4 * rng.normal(size=n) > 0).astype(int)
+    g = np.array(["c%d" % (i % 4) for i in range(n)])
+    return X, y, g, ["f%d" % i for i in range(d)]
+
+
+def test_paired_head_is_scored_on_the_identical_rows(fake_llm):
+    """The whole point of A2: LLM at 16 rows x 1 seed vs classical at full folds x 5 seeds was
+    never a fair table. The paired head must see exactly the rows the LLM saw."""
+    from research_loop.llm_classifier import llm_icl_cold
+    X, y, g, names = _toy()
+    r = llm_icl_cold("tomato", X, y, g, names, model="fake", n_per_fold=8)
+    assert r["paired_head"] == "logistic_l2"
+    assert r["paired_head_acc"] is not None
+    # b + c are the discordant pairs; they can only be counted if both arms scored the same rows
+    assert r["mcnemar_b_llm_only_right"] + r["mcnemar_c_head_only_right"] <= r["n_classified"]
+
+
+def test_paired_head_can_be_disabled(fake_llm):
+    from research_loop.llm_classifier import llm_icl_cold
+    X, y, g, names = _toy()
+    r = llm_icl_cold("tomato", X, y, g, names, model="fake", n_per_fold=8, paired_head=None)
+    assert "paired_head_acc" not in r
+
+
+def test_parse_rate_is_reported_and_perfect_for_a_wellformed_stub(fake_llm):
+    from research_loop.llm_classifier import llm_icl_cold
+    X, y, g, names = _toy()
+    r = llm_icl_cold("tomato", X, y, g, names, model="fake", n_per_fold=8)
+    assert r["parse_rate"] == 1.0 and r["n_fallback"] == 0 and r["n_api_errors"] == 0
+
+
+def test_seed_changes_the_sampled_rows(fake_llm):
+    """A1: the seed was never forwarded from exp_006, so every published LLM number was seed 0."""
+    from research_loop.llm_classifier import llm_icl_cold
+    X, y, g, names = _toy()
+    a = llm_icl_cold("tomato", X, y, g, names, model="fake", n_per_fold=8, seed=0)
+    b = llm_icl_cold("tomato", X, y, g, names, model="fake", n_per_fold=8, seed=3)
+    assert a["seed"] == 0 and b["seed"] == 3
+    assert a["folds"] != b["folds"] or a["cold_acc"] != b["cold_acc"]
+
+
+def test_api_failure_is_recorded_separately_from_a_parse_failure(monkeypatch):
+    """An all-0.5 fold caused by a dead endpoint is not evidence about the model."""
+    from research_loop.llm_classifier import llm_icl_cold
+
+    class Dead:
+        n_calls = 0
+        model = "dead"
+
+        def __init__(self, **kw):
+            pass
+
+        def complete(self, prompt):
+            raise RuntimeError("endpoint down")
+
+    import tomato_fl.black_box_llm as BB
+    monkeypatch.setattr(BB, "BlackBoxLLM", Dead)
+    X, y, g, names = _toy()
+    r = llm_icl_cold("tomato", X, y, g, names, model="dead", n_per_fold=8)
+    assert r["n_api_errors"] == 4 and r["parse_rate"] == 0.0
+    assert all(f["api_error"] for f in r["folds"])

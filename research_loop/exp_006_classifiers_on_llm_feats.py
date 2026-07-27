@@ -66,8 +66,35 @@ def main(task="milk", seeds=(0, 1, 2), llm_clf_model=None, bank=None, force=Fals
     llm_row = None
     if llm_clf_model:
         from research_loop.llm_classifier import llm_icl_cold  # bounded few-shot ICL head
-        llm_row = llm_icl_cold(task, F, y, g, [p.describe() for p in progs], model=llm_clf_model)
+        # A1: the LLM row used to be a SINGLE unseeded call (always seed 0) while this artifact
+        # advertised `seeds: [0..4]` -- true only of the classical rows above. It now runs the same
+        # seeds and reports mean +/- SD, so the two families are finally comparable on seed count.
+        per_seed = [llm_icl_cold(task, F, y, g, [p.describe() for p in progs],
+                                 model=llm_clf_model, seed=s) for s in seeds]
+
+        def _m(k):
+            v = [r[k] for r in per_seed if r.get(k) is not None]
+            return (round(float(np.mean(v)), 4), round(float(np.std(v)), 4)) if v else (None, None)
+
+        acc_m, acc_s = _m("cold_acc")
+        auc_m, auc_s = _m("cold_auc")
+        ph_acc, _ = _m("paired_head_acc")
+        ph_auc, _ = _m("paired_head_auc")
+        pr_m, _ = _m("parse_rate")
+        llm_row = {"classifier": "llm_icl_fewshot", "family": "LLM",
+                   "cold_acc": acc_m, "cold_acc_std": acc_s,
+                   "cold_auc": auc_m, "cold_auc_std": auc_s,
+                   "infed_acc": None, "infed_auc": None,
+                   "model": str(llm_clf_model), "seeds": list(seeds),
+                   "parse_rate_mean": pr_m,
+                   "paired_head": per_seed[0].get("paired_head"),
+                   "paired_head_acc_mean": ph_acc, "paired_head_auc_mean": ph_auc,
+                   "llm_calls": int(sum(r["llm_calls"] for r in per_seed)),
+                   "per_seed": per_seed}
         rows.append(llm_row)
+        if pr_m is not None and pr_m < 0.9:
+            print("  !! parse_rate mean %.3f -- a low rate means unparsed rows fell back to p=0.5 "
+                  "(scored class 0). This number describes the PARSER, not the model." % pr_m)
 
     pkey = "cold_acc" if primary == "acc" else "cold_auc"
     rows.sort(key=lambda r: -(r[pkey] if r[pkey] is not None else -1))

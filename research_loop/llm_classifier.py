@@ -63,15 +63,38 @@ def _parse_probs(text, n):
     return out
 
 
-def llm_icl_cold(task, F, y, g, feat_names, model, k_feats=10, k_shot=10, n_per_fold=16, seed=0):
+#: Models that emit separate reasoning tokens before `content`. With too small a `max_tokens` the
+#: reply comes back EMPTY, `_parse_probs` returns {}, every row falls back to 0.5, and the result
+#: is indistinguishable from "the model cannot classify". Substring-matched against the model id.
+#: Widen this before pointing the ladder (A6) at any new model, or the run will silently produce
+#: an all-0.5 artifact. `parse_rate` in the output is the tell.
+_REASONING_HINTS = ("oss", "nemotron", "qwq", "deepseek-r1", "-r1", "thinking", "reason")
+
+
+def is_reasoning_model(model):
+    m = str(model).lower()
+    return any(h in m for h in _REASONING_HINTS)
+
+
+def llm_icl_cold(task, F, y, g, feat_names, model, k_feats=10, k_shot=10, n_per_fold=16, seed=0,
+                 paired_head="logistic_l2"):
+    """Bounded few-shot in-context classification, cold-LOTO.
+
+    `paired_head` (A2) fits a classical head on the SAME training rows and scores it on the SAME
+    bounded test subset the LLM sees. Without it the published table compared the LLM at
+    n_per_fold=16 rows x 1 seed against classical heads at FULL folds x 5 seeds -- the repo's own
+    inventory flags those rows as "not sample-comparable". Set to None to disable.
+    """
     from tomato_fl.black_box_llm import BlackBoxLLM
+    reasoning = is_reasoning_model(model)
     llm = BlackBoxLLM(mock=False, model=model, temperature=0.0,
-                      max_tokens=6000 if "oss" in model.lower() else 1500,
-                      timeout=150 if "oss" in model.lower() else 90)
+                      max_tokens=6000 if reasoning else 1500,
+                      timeout=150 if reasoning else 90)
     pos, neg = _LABELS.get(task, ("class 1", "class 0"))
     dual = [c for c in np.unique(g) if len(np.unique(y[g == c])) == 2]
     rng = np.random.default_rng(seed)
     P, T = [], []
+    PC = []                                  # paired classical scores on the IDENTICAL rows (A2)
     n_asked = n_parsed = n_api_errors = 0
     fold_log = []
 
@@ -111,9 +134,22 @@ def llm_icl_cold(task, F, y, g, feat_names, model, k_feats=10, k_shot=10, n_per_
         n_asked += len(te_idx)
         n_parsed += len(probs)
         fold_log.append({"client": str(h), "n_asked": int(len(te_idx)), "n_parsed": int(len(probs)),
+                         "parse_rate": round(len(probs) / max(len(te_idx), 1), 4),
                          "api_error": api_error, "reply_head": (txt or "")[:400]})
         for i, j in enumerate(te_idx):
             P.append(float(probs.get(i, 0.5))); T.append(int(yte[j]))
+
+        # A2 -- the paired comparator. Same training rows, same k_feats columns, same standardization,
+        # and crucially the same `te_idx` subset, so LLM vs classical is a like-for-like contest
+        # rather than 16-rows-1-seed against full-folds-5-seeds.
+        if paired_head:
+            from research_loop.sweep import _fit_score, make_classifiers
+            try:
+                _, sc = _fit_score(make_classifiers(seed)[paired_head], paired_head,
+                                   Ztr, ytr, Zte[te_idx])
+                PC.extend(np.asarray(sc, float).tolist())
+            except Exception:
+                PC.extend([0.5] * len(te_idx))
 
     T = np.array(T); P = np.array(P)
     acc = float(accuracy_score(T, (P > 0.5).astype(int)))
@@ -125,13 +161,41 @@ def llm_icl_cold(task, F, y, g, feat_names, model, k_feats=10, k_shot=10, n_per_
     # On an imbalanced target that manufactures a plausible-looking accuracy at chance AUC, so a
     # low parse_rate means the number describes the parser, not the model. Never quote a result
     # from this function without reading parse_rate alongside it.
-    return {"classifier": "llm_icl_fewshot", "family": "LLM", "cold_acc": round(acc, 4),
-            "cold_auc": round(auc, 4), "infed_acc": None, "infed_auc": None,
-            "n_classified": int(len(T)), "llm_calls": int(llm.n_calls),
-            "model": str(model), "seed": int(seed),
-            "k_feats": int(k_feats), "k_shot": int(k_shot), "n_per_fold": int(n_per_fold),
-            "n_asked": int(n_asked), "n_parsed": int(n_parsed),
-            "n_fallback": int(n_asked - n_parsed),
-            "parse_rate": round(n_parsed / max(n_asked, 1), 4),
-            "n_api_errors": int(n_api_errors),
-            "folds": fold_log}
+    out = {"classifier": "llm_icl_fewshot", "family": "LLM", "cold_acc": round(acc, 4),
+           "cold_auc": round(auc, 4), "infed_acc": None, "infed_auc": None,
+           "n_classified": int(len(T)), "llm_calls": int(llm.n_calls),
+           "model": str(model), "seed": int(seed), "reasoning_model": bool(reasoning),
+           "k_feats": int(k_feats), "k_shot": int(k_shot), "n_per_fold": int(n_per_fold),
+           "n_asked": int(n_asked), "n_parsed": int(n_parsed),
+           "n_fallback": int(n_asked - n_parsed),
+           "parse_rate": round(n_parsed / max(n_asked, 1), 4),
+           "n_api_errors": int(n_api_errors),
+           "folds": fold_log}
+
+    # A2: the paired classical head, scored on the IDENTICAL rows. `paired_*` is the only
+    # like-for-like comparison in this artifact -- the classical rows elsewhere in the table use
+    # full folds and 5 seeds and are NOT sample-comparable to the LLM row.
+    if paired_head and len(PC) == len(T):
+        PCa = np.array(PC)
+        pc_acc = float(accuracy_score(T, (PCa > 0.5).astype(int)))
+        try:
+            pc_auc = float(roc_auc_score(T, PCa)) if len(np.unique(T)) == 2 else float("nan")
+        except Exception:
+            pc_auc = float("nan")
+        # McNemar on the paired 0/1 correctness vectors: does the LLM differ from the head on the
+        # SAME rows? b/c are the discordant counts (one right where the other is wrong).
+        llm_ok = (np.array(P) > 0.5).astype(int) == T
+        head_ok = (PCa > 0.5).astype(int) == T
+        b = int(np.sum(llm_ok & ~head_ok))          # LLM right, head wrong
+        c = int(np.sum(~llm_ok & head_ok))          # head right, LLM wrong
+        try:
+            from scipy.stats import binomtest
+            p_val = float(binomtest(b, b + c, 0.5).pvalue) if (b + c) else float("nan")
+        except Exception:
+            p_val = float("nan")
+        out.update({"paired_head": paired_head,
+                    "paired_head_acc": round(pc_acc, 4), "paired_head_auc": round(pc_auc, 4),
+                    "paired_delta_acc": round(acc - pc_acc, 4),
+                    "mcnemar_b_llm_only_right": b, "mcnemar_c_head_only_right": c,
+                    "mcnemar_p": (round(p_val, 6) if p_val == p_val else None)})
+    return out
