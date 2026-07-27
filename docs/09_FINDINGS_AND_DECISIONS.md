@@ -258,6 +258,7 @@ This subsystem is the *read side* of a tight loop: **runner → JSON artifact �
 | R96 | **Track bridge**: `research_loop/` (43 experiments) is the paper's ONLY numeric source (`paper/BUILD.md:10`) yet was never referenced by this log. Registered with a crosswalk. ⚠️ Its local "R6" collides with this log's R6 — cite `exp_NNN`, never its R labels. |
 | R97 | **R74 at 5 seeds, all preserved**: hybrid−known = **+0.0030 ± 0.0044** (no lift). Refines R93: seeds are pointless for FIXED-representation cold-LOTO but ESSENTIAL when features are generated stochastically (`novel_only` SD 0.0339 vs `known` 0.0000). |
 | R98 | **⚠️ Claim A's published numbers measured a TRUNCATED response.** `max_tokens=6000` vs a measured need of ~13,551 → empty content → all rows p=0.5 → acc≈0.80/AUC≈0.50 on milk = the published 0.7578/0.5291. Corrected: tomato in-fed **0.7801** vs paired head **0.8440** (Δ−0.064), not a collapse. Discovery arc unaffected. |
+| R99 | **Milk in-fed, clean:** by AUC (milk's primary) the LLM **TIES** the classical head (0.6730 vs 0.6708), both at the ~0.67 mastitis ceiling. The head's accuracy 'win' (0.812) is the 0.7984 majority baseline — R67 defect #3 in reverse. **"LLMs are bad classifiers" is not supported by either corrected cell.** |
 | claim | status | correct current statement |
 |---|---|---|
 | "P(y\|x) is globally inverted on Tray1" / "Tray1 is a global label inversion" | **REFUTED (R60)** | Tray1 inverts on a **feature subset** (red-edge/chlorophyll family) and agrees on {PRI, ARI, nir_ratio_930_860}. Flipping all labels backfires. |
