@@ -95,6 +95,40 @@
       "infed_auc": 0.8176,
       "infed_auc_std": 0.0392,
       "sec": 0.9
+    },
+    {
+      "model": "qda",
+      "failed": true,
+      "error": "LinAlgError: The covariance matrix of class 0 is not full rank. When using `solver='svd'` the number of samples in each class should be more than the number of features, but class 0 has 157 samples and 300 features. Try using `solver='eigen'` and setting the parameter `shrinkage` for regularization.",
+      "cold_acc": null,
+      "cold_auc": null,
+      "infed_acc": null,
+      "infed_auc": null,
+      "sec": 0.0
+    },
+    {
+      "model": "gaussian_nb",
+      "cold_acc": 0.5273,
+      "cold_acc_std": 0.0,
+      "cold_auc": 0.6163,
+      "cold_auc_std": 0.0,
+      "infed_acc": 0.6879,
+      "infed_acc_std": 0.0168,
+      "infed_auc": 0.7585,
+      "infed_auc_std": 0.0266,
+      "sec": 0.3
+    },
+    {
+      "model": "plsda",
+      "cold_acc": 0.8183,
+      "cold_acc_std": 0.0,
+      "cold_auc": 0.9253,
+      "cold_auc_std": 0.0,
+      "infed_acc": 0.9546,
+      "infed_acc_std": 0.0236,
+      "infed_auc": 0.9909,
+      "infed_auc_std": 0.0073,
+      "sec": 0.2
     }
   ]
 }

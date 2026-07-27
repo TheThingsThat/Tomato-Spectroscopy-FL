@@ -288,5 +288,6 @@
       "infed_auc_std": 0.0228,
       "sec": 0.1
     }
-  ]
+  ],
+  "n_failed": 0
 }

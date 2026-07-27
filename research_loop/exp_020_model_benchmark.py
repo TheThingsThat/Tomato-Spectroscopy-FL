@@ -20,6 +20,7 @@ from sklearn.metrics import accuracy_score, roc_auc_score
 
 from research_loop.sweep import load_task, feature_sets
 from research_loop.models import make_all_models
+from tomato_fl.run_io import atomic_write
 
 HERE = os.path.dirname(__file__)
 
@@ -95,8 +96,23 @@ def main(task="tomato", rep="bspline", which="all", nseeds=5):
         if name in done:
             continue
         t0 = time.time()
-        cold = np.array([cold_loto(F, y, g, name, s) for s in seeds])   # (seeds,2)[acc,auc]
-        inf = np.array([infed(F, y, g, name, s) for s in seeds])
+        # A model that cannot fit this representation must not abort the whole rep. On wide banks
+        # (pairwise_brute = 1890 feats, 469 samples) QDA/LDA legitimately fail with a rank-deficient
+        # covariance -- p >> n, not a bug. Previously that exception propagated and truncated the
+        # run, leaving an artifact that LOOKED complete: bench_tomato_raw.json has 17 of 23 models
+        # for exactly this reason, with nothing recording why the other 6 are absent.
+        try:
+            cold = np.array([cold_loto(F, y, g, name, s) for s in seeds])   # (seeds,2)[acc,auc]
+            inf = np.array([infed(F, y, g, name, s) for s in seeds])
+        except Exception as exc:
+            summary["rows"].append({"model": name, "failed": True,
+                                    "error": "%s: %s" % (type(exc).__name__, str(exc)[:300]),
+                                    "cold_acc": None, "cold_auc": None,
+                                    "infed_acc": None, "infed_auc": None,
+                                    "sec": round(time.time() - t0, 1)})
+            atomic_write(out, summary)
+            print("  %-18s FAILED (%s) -- recorded and skipped" % (name, type(exc).__name__))
+            continue
         row = {"model": name,
                "cold_acc": round(float(cold[:, 0].mean()), 4), "cold_acc_std": round(float(cold[:, 0].std()), 4),
                "cold_auc": round(float(np.nanmean(cold[:, 1])), 4), "cold_auc_std": round(float(np.nanstd(cold[:, 1])), 4),
@@ -104,17 +120,20 @@ def main(task="tomato", rep="bspline", which="all", nseeds=5):
                "infed_auc": round(float(np.nanmean(inf[:, 1])), 4), "infed_auc_std": round(float(np.nanstd(inf[:, 1])), 4),
                "sec": round(time.time() - t0, 1)}
         summary["rows"].append(row)
-        with open(out, "w") as f:
-            json.dump(summary, f, indent=2)
+        atomic_write(out, summary)
         pk = row["cold_auc"] if primary == "auc" else row["cold_acc"]
         print("  %-18s cold_acc=%.3f±%.3f cold_auc=%.3f infed_acc=%.3f infed_auc=%.3f  [%.0fs]  primary=%.3f" % (
             name, row["cold_acc"], row["cold_acc_std"], row["cold_auc"], row["infed_acc"], row["infed_auc"],
             row["sec"], pk))
 
     pk = "cold_auc" if primary == "auc" else "cold_acc"
-    summary["rows"].sort(key=lambda r: -r[pk])
-    with open(out, "w") as f:
-        json.dump(summary, f, indent=2)
+    # failed rows sort last rather than crashing the key function
+    summary["rows"].sort(key=lambda r: -(r[pk] if r.get(pk) is not None else -9e9))
+    summary["n_failed"] = sum(1 for r in summary["rows"] if r.get("failed"))
+    if summary["n_failed"]:
+        print("  (%d/%d models could not fit this representation -- recorded with `failed: true`)"
+              % (summary["n_failed"], len(summary["rows"])))
+    atomic_write(out, summary)
     print("ranked by %s:" % pk, [(r["model"], r[pk]) for r in summary["rows"][:5]])
     print("JSON ->", out)
     return summary
