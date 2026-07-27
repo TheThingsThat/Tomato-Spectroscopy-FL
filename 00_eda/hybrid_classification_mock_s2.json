@@ -1,0 +1,39 @@
+{
+  "seed": 2,
+  "model": "mock",
+  "protocol": "cold-LOTO, pooled-train L1-logistic (a ceiling vs FedAvg)",
+  "fedavg_logistic_cold_baseline": 0.738,
+  "per_tray": {
+    "Tray1": {
+      "known": 0.408,
+      "novel_only": 0.417,
+      "hybrid": 0.4,
+      "n_novel": 15
+    },
+    "Tray3": {
+      "known": 0.784,
+      "novel_only": 0.468,
+      "hybrid": 0.811,
+      "n_novel": 11
+    },
+    "Tray4": {
+      "known": 0.931,
+      "novel_only": 0.873,
+      "hybrid": 0.922,
+      "n_novel": 14
+    },
+    "Tray5": {
+      "known": 0.798,
+      "novel_only": 0.828,
+      "hybrid": 0.798,
+      "n_novel": 13
+    }
+  },
+  "cold_mean": {
+    "known": 0.73,
+    "novel_only": 0.646,
+    "hybrid": 0.733
+  },
+  "llm_query_calls": 0,
+  "operator_stats": null
+}

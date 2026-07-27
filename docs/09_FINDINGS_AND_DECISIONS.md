@@ -256,6 +256,7 @@ This subsystem is the *read side* of a tight loop: **runner → JSON artifact �
 | R94 | **GRR ablation** closes R69: removing GRR costs nothing where transfer works (cold ex-Tray1 0.8543 → **0.8566**, better without it). Structurally a rediscovery AND contributes no measurable accuracy. |
 | R95 | **Novelty and usefulness are ANTI-correlated**: gate-promoted novels span AUC 0.329–0.674, all below the rediscovered GRR (0.709) and PRI (0.820); the best candidate in the whole set (0.847) is a `family` rediscovery. Reframes the Claim-B null: proposing known indices is the CORRECT behaviour. |
 | R96 | **Track bridge**: `research_loop/` (43 experiments) is the paper's ONLY numeric source (`paper/BUILD.md:10`) yet was never referenced by this log. Registered with a crosswalk. ⚠️ Its local "R6" collides with this log's R6 — cite `exp_NNN`, never its R labels. |
+| R97 | **R74 at 5 seeds, all preserved**: hybrid−known = **+0.0030 ± 0.0044** (no lift). Refines R93: seeds are pointless for FIXED-representation cold-LOTO but ESSENTIAL when features are generated stochastically (`novel_only` SD 0.0339 vs `known` 0.0000). |
 | claim | status | correct current statement |
 |---|---|---|
 | "P(y\|x) is globally inverted on Tray1" / "Tray1 is a global label inversion" | **REFUTED (R60)** | Tray1 inverts on a **feature subset** (red-edge/chlorophyll family) and agrees on {PRI, ARI, nir_ratio_930_860}. Flipping all labels backfires. |
