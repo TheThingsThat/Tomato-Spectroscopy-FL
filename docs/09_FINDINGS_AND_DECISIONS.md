@@ -23,7 +23,7 @@
 - [`docs/03_RULES_ANCHORS_HYBRID.md`](03_RULES_ANCHORS_HYBRID.md) — the transfer gate (`anchors.consistent_features`), PSH, RuleFit, conformal, ALE — the mechanisms behind the shift-handling findings.
 - [`docs/04_SDAAP_LITERATURE.md`](04_SDAAP_LITERATURE.md) — the literature-retrieval engine whose A/B verdict is R26/R27/R44.
 - [`docs/05_AGENT_PACKAGE.md`](05_AGENT_PACKAGE.md) — contracts/sandbox/codegen/registry; the source of the R61–R67 negatives.
-- [`docs/10_LANDMINES_AND_CONSTRAINTS.md`](10_LANDMINES_AND_CONSTRAINTS.md) — budget cap, read-only data, throwaway drafts, and the operational rules.
+- [`docs/10_LANDMINES_AND_CONSTRAINTS.md`](10_LANDMINES_AND_CONSTRAINTS.md) — read-only data, throwaway drafts, and the operational rules.
 
 ---
 
@@ -242,7 +242,7 @@ This subsystem is the *read side* of a tight loop: **runner → JSON artifact �
 
 **Other landmines:**
 - **`clip_saturation` (default `True`) is a small row-dependent leak** in `data_spectra.load_dataset` — it winsorizes each band's top 0.5% over *all* rows before the split (R68b, `:1004-1010`). Impact is measured-small (every tomato number stands), but it sits upstream of where the contract suite checks row-independence.
-- **Single-seed LLM results are noisy.** Multiple "movers" evaporated under multiseed (R13 prompt-opt, R11↔R7 expel PRI↔NDRE swing, R3 vs R2 expel). Always multiseed a mover before believing it; the budget cap makes this a real tension (keep LLM seeds ≤2–3).
+- **Single-seed LLM results are noisy.** Multiple "movers" evaporated under multiseed (R13 prompt-opt, R11↔R7 expel PRI↔NDRE swing, R3 vs R2 expel). Always multiseed a mover before believing it. **The old "keep LLM seeds ≤2–3" rule is RETIRED** — it existed only to protect a ~$25 budget cap that turns out not to exist (corrected 2026-07-27). Seed counts are now bounded by wall-clock and rate limits, not dollars, so use MORE seeds on anything you intend to publish. Any finding whose evidence is 2–3 seeds is a candidate for re-running deeper.
 - **The paper drafts are throwaway** and carry stale headline numbers by design (`RESULTS_LOG.md:676-681`). Do not "fix" draft prose; route findings into this log + code.
 - **§17 corrections live inside `RESULTS_LOG.md`.** A number in an early section may already be corrected 900 lines later. Grep §17 (R68) before quoting a PSH-cold or prompt-opt figure.
 

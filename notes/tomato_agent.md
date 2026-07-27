@@ -1,5 +1,13 @@
 # TOMATO — Discovery + Agent Engine (deep notes for the LLM-FE / CAAFE / TOMATO comparison)
 
+> ⚠️ **DATED SNAPSHOT — two known-false claims below.** These are analyst notes read statically on
+> 2026-07-19 and, per project convention, are *not* corrected in place. Two things in them are now
+> known wrong: (1) the **"hard ~$25/key NaviGator budget cap" does not exist** (user-corrected
+> 2026-07-27) — ignore every budget-driven recommendation here, including "LLM seeds ≤2-3";
+> (2) the Windows `C:\Users\ziyou.tian\...` paths are stale — data now lives at
+> `/Users/timtian/Desktop/Projects/Data`, resolved via `tomato_fl/paths.py`.
+> Authoritative: [`CLAUDE.md`](../CLAUDE.md) and [`docs/10`](../docs/10_LANDMINES_AND_CONSTRAINTS.md).
+
 Repo root: `C:\Users\ziyou.tian\Desktop\Tomato Data FL`
 Scope of these notes: `tomato_fl/discovery/` (the live evolutionary feature generator) and
 `tomato_fl/agent/` (the arbitrary-code codegen + sandbox + contracts engine), plus the three

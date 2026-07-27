@@ -10,7 +10,7 @@
 - (referenced, not owned here) `tomato_fl/domain.py`, `tomato_fl/agent/contracts.py` — the `DataDomain` wrappers and the `RowIndependent` gate that enforce the `_core_matrix` invariant.
 
 **Read this when:**
-- You are about to write a file, run the LLM, or add a featurizer/domain (steps that can silently break leakage or spend the budget cap).
+- You are about to write a file, run the LLM, or add a featurizer/domain (steps that can silently break leakage).
 - A cold-LOTO number looks "broken" on Tray1 and you are tempted to fix it.
 - You are citing a logged result (some are stale/unbacked — check §17 audit first).
 - You are wiring a new experiment's output (prompts/demos and confusion metrics are mandatory).
@@ -134,7 +134,9 @@ Each rule below is stated as **rule → why → how to comply**.
 
 1. **`/Users/timtian/Desktop/Projects/Data` is DATA-ONLY.** → It is the source of truth for the raw CSVs; a stray write corrupts every downstream number and there is no VCS there. → READ its CSVs (via `load_dataset`) only. All code, docs, and outputs go under this repo. `DEFAULT_DATA_DIR` (`data_spectra.py:38`) re-exports it from `tomato_fl/paths.py` — the single source of truth, env-overridable via `TOMATO_DATA_ROOT`/`TOMATO_DATA_DIR`/`MILK_CSV`. Never hardcode a data path, and never add a write path keyed to it. Note both datasets now share this one folder, so tomato globs must be `Tray*.csv`.
 
-2. **NaviGator has a HARD ~$25 per-key budget cap, SEPARATE from TPM/RPM.** → gpt-oss reasoning burns it fast; it was hit once (memory: `navigator-budget-cap`). → Default to the mock (`mock=True` / `black_box_llm` stub) for all development; the mock is zero-API and deterministic. Use the real API only for bounded, final, logged runs. Do NOT trigger live LLM calls while "just testing" plumbing. (This documentation task itself makes no LLM calls.)
+2. **NaviGator has NO dollar budget cap.** → Every prior version of this doc set asserted a "HARD ~$25 per-key cap," and it is **false** — the user corrected it on 2026-07-27, saying the cap is effectively unlimited. That false constraint had teeth: it is the sole stated reason `docs/09` capped LLM seeds at 2–3, on the same page establishing that single-seed LLM results are noise, so it was suppressing the very replication the findings demand. → Do not refuse or downscale a run to protect a budget. **Still default to the mock (`mock=True` / `black_box_llm` stub) for development and plumbing tests** — it is deterministic, instant, and offline — but for those reasons, not cost.
+
+   *Two honest caveats.* The user hedged ("as far as I know"), so confirm before a genuinely enormous spend. And **TPM/RPM rate limits are a separate mechanism that may still apply** — this doc previously claimed the cap "was hit once," citing a prior-session memory (`navigator-budget-cap`) that no longer exists; whatever was hit then was most likely a rate limit, not a dollar ceiling.
 
 3. **`LUMIR-repro` is an UNLICENSED clone in a SEPARATE folder.** → It has no license; committing or copying it into this repo is a redistribution violation. → Never read from, copy, or reproduce its code here. When a file in THIS repo mentions LUMIR (e.g. `Custom28Domain` reconstructs a 28-D vector "natively", `domain.py:260`), describe only what THIS repo does; the reconstruction is native (`features.compute_feature_matrix` + two ported closed forms), not copied.
 

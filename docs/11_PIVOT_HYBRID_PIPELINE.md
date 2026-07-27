@@ -122,7 +122,7 @@ The user said explicitly: *do not take the file for granted.* These claims, if w
 2. **Primary claim:** accuracy improvement vs. the novelty-verification harness vs. the federated protocol vs. the survival-rate finding? (§5 argues for the method; confirm.)
 3. **Novelty gate build order:** which of the 5 gate stages to build first, and the acceptance test for "the gate works" (planted-known vs synthetic-novel separation precision).
 4. **Selection mechanism** over retrieved∪novel: soft-anchor CoT, RuleFit L1, or transfer-gate-then-L1?
-5. **Budget posture:** how much real NaviGator spend is authorized for LLM generation vs. developing entirely on the mock? (Hard ~$25/key cap — see [10](10_LANDMINES_AND_CONSTRAINTS.md).)
+5. **Budget posture: ~RESOLVED.** This was open only because of an assumed hard ~$25/key cap, which does not exist (corrected 2026-07-27, see [10](10_LANDMINES_AND_CONSTRAINTS.md) §2). Live LLM generation is not dollar-constrained; develop on the mock for determinism, then run live arms as deeply as wall-clock and rate limits allow.
 6. **Datasets in scope:** tomato only, or tomato + milk (task-agnostic, per the agent package)?
 
 Resolve these, then write a locked plan. Everything above is the map; the user picks the route.

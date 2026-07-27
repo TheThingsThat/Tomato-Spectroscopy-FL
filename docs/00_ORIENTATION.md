@@ -94,7 +94,7 @@ Supporting subsystems:
 | **show_work** | LLM prompting mode where the model emits CALCULATION/LABEL/RULES per feature. |
 | **reasoningbank / ExpeL** | memory-of-past-reasoning prompting scaffolds. |
 | **SDAAP** | the literature-QA system (arXiv 2408.11557) whose *method* we reproduce for literature feature retrieval. |
-| **NaviGator** | UF's OpenAI-compatible LLM gateway (`api.ai.it.ufl.edu/v1`); gpt-oss-120b + llama-3.1-8b; **hard ~$25/key budget cap**. |
+| **NaviGator** | UF's OpenAI-compatible LLM gateway (`api.ai.it.ufl.edu/v1`); gpt-oss-120b + llama-3.1-8b. **No dollar budget cap** — the "hard ~$25/key cap" this doc set used to assert was false (user-corrected 2026-07-27); TPM/RPM rate limits are separate and may still apply. |
 | **GRR, PRI, ARI, NDVI, RENDVI, CTR2, NDRE, WBI** | named spectral indices. **GRR** was *discovered* via the SDAAP pipeline as a new transfer-safe index. **PRI/ARI/nir_ratio_930_860** are the universal anchors. |
 | **Zhou 2025** | the prior lab paper on the same dataset; their held-out 0.87–0.93 = our *normal* trays (their random partition hid the Tray1 gap). |
 

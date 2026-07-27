@@ -24,5 +24,5 @@ with hard constraints is [`../CLAUDE.md`](../CLAUDE.md); start reading at [`00_O
 - **Implementing the hybrid literature+novel pivot:** 11 → 04 → 05 → 03 → 02.
 - **Adding a new feature / featurizer:** 01 → 05 (RowIndependent gate) → 02 (`_core_matrix`).
 - **Adding an experiment / reproducing a result:** 07 → 09 → 02 → 08.
-- **Touching the LLM path (mind the budget):** 06 → 10 (budget cap) → 04 or 03.
+- **Touching the LLM path:** 06 → 10 (operational rules) → 04 or 03.
 - **Working on shift / transfer / uncertainty:** 03 → 02 → 09.

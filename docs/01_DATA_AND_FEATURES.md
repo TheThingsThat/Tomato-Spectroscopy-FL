@@ -245,7 +245,7 @@ The load-bearing design choice: **featurize ALL of X first, then split by row in
 - **Invariants / gotchas:**
   - The LLM interface contract is just `llm.complete(prompt) -> str` (`:36`); any object with that method works (real NaviGator client or a mock).
   - Empty `examples` -> `0.0` (`:41-42`, `:59-60`), not NaN.
-  - Only `llm_accuracy` costs queries; `rule_accuracy` is the inner-loop objective so LLM calls are spent validating, not searching (`:6-9`). Mind the ~$25 NaviGator budget cap when calling `llm_accuracy`.
+  - Only `llm_accuracy` costs queries; `rule_accuracy` is the inner-loop objective so LLM calls are spent validating, not searching (`:6-9`). `llm_accuracy` therefore costs latency and rate-limit headroom, not a scarce dollar budget (there is no ~$25 cap — see [10](10_LANDMINES_AND_CONSTRAINTS.md) §2).
 
 - **Depends on / used by:** `tomato_fl.rules.RuleSet`, `tomato_fl.spectra_task.{Example, SpectraTask}`. Used by the round loop and live-experiment scripts.
 

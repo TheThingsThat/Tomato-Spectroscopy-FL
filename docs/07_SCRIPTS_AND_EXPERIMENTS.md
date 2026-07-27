@@ -32,7 +32,7 @@
 
 Everything in `tomato_fl/` is a library; `scripts/` is where research questions become runs. Each script is a thin driver that: builds the feature matrix + client partition via `_core_matrix` (or a domain-specific variant), loops over a grid of `{method × protocol × seed}` cells, checkpoints every completed cell atomically to a `00_eda/*.json`, and prints a summary table. The two protocols (in-fed per-client 70/30; cold-LOTO leave-one-tray-out) are re-implemented over and over with the same helpers, and a handful of scripts double as **shared libraries** — most notably `run_showwork_eval.py` (`eval_method`/`propose`/`atomic_write`/`_sss`), `run_milk.py` (`fit_logistic`/`fit_nn`/`fit_rulefit`/`in_fed`/`cross_client`), `run_rulefit.py` (`make_predictor`/`Head`/`_fed_l1`), and `run_arnab_multiseed.py` (`split_for_seed`/`fedavg_logistic_infed`). A new experiment almost always imports from those rather than re-deriving them.
 
-Roughly a third of the scripts spend the **NaviGator LLM budget** (hard ~$25/key cap — see memory `navigator-budget-cap`); most are marked `[0-API]` and run entirely on local CPU. Nearly every LLM script has a `--mock` (or `--no-llm` / `--fedavg-only`) flag that swaps in the deterministic stub for a wiring smoke.
+Roughly a third of the scripts make **live NaviGator LLM calls** (there is **no** dollar cap — the "hard ~$25/key" claim was false, corrected 2026-07-27); most are marked `[0-API]` and run entirely on local CPU. Nearly every LLM script has a `--mock` (or `--no-llm` / `--fedavg-only`) flag that swaps in the deterministic stub for a wiring smoke.
 
 ---
 
@@ -415,7 +415,7 @@ Implementers extending these scripts must match a few recurring shapes:
 - **gpt-oss needs token headroom** — below ~256 tokens it returns EMPTY content (silent fallback). `run_sdaap_bootstrap` sets `--agg-max-tokens` 4096; show-work clients use 512.
 - **`.prompts.json` sidecars** are written separately to keep prompt text out of the main JSON (bloat); `capture_prompts` defaults to 20 (memory `save-experiment-prompts` — always keep the prompt record).
 - **Data dir is read-only.** Nothing here writes to `Tomato Data 2024`; all outputs go under `Tomato Data FL/00_eda` and `figures/` (memory `data-dir-readonly`).
-- **Budget cap.** LLM scripts share the ~$25/key NaviGator cap; gpt-oss reasoning burns it fast (memory `navigator-budget-cap`). Prefer `--mock`/`--no-llm`/`--fedavg-only` for wiring checks.
+- **No budget cap.** The "~$25/key NaviGator cap" was false (corrected 2026-07-27). Still prefer `--mock`/`--no-llm`/`--fedavg-only` for wiring checks — deterministic and instant — but for those reasons, not cost.
 
 ---
 
