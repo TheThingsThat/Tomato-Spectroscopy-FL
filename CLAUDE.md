@@ -37,9 +37,13 @@ representation-bound).
 
 ## Hard constraints (full detail in [`docs/10`](docs/10_LANDMINES_AND_CONSTRAINTS.md))
 
-1. **Data is read-only.** `C:\Users\ziyou.tian\Desktop\Tomato Data 2024` is DATA-ONLY — **READ the CSVs, never
-   write/edit/delete there.** All code and docs live in `Tomato Data FL`. (Milk data:
-   `C:\Users\ziyou.tian\Desktop\Milk Near Infared Data`.)
+1. **Data is read-only.** `/Users/timtian/Desktop/Projects/Data` is DATA-ONLY — **READ the CSVs, never
+   write/edit/delete there.** All code and docs live in this repo. **Never hardcode a data path**: import
+   `TOMATO_DATA_DIR` / `MILK_CSV` from [`tomato_fl/paths.py`](tomato_fl/paths.py), which is the single source
+   of truth and is env-overridable (`TOMATO_DATA_ROOT`, `TOMATO_DATA_DIR`, `MILK_CSV`).
+   ⚠️ **Both datasets share one folder** on macOS (they were two folders on the old Windows box), so any
+   tomato glob must be `Tray*.csv`, never `*.csv`, or it will try to parse the milk CSV as a tray file.
+   The milk file is named `Milk Composition Data Table.csv` (the code's old `data_table.csv`).
 2. **NaviGator LLM has a HARD ~$25 per-key budget cap** (separate from TPM/RPM); gpt-oss reasoning burns it fast.
    **Default to the deterministic mock** for development; spend real API only on bounded, intended final runs.
 3. **`LUMIR-repro/` (a sibling Desktop folder) is an UNLICENSED clone** — never commit it into this repo,
@@ -54,10 +58,14 @@ representation-bound).
 
 ## Working conventions
 
-- **Python:** the working interpreter is under `.venv-nvflare/` (Python 3.9). `openai` (for NaviGator) may or may
-  not be installed in a given venv — check before assuming LLM arms can run; 0-API experiments always work.
-- **Tests:** `pytest` from the repo root; ~333 collected / ~325 green at the last logged run ([`docs/08`](docs/08_TESTS.md)).
-  Most tests are 0-API (real tomato domain) or use the deterministic mock.
+- **Python:** the working interpreter is **`.venv/` (Python 3.14)** — run `.venv/bin/python`. (The old Windows
+  `.venv-nvflare/` Python 3.9 did **not** survive the macOS migration; `nvflare` is not installed and nothing
+  in the test suite needs it. `torch` **is** required — `federated_nn.py` imports it at module level, despite
+  `requirements.txt` calling it optional.)
+- **Tests:** `.venv/bin/python -m pytest` from the repo root; **392 passed / 1 skipped** as of 2026-07-27
+  ([`docs/08`](docs/08_TESTS.md) quotes an older ~333/~325). The 1 skip is the `LUMIR-repro` cache test, which
+  is *correct* — that clone is unlicensed and absent. Most tests are 0-API (real tomato domain) or use the
+  deterministic mock.
 - **Repo layout:** package code in `tomato_fl/` (+ `tomato_fl/agent/`, `tomato_fl/sdaap/`); experiment drivers in
   `scripts/`; results/EDA/findings in `00_eda/`; paper material in `paper/` (throwaway prose); tests in `tests/`.
 - **When in doubt about a number,** trust `00_eda/RESULTS_LOG.md` over any doc or memory; mark unconfirmed claims

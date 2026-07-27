@@ -46,7 +46,7 @@ This subsystem is not a component you call — it is the set of guardrails every
   - `load_dataset(data_dir=DEFAULT_DATA_DIR, drop_duplicate_files=True, clip_saturation=False, sort_wavelengths=True) -> SpectraDataset` (line 141) — the loader.
   - `balanced_sample(indices, y, n, rng) -> np.ndarray` — draws ≈50/50 diseased/healthy without replacement, up to `n`, class-balanced as far as the pool allows; caller supplies its own `np.random.Generator` (line 239).
 - **Invariants / gotchas:**
-  - `DEFAULT_DATA_DIR = r"C:\Users\ziyou.tian\Desktop\Tomato Data 2024"` (line 38) is the READ-ONLY data folder. This module only ever READS it (`glob`, `open(...,"rb")`, `pd.read_csv`). Never add a write path here.
+  - `DEFAULT_DATA_DIR` (line 38) is imported from `tomato_fl/paths.py` (env-overridable; currently `/Users/timtian/Desktop/Projects/Data`) and is the READ-ONLY data folder. This module only ever READS it (`glob`, `open(...,"rb")`, `pd.read_csv`). Never add a write path here.
   - **Dedup by MD5 (lines 166-175).** With `drop_duplicate_files=True` (default), byte-identical CSVs are detected by content hash and only the first is kept. This is what drops `Tray2_day5_diseased.csv` (a byte-identical copy of `Tray1_day5_diseased.csv`). Dropped basenames land in `dropped_files`. **Never disable dedup** — the duplicate would leak Tray1's diseased rows into Tray2 and across splits.
   - After dedup, Tray2 retains only `Tray2_day5_healthy.csv` → Tray2 is a **single-class (healthy-only) client**, used only as a descriptor reference, never a dual-class fold. Dual-class folds are Tray1/Tray3/Tray4/Tray5.
   - `SATURATION = 65535.0` (line 40) is the 16-bit sensor ceiling; raw values are intensities in ~2404..65535, NOT 0-1 reflectance. `n_saturated` counts cells `>= SATURATION` (line 223).
@@ -132,7 +132,7 @@ This subsystem is not a component you call — it is the set of guardrails every
 
 Each rule below is stated as **rule → why → how to comply**.
 
-1. **`C:\Users\ziyou.tian\Desktop\Tomato Data 2024` is DATA-ONLY.** → It is the source of truth for the raw CSVs; a stray write corrupts every downstream number and there is no VCS there. → READ its CSVs (via `load_dataset`) only. All code, docs, and outputs go under `Tomato Data FL`. `DEFAULT_DATA_DIR` (`data_spectra.py:38`) points at it; never add a write path keyed to it.
+1. **`/Users/timtian/Desktop/Projects/Data` is DATA-ONLY.** → It is the source of truth for the raw CSVs; a stray write corrupts every downstream number and there is no VCS there. → READ its CSVs (via `load_dataset`) only. All code, docs, and outputs go under this repo. `DEFAULT_DATA_DIR` (`data_spectra.py:38`) re-exports it from `tomato_fl/paths.py` — the single source of truth, env-overridable via `TOMATO_DATA_ROOT`/`TOMATO_DATA_DIR`/`MILK_CSV`. Never hardcode a data path, and never add a write path keyed to it. Note both datasets now share this one folder, so tomato globs must be `Tray*.csv`.
 
 2. **NaviGator has a HARD ~$25 per-key budget cap, SEPARATE from TPM/RPM.** → gpt-oss reasoning burns it fast; it was hit once (memory: `navigator-budget-cap`). → Default to the mock (`mock=True` / `black_box_llm` stub) for all development; the mock is zero-API and deterministic. Use the real API only for bounded, final, logged runs. Do NOT trigger live LLM calls while "just testing" plumbing. (This documentation task itself makes no LLM calls.)
 

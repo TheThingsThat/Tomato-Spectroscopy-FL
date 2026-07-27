@@ -26,13 +26,14 @@ from run_showwork_eval import METHODS, atomic_write, eval_method  # noqa: E402
 
 from tomato_fl.domain import MilkNIRDomain                        # noqa: E402
 from tomato_fl.evaluation import _core_matrix                     # noqa: E402
+from tomato_fl.paths import MILK_CSV                       # noqa: E402
 
 METHOD_NAMES = ["rb_showwork", "llm_showwork"]
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--csv", default=r"C:\Users\ziyou.tian\Desktop\Milk Near Infared Data\data_table.csv")
+    ap.add_argument("--csv", default=MILK_CSV)
     ap.add_argument("--group", default="SET", choices=["SET", "Cow_ID"])
     ap.add_argument("--cow-clients", type=int, default=0)
     ap.add_argument("--methods", nargs="+", default=["rb_showwork"], choices=METHOD_NAMES)

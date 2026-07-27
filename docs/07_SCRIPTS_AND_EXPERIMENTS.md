@@ -2,7 +2,7 @@
 
 **One-line:** `scripts/` is the experiment layer — ~50 runnable entry points that wire the `tomato_fl` library (loaders, features, federation, rules, LLM prompting) into concrete benchmark runs, each writing a resumable JSON artifact under `00_eda/`.
 
-**Source files (all under `scripts/`, repo root = `C:\Users\ziyou.tian\Desktop\Tomato Data FL`):**
+**Source files (all under `scripts/`, at the repo root):**
 - Shared eval harnesses (imported by others): `run_showwork_eval.py`, `run_milk.py`, `run_rulefit.py`, `run_arnab_multiseed.py`, `run_robustness.py`, `run_hybrid.py`
 - Baselines / unified benchmark: `run_arnab_protocol.py`, `run_arnab_protocol_aggregators.py`, `run_paper_baselines.py`, `run_random_partition.py`, `run_unified_benchmark.py`, `run_allengines_fed.py`, `run_cross_tray_matrix.py`, `run_bspline.py`
 - Hybrid / PSH: `run_hybrid.py` (also a shared harness), `run_flip_tray1.py`, `run_fewshot_curve.py`
@@ -408,7 +408,7 @@ Implementers extending these scripts must match a few recurring shapes:
 - **Two import idioms, easy to break.** Sibling-import scripts need to be run so `scripts/` is importable as itself (they `sys.path.insert` it); package-import scripts (`from scripts.run_arnab_multiseed import ...` in `run_hybrid`, `run_paper_baselines`, `run_random_partition`, `run_rule_verification`, `run_unified_benchmark`) need the **repo root** on `PYTHONPATH`. Mixing them up gives `ModuleNotFoundError`.
 - **`run_gate_robustness.py` is broken** — undefined `_AXIS_OFF` at line 66 → `NameError` on the first degraded cell. Do not assume it runs.
 - **In-fed vs cold-LOTO vs the FedAvg standardization set drift.** `run_bspline` documents that its COLD FedAvg (dual-class-train-only standardization, ~0.735) is ~0.003 below `evaluation.fedavg_logistic_cold_transfer` (0.738, which folds in single-class Tray2), and its IN-FED (full-70% train, 0.836) differs from `run_conformal`'s calibration-reduced in-fed (~0.80). Different scripts use subtly different FedAvg conventions — compare only within a script.
-- **The default milk CSV path is hard-coded** to `C:\Users\ziyou.tian\Desktop\Milk Near Infared Data\data_table.csv` in every milk script; portability requires `--csv`.
+- **The default milk CSV path now comes from `tomato_fl.paths.MILK_CSV`** in every milk script (was a hardcoded Windows literal). Override per-run with `--csv`, or globally with the `MILK_CSV` / `TOMATO_DATA_ROOT` env vars.
 - **Positive class = 1 everywhere** (diseased / mastitis / high-compound). Milk/SCC is ~20% positive, so accuracy ~0.80 is the trivial all-healthy floor — read recall/precision/AUC (the scripts say so repeatedly).
 - **`hash(str)` is per-process salted** — several scripts explicitly avoid it for deterministic RNG offsets (`run_feature_source_ab` uses `sorted(clients).index(held)`; `run_gate_robustness` *tried* to via the missing `_AXIS_OFF`; the audit memory `audit-2026-07-17` mentions this class of bug). Don't reintroduce `hash()`-seeded reproducibility.
 - **Preflight spends one live LLM call** (`gpt-oss-120b` "Reply with exactly: ok") unless `--skip-preflight`/`--mock`. The detached wrappers always pass `--skip-preflight`.

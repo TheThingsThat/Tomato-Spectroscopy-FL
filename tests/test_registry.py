@@ -16,10 +16,10 @@ from tomato_fl import features as tomato_features
 from tomato_fl import milk_features
 from tomato_fl.agent import registry
 from tomato_fl.agent.task import SpectralTask
+from tomato_fl.paths import MILK_CSV
 
 TOM_WL = np.linspace(380.0, 1021.0, 300)
 MILK_WL = np.linspace(960.0, 1690.0, 256)
-MILK_CSV = r"C:\Users\ziyou.tian\Desktop\Milk Near Infared Data\data_table.csv"
 
 
 def _task(wl, n=40, seed=0):

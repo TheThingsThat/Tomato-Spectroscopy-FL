@@ -33,8 +33,8 @@ from tomato_fl.evaluation import _core_matrix                                   
 from tomato_fl.federated_nn import federated_standardizer                       # noqa: E402
 from tomato_fl.hybrid_coefficients import (consensus_coefficients,              # noqa: E402
                                            extract_per_client_coefficients)
+from tomato_fl.paths import MILK_CSV as CSV                                     # noqa: E402
 
-CSV = r"C:\Users\ziyou.tian\Desktop\Milk Near Infared Data\data_table.csv"
 OUT = os.path.join(os.path.dirname(__file__), "experiments", "exp_039_milk_federated")
 
 

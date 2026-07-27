@@ -19,9 +19,12 @@ Files have DIFFERENT numbers of sample columns.
 import os
 import glob
 import json
+import sys
 import warnings
 import numpy as np
 import pandas as pd
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
@@ -35,8 +38,7 @@ from sklearn.metrics import roc_auc_score, accuracy_score
 warnings.filterwarnings("ignore")
 np.random.seed(0)
 
-DATA_DIR = r"C:\Users\ziyou.tian\Desktop\Tomato Data 2024"
-OUT_DIR = r"C:\Users\ziyou.tian\Desktop\Tomato Data FL\00_eda"
+from tomato_fl.paths import EDA_DIR as OUT_DIR, TOMATO_DATA_DIR as DATA_DIR  # noqa: E402
 os.makedirs(OUT_DIR, exist_ok=True)
 
 results = {}  # collected for JSON dump
@@ -60,7 +62,7 @@ def load_file(path):
     return wavelengths, Xf, len(spec_cols), spec_cols
 
 
-files = sorted(glob.glob(os.path.join(DATA_DIR, "*.csv")))
+files = sorted(glob.glob(os.path.join(DATA_DIR, "Tray*.csv")))
 print("Found %d CSV files" % len(files))
 
 per_file = []

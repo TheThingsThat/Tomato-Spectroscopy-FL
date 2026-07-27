@@ -35,7 +35,7 @@ from typing import Dict, Iterator, List, Optional, Sequence, Tuple
 
 import numpy as np
 
-DEFAULT_DATA_DIR = r"C:\Users\ziyou.tian\Desktop\Tomato Data 2024"
+from tomato_fl.paths import TOMATO_DATA_DIR as DEFAULT_DATA_DIR
 
 SATURATION = 65535.0  # 16-bit sensor ceiling
 _FNAME_RE = re.compile(r"(?P<tray>tray\d+)_.*?(?P<cls>diseased|healthy)", re.IGNORECASE)
@@ -159,9 +159,12 @@ def load_dataset(
         and it sits UPSTREAM of `_core_matrix` where the contract suite never looks. Left as-is
         rather than silently re-numbering every published tomato result; flagged in RESULTS_LOG.
     """
-    paths = sorted(glob.glob(os.path.join(data_dir, "*.csv")))
+    # `Tray*.csv`, not `*.csv`: on the macOS layout the tomato and milk datasets share one
+    # folder, and a bare `*.csv` would hand the milk CSV to `_parse_filename` and blow up.
+    # This also matches what this function's own docstring has always promised.
+    paths = sorted(glob.glob(os.path.join(data_dir, "Tray*.csv")))
     if not paths:
-        raise FileNotFoundError(f"no CSV files in {data_dir!r}")
+        raise FileNotFoundError(f"no Tray*.csv files in {data_dir!r}")
 
     # -- dedup identical files by content hash --
     kept_paths, dropped, seen = [], [], {}

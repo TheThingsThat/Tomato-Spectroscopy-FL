@@ -2,7 +2,7 @@
 
 **One-line:** The `tests/` suite is the project's executable specification — ~333 deterministic, zero-network pytest checks that pin every subsystem's contract (leakage rules, band-math conventions, federated-exactness, sandbox containment) and, crucially, encode the *regressions* that past audits found, so a new agent can refactor without silently re-breaking them.
 
-**Source files:** (all under `tests/`, repo root `C:\Users\ziyou.tian\Desktop\Tomato Data FL`)
+**Source files:** (all under `tests/`, at the repo root)
 - `tests/test_pipeline.py` — Phase 0/1 foundation: dataset dedup, tray splits, feature determinism, rule oracle, aggregation, rule embedding/semantic aggregation
 - `tests/test_conformal.py` — split-conformal layer (coverage, Mondrian, federated calibrate, inversion collapse)
 - `tests/test_random_partition.py` — `RandomPartitionDomain` control
@@ -55,22 +55,23 @@ The suite doubles as documentation: the fastest way to learn a module's real (as
 
 ## How to run the suite
 
-There is **no** `pytest.ini`, `pyproject.toml`, `setup.cfg`, `tox.ini`, or `conftest.py` at the repo root or in `tests/` (only vendored ones exist under `.venv-nvflare/`, which are irrelevant). Discovery is therefore pytest's default, and `sys.path` wiring is manual (see gotchas). Run from the **repo root**:
+There is **no** `pytest.ini`, `pyproject.toml`, `setup.cfg`, `tox.ini`, or `conftest.py` at the repo root or in `tests/` (the old Windows `.venv-nvflare/` is gone; the venv is now `.venv/`, Python 3.14). Discovery is therefore pytest's default, and `sys.path` wiring is manual (see gotchas). Run from the **repo root**:
 
 ```
-cd "C:\Users\ziyou.tian\Desktop\Tomato Data FL"
-python -m pytest                 # whole suite
-python -m pytest tests/test_hybrid.py -q          # one file
-python -m pytest tests/test_sandbox.py -k timeout # one test
+.venv/bin/python -m pytest                 # whole suite
+.venv/bin/python -m pytest tests/test_hybrid.py -q          # one file
+.venv/bin/python -m pytest tests/test_sandbox.py -k timeout # one test
 ```
 
 Use `python -m pytest` (not bare `pytest`) so the current directory (repo root) is on `sys.path` and `import tomato_fl` resolves — `tomato_fl/` is a package at the repo root (`tomato_fl/__init__.py` exists). The presence of `.pytest_cache/` at the repo root confirms this is the intended working directory. **Do not actually run it as part of a documentation task** — this section is for the implementer who comes later.
 
-**Expected passing count: ~333.** There are **302** base `def test_` functions across the 25 files; `@pytest.mark.parametrize` expands them to roughly **333 collected items** (parametrization adds ~31: e.g. `test_sandbox` +13, `test_spec` +6, `test_registry` +7, `test_contracts` +3, `test_task` +2). The exact number a given machine reports depends on the skips below.
+**Expected passing count: 392 passed / 1 skipped** (measured 2026-07-27 on macOS/Python 3.14, with both datasets present). The older ~333 figure below predates both the macOS migration and later test additions.
+
+**Historical note: ~333.** There are **302** base `def test_` functions across the 25 files; `@pytest.mark.parametrize` expands them to roughly **333 collected items** (parametrization adds ~31: e.g. `test_sandbox` +13, `test_spec` +6, `test_registry` +7, `test_contracts` +3, `test_task` +2). The exact number a given machine reports depends on the skips below.
 
 ### Skips (machine-dependent)
 Several tests `skipif` a data file or directory is absent, so on a bare checkout the *collected* count stays ~333 but some are skipped rather than passed:
-- Milk CSV `C:\Users\ziyou.tian\Desktop\Milk Near Infared Data\data_table.csv`: skips 2 tests in `test_milk_index_rulefit.py` (`test_extra_specs_columns_and_meanings`, `test_composites_enter_rulefit_vocab`) and 4 in `test_registry.py` (`test_load_csv_task_*`, `test_all_five_milk_targets_load*`, `test_a_median_split_*`, `test_class_names_is_a_dict_*`).
+- ~~Milk CSV~~ **no longer skips.** The milk CSV is present at `/Users/timtian/Desktop/Projects/Data/Milk Composition Data Table.csv` and its path now comes from `tomato_fl/paths.py`, so these 6 tests RUN and pass. Formerly skipped 2 tests in `test_milk_index_rulefit.py` (`test_extra_specs_columns_and_meanings`, `test_composites_enter_rulefit_vocab`) and 4 in `test_registry.py` (`test_load_csv_task_*`, `test_all_five_milk_targets_load*`, `test_a_median_split_*`, `test_class_names_is_a_dict_*`).
 - Predecessor clone cache `...\LUMIR-repro\generated_dsp\...`: skips `test_codegen.py::test_fisher_band_selection_was_registered_and_is_now_rejected` (a replay-of-old-cache test).
 - `00_eda/sdaap_rag.json` absent: skips `test_spec.py::test_portlock_tomato_real_sdaap_bank_end_to_end`.
 - `test_sdaap.py::test_gate_on_real_tomato_data` self-skips if the read-only tomato data dir is unavailable.
@@ -184,7 +185,7 @@ Each subsection lists: what the file pins, the important surface it touches, and
 - **What it does:** Pins `milk_index_proposer.py` and the milk composite→RuleFit path. 2 of 6 (`test_extra_specs_columns_and_meanings`, `test_composites_enter_rulefit_vocab`) skip without the milk CSV; the other 4 use mock/`tmp_path` and always run.
 - **Key surface exercised:** `MIP.propose_milk_indices(observed, target, mock=)`; `MIP.validate_index_dict(d, seen)`; `MIP._slug`; `MIP.observed_bands_from_showwork(path, target=)`; `MF.from_bank`, `MF.MILK_FEATURES`; `domain.MilkNIRDomain(csv, feature_mode="named", target=, extra_specs=)`; `run_rulefit.make_predictor("rulefit_linear", ...)`.
 - **Invariants:** proposed indices are composites only (`ratio`/`normalized_difference`/`continuum_depth`), names unique; validator drops bad kind / wrong band count / OOR band / mis-ordered continuum (order is center, lo, hi); slugs unique and valid identifiers; extra specs become computed columns and the RuleFit basis; default milk domain unchanged (15 named features); composites actually reach the RuleFit readout.
-- **Gotcha:** hardcodes the milk CSV path `C:\Users\ziyou.tian\Desktop\Milk Near Infared Data\data_table.csv`; inserts `scripts/` on `sys.path` inside `test_composites_enter_rulefit_vocab`.
+- **Gotcha:** takes the milk CSV path from `tomato_fl.paths.MILK_CSV` (was a hardcoded Windows literal); inserts `scripts/` on `sys.path` inside `test_composites_enter_rulefit_vocab`.
 
 ### `tests/test_featsrc.py` — feature-source A/B (8 base tests)
 - **What it does:** Pins `domain.FeatureSourceDomain` (source ∈ {indices, bspline, both}), the B-spline meaning/peak helpers, `evaluation.confusion_metrics`, the server-side whitelist gate, and the show-work prompt isolation.
@@ -260,7 +261,7 @@ Out: a failing test is the signal that a refactor changed frozen behaviour. Ther
 
 - **No `conftest.py` anywhere in-repo.** `sys.path` is wired manually. `import tomato_fl` works only because the repo root is the working directory — run with `python -m pytest` from the repo root.
 - **`scripts/` is put on `sys.path` as a collection side effect.** `test_registry.py` (module-level, line 13) and `test_milk_index_rulefit.py` (inside a function) do `sys.path.insert(0, .../scripts)`. `test_task.py::test_in_fed_matches_run_showwork_eval_sss` does `from run_showwork_eval import _sss` with **no** local insert — it relies on `test_registry.py` having been imported first during collection. **Running `pytest tests/test_task.py` in isolation can raise `ModuleNotFoundError: run_showwork_eval`** because `test_registry.py` is never collected. Run the whole suite (or that one file together with `test_registry.py`) to be safe.
-- **Hardcoded absolute paths.** The milk CSV (`C:\Users\ziyou.tian\Desktop\Milk Near Infared Data\data_table.csv`) and the predecessor clone cache path are embedded as string constants. On another machine these tests skip; they do not fail, but the pass count drops.
+- **Hardcoded absolute paths — mostly FIXED.** The milk CSV path now comes from `tomato_fl/paths.py` (env-overridable), so those tests no longer skip. One deliberate holdout remains: the predecessor `LUMIR-repro` clone-cache constant in `test_codegen.py:19`, still a Windows literal because that clone is UNLICENSED and must not be reproduced here — its `skipif` keeping the test skipped is the correct outcome.
 - **Byte-stable prompt assertions.** `test_insight_loop.py::test_agg_synth_prompts_baseline_byte_identical`, several `test_show_work.py`/`test_sdaap.py`/`test_featsrc.py` tests, and `build_insight_prompt` baseline checks assert **exact** prompt strings. Any prose edit to a prompt template breaks a test on purpose — update the expected literal deliberately, do not "fix" the assertion blindly.
 - **Real-data tests encode specific tray facts.** CTR2/NDRE/`red_trough_depth` invert on Tray1; PRI and `nir_ratio_930_860` are transfer-safe. If the dataset or feature definitions change, these become the first failures — they are *load-bearing findings*, not arbitrary fixtures.
 - **`rtol=1e-12` port-locks are unforgiving.** `test_spec.py` and `test_registry.py` diff the merged evaluator against the originals at 1e-12. A change of EPS, window, band order, or transform anywhere in the band math will break them — which is the point (the wrong number would flow into the LLM prompt via `build_worked_example`).

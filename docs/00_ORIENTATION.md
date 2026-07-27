@@ -31,7 +31,7 @@ Two modalities, six tasks. All loaders are leakage-safe (see [`01_DATA_AND_FEATU
 | **Tomato VIS/NIR** | diseased vs healthy | `Tray1`..`Tray5` | ~380–1021 nm | ~469 spectra; raw 16-bit intensities (2404..65535), 65535 = sensor saturation. `Tray1` is the concept-shift client. |
 | **Milk NIR** | Fat / Protein / Lactose / Urea / SCC (mastitis = SCC-thresholded, not a separate target) | week (`SET`, 8) or cow (`Cow_ID`, 41) | ~960–1690 nm (transmittance) | ~1224 spectra × 256 bands; NIR barely sees SCC → ~0.65 AUC ceiling on mastitis. |
 
-**Data lives in a separate, read-only folder:** `C:\Users\ziyou.tian\Desktop\Tomato Data 2024` (tomato) — **READ the CSVs, never write there.** All *code and docs* live in `C:\Users\ziyou.tian\Desktop\Tomato Data FL`. Milk data is under `C:\Users\ziyou.tian\Desktop\Milk Near Infared Data`. See [`10_LANDMINES_AND_CONSTRAINTS.md`](10_LANDMINES_AND_CONSTRAINTS.md).
+**Data lives in a separate, read-only folder:** `/Users/timtian/Desktop/Projects/Data` — **READ the CSVs, never write there.** Both modalities now share that one folder (tomato `Tray*_day5_*.csv` + `Milk Composition Data Table.csv`); on the original Windows box they were two separate folders, which is why tomato globs must be `Tray*.csv`. Never hardcode a path — import `TOMATO_DATA_DIR` / `MILK_CSV` from [`tomato_fl/paths.py`](../tomato_fl/paths.py). All *code and docs* live in this repo. See [`10_LANDMINES_AND_CONSTRAINTS.md`](10_LANDMINES_AND_CONSTRAINTS.md).
 
 **Data landmines you must know before touching the loader** (details in doc 01 / doc 10):
 - `Tray2_day5_diseased.csv` is a **byte-identical duplicate** of `Tray1_day5_diseased.csv` — dropped by MD5 hash so it never leaks across a split. Never disable dedup.

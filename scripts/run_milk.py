@@ -32,6 +32,7 @@ from tomato_fl.domain import MilkNIRDomain                 # noqa: E402
 from tomato_fl.evaluation import _core_matrix, confusion_metrics  # noqa: E402
 from tomato_fl.federated_nn import FedConfig, federated_standardizer, federated_train  # noqa: E402
 from tomato_fl.hybrid_coefficients import consensus_coefficients, extract_per_client_coefficients  # noqa: E402
+from tomato_fl.paths import MILK_CSV                       # noqa: E402
 
 ALL = ["fedavg_logistic", "rulefit", "nn_fedprox"]
 
@@ -151,7 +152,7 @@ def _ms(xs, k):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--csv", default=r"C:\Users\ziyou.tian\Desktop\Milk Near Infared Data\data_table.csv")
+    ap.add_argument("--csv", default=MILK_CSV)
     ap.add_argument("--group", default="SET", choices=["SET", "Cow_ID"])
     ap.add_argument("--cow-clients", type=int, default=0,
                     help="with --group Cow_ID, bin the 41 cows into this many clients (whole cows, "

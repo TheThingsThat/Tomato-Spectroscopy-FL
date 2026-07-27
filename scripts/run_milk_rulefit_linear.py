@@ -28,6 +28,7 @@ from run_showwork_eval import _sss, atomic_write               # noqa: E402
 from tomato_fl import bspline_features, milk_features as MF     # noqa: E402
 from tomato_fl.domain import MilkNIRDomain                      # noqa: E402
 from tomato_fl.evaluation import _core_matrix, confusion_metrics  # noqa: E402
+from tomato_fl.paths import MILK_CSV                       # noqa: E402
 
 METHODS = ["rulefit_linear", "rulefit_treeonly", "dense_bspline", "dense_named"]
 
@@ -54,7 +55,7 @@ def _mk(method, feat, dom, args, seed, y, train_idx, clients):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--csv", default=r"C:\Users\ziyou.tian\Desktop\Milk Near Infared Data\data_table.csv")
+    ap.add_argument("--csv", default=MILK_CSV)
     ap.add_argument("--target", default="SCC")
     ap.add_argument("--target-thresh", type=float, default=None)   # None -> mastitis 200 (SCC) or median
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])

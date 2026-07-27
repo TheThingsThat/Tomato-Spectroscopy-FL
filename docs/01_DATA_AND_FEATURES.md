@@ -54,7 +54,7 @@ The load-bearing design choice: **featurize ALL of X first, then split by row in
   - `balanced_sample(indices, y, n, rng) -> np.ndarray` (`:239-258`) — draw ~50/50 diseased/healthy without replacement, own RNG, backfills if one class is short.
   - `_parse_filename(fname) -> (tray, label)` (`:117-124`) — tray/class come from the FILENAME via `_FNAME_RE` (`:41`), NOT internal column names.
   - `_load_one(path)` (`:127-138`) — reads one transposed CSV, returns `(wavelengths, X_file[samples x wl], spec_cols)`.
-  - Module constants: `DEFAULT_DATA_DIR = r"C:\Users\ziyou.tian\Desktop\Tomato Data 2024"` (`:38`), `SATURATION = 65535.0` (`:40`).
+  - Module constants: `DEFAULT_DATA_DIR` (`:38`, re-exported from `tomato_fl/paths.py`; env-overridable), `SATURATION = 65535.0` (`:40`).
 
 - **Invariants / gotchas:**
   - **CSVs are TRANSPOSED** (`:3-11`): row 0 is an int index (skipped via `header=1`), row 1 header (`wavelength` + sample columns), rows 2..N are one wavelength per row. `_load_one` transposes with `.T` to get samples×wavelengths (`:137-138`). The first column MUST be named `wavelength` or it raises (`:133-134`).

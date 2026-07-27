@@ -27,6 +27,7 @@ from run_showwork_eval import METHODS, atomic_write, eval_method  # noqa: E402
 
 from tomato_fl.domain import MilkNIRDomain                        # noqa: E402
 from tomato_fl.evaluation import _core_matrix                     # noqa: E402
+from tomato_fl.paths import MILK_CSV                       # noqa: E402
 
 # Neutral SHARED menu: single-band features for each compound + water/scatter references (distractors).
 # Same menu for every target, so "which band does it pick?" is a fair test. (Mastitis ratios excluded —
@@ -58,7 +59,7 @@ def rule_feature(rule_text):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--csv", default=r"C:\Users\ziyou.tian\Desktop\Milk Near Infared Data\data_table.csv")
+    ap.add_argument("--csv", default=MILK_CSV)
     ap.add_argument("--group", default="SET", choices=["SET", "Cow_ID"])
     ap.add_argument("--targets", nargs="+", default=["Fat", "Prot", "Lact"], choices=["Fat", "Prot", "Lact"])
     ap.add_argument("--methods", nargs="+", default=["rb_showwork", "llm_showwork"],

@@ -7,8 +7,8 @@ import numpy as np
 import pytest
 
 from tomato_fl import milk_features as MF, milk_index_proposer as MIP
+from tomato_fl.paths import MILK_CSV
 
-MILK_CSV = r"C:\Users\ziyou.tian\Desktop\Milk Near Infared Data\data_table.csv"
 _KINDS = {"ratio", "normalized_difference", "continuum_depth"}
 
 

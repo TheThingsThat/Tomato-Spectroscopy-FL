@@ -14,3 +14,6 @@ third_party/auto-cot/
 
 # NVFlare venv (Windows shims; 454MB) — never commit
 .venv-nvflare/
+
+# local virtualenv (macOS)
+.venv/

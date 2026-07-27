@@ -32,6 +32,7 @@ from run_milk import in_fed, cross_client, _ms, ALL           # noqa: E402  (reu
 
 from tomato_fl.domain import MilkNIRDomain                    # noqa: E402
 from tomato_fl.evaluation import _core_matrix                 # noqa: E402
+from tomato_fl.paths import MILK_CSV                       # noqa: E402
 
 # (label, compound-column, threshold) — None threshold => class-balancing median split.
 TARGETS = [
@@ -46,7 +47,7 @@ TARGETS = [
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--csv", default=r"C:\Users\ziyou.tian\Desktop\Milk Near Infared Data\data_table.csv")
+    ap.add_argument("--csv", default=MILK_CSV)
     ap.add_argument("--group", default="SET", choices=["SET", "Cow_ID"])
     ap.add_argument("--cow-clients", type=int, default=0)
     ap.add_argument("--n-basis", type=int, default=10)

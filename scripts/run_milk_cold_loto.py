@@ -35,6 +35,7 @@ from run_showwork_eval import METHODS, eval_method, _sss, atomic_write  # noqa: 
 from tomato_fl import bspline_features, milk_features as MF     # noqa: E402
 from tomato_fl.domain import MilkNIRDomain                      # noqa: E402
 from tomato_fl.evaluation import _core_matrix, confusion_metrics  # noqa: E402
+from tomato_fl.paths import MILK_CSV                       # noqa: E402
 
 CLASSICAL = ["fedavg_logistic", "centralized_logistic", "nn_fedprox", "rulefit_linear", "fedsvm_svagg"]
 ALL = CLASSICAL + ["rb_showwork"]
@@ -175,7 +176,7 @@ def cold_classical(method, y, cidx, clients, seed, Fb, feat, dom, args, tune=Fal
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--csv", default=r"C:\Users\ziyou.tian\Desktop\Milk Near Infared Data\data_table.csv")
+    ap.add_argument("--csv", default=MILK_CSV)
     ap.add_argument("--group", default="SET", choices=["SET", "Cow_ID"])
     ap.add_argument("--cow-clients", type=int, default=5)
     ap.add_argument("--methods", nargs="+", default=ALL, choices=ALL)
