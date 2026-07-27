@@ -192,7 +192,7 @@ milk cleared (genuine, task-matched), tomato is the documented representation-mi
 
 **Interpretation:** (1) classifier choice matters only modestly and changes NEITHER verdict — milk LLM-
 feats win under any linear head, tomato LLM-feats lose under every head (representation ceiling, not the
-head). (2) **The LLM is a good feature GENERATOR but a poor CLASSIFIER** — as a classifier it collapses on
+head). (2) **The LLM is a good feature GENERATOR but a poor CLASSIFIER** [⚠️ **the GENERATOR half is retracted by R93** — the milk advantage was feature count, not representation; and the classifier figures predate the P0.2 parser fix] — as a classifier it collapses on
 milk's real metric (AUC 0.574) and merely ties other heads on tomato while staying far below B-spline.
 Confirms the clean division of labor (Thesis B): LLM invents features (valuable when the representation
 matches the signal), a plain linear model classifies; LLM-as-classifier is the worst arm.

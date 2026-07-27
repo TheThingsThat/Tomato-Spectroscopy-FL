@@ -29,7 +29,7 @@
 | R3 | `exp_003_milk_llm.py` | LLM band-math bank → LinearSVC, LOWO | **Headline: LLM WINS milk** (beats classical) | 5 | live |
 | R4 | `exp_009_tomato_gaussian_llm.py` | LLM Gaussian-window smooth → SVM, cold-LOTO | **Headline: LLM ≈ classical on tomato** (borderline) | 5 | live |
 | R5 | `exp_005_tomato_bandmath_llm.py` | milk-winning band-math approach on tomato | **Representation-match symmetry** (band-math loses on tomato) | 5 | live |
-| R6 | `exp_006_classifiers_on_llm_feats.py` | sweep downstream heads on the LLM feature bank + LLM-ICL head | **LLM = good generator, poor classifier** (ICL collapses) | 5 | mixed |
+| R6 | `exp_006_classifiers_on_llm_feats.py` | sweep downstream heads on the LLM feature bank + LLM-ICL head | ~~LLM = good generator, poor classifier~~ **generator half RETRACTED (R93: dimensionality); classifier figures predate the P0.2 parser fix** | 5 | mixed |
 | R7 | `exp_016_tomato_concept_shift.py` | per-tray class-correlation sign table + stable-feature selection | **Tomato ceiling mechanism = concept shift** (P(y|x) inverts) | det. | 0-API |
 | R8 | `exp_017_tomato_fewshot.py` | few-shot target adaptation curve k=0..20 | confirms concept shift is the barrier | det. | 0-API |
 
