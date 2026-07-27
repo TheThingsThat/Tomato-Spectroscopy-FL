@@ -63,26 +63,14 @@ def _parse_probs(text, n):
     return out
 
 
-#: Models that emit separate reasoning tokens before `content`. With too small a `max_tokens` the
-#: reply comes back EMPTY, `_parse_probs` returns {}, every row falls back to 0.5, and the result
-#: is indistinguishable from "the model cannot classify". Substring-matched against the model id.
-#: Widen this before pointing the ladder (A6) at any new model. `parse_rate` is the tell.
-_REASONING_HINTS = ("oss", "nemotron", "qwq", "deepseek-r1", "-r1", "thinking", "reason")
+# Reasoning-model detection and token budgets live in ONE place -- tomato_fl/llm_budget.py --
+# because seven call sites previously each wrote `"oss" in model.lower()` and picked their own
+# max_tokens, which is how the R98 truncation bug survived. Re-exported here for callers that
+# already import from this module.
+from tomato_fl.llm_budget import (  # noqa: E402
+    REASONING_MAX_TOKENS, is_reasoning_model)
 
-#: MEASURED, not guessed. gpt-oss-120b needs ~13,551 completion tokens to answer a 16-question
-#: batch -- almost all of it reasoning. The previous budget was 6000, i.e. LESS THAN HALF, so the
-#: model hit `finish_reason: "length"` mid-reasoning and returned EMPTY content. Every row then
-#: fell back to p=0.5 and scored class 0, which on milk's 20%-positive target manufactures
-#: acc ~= 0.80 and AUC ~= 0.50 -- exactly the published 0.7578 / 0.5291. The headline Claim-A
-#: numbers were measuring a truncated response, not a classification attempt. See R98.
-#: Verified: 6000 -> content_len 0; 16000 -> finish "stop", 13551 tokens, all 16 answers present.
-REASONING_MAX_TOKENS = 20000
 NONREASONING_MAX_TOKENS = 1500
-
-
-def is_reasoning_model(model):
-    m = str(model).lower()
-    return any(h in m for h in _REASONING_HINTS)
 
 
 def _build_prompt(k_feats, pos, neg, Ztr, ytr, shot, Zte, te_idx, row_str):
