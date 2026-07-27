@@ -177,6 +177,30 @@
       "infed_auc": 0.93,
       "infed_auc_std": 0.0185,
       "sec": 14.5
+    },
+    {
+      "model": "adaboost",
+      "cold_acc": 0.6777,
+      "cold_acc_std": 0.0,
+      "cold_auc": 0.7322,
+      "cold_auc_std": 0.0,
+      "infed_acc": 0.8823,
+      "infed_acc_std": 0.0337,
+      "infed_auc": 0.9419,
+      "infed_auc_std": 0.015,
+      "sec": 31.4
+    },
+    {
+      "model": "mlp_torch",
+      "cold_acc": 0.7539,
+      "cold_acc_std": 0.0196,
+      "cold_auc": 0.8308,
+      "cold_auc_std": 0.0188,
+      "infed_acc": 0.9163,
+      "infed_acc_std": 0.0346,
+      "infed_auc": 0.9755,
+      "infed_auc_std": 0.0142,
+      "sec": 4.9
     }
   ]
 }
