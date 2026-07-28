@@ -1,0 +1,69 @@
+{
+  "classifier": "llm_icl_fewshot",
+  "family": "OpenAI-oss",
+  "cold_acc": 0.5625,
+  "cold_auc": 0.7078,
+  "infed_acc": null,
+  "infed_auc": null,
+  "n_classified": 64,
+  "llm_calls": 4,
+  "model": "gpt-oss-120b",
+  "seed": 1,
+  "reasoning_model": true,
+  "k_feats": 10,
+  "k_shot": 10,
+  "n_per_fold": 16,
+  "n_asked": 64,
+  "n_parsed": 64,
+  "n_fallback": 0,
+  "parse_rate": 1.0,
+  "n_api_errors": 0,
+  "folds": [
+    {
+      "client": "Tray1",
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.970\nQ1: 0.283\nQ2: 0.974\nQ3: 0.674\nQ4: 0.247\nQ5: 0.432\nQ6: 0.295\nQ7: 0.945\nQ8: 0.825\nQ9: 0.045\nQ10: 0.969\nQ11: 0.647\nQ12: 0.988\nQ13: 0.082\nQ14: 0.267\nQ15: 0.686"
+    },
+    {
+      "client": "Tray3",
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0\nQ1: 0\nQ2: 0\nQ3: 0\nQ4: 1\nQ5: 0\nQ6: 0\nQ7: 0\nQ8: 1\nQ9: 0\nQ10: 0.5\nQ11: 1\nQ12: 0\nQ13: 1\nQ14: 0\nQ15: 0"
+    },
+    {
+      "client": "Tray4",
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 1.0\nQ1: 0.0\nQ2: 1.0\nQ3: 0.0\nQ4: 0.0\nQ5: 0.0\nQ6: 0.0\nQ7: 0.0\nQ8: 0.0\nQ9: 0.0\nQ10: 0.0\nQ11: 1.0\nQ12: 0.0\nQ13: 0.0\nQ14: 0.0\nQ15: 1.0"
+    },
+    {
+      "client": "Tray5",
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.909  \nQ1: 0.000  \nQ2: 0.000  \nQ3: 0.378  \nQ4: 0.905  \nQ5: 0.997  \nQ6: 0.000  \nQ7: 0.000  \nQ8: 0.802  \nQ9: 0.000  \nQ10: 0.130  \nQ11: 0.000  \nQ12: 0.000  \nQ13: 0.017  \nQ14: 0.999  \nQ15: 0.114"
+    }
+  ],
+  "paired_head": "logistic_l2",
+  "paired_head_acc": 0.75,
+  "paired_head_auc": 0.8115,
+  "paired_delta_acc": -0.1875,
+  "mcnemar_b_llm_only_right": 1,
+  "mcnemar_c_head_only_right": 13,
+  "mcnemar_p": 0.001831,
+  "bank": "tomato_union",
+  "bank_task": "tomato",
+  "bank_size": 476,
+  "bank_hash": "3d494b60351541e1",
+  "bank_provenance": "programs_from_ledger(exp_005 ledger.jsonl) -- union incl. over-emission and unevaluated offspring",
+  "size_b": 120,
+  "is_reasoning": true
+}
