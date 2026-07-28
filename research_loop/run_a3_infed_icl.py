@@ -21,6 +21,8 @@ Out:  00_eda/a3_infed_icl_<task>_<model>_s<seed>.json
 """
 from __future__ import annotations
 
+import json
+import os
 import sys
 
 import numpy as np
@@ -45,6 +47,23 @@ def run(task, model="gpt-oss-120b", seeds=(0,), batch=16):
         r.update(bmeta)
         out_rows.append(r)
         path = resolve_out("a3_infed_icl_%s" % task, run_tag(model=model, seed=s))
+        # Never replace a CLEANER result with a dirtier one. A re-run of the same (model, seed) is
+        # a legitimate overwrite by filename, but transient proxy 400s mean a repeat can come back
+        # with a lower parse_rate -- and that is how a clean parse_rate=1.000 cell got replaced by
+        # a 0.908 one during the gate-3 top-up, losing the better measurement until it was
+        # recovered from git.
+        if os.path.exists(path):
+            try:
+                prev = json.load(open(path))
+                if (prev.get("parse_rate") or 0) > r["parse_rate"]:
+                    keep = path.replace(".json", ".LOWER-PARSE-RATE.json")
+                    atomic_write(keep, r)
+                    print("     kept existing parse_rate=%.3f; this run (%.3f) -> %s"
+                          % (prev["parse_rate"], r["parse_rate"], os.path.basename(keep)),
+                          flush=True)
+                    continue
+            except (ValueError, OSError):
+                pass
         atomic_write(path, r)
         flag = "" if r["parse_rate"] >= 0.95 else "   <-- LOW parse_rate: result is NOT interpretable"
         print("  seed=%d  acc=%.4f auc=%.4f  majority=%.4f  |  head acc=%s auc=%s  |  "

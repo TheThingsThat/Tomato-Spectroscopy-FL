@@ -1,0 +1,107 @@
+{
+  "classifier": "llm_icl_infed",
+  "family": "LLM",
+  "protocol": "in-fed (per-client 70/30)",
+  "infed_acc": 0.7589,
+  "infed_auc": 0.8434,
+  "cold_acc": null,
+  "cold_auc": null,
+  "model": "gpt-oss-120b",
+  "seed": 0,
+  "reasoning_model": true,
+  "k_feats": 10,
+  "k_shot": 10,
+  "batch": 16,
+  "n_classified": 141,
+  "n_test_total": 141,
+  "n_asked": 141,
+  "n_parsed": 128,
+  "n_fallback": 13,
+  "parse_rate": 0.9078,
+  "n_api_errors": 1,
+  "llm_calls": 9,
+  "majority_baseline": 0.539,
+  "batches": [
+    {
+      "batch": 0,
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.9999\nQ1: 0.272\nQ2: 0.149\nQ3: 0.997\nQ4: 0.144\nQ5: 0.988\nQ6: 0.681\nQ7: 0.286\nQ8: 0.112\nQ9: 0.517\nQ10: 0.531\nQ11: 0.164\nQ12: 0.361\nQ13: 0.120\nQ14: 0.259\nQ15: 0.331"
+    },
+    {
+      "batch": 1,
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.41\nQ1: 0.27\nQ2: 0.33\nQ3: 0.26\nQ4: 0.56\nQ5: 0.84\nQ6: 0.28\nQ7: 0.11\nQ8: 0.52\nQ9: 0.42\nQ10: 0.30\nQ11: 0.24\nQ12: 0.10\nQ13: 0.58\nQ14: 0.28\nQ15: 0.87"
+    },
+    {
+      "batch": 2,
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.95\nQ1: 0.90\nQ2: 0.95\nQ3: 0.30\nQ4: 0.10\nQ5: 0.10\nQ6: 0.85\nQ7: 0.85\nQ8: 0.65\nQ9: 0.10\nQ10: 0.95\nQ11: 0.10\nQ12: 0.10\nQ13: 0.40\nQ14: 0.95\nQ15: 0.10"
+    },
+    {
+      "batch": 3,
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.80\nQ1: 0.99\nQ2: 0.05\nQ3: 0.60\nQ4: 0.10\nQ5: 0.10\nQ6: 0.55\nQ7: 0.90\nQ8: 0.10\nQ9: 0.05\nQ10: 0.05\nQ11: 0.20\nQ12: 0.20\nQ13: 0.95\nQ14: 0.40\nQ15: 0.97"
+    },
+    {
+      "batch": 4,
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.75\nQ1: 0.51\nQ2: 0.04\nQ3: 0.01\nQ4: 0.14\nQ5: 0.17\nQ6: 0.03\nQ7: 0.77\nQ8: 0.32\nQ9: 0.46\nQ10: 0.87\nQ11: 0.72\nQ12: 0.65\nQ13: 0.12\nQ14: 0.68\nQ15: 0.45"
+    },
+    {
+      "batch": 5,
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.65\nQ1: 0.92\nQ2: 0.20\nQ3: 0.05\nQ4: 0.10\nQ5: 0.99\nQ6: 0.85\nQ7: 0.04\nQ8: 0.90\nQ9: 0.40\nQ10: 0.10\nQ11: 0.20\nQ12: 0.60\nQ13: 0.30\nQ14: 0.40\nQ15: 0.55"
+    },
+    {
+      "batch": 6,
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0\nQ1: 1\nQ2: 0\nQ3: 1\nQ4: 1\nQ5: 1\nQ6: 1\nQ7: 0\nQ8: 1\nQ9: 1\nQ10: 0\nQ11: 1\nQ12: 0\nQ13: 0\nQ14: 0\nQ15: 0"
+    },
+    {
+      "batch": 7,
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.9\nQ1: 0.9\nQ2: 0.1\nQ3: 0.1\nQ4: 0.9\nQ5: 0.9\nQ6: 0.9\nQ7: 0.9\nQ8: 0.9\nQ9: 0.1\nQ10: 0.9\nQ11: 0.1\nQ12: 0.1\nQ13: 0.1\nQ14: 0.9\nQ15: 0.9"
+    },
+    {
+      "batch": 8,
+      "n_asked": 13,
+      "n_parsed": 0,
+      "parse_rate": 0.0,
+      "api_error": "RuntimeError: NaviGator request failed after 6 retries: HTTP 400: {\"error\":{\"message\":\"Budget has been exceeded! Current cost: 125.4594592699925, Max budget: 25.0\",\"type\":\"budget_exceeded\",\"param\":null,\"code\":\"400\"}}",
+      "reply_head": ""
+    }
+  ],
+  "paired_head": "logistic_l2",
+  "paired_head_acc": 0.844,
+  "paired_head_auc": 0.9144,
+  "paired_delta_acc": -0.0851,
+  "bank": "tomato_union",
+  "bank_task": "tomato",
+  "bank_size": 476,
+  "bank_hash": "3d494b60351541e1",
+  "bank_provenance": "programs_from_ledger(exp_005 ledger.jsonl) -- union incl. over-emission and unevaluated offspring"
+}
