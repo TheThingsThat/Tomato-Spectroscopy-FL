@@ -1,0 +1,68 @@
+{
+  "classifier": "llm_icl_fewshot",
+  "family": "Meta-Llama",
+  "cold_acc": 0.6562,
+  "cold_auc": 0.806,
+  "infed_acc": null,
+  "infed_auc": null,
+  "n_classified": 64,
+  "llm_calls": 4,
+  "model": "llama-3.3-70b-instruct",
+  "seed": 3,
+  "reasoning_model": false,
+  "k_feats": 10,
+  "k_shot": 10,
+  "n_per_fold": 16,
+  "n_asked": 64,
+  "n_parsed": 64,
+  "n_fallback": 0,
+  "parse_rate": 1.0,
+  "n_api_errors": 0,
+  "folds": [
+    {
+      "client": "Tray1",
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.83\nQ1: 0.17\nQ2: 0.51\nQ3: 0.74\nQ4: 0.23\nQ5: 0.19\nQ6: 0.26\nQ7: 0.81\nQ8: 0.31\nQ9: 0.22\nQ10: 0.41\nQ11: 0.29\nQ12: 0.77\nQ13: 0.25\nQ14: 0.85\nQ15: 0.21"
+    },
+    {
+      "client": "Tray3",
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.17\nQ1: 0.83\nQ2: 0.17\nQ3: 0.17\nQ4: 0.17\nQ5: 0.83\nQ6: 0.83\nQ7: 0.83\nQ8: 0.17\nQ9: 0.17\nQ10: 0.17\nQ11: 0.17\nQ12: 0.83\nQ13: 0.17\nQ14: 0.83\nQ15: 0.83"
+    },
+    {
+      "client": "Tray4",
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.99\nQ1: 0.17\nQ2: 0.02\nQ3: 0.93\nQ4: 0.99\nQ5: 0.94\nQ6: 0.99\nQ7: 0.01\nQ8: 0.92\nQ9: 0.01\nQ10: 0.95\nQ11: 0.98\nQ12: 0.02\nQ13: 0.00\nQ14: 0.53\nQ15: 0.04"
+    },
+    {
+      "client": "Tray5",
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.17\nQ1: 0.83\nQ2: 0.83\nQ3: 0.17\nQ4: 0.67\nQ5: 1.0\nQ6: 0.5\nQ7: 0.17\nQ8: 0.17\nQ9: 0.17\nQ10: 1.0\nQ11: 0.67\nQ12: 0.17\nQ13: 0.17\nQ14: 0.17\nQ15: 1.0"
+    }
+  ],
+  "paired_head": "logistic_l2",
+  "paired_head_acc": 0.6875,
+  "paired_head_auc": 0.7791,
+  "paired_delta_acc": -0.0312,
+  "mcnemar_b_llm_only_right": 2,
+  "mcnemar_c_head_only_right": 4,
+  "mcnemar_p": 0.6875,
+  "bank": "tomato_union",
+  "bank_task": "tomato",
+  "bank_size": 476,
+  "bank_hash": "3d494b60351541e1",
+  "bank_provenance": "programs_from_ledger(exp_005 ledger.jsonl) -- union incl. over-emission and unevaluated offspring",
+  "size_b": 70
+}

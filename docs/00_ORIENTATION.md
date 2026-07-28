@@ -94,7 +94,7 @@ Supporting subsystems:
 | **show_work** | LLM prompting mode where the model emits CALCULATION/LABEL/RULES per feature. |
 | **reasoningbank / ExpeL** | memory-of-past-reasoning prompting scaffolds. |
 | **SDAAP** | the literature-QA system (arXiv 2408.11557) whose *method* we reproduce for literature feature retrieval. |
-| **NaviGator** | UF's OpenAI-compatible LLM gateway (`api.ai.it.ufl.edu/v1`); gpt-oss-120b + llama-3.1-8b. **No dollar budget cap** — the "hard ~$25/key cap" this doc set used to assert was false (user-corrected 2026-07-27); TPM/RPM rate limits are separate and may still apply. |
+| **NaviGator** | UF's OpenAI-compatible LLM gateway (`api.ai.it.ufl.edu/v1`); gpt-oss-120b + llama-3.1-8b. **No dollar budget cap** — the "hard ~$25/key cap" this doc set used to assert was false (user-corrected 2026-07-27); TPM/RPM rate limits are separate and may still apply. | ⚠️ **REVERTED 2026-07-28 — the cap is REAL.** The API returns `budget_exceeded: Current cost 125.40, Max budget 25.0`. The 2026-07-27 retraction below was wrong; see CLAUDE.md constraint 2 and R107.
 | **GRR, PRI, ARI, NDVI, RENDVI, CTR2, NDRE, WBI** | named spectral indices. **GRR** was once credited as a *discovery* of the SDAAP pipeline; **R69's novelty gate convicted it as a REDISCOVERY** — it is `R573/R696`, structurally a band-offset twin of the already-catalogued Greenness Index (GI, `R550/R670`), classified `family` (identically to a randomly generated ratio), nested-CV AUC 0.709 vs PRI's 0.820, and never ablated. **PRI/ARI/nir_ratio_930_860** are the universal anchors. |
 | **Zhou 2025** | the prior lab paper on the same dataset; their held-out 0.87–0.93 = our *normal* trays (their random partition hid the Tray1 gap). |
 

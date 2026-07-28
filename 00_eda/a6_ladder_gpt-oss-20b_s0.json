@@ -1,8 +1,8 @@
 {
   "classifier": "llm_icl_fewshot",
   "family": "OpenAI-oss",
-  "cold_acc": 0.6562,
-  "cold_auc": 0.6833,
+  "cold_acc": 0.5469,
+  "cold_auc": 0.5069,
   "infed_acc": null,
   "infed_auc": null,
   "n_classified": 64,
@@ -14,18 +14,18 @@
   "k_shot": 10,
   "n_per_fold": 16,
   "n_asked": 64,
-  "n_parsed": 48,
-  "n_fallback": 16,
-  "parse_rate": 0.75,
-  "n_api_errors": 1,
+  "n_parsed": 64,
+  "n_fallback": 0,
+  "parse_rate": 1.0,
+  "n_api_errors": 0,
   "folds": [
     {
       "client": "Tray1",
       "n_asked": 16,
-      "n_parsed": 0,
-      "parse_rate": 0.0,
-      "api_error": "RuntimeError: NaviGator request failed after 6 retries: HTTP 400: {\"error\":{\"message\":\"Budget has been exceeded! Current cost: 125.3438230299926, Max budget: 25.0\",\"type\":\"budget_exceeded\",\"param\":null,\"code\":\"400\"}}",
-      "reply_head": ""
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.999905\nQ1: 0.999960\nQ2: 0.999290\nQ3: 1.000000\nQ4: 0.005350\nQ5: 0.999999\nQ6: 1.000000\nQ7: 1.000000\nQ8: 1.000000\nQ9: 1.000000\nQ10: 0.9999998\nQ11: 0.000010\nQ12: 0.994200\nQ13: 1.000000\nQ14: 0.099300\nQ15: 0.999955"
     },
     {
       "client": "Tray3",
@@ -33,7 +33,7 @@
       "n_parsed": 16,
       "parse_rate": 1.0,
       "api_error": null,
-      "reply_head": "Q0: 0.00000028  \nQ1: 0.00001200  \nQ2: 0.00000029  \nQ3: 0.99834000  \nQ4: 0.00016000  \nQ5: 0.99210000  \nQ6: 0.999999999999  \nQ7: 0.03700000  \nQ8: 0.99800000  \nQ9: 0.93800000  \nQ10: 0.00000280  \nQ11: 0.99998700  \nQ12: 0.00540000  \nQ13: 0.000000001  \nQ14: 0.03600000  \nQ15: 0.00000260"
+      "reply_head": "Q0: 1.000000\nQ1: 1.000000\nQ2: 1.000000\nQ3: 0.000006\nQ4: 0.999999\nQ5: 0.000164\nQ6: 0.000000\nQ7: 0.997200\nQ8: 0.000005\nQ9: 0.001520\nQ10: 1.000000\nQ11: 0.000000\nQ12: 0.999960\nQ13: 1.000000\nQ14: 0.998300\nQ15: 1.000000"
     },
     {
       "client": "Tray4",
@@ -41,7 +41,7 @@
       "n_parsed": 16,
       "parse_rate": 1.0,
       "api_error": null,
-      "reply_head": "Q0: 0.20  \nQ1: 0.80  \nQ2: 0.90  \nQ3: 0.85  \nQ4: 0.80  \nQ5: 0.80  \nQ6: 0.20  \nQ7: 0.80  \nQ8: 0.20  \nQ9: 0.15  \nQ10: 0.20  \nQ11: 0.85  \nQ12: 0.30  \nQ13: 0.80  \nQ14: 0.80  \nQ15: 0.70"
+      "reply_head": "Q0: 0.10\nQ1: 0.05\nQ2: 0.95\nQ3: 0.95\nQ4: 0.40\nQ5: 0.95\nQ6: 0.05\nQ7: 0.30\nQ8: 0.20\nQ9: 0.05\nQ10: 0.20\nQ11: 0.10\nQ12: 0.05\nQ13: 0.30\nQ14: 0.20\nQ15: 0.95"
     },
     {
       "client": "Tray5",
@@ -49,21 +49,20 @@
       "n_parsed": 16,
       "parse_rate": 1.0,
       "api_error": null,
-      "reply_head": "Q0: 0.99\nQ1: 0.20\nQ2: 0.99\nQ3: 0.50\nQ4: 0.05\nQ5: 0.01\nQ6: 0.95\nQ7: 0.99\nQ8: 0.15\nQ9: 0.05\nQ10: 0.99\nQ11: 0.95\nQ12: 0.40\nQ13: 0.99\nQ14: 0.05\nQ15: 0.05"
+      "reply_head": "Q0: 0.944  \nQ1: 0.007  \nQ2: 0.857  \nQ3: 0.133  \nQ4: 0.004  \nQ5: 0.000  \nQ6: 0.697  \nQ7: 0.947  \nQ8: 0.003  \nQ9: 0.001  \nQ10: 0.697  \nQ11: 0.978  \nQ12: 0.013  \nQ13: 0.998  \nQ14: 0.007  \nQ15: 0.008"
     }
   ],
   "paired_head": "logistic_l2",
   "paired_head_acc": 0.7188,
   "paired_head_auc": 0.732,
-  "paired_delta_acc": -0.0625,
-  "mcnemar_b_llm_only_right": 7,
-  "mcnemar_c_head_only_right": 11,
-  "mcnemar_p": 0.480682,
+  "paired_delta_acc": -0.1719,
+  "mcnemar_b_llm_only_right": 5,
+  "mcnemar_c_head_only_right": 16,
+  "mcnemar_p": 0.026604,
   "bank": "tomato_union",
   "bank_task": "tomato",
   "bank_size": 476,
   "bank_hash": "3d494b60351541e1",
   "bank_provenance": "programs_from_ledger(exp_005 ledger.jsonl) -- union incl. over-emission and unevaluated offspring",
-  "size_b": 20,
-  "is_reasoning": true
+  "size_b": 20
 }

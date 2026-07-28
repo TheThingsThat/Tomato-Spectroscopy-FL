@@ -1,0 +1,67 @@
+{
+  "classifier": "llm_icl_fewshot",
+  "family": "LLM",
+  "cold_acc": 0.5781,
+  "cold_auc": 0.6046,
+  "infed_acc": null,
+  "infed_auc": null,
+  "n_classified": 64,
+  "llm_calls": 4,
+  "model": "gpt-oss-120b",
+  "seed": 4,
+  "reasoning_model": true,
+  "k_feats": 10,
+  "k_shot": 10,
+  "n_per_fold": 16,
+  "n_asked": 64,
+  "n_parsed": 64,
+  "n_fallback": 0,
+  "parse_rate": 1.0,
+  "n_api_errors": 0,
+  "folds": [
+    {
+      "client": "Tray1",
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.9994\nQ1: 0.9998\nQ2: 0.9999\nQ3: 0.8820\nQ4: 0.2550\nQ5: 0.2570\nQ6: 0.99996\nQ7: 0.2070\nQ8: 0.9200\nQ9: 0.9950\nQ10: 0.9988\nQ11: 0.0053\nQ12: 0.0010\nQ13: 1.0000\nQ14: 0.7510\nQ15: 0.9993"
+    },
+    {
+      "client": "Tray3",
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.1\nQ1: 0.1\nQ2: 0.1\nQ3: 0.1\nQ4: 0.1\nQ5: 0.9\nQ6: 0.1\nQ7: 0.1\nQ8: 0.1\nQ9: 0.1\nQ10: 0.1\nQ11: 0.9\nQ12: 0.1\nQ13: 0.1\nQ14: 0.1\nQ15: 0.9"
+    },
+    {
+      "client": "Tray4",
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.30  \nQ1: 0.48  \nQ2: 0.31  \nQ3: 1.00  \nQ4: 0.40  \nQ5: 0.89  \nQ6: 0.00  \nQ7: 1.00  \nQ8: 0.00  \nQ9: 0.15  \nQ10: 0.00  \nQ11: 0.01  \nQ12: 0.61  \nQ13: 0.94  \nQ14: 0.01  \nQ15: 0.43"
+    },
+    {
+      "client": "Tray5",
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.107\nQ1: 0.001\nQ2: 0.739\nQ3: 0.326\nQ4: 0.789\nQ5: 0.005\nQ6: 0.859\nQ7: 0.978\nQ8: 0.000\nQ9: 0.017\nQ10: 0.941\nQ11: 0.973\nQ12: 0.531\nQ13: 0.967\nQ14: 0.475\nQ15: 0.877"
+    }
+  ],
+  "paired_head": "logistic_l2",
+  "paired_head_acc": 0.6094,
+  "paired_head_auc": 0.6297,
+  "paired_delta_acc": -0.0312,
+  "mcnemar_b_llm_only_right": 7,
+  "mcnemar_c_head_only_right": 9,
+  "mcnemar_p": 0.803619,
+  "bank": "tomato_persisted",
+  "bank_task": "tomato",
+  "bank_size": 40,
+  "bank_hash": "fc5d8fc7daa9ba62",
+  "bank_provenance": "exp_005 metrics.json['llm_features'] -- the 40 strings actually committed (of a claimed 90)"
+}

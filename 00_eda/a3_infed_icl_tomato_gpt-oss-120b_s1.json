@@ -1,0 +1,107 @@
+{
+  "classifier": "llm_icl_infed",
+  "family": "LLM",
+  "protocol": "in-fed (per-client 70/30)",
+  "infed_acc": 0.7447,
+  "infed_auc": 0.8031,
+  "cold_acc": null,
+  "cold_auc": null,
+  "model": "gpt-oss-120b",
+  "seed": 1,
+  "reasoning_model": true,
+  "k_feats": 10,
+  "k_shot": 10,
+  "batch": 16,
+  "n_classified": 141,
+  "n_test_total": 141,
+  "n_asked": 141,
+  "n_parsed": 141,
+  "n_fallback": 0,
+  "parse_rate": 1.0,
+  "n_api_errors": 0,
+  "llm_calls": 9,
+  "majority_baseline": 0.539,
+  "batches": [
+    {
+      "batch": 0,
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.96\nQ1: 0.44\nQ2: 0.92\nQ3: 0.07\nQ4: 0.52\nQ5: 0.03\nQ6: 0.96\nQ7: 0.16\nQ8: 0.82\nQ9: 0.03\nQ10: 0.07\nQ11: 0.06\nQ12: 0.85\nQ13: 0.78\nQ14: 0.00\nQ15: 0.71"
+    },
+    {
+      "batch": 1,
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.68\nQ1: 0.92\nQ2: 0.96\nQ3: 0.18\nQ4: 0.72\nQ5: 0.85\nQ6: 0.07\nQ7: 0.78\nQ8: 0.90\nQ9: 0.14\nQ10: 0.84\nQ11: 0.91\nQ12: 0.08\nQ13: 0.12\nQ14: 0.20\nQ15: 0.22"
+    },
+    {
+      "batch": 2,
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.0003  \nQ1: 0.999999  \nQ2: 0.2980  \nQ3: 0.0004  \nQ4: 0.0240  \nQ5: 0.9973  \nQ6: 0.9998  \nQ7: 0.9670  \nQ8: 0.0002  \nQ9: 0.9030  \nQ10: 0.0074  \nQ11: 0.9995  \nQ12: 0.0002  \nQ13: 0.9997  \nQ14: 0.0082  \nQ15: 0.0410"
+    },
+    {
+      "batch": 3,
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.99\nQ1: 1.00\nQ2: 0.998\nQ3: 0.999\nQ4: 0.92\nQ5: 0.60\nQ6: 0.00\nQ7: 0.12\nQ8: 0.00\nQ9: 0.70\nQ10: 1.00\nQ11: 0.00\nQ12: 0.99\nQ13: 0.00\nQ14: 1.00\nQ15: 0.997"
+    },
+    {
+      "batch": 4,
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.1\nQ1: 0.9\nQ2: 0.9\nQ3: 0.1\nQ4: 0.1\nQ5: 0.9\nQ6: 0.9\nQ7: 0.9\nQ8: 0.1\nQ9: 0.9\nQ10: 0.1\nQ11: 0.1\nQ12: 0.9\nQ13: 0.1\nQ14: 0.1\nQ15: 0.9"
+    },
+    {
+      "batch": 5,
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.10\nQ1: 0.85\nQ2: 0.90\nQ3: 0.90\nQ4: 0.10\nQ5: 0.05\nQ6: 0.05\nQ7: 0.20\nQ8: 0.05\nQ9: 0.80\nQ10: 0.85\nQ11: 0.05\nQ12: 0.05\nQ13: 0.60\nQ14: 0.10\nQ15: 0.05"
+    },
+    {
+      "batch": 6,
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.92\nQ1: 0.08\nQ2: 0.07\nQ3: 0.93\nQ4: 0.09\nQ5: 0.78\nQ6: 0.07\nQ7: 0.65\nQ8: 0.07\nQ9: 0.07\nQ10: 0.07\nQ11: 0.07\nQ12: 0.70\nQ13: 0.90\nQ14: 0.08\nQ15: 0.07"
+    },
+    {
+      "batch": 7,
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 1.00\nQ1: 0.01\nQ2: 0.98\nQ3: 0.73\nQ4: 0.98\nQ5: 1.00\nQ6: 1.00\nQ7: 0.93\nQ8: 0.00\nQ9: 0.84\nQ10: 1.00\nQ11: 1.00\nQ12: 0.00\nQ13: 1.00\nQ14: 1.00\nQ15: 1.00"
+    },
+    {
+      "batch": 8,
+      "n_asked": 13,
+      "n_parsed": 13,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.86\nQ1: 0.14\nQ2: 0.14\nQ3: 0.14\nQ4: 0.14\nQ5: 0.14\nQ6: 0.14\nQ7: 0.86\nQ8: 0.14\nQ9: 0.14\nQ10: 0.70\nQ11: 0.70\nQ12: 0.14"
+    }
+  ],
+  "paired_head": "logistic_l2",
+  "paired_head_acc": 0.8227,
+  "paired_head_auc": 0.8962,
+  "paired_delta_acc": -0.078,
+  "bank": "tomato_union",
+  "bank_task": "tomato",
+  "bank_size": 476,
+  "bank_hash": "3d494b60351541e1",
+  "bank_provenance": "programs_from_ledger(exp_005 ledger.jsonl) -- union incl. over-emission and unevaluated offspring"
+}
