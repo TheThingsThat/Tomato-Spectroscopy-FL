@@ -22,14 +22,14 @@
     "raw": 0.694,
     "bspline": 0.711,
     "known_milk": 0.684,
-    "novel_llm": 0.736
+    "novel_llm": 0.692
   },
   "cold_mean_leave_one_week_out": {
     "raw": 0.671,
     "bspline": 0.707,
     "known_milk": 0.689,
-    "novel_llm": 0.68
+    "novel_llm": 0.689
   },
-  "avg_n_novel": 11.625,
+  "avg_n_novel": 11.75,
   "llm_query_calls": 36
 }
