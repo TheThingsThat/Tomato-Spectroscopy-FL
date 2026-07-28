@@ -31,7 +31,7 @@ Read `CLAUDE.md`, then `docs/10_LANDMINES_AND_CONSTRAINTS.md`. Non-negotiables t
 | **Leakage invariant** | Featurizers must be row-independent; anything with fitted state (MSC, PCA) fits on **train rows only, per fold**. |
 | **RESULTS_LOG is authoritative** | Every experiment gets an R-number **and** a §9 Run Log row. |
 | **cold-LOTO Tray1 near chance is EXPECTED** | Feature-subset inversion. Do not "fix" it. |
-| **No budget cap** | The "$25 NaviGator cap" was false. Set seed counts by statistical need. Rate limits (TPM/RPM) and wall-clock are the real constraints. |
+| **⚠️ BUDGET CAP IS REAL AND EXCEEDED** | The API returns `budget_exceeded: Current cost 125.40, Max budget 25.0` — live calls are REJECTED (**R107**). A 2026-07-27 note here claimed the cap was false; that was wrong. **Read the BODY of any HTTP 400** — six were misread as proxy flakiness across a whole session. Default to the mock. |
 | **`LUMIR-repro/` is unlicensed** | Absent on this machine. Never vendor, copy, or depend on it. |
 
 ### Baseline that must never regress
@@ -39,7 +39,7 @@ Read `CLAUDE.md`, then `docs/10_LANDMINES_AND_CONSTRAINTS.md`. Non-negotiables t
 ```bash
 .venv/bin/python -m pytest -q
 ```
-→ **488 passed, 1 skipped** (start 392/1; +14 P0.2, +11 P0.3, +14 P0.4, +45 B1, +6 A1/A2, +6 B3).
+→ **493 passed, 1 skipped** (start 392/1; +14 P0.2, +11 P0.3, +14 P0.4, +45 B1, +6 A1/A2, +6 B3, +5 empty-completion guard).
 Runtime is now ~2.5 min (pairwise_brute at 1890 features is the long pole in test_reps.py). The 1 skip is
 the LUMIR-repro cache test; that is correct. **This count grows as tasks add tests** — the gate is
 "no pre-existing test regressed," not a fixed number. Update this line whenever you add tests, and
