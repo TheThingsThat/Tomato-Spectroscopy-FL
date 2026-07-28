@@ -72,8 +72,12 @@ def main():
     groups, bad_parse = {}, []
     for g in LLM_GLOBS:
         for p in glob.glob(os.path.join(EDA, g)):
-            if ".PRE-GUARD." in p:
-                continue                      # deliberately retained pre-fix artifact
+            # Deliberately retained non-canonical artifacts: the pre-P0.2 run, the run that lost
+            # to a cleaner one, and the degraded re-run recovered from git. They are kept for
+            # comparison and must not be counted as cells -- the substring guard also stops them
+            # forming phantom groups, since the `_s\d+` strip below does not match their names.
+            if any(t in p for t in (".PRE-GUARD.", ".DEGRADED-", ".LOWER-PARSE-RATE.")):
+                continue
             d = json.load(open(p))
             pr = d.get("parse_rate")
             base = re.sub(r"_s\d+\.json$", "", os.path.basename(p))
