@@ -674,6 +674,36 @@ hand-picked" interpretation was overturned (R27). Fix the citation, not the numb
 
 ---
 
+# PROGRAM STATUS — 2026-07-28
+
+**All 24 tasks executed.** R93–R108 logged. Run
+`PYTHONPATH=. .venv/bin/python research_loop/final_gate.py` for live gate status;
+`research_loop/make_claim_tables.py` regenerates both paper tables from committed artifacts.
+
+**Gate: 6 of 7 points PASS. Point 3 fails and CANNOT be closed by spending** — the NaviGator key
+is at `$125.40 / $25.00` and rejects calls (**R107**). Seven of nine seed-groups reached the
+>=5-seed bar before the wall; `a3:milk` sits at 3/5 and `a6:nemotron` at 0/5.
+
+**What the program actually established** (every headline below is the CORRECTED one — six earlier
+versions were retracted by R100/R101/R104/R108):
+
+- **Claim A** — the LLM trails a paired classical head on its own features by
+  **−0.0602 ± 0.0710** pooled over 20 cells, **p=0.0012**, and that gap is **flat from 20B to
+  120B** across four open-weights families (Spearman p=0.819). 4 of 20 cells are positive, so it
+  is not uniformly worse. On milk it TIES by AUC (0.6730 vs 0.6708) while losing badly on
+  accuracy — because the classical head is predicting the majority class.
+  *Not supported:* "LLMs are bad classifiers". *Supported:* never better, and blind to imbalance.
+- **Claim B** — LLM band-math features are on **neither** Pareto frontier (R104); no matched-k
+  difference is significant at n=4/n=8 folds (R101); and their physical grounding is substantially
+  **prompt-supplied**, dropping 0.650 → 0.303 under blinding (R105, p=0.0045).
+  *Supported:* interpretable, mid-pack, modality-conditional — not a parsimony or accuracy win.
+
+**The methodological finding, which cost the most to learn:** at n<=3 seeds this project's LLM
+cells cannot separate a real effect from seed noise. R93, R95 and R103 each looked significant
+under-powered and each dissolved at 5 seeds. Report paired-on-folds with a CI, or do not report.
+
+---
+
 # Final gate — before anything reaches the paper
 
 1. `.venv/bin/python -m pytest -q` → **392 passed, 1 skipped**.
