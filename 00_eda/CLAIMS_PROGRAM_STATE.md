@@ -44,3 +44,4 @@ B4 | DONE | afc5abe | R104 logged. Modality split is a RANKING difference (LLM 5
 A2 | DONE | (see A1+A2 row) | logged under the combined A1+A2 entry
 C5 | DONE | (see C4+C5 row) | logged under the combined C4+C5 entry
 B8 | DONE | d285b1e | R105 logged. Grounding is PROMPT-SUPPLIED: full 0.650 -> all_blind 0.303, ordinal rho=-0.652 p=0.0045. Bounds the interpretability claim (R35/R88 grounding is partly scaffolding). Live run DIED; recovered 0-API from ledgers (R85's first real use). Ledger 'fallback' is a list not a count.
+B9 | DONE | 5a8f1f4 | R106 logged. Cold transfer recovered: novel_llm BEST in-fed (0.736) but THIRD cold (0.680) behind bspline 0.707 / known 0.689 -> -0.056 transfer fall vs bspline's -0.004. Thesis A in the discovery arc. NOTE: run had completed on attempt 1; I misread a 0-byte log (first print is at script end) and truncated it on relaunch. Progress printing added.
