@@ -155,10 +155,18 @@ def main(model="gpt-oss-120b", seed=0, central=False, sdaap=False, fresh_sdaap=F
     else:
         cold = {a: [] for a in arms}
         n_novel = []
-        for held in weeks:
+        # Progress per fold. The first print used to be AFTER the whole loop, so a run that died
+        # mid-way left a 0-byte log and no way to tell how far it got -- which is exactly what
+        # happened on the first B9 attempt.
+        print("cold-transfer: %d leave-one-week-out folds, ~%d LLM calls total"
+              % (len(weeks), len(weeks) * 4), flush=True)
+        for fi, held in enumerate(weeks, 1):
             m_tr, m_te = groups != held, groups == held
             progs = discover_milk(X[m_tr], wl, y[m_tr], groups[m_tr], operator, cfg)
             n_novel.append(len(progs))
+            print("  fold %d/%d  held=%s  n_novel=%d  (llm_calls so far: %s)"
+                  % (fi, len(weeks), held, len(progs),
+                     getattr(llm, "n_calls", "n/a")), flush=True)
             Rf = {"raw": X, "bspline": Fb, "known_milk": Fk, "novel_llm": _cols(progs, X, wl)}
             for a in arms:
                 auc = logistic_auc(Rf[a][m_tr], y[m_tr], Rf[a][m_te], y[m_te])
