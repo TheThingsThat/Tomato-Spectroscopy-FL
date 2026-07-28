@@ -43,3 +43,4 @@ A6 | DONE | e64ae7f | R103 logged. Deficit does NOT shrink with scale: rho=-0.75
 B4 | DONE | afc5abe | R104 logged. Modality split is a RANKING difference (LLM 5th/13 milk, 8th/13 tomato) NOT a parsimony win: LLM bank is Pareto-DOMINATED on both tasks (milk smooth@31 0.7715 > llm@89 0.7671; tomato bspline@10 0.8887). Corrects my earlier 'competitive at 89 vs 576-2460' which missed smooth@31.
 A2 | DONE | (see A1+A2 row) | logged under the combined A1+A2 entry
 C5 | DONE | (see C4+C5 row) | logged under the combined C4+C5 entry
+B8 | DONE | d285b1e | R105 logged. Grounding is PROMPT-SUPPLIED: full 0.650 -> all_blind 0.303, ordinal rho=-0.652 p=0.0045. Bounds the interpretability claim (R35/R88 grounding is partly scaffolding). Live run DIED; recovered 0-API from ledgers (R85's first real use). Ledger 'fallback' is a list not a count.
