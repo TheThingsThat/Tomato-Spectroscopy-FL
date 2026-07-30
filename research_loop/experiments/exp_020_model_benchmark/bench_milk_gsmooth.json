@@ -117,8 +117,8 @@
       "infed_acc": 0.7984,
       "infed_acc_std": 0.0079,
       "infed_auc": 0.6389,
-      "infed_auc_std": 0.0376,
-      "sec": 1.2
+      "infed_auc_std": 0.0375,
+      "sec": 1.3
     },
     {
       "model": "gradient_boosting",

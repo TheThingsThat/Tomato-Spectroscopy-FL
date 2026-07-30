@@ -1,0 +1,44 @@
+% VII. Discussion
+% Numbers used here, and their sources.
+%   ranks 9 of 293 (cold) and 6 of 293 (within session), over the 293 non-failed
+%     (representation x head) runs on milk: 00_eda/meta_top10.json, cases.milk_loto_auc and
+%     cases.milk_infed_auc, fields n_methods_ranked, n_excluded_failed, best_llm_rank.
+%   89, 2460 and 576 features, and the within-session ordering of the bank above scatter
+%     correction, window means and slopes, and the Savitzky-Golay first derivative: Table I.
+%   nd(1020,1060) as a one-operation program over the protein and lactose bands: Sec. III.
+%   the three controls read here: Sec. VI, controls 1, 2 and 3.
+% This section claims no equality of any two representations, and it never claims that the
+% bank beats standard preprocessing.
+\section{Discussion}
+\label{sec:discussion}
+
+Matching standard chemometric preprocessing is the result here, not a consolation.
+Scatter correction and the Savitzky-Golay filters carry decades of refinement, and
+each returns 256 features. The bank returns 89, and one prompt produced them. No
+spectrum and no label reached the generator, so nothing in the bank was fitted to
+this dataset. Among the 293 representation and head pairs the bank ranks 9 under
+cold transfer and 6 within session. Those ranks are the top 3.1 percent and the
+top 2.0 percent of the grid.
+
+The bank also offers more than a small feature count. A practitioner picks scatter
+correction or a Savitzky-Golay filter by numerical convention. Those operators run
+without reference to what any band means, and their 256 coefficients carry no
+separate reading. Each program in the bank is a short expression over named
+wavelength positions, between 1 and 6 operations long. The single-operation program
+$\mathrm{nd}(1020,1060)$ sets a protein band against a lactose band. A reader can
+say what that feature measures, and can check the bands against a chromophore
+table. That readability carries no accuracy cost that this design can resolve.
+Window means and slopes is the closest competitor and is smaller at 31 features. A
+window mean names a wavelength range, not a chemical assignment. Only 4 of the 12
+comparators carry fewer features than the bank, and 8 carry more. The bank is also
+a fixed list rather than a fitted transform. A reader can audit it, and a later
+study can reuse it without a model call.
+
+The controls say where the value sits. A deterministic search over the same
+grammar reaches the same place. A redraw of every band inside that grammar scores
+above the published bank on both protocols. That result argues against a
+contribution from the chosen bands. At 10 nm, 52.9 percent of the emitted band
+slots sit near a band the prompt printed, against a chance rate of 30.1 percent.
+Section~\ref{sec:controls} therefore places the value in the grammar, and leaves
+the prompt a smaller role. The language model is a fast route to that grammar,
+and six calls with no data access return the bank.

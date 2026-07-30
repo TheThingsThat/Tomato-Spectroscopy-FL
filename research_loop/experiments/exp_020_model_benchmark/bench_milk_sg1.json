@@ -54,11 +54,11 @@
       "cold_acc_std": 0.0,
       "cold_auc": 0.7428,
       "cold_auc_std": 0.0001,
-      "infed_acc": 0.8114,
-      "infed_acc_std": 0.0097,
+      "infed_acc": 0.812,
+      "infed_acc_std": 0.0105,
       "infed_auc": 0.7219,
       "infed_auc_std": 0.0209,
-      "sec": 5.3
+      "sec": 9.2
     },
     {
       "model": "extra_trees",

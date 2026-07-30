@@ -136,13 +136,13 @@
       "model": "logistic_l1",
       "cold_acc": 0.8062,
       "cold_acc_std": 0.0,
-      "cold_auc": 0.7136,
+      "cold_auc": 0.7137,
       "cold_auc_std": 0.0001,
       "infed_acc": 0.8065,
       "infed_acc_std": 0.0091,
-      "infed_auc": 0.6843,
-      "infed_auc_std": 0.0224,
-      "sec": 4.5
+      "infed_auc": 0.6844,
+      "infed_auc_std": 0.0225,
+      "sec": 3.7
     },
     {
       "model": "rf",

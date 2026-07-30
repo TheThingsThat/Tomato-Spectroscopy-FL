@@ -1,0 +1,34 @@
+% VIII. Conclusion and Future Work
+% States the result, then the readability contrast, then two broad directions.
+% Title case matches the other multi-word headings ("Data and Protocols",
+% "Experimental Setup"). IEEEtran small-caps every heading, so lowercase words
+% would render a half-height "and future work" next to a full-height "CONCLUSION".
+% Numbers used, and the source of each:
+%   89 features in the bank          : Sec. III (generation), Table I
+%   2460 features, pairwise enum     : Table I, Sec. V
+%   256 features, SNV and each SG    : Table I, and Sec. III "256 dense channel weights"
+%   1 to 6 operations per program    : Sec. III, measured program size
+% Honesty guards for anyone editing this file.
+%   1. No equivalence claim. Sec. IV states that this paper runs no equivalence test.
+%   2. The physics claim is about READABILITY, never about accuracy. Control 2 shows that
+%      random bands inside the same grammar score as well, so an accuracy claim for the
+%      band choices is refuted by the paper's own evidence. Do not add one.
+%   3. Do not call classical preprocessing random or arbitrary. It is signal-driven.
+%   4. Do not claim the bank beats standard preprocessing. It does not.
+\section{Conclusion and Future Work}
+\label{sec:conclusion}
+
+A language model prompted with milk absorption physics emits a compact bank of
+89 readable band-math features, against 2460 for pairwise enumeration. The
+generator reads no spectra and no labels. That bank matches standard chemometric
+preprocessing under both protocols, and it scores above a B-spline basis and
+above a literature index set. Each feature names wavelength positions over 1 to 6
+operations, and that readability is what the bank offers a practitioner.
+
+Five controls test whether the model supplies that score. A deterministic search
+over the same grammar reaches the same place with no model call. A random redraw of
+the bands inside that grammar scores above the published bank. The language model
+gives a cheap route to a compact bank, not a necessary one.
+
+Further work should test more language models as the generator. That work
+should also cover more datasets and other spectroscopic tasks.

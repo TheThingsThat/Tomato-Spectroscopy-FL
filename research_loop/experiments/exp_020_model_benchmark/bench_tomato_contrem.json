@@ -98,15 +98,15 @@
     },
     {
       "model": "logistic_l1",
-      "cold_acc": 0.7642,
-      "cold_acc_std": 0.0014,
-      "cold_auc": 0.8271,
-      "cold_auc_std": 0.0008,
+      "cold_acc": 0.7647,
+      "cold_acc_std": 0.0017,
+      "cold_auc": 0.8275,
+      "cold_auc_std": 0.0005,
       "infed_acc": 0.939,
       "infed_acc_std": 0.0227,
-      "infed_auc": 0.9733,
-      "infed_auc_std": 0.0113,
-      "sec": 0.7
+      "infed_auc": 0.9734,
+      "infed_auc_std": 0.0116,
+      "sec": 0.2
     },
     {
       "model": "mlp_torch",

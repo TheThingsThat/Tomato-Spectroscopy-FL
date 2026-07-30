@@ -1,0 +1,2499 @@
+{
+  "exp": "llmfeat_figures",
+  "note": "one horizontal head-roster figure per (LLM feature bank, case); all values read from 00_eda/figbench_*.json, none recomputed",
+  "reading": "a leaderboard of point estimates, not a test: 23 heads are ranked on n_effective = 4 fixed tray folds (8 milk weeks), unpaired and without CIs, so a higher score is 'scored higher', never 'is better' (R101).",
+  "tie_break": "equal scores ordered by head name A-Z -- the same rule make_meta_figures.py uses (n_features ASC, then representation, then head), which inside a single bank can only reach its last term",
+  "best_head_semantics": "best_head is the FIRST name after the tie-break, not necessarily a unique winner -- check best_head_tied / best_heads before quoting it.",
+  "x_limit_semantics": "all panels of one case share x_limit so bar length is comparable across sibling panels, not only within one",
+  "case_x_limits": {
+    "milk_infed_auc": 0.8737,
+    "milk_loto_auc": 0.811,
+    "tomato_infed_acc": 1.0,
+    "tomato_loto_acc": 0.8604
+  },
+  "cases": {
+    "milk_loto_auc": {
+      "task": "milk",
+      "key": "cold_auc",
+      "std": "cold_auc_std",
+      "metric": "AUC",
+      "protocol": "cold-LOTO (leave-one-week-out)",
+      "n_eff": "8 fixed week folds",
+      "cites_r101": true,
+      "baseline": 0.5,
+      "baseline_short": "AUC chance 0.50",
+      "baseline_long": "dashed line = AUC chance level 0.50 (chance for AUC is 0.5 whatever the class balance)"
+    },
+    "milk_infed_auc": {
+      "task": "milk",
+      "key": "infed_auc",
+      "std": "infed_auc_std",
+      "metric": "AUC",
+      "protocol": "in-fed (per-client 70/30)",
+      "n_eff": "the per-client 70/30 splits",
+      "cites_r101": false,
+      "baseline": 0.5,
+      "baseline_short": "AUC chance 0.50",
+      "baseline_long": "dashed line = AUC chance level 0.50 (chance for AUC is 0.5 whatever the class balance)"
+    },
+    "tomato_loto_acc": {
+      "task": "tomato",
+      "key": "cold_acc",
+      "std": "cold_acc_std",
+      "metric": "accuracy",
+      "protocol": "cold-LOTO (leave-one-tray-out)",
+      "n_eff": "4 fixed tray folds",
+      "cites_r101": true,
+      "baseline": 0.5867,
+      "baseline_short": "majority baseline 0.587",
+      "baseline_long": "dashed line = majority-class baseline 0.5867, averaged over the same four dual-class trays this protocol scores (Tray1/3/4/5; single-class Tray2 is not scored). Bars left of it are worse than always predicting the majority class."
+    },
+    "tomato_infed_acc": {
+      "task": "tomato",
+      "key": "infed_acc",
+      "std": "infed_acc_std",
+      "metric": "accuracy",
+      "protocol": "in-fed (per-client 70/30)",
+      "n_eff": "the per-client 70/30 splits",
+      "cites_r101": false,
+      "baseline": 0.539,
+      "baseline_short": "majority baseline 0.539",
+      "baseline_long": "dashed line = majority-class baseline 0.5390 on the per-client stratified 70/30 split. Bars left of it are worse than always predicting the majority class."
+    }
+  },
+  "figures": [
+    {
+      "bank_key": "gptoss_milk",
+      "llm_model": "gpt-oss-120b",
+      "task": "milk",
+      "n_features": 89,
+      "case": "milk_infed_auc",
+      "metric": "AUC",
+      "protocol": "in-fed (per-client 70/30)",
+      "bank_source": "research_loop.feature_banks bank 'milk_bank' (exp_003 metrics.json['llm_features'] -- 89 strings, seed 9)",
+      "artifact": "00_eda/figbench_gptoss_milk.json",
+      "figure": "figures/llmfeat_gptoss_milk_milk_infed_auc.png",
+      "n_heads": 23,
+      "n_failed": 0,
+      "baseline": 0.5,
+      "n_heads_at_or_below_baseline": 0,
+      "best_head": "lda",
+      "best_value": 0.7498,
+      "best_head_tied": false,
+      "best_heads": [
+        "lda"
+      ],
+      "n_tied_at_best": 1,
+      "ties": [],
+      "x_limit": 0.8737,
+      "ranking": [
+        {
+          "model": "lda",
+          "value": 0.7498,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "ridge",
+          "value": 0.7372,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "svm_linear",
+          "value": 0.7287,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "calibrated_svm",
+          "value": 0.7235,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "logistic_l2",
+          "value": 0.7215,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "voting_soft",
+          "value": 0.7185,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "logistic_l1",
+          "value": 0.708,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "bagging",
+          "value": 0.7017,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "gradient_boosting",
+          "value": 0.7002,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "hgb",
+          "value": 0.698,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "mlp_torch",
+          "value": 0.6888,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "plsda",
+          "value": 0.687,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "adaboost",
+          "value": 0.6859,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "rf",
+          "value": 0.6779,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "svm_rbf",
+          "value": 0.6745,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "qda",
+          "value": 0.6694,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "extra_trees",
+          "value": 0.6671,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "cnn1d_torch",
+          "value": 0.6454,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "knn",
+          "value": 0.6316,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "sgd_log",
+          "value": 0.6266,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "passive_aggressive",
+          "value": 0.6098,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "nearest_centroid",
+          "value": 0.5937,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "gaussian_nb",
+          "value": 0.5854,
+          "failed": false,
+          "tied": false
+        }
+      ]
+    },
+    {
+      "bank_key": "gptoss_milk",
+      "llm_model": "gpt-oss-120b",
+      "task": "milk",
+      "n_features": 89,
+      "case": "milk_loto_auc",
+      "metric": "AUC",
+      "protocol": "cold-LOTO (leave-one-week-out)",
+      "bank_source": "research_loop.feature_banks bank 'milk_bank' (exp_003 metrics.json['llm_features'] -- 89 strings, seed 9)",
+      "artifact": "00_eda/figbench_gptoss_milk.json",
+      "figure": "figures/llmfeat_gptoss_milk_milk_loto_auc.png",
+      "n_heads": 23,
+      "n_failed": 0,
+      "baseline": 0.5,
+      "n_heads_at_or_below_baseline": 0,
+      "best_head": "lda",
+      "best_value": 0.7671,
+      "best_head_tied": false,
+      "best_heads": [
+        "lda"
+      ],
+      "n_tied_at_best": 1,
+      "ties": [],
+      "x_limit": 0.811,
+      "ranking": [
+        {
+          "model": "lda",
+          "value": 0.7671,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "ridge",
+          "value": 0.7406,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "voting_soft",
+          "value": 0.7401,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "logistic_l2",
+          "value": 0.7342,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "calibrated_svm",
+          "value": 0.7284,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "svm_linear",
+          "value": 0.7271,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "logistic_l1",
+          "value": 0.7246,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "hgb",
+          "value": 0.7231,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "bagging",
+          "value": 0.7219,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "gradient_boosting",
+          "value": 0.7194,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "mlp_torch",
+          "value": 0.7132,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "adaboost",
+          "value": 0.7026,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "qda",
+          "value": 0.7001,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "rf",
+          "value": 0.6982,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "extra_trees",
+          "value": 0.6922,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "plsda",
+          "value": 0.6876,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "svm_rbf",
+          "value": 0.6842,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "cnn1d_torch",
+          "value": 0.6809,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "knn",
+          "value": 0.678,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "gaussian_nb",
+          "value": 0.631,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "sgd_log",
+          "value": 0.6297,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "nearest_centroid",
+          "value": 0.6257,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "passive_aggressive",
+          "value": 0.6079,
+          "failed": false,
+          "tied": false
+        }
+      ]
+    },
+    {
+      "bank_key": "gptoss_tomato_disc_bst",
+      "llm_model": "gpt-oss-120b",
+      "task": "tomato",
+      "n_features": 15,
+      "case": "tomato_infed_acc",
+      "metric": "accuracy",
+      "protocol": "in-fed (per-client 70/30)",
+      "bank_source": "00_eda/discovery_llm_gpt-oss-120b.json",
+      "artifact": "00_eda/figbench_gptoss_tomato_disc_bst.json",
+      "figure": "figures/llmfeat_gptoss_tomato_disc_bst_tomato_infed_acc.png",
+      "n_heads": 23,
+      "n_failed": 0,
+      "baseline": 0.539,
+      "n_heads_at_or_below_baseline": 0,
+      "best_head": "svm_linear",
+      "best_value": 0.7745,
+      "best_head_tied": false,
+      "best_heads": [
+        "svm_linear"
+      ],
+      "n_tied_at_best": 1,
+      "ties": [
+        {
+          "value": 0.7447,
+          "models": [
+            "lda",
+            "voting_soft"
+          ]
+        },
+        {
+          "value": 0.7262,
+          "models": [
+            "cnn1d_torch",
+            "knn"
+          ]
+        },
+        {
+          "value": 0.7234,
+          "models": [
+            "extra_trees",
+            "hgb"
+          ]
+        }
+      ],
+      "x_limit": 1.0,
+      "ranking": [
+        {
+          "model": "svm_linear",
+          "value": 0.7745,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "calibrated_svm",
+          "value": 0.7631,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "logistic_l2",
+          "value": 0.756,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "logistic_l1",
+          "value": 0.7532,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "plsda",
+          "value": 0.7504,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "mlp_torch",
+          "value": 0.7489,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "lda",
+          "value": 0.7447,
+          "failed": false,
+          "tied": true
+        },
+        {
+          "model": "voting_soft",
+          "value": 0.7447,
+          "failed": false,
+          "tied": true
+        },
+        {
+          "model": "ridge",
+          "value": 0.7418,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "passive_aggressive",
+          "value": 0.7291,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "cnn1d_torch",
+          "value": 0.7262,
+          "failed": false,
+          "tied": true
+        },
+        {
+          "model": "knn",
+          "value": 0.7262,
+          "failed": false,
+          "tied": true
+        },
+        {
+          "model": "extra_trees",
+          "value": 0.7234,
+          "failed": false,
+          "tied": true
+        },
+        {
+          "model": "hgb",
+          "value": 0.7234,
+          "failed": false,
+          "tied": true
+        },
+        {
+          "model": "gradient_boosting",
+          "value": 0.7206,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "svm_rbf",
+          "value": 0.7177,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "adaboost",
+          "value": 0.7163,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "rf",
+          "value": 0.7149,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "bagging",
+          "value": 0.7121,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "sgd_log",
+          "value": 0.7092,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "qda",
+          "value": 0.7021,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "gaussian_nb",
+          "value": 0.6638,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "nearest_centroid",
+          "value": 0.6454,
+          "failed": false,
+          "tied": false
+        }
+      ]
+    },
+    {
+      "bank_key": "gptoss_tomato_disc_bst",
+      "llm_model": "gpt-oss-120b",
+      "task": "tomato",
+      "n_features": 15,
+      "case": "tomato_loto_acc",
+      "metric": "accuracy",
+      "protocol": "cold-LOTO (leave-one-tray-out)",
+      "bank_source": "00_eda/discovery_llm_gpt-oss-120b.json",
+      "artifact": "00_eda/figbench_gptoss_tomato_disc_bst.json",
+      "figure": "figures/llmfeat_gptoss_tomato_disc_bst_tomato_loto_acc.png",
+      "n_heads": 23,
+      "n_failed": 0,
+      "baseline": 0.5867,
+      "n_heads_at_or_below_baseline": 14,
+      "best_head": "gaussian_nb",
+      "best_value": 0.671,
+      "best_head_tied": false,
+      "best_heads": [
+        "gaussian_nb"
+      ],
+      "n_tied_at_best": 1,
+      "ties": [],
+      "x_limit": 0.8604,
+      "ranking": [
+        {
+          "model": "gaussian_nb",
+          "value": 0.671,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "voting_soft",
+          "value": 0.6519,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "lda",
+          "value": 0.6411,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "ridge",
+          "value": 0.6408,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "plsda",
+          "value": 0.6364,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "logistic_l2",
+          "value": 0.627,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "svm_linear",
+          "value": 0.6227,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "logistic_l1",
+          "value": 0.6122,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "passive_aggressive",
+          "value": 0.5902,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "nearest_centroid",
+          "value": 0.575,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "qda",
+          "value": 0.5723,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "sgd_log",
+          "value": 0.5712,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "calibrated_svm",
+          "value": 0.5685,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "adaboost",
+          "value": 0.5677,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "knn",
+          "value": 0.5674,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "mlp_torch",
+          "value": 0.5656,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "hgb",
+          "value": 0.5557,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "svm_rbf",
+          "value": 0.5499,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "cnn1d_torch",
+          "value": 0.5493,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "gradient_boosting",
+          "value": 0.5338,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "extra_trees",
+          "value": 0.5223,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "bagging",
+          "value": 0.5194,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "rf",
+          "value": 0.5131,
+          "failed": false,
+          "tied": false
+        }
+      ]
+    },
+    {
+      "bank_key": "gptoss_tomato_disc_curves",
+      "llm_model": "gpt-oss-120b",
+      "task": "tomato",
+      "n_features": 15,
+      "case": "tomato_infed_acc",
+      "metric": "accuracy",
+      "protocol": "in-fed (per-client 70/30)",
+      "bank_source": "00_eda/discovery_llm_gpt-oss-120b_curves.json",
+      "artifact": "00_eda/figbench_gptoss_tomato_disc_curves.json",
+      "figure": "figures/llmfeat_gptoss_tomato_disc_curves_tomato_infed_acc.png",
+      "n_heads": 23,
+      "n_failed": 0,
+      "baseline": 0.539,
+      "n_heads_at_or_below_baseline": 0,
+      "best_head": "hgb",
+      "best_value": 0.8695,
+      "best_head_tied": false,
+      "best_heads": [
+        "hgb"
+      ],
+      "n_tied_at_best": 1,
+      "ties": [
+        {
+          "value": 0.8326,
+          "models": [
+            "gradient_boosting",
+            "svm_rbf"
+          ]
+        },
+        {
+          "value": 0.817,
+          "models": [
+            "ridge",
+            "voting_soft"
+          ]
+        }
+      ],
+      "x_limit": 1.0,
+      "ranking": [
+        {
+          "model": "hgb",
+          "value": 0.8695,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "svm_linear",
+          "value": 0.8681,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "calibrated_svm",
+          "value": 0.8553,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "rf",
+          "value": 0.8525,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "extra_trees",
+          "value": 0.8511,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "logistic_l2",
+          "value": 0.844,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "bagging",
+          "value": 0.8369,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "sgd_log",
+          "value": 0.834,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "gradient_boosting",
+          "value": 0.8326,
+          "failed": false,
+          "tied": true
+        },
+        {
+          "model": "svm_rbf",
+          "value": 0.8326,
+          "failed": false,
+          "tied": true
+        },
+        {
+          "model": "logistic_l1",
+          "value": 0.8312,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "lda",
+          "value": 0.8184,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "ridge",
+          "value": 0.817,
+          "failed": false,
+          "tied": true
+        },
+        {
+          "model": "voting_soft",
+          "value": 0.817,
+          "failed": false,
+          "tied": true
+        },
+        {
+          "model": "adaboost",
+          "value": 0.8142,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "plsda",
+          "value": 0.8099,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "mlp_torch",
+          "value": 0.8085,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "knn",
+          "value": 0.8014,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "cnn1d_torch",
+          "value": 0.7972,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "qda",
+          "value": 0.7957,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "passive_aggressive",
+          "value": 0.7787,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "nearest_centroid",
+          "value": 0.7064,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "gaussian_nb",
+          "value": 0.5447,
+          "failed": false,
+          "tied": false
+        }
+      ]
+    },
+    {
+      "bank_key": "gptoss_tomato_disc_curves",
+      "llm_model": "gpt-oss-120b",
+      "task": "tomato",
+      "n_features": 15,
+      "case": "tomato_loto_acc",
+      "metric": "accuracy",
+      "protocol": "cold-LOTO (leave-one-tray-out)",
+      "bank_source": "00_eda/discovery_llm_gpt-oss-120b_curves.json",
+      "artifact": "00_eda/figbench_gptoss_tomato_disc_curves.json",
+      "figure": "figures/llmfeat_gptoss_tomato_disc_curves_tomato_loto_acc.png",
+      "n_heads": 23,
+      "n_failed": 0,
+      "baseline": 0.5867,
+      "n_heads_at_or_below_baseline": 0,
+      "best_head": "voting_soft",
+      "best_value": 0.7735,
+      "best_head_tied": false,
+      "best_heads": [
+        "voting_soft"
+      ],
+      "n_tied_at_best": 1,
+      "ties": [],
+      "x_limit": 0.8604,
+      "ranking": [
+        {
+          "model": "voting_soft",
+          "value": 0.7735,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "hgb",
+          "value": 0.7446,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "qda",
+          "value": 0.7398,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "calibrated_svm",
+          "value": 0.722,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "rf",
+          "value": 0.718,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "svm_linear",
+          "value": 0.7143,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "bagging",
+          "value": 0.7089,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "logistic_l1",
+          "value": 0.7051,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "gradient_boosting",
+          "value": 0.7014,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "logistic_l2",
+          "value": 0.6968,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "adaboost",
+          "value": 0.6944,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "extra_trees",
+          "value": 0.686,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "sgd_log",
+          "value": 0.6841,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "mlp_torch",
+          "value": 0.6623,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "lda",
+          "value": 0.6594,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "plsda",
+          "value": 0.6572,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "ridge",
+          "value": 0.6551,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "svm_rbf",
+          "value": 0.6515,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "passive_aggressive",
+          "value": 0.6482,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "cnn1d_torch",
+          "value": 0.637,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "gaussian_nb",
+          "value": 0.6342,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "knn",
+          "value": 0.6093,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "nearest_centroid",
+          "value": 0.5952,
+          "failed": false,
+          "tied": false
+        }
+      ]
+    },
+    {
+      "bank_key": "gptoss_tomato_disc_datagrounded",
+      "llm_model": "gpt-oss-120b",
+      "task": "tomato",
+      "n_features": 15,
+      "case": "tomato_infed_acc",
+      "metric": "accuracy",
+      "protocol": "in-fed (per-client 70/30)",
+      "bank_source": "00_eda/discovery_llm_gpt-oss-120b_datagrounded.json",
+      "artifact": "00_eda/figbench_gptoss_tomato_disc_datagrounded.json",
+      "figure": "figures/llmfeat_gptoss_tomato_disc_datagrounded_tomato_infed_acc.png",
+      "n_heads": 23,
+      "n_failed": 0,
+      "baseline": 0.539,
+      "n_heads_at_or_below_baseline": 0,
+      "best_head": "calibrated_svm",
+      "best_value": 0.8113,
+      "best_head_tied": true,
+      "best_heads": [
+        "calibrated_svm",
+        "svm_rbf"
+      ],
+      "n_tied_at_best": 2,
+      "ties": [
+        {
+          "value": 0.8113,
+          "models": [
+            "calibrated_svm",
+            "svm_rbf"
+          ]
+        },
+        {
+          "value": 0.7801,
+          "models": [
+            "bagging",
+            "plsda"
+          ]
+        }
+      ],
+      "x_limit": 1.0,
+      "ranking": [
+        {
+          "model": "calibrated_svm",
+          "value": 0.8113,
+          "failed": false,
+          "tied": true
+        },
+        {
+          "model": "svm_rbf",
+          "value": 0.8113,
+          "failed": false,
+          "tied": true
+        },
+        {
+          "model": "mlp_torch",
+          "value": 0.8099,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "hgb",
+          "value": 0.8085,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "adaboost",
+          "value": 0.8028,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "svm_linear",
+          "value": 0.8014,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "logistic_l2",
+          "value": 0.7972,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "logistic_l1",
+          "value": 0.7957,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "lda",
+          "value": 0.7929,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "ridge",
+          "value": 0.7915,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "rf",
+          "value": 0.7901,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "extra_trees",
+          "value": 0.7887,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "gradient_boosting",
+          "value": 0.7872,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "bagging",
+          "value": 0.7801,
+          "failed": false,
+          "tied": true
+        },
+        {
+          "model": "plsda",
+          "value": 0.7801,
+          "failed": false,
+          "tied": true
+        },
+        {
+          "model": "cnn1d_torch",
+          "value": 0.7759,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "voting_soft",
+          "value": 0.7674,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "sgd_log",
+          "value": 0.7645,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "knn",
+          "value": 0.7475,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "nearest_centroid",
+          "value": 0.7206,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "passive_aggressive",
+          "value": 0.7191,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "qda",
+          "value": 0.695,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "gaussian_nb",
+          "value": 0.6553,
+          "failed": false,
+          "tied": false
+        }
+      ]
+    },
+    {
+      "bank_key": "gptoss_tomato_disc_datagrounded",
+      "llm_model": "gpt-oss-120b",
+      "task": "tomato",
+      "n_features": 15,
+      "case": "tomato_loto_acc",
+      "metric": "accuracy",
+      "protocol": "cold-LOTO (leave-one-tray-out)",
+      "bank_source": "00_eda/discovery_llm_gpt-oss-120b_datagrounded.json",
+      "artifact": "00_eda/figbench_gptoss_tomato_disc_datagrounded.json",
+      "figure": "figures/llmfeat_gptoss_tomato_disc_datagrounded_tomato_loto_acc.png",
+      "n_heads": 23,
+      "n_failed": 0,
+      "baseline": 0.5867,
+      "n_heads_at_or_below_baseline": 3,
+      "best_head": "lda",
+      "best_value": 0.6948,
+      "best_head_tied": false,
+      "best_heads": [
+        "lda"
+      ],
+      "n_tied_at_best": 1,
+      "ties": [],
+      "x_limit": 0.8604,
+      "ranking": [
+        {
+          "model": "lda",
+          "value": 0.6948,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "ridge",
+          "value": 0.6837,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "svm_linear",
+          "value": 0.663,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "logistic_l2",
+          "value": 0.6592,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "plsda",
+          "value": 0.6585,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "logistic_l1",
+          "value": 0.6561,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "nearest_centroid",
+          "value": 0.6521,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "adaboost",
+          "value": 0.6514,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "voting_soft",
+          "value": 0.6501,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "hgb",
+          "value": 0.6375,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "passive_aggressive",
+          "value": 0.6244,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "mlp_torch",
+          "value": 0.62,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "rf",
+          "value": 0.6136,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "gradient_boosting",
+          "value": 0.6113,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "bagging",
+          "value": 0.6108,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "svm_rbf",
+          "value": 0.6093,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "cnn1d_torch",
+          "value": 0.6066,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "calibrated_svm",
+          "value": 0.5956,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "gaussian_nb",
+          "value": 0.5932,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "extra_trees",
+          "value": 0.591,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "sgd_log",
+          "value": 0.5857,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "knn",
+          "value": 0.5849,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "qda",
+          "value": 0.5706,
+          "failed": false,
+          "tied": false
+        }
+      ]
+    },
+    {
+      "bank_key": "gptoss_tomato_persisted",
+      "llm_model": "gpt-oss-120b",
+      "task": "tomato",
+      "n_features": 40,
+      "case": "tomato_infed_acc",
+      "metric": "accuracy",
+      "protocol": "in-fed (per-client 70/30)",
+      "bank_source": "research_loop.feature_banks bank 'tomato_persisted' (exp_005 metrics.json['llm_features'] -- the 40 strings actually committed (of a claimed 90))",
+      "artifact": "00_eda/figbench_gptoss_tomato_persisted.json",
+      "figure": "figures/llmfeat_gptoss_tomato_persisted_tomato_infed_acc.png",
+      "n_heads": 23,
+      "n_failed": 0,
+      "baseline": 0.539,
+      "n_heads_at_or_below_baseline": 0,
+      "best_head": "logistic_l1",
+      "best_value": 0.8582,
+      "best_head_tied": false,
+      "best_heads": [
+        "logistic_l1"
+      ],
+      "n_tied_at_best": 1,
+      "ties": [
+        {
+          "value": 0.8113,
+          "models": [
+            "adaboost",
+            "voting_soft"
+          ]
+        },
+        {
+          "value": 0.7844,
+          "models": [
+            "cnn1d_torch",
+            "knn"
+          ]
+        }
+      ],
+      "x_limit": 1.0,
+      "ranking": [
+        {
+          "model": "logistic_l1",
+          "value": 0.8582,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "plsda",
+          "value": 0.8511,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "logistic_l2",
+          "value": 0.8496,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "sgd_log",
+          "value": 0.8482,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "lda",
+          "value": 0.8454,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "calibrated_svm",
+          "value": 0.844,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "ridge",
+          "value": 0.8426,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "svm_linear",
+          "value": 0.8411,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "passive_aggressive",
+          "value": 0.834,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "mlp_torch",
+          "value": 0.8326,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "svm_rbf",
+          "value": 0.8156,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "adaboost",
+          "value": 0.8113,
+          "failed": false,
+          "tied": true
+        },
+        {
+          "model": "voting_soft",
+          "value": 0.8113,
+          "failed": false,
+          "tied": true
+        },
+        {
+          "model": "hgb",
+          "value": 0.8028,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "extra_trees",
+          "value": 0.7872,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "cnn1d_torch",
+          "value": 0.7844,
+          "failed": false,
+          "tied": true
+        },
+        {
+          "model": "knn",
+          "value": 0.7844,
+          "failed": false,
+          "tied": true
+        },
+        {
+          "model": "gradient_boosting",
+          "value": 0.783,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "rf",
+          "value": 0.7787,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "bagging",
+          "value": 0.7759,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "nearest_centroid",
+          "value": 0.7418,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "qda",
+          "value": 0.7333,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "gaussian_nb",
+          "value": 0.6596,
+          "failed": false,
+          "tied": false
+        }
+      ]
+    },
+    {
+      "bank_key": "gptoss_tomato_persisted",
+      "llm_model": "gpt-oss-120b",
+      "task": "tomato",
+      "n_features": 40,
+      "case": "tomato_loto_acc",
+      "metric": "accuracy",
+      "protocol": "cold-LOTO (leave-one-tray-out)",
+      "bank_source": "research_loop.feature_banks bank 'tomato_persisted' (exp_005 metrics.json['llm_features'] -- the 40 strings actually committed (of a claimed 90))",
+      "artifact": "00_eda/figbench_gptoss_tomato_persisted.json",
+      "figure": "figures/llmfeat_gptoss_tomato_persisted_tomato_loto_acc.png",
+      "n_heads": 23,
+      "n_failed": 0,
+      "baseline": 0.5867,
+      "n_heads_at_or_below_baseline": 3,
+      "best_head": "calibrated_svm",
+      "best_value": 0.7585,
+      "best_head_tied": false,
+      "best_heads": [
+        "calibrated_svm"
+      ],
+      "n_tied_at_best": 1,
+      "ties": [
+        {
+          "value": 0.6083,
+          "models": [
+            "bagging",
+            "rf"
+          ]
+        }
+      ],
+      "x_limit": 0.8604,
+      "ranking": [
+        {
+          "model": "calibrated_svm",
+          "value": 0.7585,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "ridge",
+          "value": 0.7202,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "lda",
+          "value": 0.7195,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "plsda",
+          "value": 0.7149,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "svm_linear",
+          "value": 0.7098,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "logistic_l2",
+          "value": 0.7016,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "logistic_l1",
+          "value": 0.6984,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "passive_aggressive",
+          "value": 0.6953,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "sgd_log",
+          "value": 0.6947,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "voting_soft",
+          "value": 0.693,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "mlp_torch",
+          "value": 0.672,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "svm_rbf",
+          "value": 0.6567,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "adaboost",
+          "value": 0.6487,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "gradient_boosting",
+          "value": 0.6277,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "cnn1d_torch",
+          "value": 0.6274,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "extra_trees",
+          "value": 0.6193,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "knn",
+          "value": 0.6131,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "hgb",
+          "value": 0.6114,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "bagging",
+          "value": 0.6083,
+          "failed": false,
+          "tied": true
+        },
+        {
+          "model": "rf",
+          "value": 0.6083,
+          "failed": false,
+          "tied": true
+        },
+        {
+          "model": "qda",
+          "value": 0.5721,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "nearest_centroid",
+          "value": 0.5406,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "gaussian_nb",
+          "value": 0.5147,
+          "failed": false,
+          "tied": false
+        }
+      ]
+    },
+    {
+      "bank_key": "gptoss_tomato_union",
+      "llm_model": "gpt-oss-120b",
+      "task": "tomato",
+      "n_features": 476,
+      "case": "tomato_infed_acc",
+      "metric": "accuracy",
+      "protocol": "in-fed (per-client 70/30)",
+      "bank_source": "research_loop.feature_banks bank 'tomato_union' (programs_from_ledger(exp_005 ledger.jsonl) -- union incl. over-emission and unevaluated offspring)",
+      "artifact": "00_eda/figbench_gptoss_tomato_union.json",
+      "figure": "figures/llmfeat_gptoss_tomato_union_tomato_infed_acc.png",
+      "n_heads": 23,
+      "n_failed": 1,
+      "baseline": 0.539,
+      "n_heads_at_or_below_baseline": 0,
+      "best_head": "calibrated_svm",
+      "best_value": 0.8851,
+      "best_head_tied": true,
+      "best_heads": [
+        "calibrated_svm",
+        "logistic_l1"
+      ],
+      "n_tied_at_best": 2,
+      "ties": [
+        {
+          "value": 0.8851,
+          "models": [
+            "calibrated_svm",
+            "logistic_l1"
+          ]
+        },
+        {
+          "value": 0.8823,
+          "models": [
+            "hgb",
+            "passive_aggressive"
+          ]
+        },
+        {
+          "value": 0.8539,
+          "models": [
+            "bagging",
+            "extra_trees"
+          ]
+        }
+      ],
+      "x_limit": 1.0,
+      "ranking": [
+        {
+          "model": "calibrated_svm",
+          "value": 0.8851,
+          "failed": false,
+          "tied": true
+        },
+        {
+          "model": "logistic_l1",
+          "value": 0.8851,
+          "failed": false,
+          "tied": true
+        },
+        {
+          "model": "adaboost",
+          "value": 0.8837,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "hgb",
+          "value": 0.8823,
+          "failed": false,
+          "tied": true
+        },
+        {
+          "model": "passive_aggressive",
+          "value": 0.8823,
+          "failed": false,
+          "tied": true
+        },
+        {
+          "model": "logistic_l2",
+          "value": 0.8809,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "plsda",
+          "value": 0.8766,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "mlp_torch",
+          "value": 0.8681,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "gradient_boosting",
+          "value": 0.8667,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "svm_linear",
+          "value": 0.8624,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "sgd_log",
+          "value": 0.861,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "rf",
+          "value": 0.8582,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "ridge",
+          "value": 0.8567,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "bagging",
+          "value": 0.8539,
+          "failed": false,
+          "tied": true
+        },
+        {
+          "model": "extra_trees",
+          "value": 0.8539,
+          "failed": false,
+          "tied": true
+        },
+        {
+          "model": "cnn1d_torch",
+          "value": 0.8525,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "svm_rbf",
+          "value": 0.8454,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "voting_soft",
+          "value": 0.8369,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "knn",
+          "value": 0.7872,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "nearest_centroid",
+          "value": 0.7277,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "lda",
+          "value": 0.705,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "gaussian_nb",
+          "value": 0.7021,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "qda",
+          "value": null,
+          "failed": true,
+          "tied": false
+        }
+      ]
+    },
+    {
+      "bank_key": "gptoss_tomato_union",
+      "llm_model": "gpt-oss-120b",
+      "task": "tomato",
+      "n_features": 476,
+      "case": "tomato_loto_acc",
+      "metric": "accuracy",
+      "protocol": "cold-LOTO (leave-one-tray-out)",
+      "bank_source": "research_loop.feature_banks bank 'tomato_union' (programs_from_ledger(exp_005 ledger.jsonl) -- union incl. over-emission and unevaluated offspring)",
+      "artifact": "00_eda/figbench_gptoss_tomato_union.json",
+      "figure": "figures/llmfeat_gptoss_tomato_union_tomato_loto_acc.png",
+      "n_heads": 23,
+      "n_failed": 1,
+      "baseline": 0.5867,
+      "n_heads_at_or_below_baseline": 1,
+      "best_head": "calibrated_svm",
+      "best_value": 0.8029,
+      "best_head_tied": false,
+      "best_heads": [
+        "calibrated_svm"
+      ],
+      "n_tied_at_best": 1,
+      "ties": [],
+      "x_limit": 0.8604,
+      "ranking": [
+        {
+          "model": "calibrated_svm",
+          "value": 0.8029,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "logistic_l1",
+          "value": 0.7448,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "logistic_l2",
+          "value": 0.744,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "plsda",
+          "value": 0.7428,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "mlp_torch",
+          "value": 0.7404,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "passive_aggressive",
+          "value": 0.7373,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "sgd_log",
+          "value": 0.7345,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "ridge",
+          "value": 0.7282,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "voting_soft",
+          "value": 0.7166,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "svm_rbf",
+          "value": 0.7081,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "svm_linear",
+          "value": 0.7048,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "gradient_boosting",
+          "value": 0.6964,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "cnn1d_torch",
+          "value": 0.6945,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "adaboost",
+          "value": 0.6905,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "hgb",
+          "value": 0.6766,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "bagging",
+          "value": 0.6723,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "rf",
+          "value": 0.6669,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "extra_trees",
+          "value": 0.6539,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "lda",
+          "value": 0.6415,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "knn",
+          "value": 0.6191,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "gaussian_nb",
+          "value": 0.5923,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "nearest_centroid",
+          "value": 0.5697,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "qda",
+          "value": null,
+          "failed": true,
+          "tied": false
+        }
+      ]
+    },
+    {
+      "bank_key": "llama_tomato_disc",
+      "llm_model": "llama-3.3-70b-instruct",
+      "task": "tomato",
+      "n_features": 15,
+      "case": "tomato_infed_acc",
+      "metric": "accuracy",
+      "protocol": "in-fed (per-client 70/30)",
+      "bank_source": "00_eda/discovery_llm.json",
+      "artifact": "00_eda/figbench_llama_tomato_disc.json",
+      "figure": "figures/llmfeat_llama_tomato_disc_tomato_infed_acc.png",
+      "n_heads": 23,
+      "n_failed": 0,
+      "baseline": 0.539,
+      "n_heads_at_or_below_baseline": 0,
+      "best_head": "svm_linear",
+      "best_value": 0.8326,
+      "best_head_tied": false,
+      "best_heads": [
+        "svm_linear"
+      ],
+      "n_tied_at_best": 1,
+      "ties": [
+        {
+          "value": 0.8184,
+          "models": [
+            "lda",
+            "ridge"
+          ]
+        },
+        {
+          "value": 0.8113,
+          "models": [
+            "adaboost",
+            "extra_trees",
+            "plsda"
+          ]
+        }
+      ],
+      "x_limit": 1.0,
+      "ranking": [
+        {
+          "model": "svm_linear",
+          "value": 0.8326,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "logistic_l2",
+          "value": 0.8284,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "calibrated_svm",
+          "value": 0.8213,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "lda",
+          "value": 0.8184,
+          "failed": false,
+          "tied": true
+        },
+        {
+          "model": "ridge",
+          "value": 0.8184,
+          "failed": false,
+          "tied": true
+        },
+        {
+          "model": "logistic_l1",
+          "value": 0.817,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "mlp_torch",
+          "value": 0.8128,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "adaboost",
+          "value": 0.8113,
+          "failed": false,
+          "tied": true
+        },
+        {
+          "model": "extra_trees",
+          "value": 0.8113,
+          "failed": false,
+          "tied": true
+        },
+        {
+          "model": "plsda",
+          "value": 0.8113,
+          "failed": false,
+          "tied": true
+        },
+        {
+          "model": "cnn1d_torch",
+          "value": 0.8099,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "svm_rbf",
+          "value": 0.8071,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "rf",
+          "value": 0.7957,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "voting_soft",
+          "value": 0.7929,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "knn",
+          "value": 0.7915,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "gradient_boosting",
+          "value": 0.7901,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "hgb",
+          "value": 0.7844,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "bagging",
+          "value": 0.7745,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "sgd_log",
+          "value": 0.756,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "passive_aggressive",
+          "value": 0.7546,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "nearest_centroid",
+          "value": 0.7504,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "gaussian_nb",
+          "value": 0.7333,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "qda",
+          "value": 0.6922,
+          "failed": false,
+          "tied": false
+        }
+      ]
+    },
+    {
+      "bank_key": "llama_tomato_disc",
+      "llm_model": "llama-3.3-70b-instruct",
+      "task": "tomato",
+      "n_features": 15,
+      "case": "tomato_loto_acc",
+      "metric": "accuracy",
+      "protocol": "cold-LOTO (leave-one-tray-out)",
+      "bank_source": "00_eda/discovery_llm.json",
+      "artifact": "00_eda/figbench_llama_tomato_disc.json",
+      "figure": "figures/llmfeat_llama_tomato_disc_tomato_loto_acc.png",
+      "n_heads": 23,
+      "n_failed": 0,
+      "baseline": 0.5867,
+      "n_heads_at_or_below_baseline": 0,
+      "best_head": "voting_soft",
+      "best_value": 0.7567,
+      "best_head_tied": false,
+      "best_heads": [
+        "voting_soft"
+      ],
+      "n_tied_at_best": 1,
+      "ties": [
+        {
+          "value": 0.7216,
+          "models": [
+            "lda",
+            "ridge"
+          ]
+        }
+      ],
+      "x_limit": 0.8604,
+      "ranking": [
+        {
+          "model": "voting_soft",
+          "value": 0.7567,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "nearest_centroid",
+          "value": 0.7421,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "plsda",
+          "value": 0.7329,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "gaussian_nb",
+          "value": 0.7259,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "logistic_l2",
+          "value": 0.7233,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "lda",
+          "value": 0.7216,
+          "failed": false,
+          "tied": true
+        },
+        {
+          "model": "ridge",
+          "value": 0.7216,
+          "failed": false,
+          "tied": true
+        },
+        {
+          "model": "calibrated_svm",
+          "value": 0.7176,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "logistic_l1",
+          "value": 0.7042,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "svm_linear",
+          "value": 0.7016,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "sgd_log",
+          "value": 0.6963,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "extra_trees",
+          "value": 0.6931,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "qda",
+          "value": 0.6888,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "adaboost",
+          "value": 0.6708,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "svm_rbf",
+          "value": 0.6668,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "knn",
+          "value": 0.6644,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "cnn1d_torch",
+          "value": 0.6612,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "rf",
+          "value": 0.659,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "mlp_torch",
+          "value": 0.6561,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "hgb",
+          "value": 0.6483,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "passive_aggressive",
+          "value": 0.6421,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "bagging",
+          "value": 0.6334,
+          "failed": false,
+          "tied": false
+        },
+        {
+          "model": "gradient_boosting",
+          "value": 0.6271,
+          "failed": false,
+          "tied": false
+        }
+      ]
+    }
+  ]
+}

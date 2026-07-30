@@ -14,15 +14,15 @@
   "rows": [
     {
       "model": "logistic_l1",
-      "cold_acc": 0.7996,
-      "cold_acc_std": 0.0009,
-      "cold_auc": 0.8619,
-      "cold_auc_std": 0.0011,
-      "infed_acc": 0.9092,
+      "cold_acc": 0.8005,
+      "cold_acc_std": 0.0032,
+      "cold_auc": 0.8614,
+      "cold_auc_std": 0.0019,
+      "infed_acc": 0.9064,
       "infed_acc_std": 0.0113,
-      "infed_auc": 0.9534,
-      "infed_auc_std": 0.0104,
-      "sec": 1.9
+      "infed_auc": 0.9541,
+      "infed_auc_std": 0.0094,
+      "sec": 0.5
     },
     {
       "model": "plsda",

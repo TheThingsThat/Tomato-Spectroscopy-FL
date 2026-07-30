@@ -1,0 +1,74 @@
+\section{Results}
+\label{sec:results}
+
+\input{tables/table1_leaderboard}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig1_paired.pdf}
+\caption{Every paired contrast of the bank against the 12 comparators, under both
+protocols, ordered by mean paired difference in AUC. A grey dot gives one week fold
+or one seed. A square gives the mean and a bar gives the 95 percent interval. A
+filled square marks an interval that excludes zero. Rows above the dashed line at
+zero are wins, rows crossing it are ties, and rows below it are losses.}
+\label{fig:contrasts}
+\end{figure}
+
+The full grid pairs 13 representations with 23 classification heads under both
+protocols. Six runs fail, so 293 remain. Table~\ref{tab:leaderboard} reports the
+best deterministic head per representation and per protocol, so 13 rows summarize
+the 293 runs. The bank reaches 0.7671 AUC under cold transfer and 0.7498 within
+session at 89 features, which ranks 9 of 293 and 6 of 293.
+
+Twelve comparators face the bank under each protocol, and every contrast subtracts
+the comparator from the bank. The bank scores above 10 of the 12 under each
+protocol. Unrounded scores drive each difference, so one can depart from
+Table~\ref{tab:leaderboard} by 0.0001. Resolution bounds every reading below. This
+paper computes the minimum detectable effect at a two-sided level of 0.05 and
+80 percent power. It runs from 0.0241 to 0.0770 AUC over the 8 fixed week folds.
+Over the 5 seeds it runs from 0.0275 to 0.0764. The Wilcoxon signed rank test at
+5 seeds cannot return a value below 0.0625 for any data.
+
+\subsection{Wins}
+
+Fig.~\ref{fig:contrasts} plots every contrast. Five intervals exclude zero under
+cold transfer, and five exclude zero within session. Four comparators appear in
+both sets. They are the raw spectrum, the literature index set, the wavelet basis,
+and continuum removal. The B-spline basis joins them under cold transfer, and the
+Savitzky-Golay second derivative joins them within session. Those margins run from
+0.0368 to 0.0868 AUC, at paired $t$ values from 0.0010 to 0.0365.
+
+The two comparators the abstract names carry the tightest intervals. Against the
+B-spline basis under cold transfer the bank gains 0.0471, on an interval from 0.0205
+to 0.0737. It wins 7 of the 8 folds. Against the literature index set it gains
+0.0775 and 0.0868, and it wins all 8 folds and all 5 seeds. The B-spline contrast
+within session gains 0.0539 at $p = 0.0569$, on an interval reaching $-0.0025$.
+
+\subsection{Ties}
+
+Three comparators sit inside the resolution of the design. Against scatter
+correction the difference is $-0.0054$ AUC under cold transfer and 0.0100 within
+session. Against window means and slopes it is $-0.0044$ and 0.0099. Against the
+Savitzky-Golay first derivative it is 0.0092 and 0.0060. All six intervals contain
+zero, the widest running from $-0.0314$ to 0.0514, and the six $t$ test $p$ values
+run from 0.3217 to 0.7941. Every one of those six differences falls below the
+smallest effect 8 folds or 5 seeds can detect. This design therefore does not
+separate the bank from these three operators in either direction. Counting every
+comparator, 6 of the 12 intervals contain zero under cold transfer and 7 contain
+zero within session.
+
+\subsection{Losses}
+
+Two representations score above the bank on both protocols. Under cold transfer
+the bank loses 0.0194 AUC to pairwise enumeration, on an interval from $-0.0369$ to
+$-0.0020$. That interval excludes zero at $p = 0.0336$. The bank loses 0.0128 to
+the tiled grammar bank at
+$p = 0.3118$, on an interval from $-0.0405$ to 0.0150. Within session the two gaps
+are 0.0169 and 0.0079, and both intervals contain zero.
+
+Both representations enumerate the band-math grammar exhaustively rather than
+select from it. Pairwise enumeration carries 2460 features and the tiled grammar
+bank carries 576, against 89 for the bank. Neither returns a small set a reader can
+inspect. They stand here as upper bounds on what the grammar reaches when nothing
+is selected. Every one of those four margins falls below the resolution of the
+design, so 89 selected features reach both bounds within what this study measures.

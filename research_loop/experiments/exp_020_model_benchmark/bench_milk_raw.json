@@ -125,12 +125,12 @@
       "cold_acc": 0.7943,
       "cold_acc_std": 0.0,
       "cold_auc": 0.6451,
-      "cold_auc_std": 0.0001,
+      "cold_auc_std": 0.0,
       "infed_acc": 0.7984,
       "infed_acc_std": 0.0,
-      "infed_auc": 0.6124,
-      "infed_auc_std": 0.0378,
-      "sec": 4.7
+      "infed_auc": 0.6122,
+      "infed_auc_std": 0.0376,
+      "sec": 6.7
     },
     {
       "model": "cnn1d_torch",

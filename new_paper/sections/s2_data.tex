@@ -1,0 +1,47 @@
+\section{Data and Protocols}
+\label{sec:data}
+
+\subsection{Data and Metric}
+
+This paper uses a public dataset of milk near infrared transmittance
+spectra~\cite{diazolivares2023milk}. The dataset holds 1224 samples taken from
+41 cows across 8 weekly sampling sessions. Each sample carries 256
+transmittance channels that span 960 to 1690 nanometers. A sample counts as
+positive when its somatic cell count passes 200,000 cells per milliliter, the
+standard subclinical mastitis threshold~\cite{rodriguez2025mastitis}. The
+positive rate over the full dataset is 0.2026.
+
+This paper reports the area under the receiver operating characteristic curve
+(AUC), and every representation score below is an AUC. Accuracy misleads at this
+positive rate. A predictor that calls every sample healthy reaches 0.7974
+accuracy and 0.5 AUC, and it finds no positive case at all.
+
+\subsection{Two Protocols}
+
+The data give 8 weekly sampling sessions that hold 59 to 316 samples each. All 8
+sessions carry both classes. Two protocols score every representation over those
+same 8 sessions, and they answer different questions.
+
+The within session protocol holds out 30 percent of each label class inside each
+session. One model fits on the pooled remainder and scores on the pooled held out
+rows. Each seed redraws that split, so the replication unit is 5 seeds. This
+protocol measures fit inside the observed sessions.
+
+The cold transfer protocol holds out one whole session and trains on the other
+7. The reported score averages the 8 held out sessions, so the replication unit
+is 8 week folds. The sessions differ in size, and this average weights each
+session equally. The folds are fixed and every reported head carries no random
+state, so the seed standard deviation is exactly 0. This protocol measures
+transfer to a session the model never saw.
+
+\subsection{Session Structure}
+
+A week makes a good grouping unit because sessions differ in instrument
+recalibration, ambient conditions, feed, and lactation stage. Those differences
+leave the sessions genuinely non-identical, and the positive rate rises from 0.171
+in the first session to 0.272 in the last. Grouping by animal
+instead would leave 14 of 41 groups with a single class and unable to fit a
+local model. Those 14 groups cover 445 of the 1224 rows. Binning whole cows into
+8 groups removes that problem, so this argument rules out one cow per group and
+not every cow-based design. Results therefore describe transfer across sessions
+within one herd. They do not describe transfer to unseen animals.

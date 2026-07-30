@@ -1,0 +1,61 @@
+%% main.tex -- IEEE MIT URTC 2026 submission. Preamble and structure only.
+%% No prose and no numbers live in this file. Every sentence is in sections/, every
+%% table is a generated fragment in tables/, and the figure is a vector PDF in figures/.
+%%
+%% BUILD
+%%   make            -- full latex + bibtex + latex + latex cycle, then a page-count check
+%%   make pdf        -- same, without the page-count check
+%% The 2025 submission was built with tectonic (old_paper/paper/BUILD.md). The Makefile
+%% next to this file defaults to tectonic. Run `make ENGINE=latex` for pdflatex + bibtex.
+%%
+%% PREAMBLE PROVENANCE
+%%   Carried over from old_paper/paper/main.tex, which shipped: newtxtext + newtxmath give
+%%   real Times, and that is what makes \textbf render in the title and abstract, where the
+%%   Computer Modern fallback dropped bold. Four `TU/ptm ... undefined' font-shape warnings
+%%   still appear. They come from IEEEtran probing its default Times at class-load time,
+%%   before newtxtext is read, and they do not affect the typeset output.
+%%   Dropped from that preamble: algorithm, algpseudocode and booktabs. This paper carries
+%%   no pseudocode float, and both generated tables rule with \hline.
+
+\documentclass[conference]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{balance}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+
+\begin{document}
+
+%% TITLE. "Federated" was removed on 2026-07-29. Both protocols fit ONE pooled head across all
+%% clients (sweep.py:310), so no federated algorithm runs anywhere in this paper. Keeping the word
+%% in the title invited a comparison the paper would lose. The one genuinely federated property --
+%% the generator needs no data access and no communication round -- is stated in Sec. II instead.
+\title{\textbf{{LLM}-Proposed Band-Math Features for Milk {NIR} Mastitis Screening Under Session
+Shift}}
+
+\input{authors}
+
+\maketitle
+
+\input{sections/abstract}
+\input{sections/s1_introduction}
+\input{sections/s2_data}
+\input{sections/s3_method}
+\input{sections/s4_setup}
+\input{sections/s5_results}
+\input{sections/s6_controls}
+\input{sections/s7_discussion}
+\input{sections/s8_conclusion}
+
+\balance
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}
