@@ -1,0 +1,68 @@
+{
+  "classifier": "llm_icl_fewshot",
+  "family": "NVIDIA-Nemotron",
+  "cold_acc": 0.5625,
+  "cold_auc": 0.6126,
+  "infed_acc": null,
+  "infed_auc": null,
+  "n_classified": 64,
+  "llm_calls": 4,
+  "model": "nemotron-3-super-120b-a12b",
+  "seed": 1,
+  "reasoning_model": true,
+  "k_feats": 10,
+  "k_shot": 10,
+  "n_per_fold": 16,
+  "n_asked": 64,
+  "n_parsed": 48,
+  "n_fallback": 16,
+  "parse_rate": 0.75,
+  "n_api_errors": 1,
+  "folds": [
+    {
+      "client": "Tray1",
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 1.000\nQ1: 0.135\nQ2: 1.000\nQ3: 0.880\nQ4: 0.073\nQ5: 0.408\nQ6: 0.117\nQ7: 0.999\nQ8: 0.990\nQ9: 0.001\nQ10: 1.000\nQ11: 0.828\nQ12: 1.000\nQ13: 0.003\nQ14: 0.156\nQ15: 0.848"
+    },
+    {
+      "client": "Tray3",
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.999801\nQ1: 0.736800\nQ2: 0.005550\nQ3: 0.056200\nQ4: 0.999708\nQ5: 0.999997\nQ6: 0.989400\nQ7: 0.287000\nQ8: 0.999950\nQ9: 0.040000\nQ10: 0.999885\nQ11: 0.223000\nQ12: 0.999701\nQ13: 0.999167\nQ14: 0.9999996\nQ15: 0.983200"
+    },
+    {
+      "client": "Tray4",
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 1\nQ1: 0\nQ2: 1\nQ3: 0\nQ4: 0\nQ5: 0\nQ6: 0\nQ7: 0\nQ8: 0\nQ9: 0\nQ10: 0\nQ11: 1\nQ12: 0\nQ13: 0\nQ14: 0\nQ15: 1"
+    },
+    {
+      "client": "Tray5",
+      "n_asked": 16,
+      "n_parsed": 0,
+      "parse_rate": 0.0,
+      "api_error": "RuntimeError: NaviGator request failed after 6 retries: empty content with finish_reason='length' (reasoning likely consumed max_tokens=20000)",
+      "reply_head": ""
+    }
+  ],
+  "paired_head": "logistic_l2",
+  "paired_head_acc": 0.75,
+  "paired_head_auc": 0.8115,
+  "paired_delta_acc": -0.1875,
+  "mcnemar_b_llm_only_right": 2,
+  "mcnemar_c_head_only_right": 14,
+  "mcnemar_p": 0.004181,
+  "bank": "tomato_union",
+  "bank_task": "tomato",
+  "bank_size": 476,
+  "bank_hash": "3d494b60351541e1",
+  "bank_provenance": "programs_from_ledger(exp_005 ledger.jsonl) -- union incl. over-emission and unevaluated offspring",
+  "size_b": 120
+}

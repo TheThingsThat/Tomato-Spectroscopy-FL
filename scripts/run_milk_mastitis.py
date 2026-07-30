@@ -18,8 +18,8 @@ from sklearn.preprocessing import StandardScaler
 
 from tomato_fl.bspline_features import compute_bspline_matrix
 from tomato_fl.domain import MilkNIRDomain
+from tomato_fl.paths import MILK_CSV as CSV
 
-CSV = r"C:/Users/ziyou.tian/Desktop/Milk Near Infared Data/data_table.csv"
 
 
 def logistic_auc(Ftr, ytr, Fte, yte):

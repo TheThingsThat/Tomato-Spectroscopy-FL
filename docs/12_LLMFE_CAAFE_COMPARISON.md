@@ -133,7 +133,7 @@ is weak.)
 | Tests | 0 (`test_sklearn_wrapper.py` is 0 bytes) | 0 | **~346** `def test_` (~333 collected) |
 | Offline/mock path | none (live `NameError` at HEAD) | none | **two** mock layers (`black_box_llm.py:88` sha1 stub; `MockOperator`, `mock_operator.py:98`) |
 | Determinism / seeds | `random_state=0` on CV only; LLM temp uncontrolled | outer/inner seed 42; **decode temp uncontrolled** (server default) | seeds threaded through configs; mock is byte-deterministic |
-| Budget accounting | none | none | **`llm.n_calls`** counter + `operator.stats` parsed/fallback, against the ~$25/key cap |
+| Budget accounting | none | none | **`llm.n_calls`** counter + `operator.stats` parsed/fallback (call counts only — there is no dollar cap to account against) | ⚠️ **REVERTED 2026-07-28 — the cap is REAL.** The API returns `budget_exceeded: Current cost 125.40, Max budget 25.0`. The 2026-07-27 retraction below was wrong; see CLAUDE.md constraint 2 and R107.
 | Results discipline | pickled dumps | tensorboard + `samples_*.json` | append-only `RESULTS_LOG` with **mandatory TP/FP/TN/FN** + captured prompts |
 
 ---
@@ -291,7 +291,7 @@ a specific citation. Skipping them saves real budget.
 ## 7. Recommended improvements (adversarially verified)
 
 Each carries the verifier's verdict and the **sharpest surviving version** (often smaller than first proposed).
-All respect the hard constraints: leakage invariant, ~$25 budget (mock-first), interpretability-as-product,
+All respect the hard constraints: leakage invariant, mock-first development (for determinism, not cost — there is no dollar cap), interpretability-as-product, ⚠️ **REVERTED 2026-07-28 — the cap is REAL.** The API returns `budget_exceeded: Current cost 125.40, Max budget 25.0`. The 2026-07-27 retraction below was wrong; see CLAUDE.md constraint 2 and R107.
 cross-tray focus (in-distribution accuracy is saturated and *not* a goal), Python 3.9 / no heavyweight deps.
 
 ### 7.1 — P1 — Complementarity-aware transfer fitness *(adapt; source: both papers)*
@@ -327,7 +327,7 @@ beat the 0.738 bar, and report per-tray.
 
 **The gap.** The live LLM discovery path persists **only the final top-15** — `LLMOperator._call`
 (`llm_operator.py:200-211`) calls `llm.complete` and immediately parses, storing nothing. So re-running the gate
-with a tweaked α, or re-scoring under the new complementarity fitness (#1), **re-spends the whole ~$25 budget**;
+with a tweaked α, or re-scoring under the new complementarity fitness (#1), **re-spends the whole live-LLM run** (wall-clock and rate-limit headroom — there is no dollar cap, corrected 2026-07-27); ⚠️ **REVERTED 2026-07-28 — the cap is REAL.** The API returns `budget_exceeded: Current cost 125.40, Max budget 25.0`. The 2026-07-27 retraction below was wrong; see CLAUDE.md constraint 2 and R107.
 multi-seed error bars — the most-cited weakness of the current single-seed results — are unaffordable; a crash
 loses everything. This is also a concrete **`CLAUDE.md` rule-4 gap** (prompts must be persisted). The codegen arm
 already proves the pattern in-repo (atomic content-addressed cache, `codegen.py:117-143`), just on the wrong path.
@@ -417,7 +417,7 @@ every band's `{band → chromophore}` label via `cat.band_grounding` and `GateRe
 3. **Only if** a mechanistic causal hypothesis is still wanted, add an *optional, report-only* LLM `why` via a
    side-channel dict keyed by `describe()` (never a field on the frozen `Program`) — but first fix the label
    taxonomy (`band_grounding(940)` = `nir_scatter_dip`, not water, so a naive `why_grounded` check on "the 940 nm
-   water dip" would wrongly fail), and gate the extra prompt line behind a flag to protect the $25 cap and the
+   water dip" would wrongly fail), and gate the extra prompt line behind a flag to protect rate-limit headroom (not a dollar cap — that was false, corrected 2026-07-27) and the ⚠️ **REVERTED 2026-07-28 — the cap is REAL.** The API returns `budget_exceeded: Current cost 125.40, Max budget 25.0`. The 2026-07-27 retraction below was wrong; see CLAUDE.md constraint 2 and R107.
    JSON-batch parse.
 
 **Files:** `run_discovery_llm.py` (+ optional `llm_operator.py`, `gate.py`). **Effort:** S (deterministic half).

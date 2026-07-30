@@ -1,0 +1,219 @@
+{
+  "classifier": "llm_icl_infed",
+  "family": "LLM",
+  "protocol": "in-fed (per-client 70/30)",
+  "infed_acc": 0.5858,
+  "infed_auc": 0.673,
+  "cold_acc": null,
+  "cold_auc": null,
+  "model": "gpt-oss-120b",
+  "seed": 0,
+  "reasoning_model": true,
+  "k_feats": 10,
+  "k_shot": 10,
+  "batch": 16,
+  "n_classified": 367,
+  "n_test_total": 367,
+  "n_asked": 367,
+  "n_parsed": 367,
+  "n_fallback": 0,
+  "parse_rate": 1.0,
+  "n_api_errors": 0,
+  "llm_calls": 23,
+  "majority_baseline": 0.7984,
+  "batches": [
+    {
+      "batch": 0,
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.831\nQ1: 0.755\nQ2: 0.129\nQ3: 0.089\nQ4: 0.031\nQ5: 0.217\nQ6: 0.531\nQ7: 0.143\nQ8: 0.612\nQ9: 0.928\nQ10: 0.214\nQ11: 0.271\nQ12: 0.592\nQ13: 0.064\nQ14: 0.918\nQ15: 0.105"
+    },
+    {
+      "batch": 1,
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.574\nQ1: 0.724\nQ2: 0.283\nQ3: 0.643\nQ4: 0.478\nQ5: 0.879\nQ6: 0.685\nQ7: 0.255\nQ8: 0.823\nQ9: 0.901\nQ10: 0.560\nQ11: 0.385\nQ12: 0.237\nQ13: 0.592\nQ14: 0.358\nQ15: 0.573"
+    },
+    {
+      "batch": 2,
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.129\nQ1: 0.109\nQ2: 0.581\nQ3: 0.001\nQ4: 0.003\nQ5: 0.939\nQ6: 0.000\nQ7: 0.000\nQ8: 0.453\nQ9: 0.388\nQ10: 0.949\nQ11: 0.203\nQ12: 0.124\nQ13: 0.000\nQ14: 0.989\nQ15: 0.008"
+    },
+    {
+      "batch": 3,
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.96  \nQ1: 0.04  \nQ2: 0.22  \nQ3: 0.97  \nQ4: 0.97  \nQ5: 0.05  \nQ6: 0.07  \nQ7: 0.90  \nQ8: 0.99  \nQ9: 0.30  \nQ10: 0.08  \nQ11: 0.10  \nQ12: 0.58  \nQ13: 0.07  \nQ14: 0.20  \nQ15: 0.96"
+    },
+    {
+      "batch": 4,
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.34\nQ1: 0.27\nQ2: 0.19\nQ3: 0.82\nQ4: 0.81\nQ5: 0.63\nQ6: 0.30\nQ7: 0.21\nQ8: 0.73\nQ9: 0.18\nQ10: 0.24\nQ11: 0.22\nQ12: 0.23\nQ13: 0.81\nQ14: 0.20\nQ15: 0.21"
+    },
+    {
+      "batch": 5,
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.12  \nQ1: 0.70  \nQ2: 0.30  \nQ3: 0.93  \nQ4: 0.78  \nQ5: 0.76  \nQ6: 0.17  \nQ7: 0.23  \nQ8: 0.48  \nQ9: 0.70  \nQ10: 0.44  \nQ11: 0.70  \nQ12: 0.49  \nQ13: 0.51  \nQ14: 0.74  \nQ15: 0.72"
+    },
+    {
+      "batch": 6,
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.90\nQ1: 0.31\nQ2: 0.00\nQ3: 0.01\nQ4: 0.05\nQ5: 0.00\nQ6: 0.00\nQ7: 0.93\nQ8: 0.97\nQ9: 0.29\nQ10: 0.09\nQ11: 0.01\nQ12: 0.84\nQ13: 0.01\nQ14: 0.96\nQ15: 0.09"
+    },
+    {
+      "batch": 7,
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.050  \nQ1: 0.021  \nQ2: 0.993  \nQ3: 0.000  \nQ4: 0.996  \nQ5: 0.656  \nQ6: 0.971  \nQ7: 0.025  \nQ8: 0.916  \nQ9: 0.174  \nQ10: 0.000  \nQ11: 0.881  \nQ12: 0.011  \nQ13: 0.007  \nQ14: 0.087  \nQ15: 0.000"
+    },
+    {
+      "batch": 8,
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.20\nQ1: 0.96\nQ2: 0.97\nQ3: 0.85\nQ4: 0.95\nQ5: 0.98\nQ6: 0.93\nQ7: 0.94\nQ8: 0.90\nQ9: 0.97\nQ10: 0.60\nQ11: 0.85\nQ12: 0.80\nQ13: 0.99\nQ14: 0.95\nQ15: 0.80"
+    },
+    {
+      "batch": 9,
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.50  \nQ1: 0.32  \nQ2: 0.998  \nQ3: 0.00  \nQ4: 0.71  \nQ5: 0.83  \nQ6: 0.00  \nQ7: 0.15  \nQ8: 0.60  \nQ9: 0.07  \nQ10: 0.00  \nQ11: 0.00  \nQ12: 0.01  \nQ13: 0.06  \nQ14: 0.00  \nQ15: 0.08"
+    },
+    {
+      "batch": 10,
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.00\nQ1: 0.35\nQ2: 0.99\nQ3: 0.00\nQ4: 0.00\nQ5: 0.02\nQ6: 1.00\nQ7: 0.05\nQ8: 0.00\nQ9: 0.99\nQ10: 0.00\nQ11: 0.01\nQ12: 1.00\nQ13: 0.98\nQ14: 0.00\nQ15: 0.97"
+    },
+    {
+      "batch": 11,
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.30\nQ1: 0.20\nQ2: 0.25\nQ3: 0.80\nQ4: 0.95\nQ5: 0.85\nQ6: 0.80\nQ7: 0.20\nQ8: 0.90\nQ9: 0.70\nQ10: 0.20\nQ11: 0.75\nQ12: 0.20\nQ13: 0.90\nQ14: 0.20\nQ15: 0.40"
+    },
+    {
+      "batch": 12,
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.90\nQ1: 0.85\nQ2: 0.90\nQ3: 0.98\nQ4: 0.90\nQ5: 0.60\nQ6: 0.40\nQ7: 0.35\nQ8: 0.70\nQ9: 0.95\nQ10: 0.98\nQ11: 0.97\nQ12: 0.85\nQ13: 0.40\nQ14: 0.20\nQ15: 0.96"
+    },
+    {
+      "batch": 13,
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.051  \nQ1: 0.999999  \nQ2: 0.713  \nQ3: 0.00008  \nQ4: 0.422  \nQ5: 0.887  \nQ6: 0.013  \nQ7: 0.014  \nQ8: 0.99995  \nQ9: 0.000001  \nQ10: 0.994  \nQ11: 0.00058  \nQ12: 0.137  \nQ13: 0.109  \nQ14: 0.118  \nQ15: 0.00012"
+    },
+    {
+      "batch": 14,
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.92\nQ1: 0.12\nQ2: 0.86\nQ3: 0.20\nQ4: 0.90\nQ5: 0.95\nQ6: 0.70\nQ7: 0.18\nQ8: 0.96\nQ9: 0.22\nQ10: 0.78\nQ11: 0.84\nQ12: 0.91\nQ13: 0.10\nQ14: 0.75\nQ15: 0.80"
+    },
+    {
+      "batch": 15,
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.10\nQ1: 0.85\nQ2: 0.90\nQ3: 0.40\nQ4: 0.50\nQ5: 0.15\nQ6: 0.10\nQ7: 0.95\nQ8: 0.70\nQ9: 0.90\nQ10: 0.20\nQ11: 0.95\nQ12: 0.25\nQ13: 0.15\nQ14: 0.10\nQ15: 0.95"
+    },
+    {
+      "batch": 16,
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.76\nQ1: 1.00\nQ2: 0.00\nQ3: 0.02\nQ4: 0.00\nQ5: 0.00\nQ6: 0.87\nQ7: 0.36\nQ8: 0.00\nQ9: 0.98\nQ10: 0.02\nQ11: 0.00\nQ12: 0.00\nQ13: 0.04\nQ14: 0.02\nQ15: 0.90"
+    },
+    {
+      "batch": 17,
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.95  \nQ1: 0.10  \nQ2: 0.05  \nQ3: 0.60  \nQ4: 0.70  \nQ5: 0.05  \nQ6: 0.85  \nQ7: 0.10  \nQ8: 0.02  \nQ9: 0.80  \nQ10: 0.30  \nQ11: 0.20  \nQ12: 0.10  \nQ13: 0.25  \nQ14: 0.35  \nQ15: 0.05"
+    },
+    {
+      "batch": 18,
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.678  \nQ1: 0.681  \nQ2: 0.698  \nQ3: 0.645  \nQ4: 0.588  \nQ5: 0.753  \nQ6: 0.843  \nQ7: 0.083  \nQ8: 0.763  \nQ9: 0.733  \nQ10: 0.167  \nQ11: 0.744  \nQ12: 0.789  \nQ13: 0.637  \nQ14: 0.084  \nQ15: 0.347"
+    },
+    {
+      "batch": 19,
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.487  \nQ1: 0.495  \nQ2: 0.114  \nQ3: 0.516  \nQ4: 0.779  \nQ5: 0.751  \nQ6: 0.310  \nQ7: 0.844  \nQ8: 0.878  \nQ9: 0.058  \nQ10: 0.630  \nQ11: 0.204  \nQ12: 0.417  \nQ13: 0.353  \nQ14: 0.797  \nQ15: 0.565"
+    },
+    {
+      "batch": 20,
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.779  \nQ1: 0.031  \nQ2: 0.000  \nQ3: 0.915  \nQ4: 0.167  \nQ5: 0.010  \nQ6: 0.997  \nQ7: 0.436  \nQ8: 0.645  \nQ9: 0.264  \nQ10: 0.977  \nQ11: 0.041  \nQ12: 0.613  \nQ13: 0.975  \nQ14: 0.004  \nQ15: 0.751"
+    },
+    {
+      "batch": 21,
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.10\nQ1: 0.10\nQ2: 0.85\nQ3: 0.85\nQ4: 0.95\nQ5: 0.85\nQ6: 0.80\nQ7: 0.10\nQ8: 0.95\nQ9: 0.95\nQ10: 0.10\nQ11: 0.95\nQ12: 0.95\nQ13: 0.10\nQ14: 0.95\nQ15: 0.95"
+    },
+    {
+      "batch": 22,
+      "n_asked": 15,
+      "n_parsed": 15,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.087\nQ1: 0.887\nQ2: 0.000\nQ3: 0.532\nQ4: 0.476\nQ5: 0.730\nQ6: 0.050\nQ7: 0.999\nQ8: 0.931\nQ9: 0.997\nQ10: 0.024\nQ11: 0.999\nQ12: 0.941\nQ13: 0.782\nQ14: 0.887"
+    }
+  ],
+  "paired_head": "logistic_l2",
+  "paired_head_acc": 0.812,
+  "paired_head_auc": 0.6708,
+  "paired_delta_acc": -0.2262,
+  "bank": "milk_bank",
+  "bank_task": "milk",
+  "bank_size": 89,
+  "bank_hash": "e420795d852a8a51",
+  "bank_provenance": "exp_003 metrics.json['llm_features'] -- 89 strings, seed 9"
+}

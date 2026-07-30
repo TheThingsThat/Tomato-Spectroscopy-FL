@@ -10,7 +10,7 @@
 - (referenced, not owned here) `tomato_fl/domain.py`, `tomato_fl/agent/contracts.py` — the `DataDomain` wrappers and the `RowIndependent` gate that enforce the `_core_matrix` invariant.
 
 **Read this when:**
-- You are about to write a file, run the LLM, or add a featurizer/domain (steps that can silently break leakage or spend the budget cap).
+- You are about to write a file, run the LLM, or add a featurizer/domain (steps that can silently break leakage).
 - A cold-LOTO number looks "broken" on Tray1 and you are tempted to fix it.
 - You are citing a logged result (some are stale/unbacked — check §17 audit first).
 - You are wiring a new experiment's output (prompts/demos and confusion metrics are mandatory).
@@ -132,9 +132,16 @@ This subsystem is not a component you call — it is the set of guardrails every
 
 Each rule below is stated as **rule → why → how to comply**.
 
+0. **⚠️ THE VENDORED SDAAP CORPUS IS ABSENT ON THIS MACHINE.** → `tomato_fl/sdaap/data/*.csv` and `*.xlsx` are **gitignored** (third-party data, re-fetchable), so they did not survive the zip-export migration. `corpus.load_corpus()` raises `FileNotFoundError` and takes ~18 files with it, including `run_sdaap_bootstrap`, `run_ab_multiseed`, `run_feature_source_ab`, `run_rulefit`, `run_showwork_eval`, `milk_index_proposer` and `discovery/canonicalize`. Discovered 2026-07-28 when B9 died on it. → **Two ways round it.** (a) Re-vendor: `python scripts/fetch_sdaap.py` (downloads the 4461-paper labelled corpus from the SDAAP GitHub repo — an external fetch, so decide deliberately). (b) Use a CACHED bank and skip retrieval: `00_eda/milk_sdaap_bank.json` holds pre-retrieved `Fat` and `SCC` feature sets, which is why `run_milk_discovery.py ... sdaap` works while `... sdaap fresh` does not. Prefer (b) when the experiment does not need fresh retrieval.
+
+
 1. **`/Users/timtian/Desktop/Projects/Data` is DATA-ONLY.** → It is the source of truth for the raw CSVs; a stray write corrupts every downstream number and there is no VCS there. → READ its CSVs (via `load_dataset`) only. All code, docs, and outputs go under this repo. `DEFAULT_DATA_DIR` (`data_spectra.py:38`) re-exports it from `tomato_fl/paths.py` — the single source of truth, env-overridable via `TOMATO_DATA_ROOT`/`TOMATO_DATA_DIR`/`MILK_CSV`. Never hardcode a data path, and never add a write path keyed to it. Note both datasets now share this one folder, so tomato globs must be `Tray*.csv`.
 
-2. **NaviGator has a HARD ~$25 per-key budget cap, SEPARATE from TPM/RPM.** → gpt-oss reasoning burns it fast; it was hit once (memory: `navigator-budget-cap`). → Default to the mock (`mock=True` / `black_box_llm` stub) for all development; the mock is zero-API and deterministic. Use the real API only for bounded, final, logged runs. Do NOT trigger live LLM calls while "just testing" plumbing. (This documentation task itself makes no LLM calls.)
+2. **⚠️ NaviGator HAS a hard ~$25 per-key budget cap — CONFIRMED BY THE API, and EXCEEDED.** → **MEASURED 2026-07-28: `{"error":{"message":"Budget has been exceeded! Current cost: 125.40, Max budget: 25.0","type":"budget_exceeded"}}` — the cap is REAL and is currently 5x exceeded, so calls are being REJECTED.** → The cap was documented for a long time, retracted as false on 2026-07-27, and then proven real on
+   2026-07-28 when live runs began returning `budget_exceeded`. **Read the response BODY of any HTTP
+   400 before calling it flakiness** — every 400 in the A3/A5/A6/B8/B9 runs was a budget rejection
+   misread as proxy noise, which silently degraded results and wasted most of a session. Default to
+   the mock; treat 400 as budget-exhausted. TPM/RPM limits are separate. See R107.
 
 3. **`LUMIR-repro` is an UNLICENSED clone in a SEPARATE folder.** → It has no license; committing or copying it into this repo is a redistribution violation. → Never read from, copy, or reproduce its code here. When a file in THIS repo mentions LUMIR (e.g. `Custom28Domain` reconstructs a 28-D vector "natively", `domain.py:260`), describe only what THIS repo does; the reconstruction is native (`features.compute_feature_matrix` + two ported closed forms), not copied.
 
@@ -166,7 +173,7 @@ Verified against the code and the §17 audit (2026-07-17). Cite these when decid
 
 - **`conformal.py::federated_calibrate` is dead code in the pipeline (`RESULTS_LOG.md:681`, and R54 line 446: "`federated_calibrate` unit-tested-only, never run").** It is coded and unit-tested but NEVER run — `run_conformal.py` pools the calibration fold. Reported conformal numbers use the pooled path; don't cite `federated_calibrate` as exercised.
 
-- **Stale draft claims captured in §11 (`RESULTS_LOG.md:676-681`), drafts intentionally NOT edited:** (a) `paper/intro_methods_draft.md` H1 "SDAAP 0.766 vs 0.773 (recovers hand-picked)" predates the R27 parse fix — corrected: static-PRI BEATS SDAAP on tomato (in-fed 0.812 vs 0.676; cold 0.749 vs 0.520); SDAAP helps only on milk fat (R44). (b) `paper/DRAFT_conformal_hybrid_section.md` §6 conformal numbers are stale R24-protocol; standardize on `conformal_full.json` (R54). (c) `Report 7-13.md` still asserts the stale few-label 0.785 — corrected figure is R52 (`local_logit` ~0.83@k=5; the 0.785 PSH anchor decayed 0.785→0.724→0.687).
+- **Stale draft claims captured in §11 (`RESULTS_LOG.md:676-681`). NOTE: the drafts they refer to have since been DELETED** (`paper/intro_methods_draft.md`, `paper/DRAFT_conformal_hybrid_section.md`, `Report 7-13.md` — all confirmed absent 2026-07-27; the conformal draft survives only as `00_eda/DRAFT_conformal_hybrid_section.md`). Originally recorded as *intentionally not edited*: (a) `paper/intro_methods_draft.md` H1 "SDAAP 0.766 vs 0.773 (recovers hand-picked)" predates the R27 parse fix — corrected: static-PRI BEATS SDAAP on tomato (in-fed 0.812 vs 0.676; cold 0.749 vs 0.520); SDAAP helps only on milk fat (R44). (b) `paper/DRAFT_conformal_hybrid_section.md` §6 conformal numbers are stale R24-protocol; standardize on `conformal_full.json` (R54). (c) `Report 7-13.md` still asserts the stale few-label 0.785 — corrected figure is R52 (`local_logit` ~0.83@k=5; the 0.785 PSH anchor decayed 0.785→0.724→0.687).
 
 - **Also fixed in the audit, no effect on logged numbers (`RESULTS_LOG.md:1012-1019`):** `sandbox.ast_gate` `from numpy import save` I/O-bypass closed; process-salted `hash()` RNG seeds in `run_gate_robustness`/`run_feature_source_ab` made deterministic; the `black_box_llm` mock was neither feature-correlated nor deterministic as claimed; four docstrings mislabelled the 70/30 in-fed split as "80/20"; `run_robustness` "four axes" (really five); `run_arnab_protocol` "8-dim" (really 10); two vacuous `test_pairwise_features` assertions made discriminative.
 

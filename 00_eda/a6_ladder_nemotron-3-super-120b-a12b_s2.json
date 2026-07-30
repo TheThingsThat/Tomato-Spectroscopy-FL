@@ -1,0 +1,68 @@
+{
+  "classifier": "llm_icl_fewshot",
+  "family": "NVIDIA-Nemotron",
+  "cold_acc": 0.4688,
+  "cold_auc": 0.5492,
+  "infed_acc": null,
+  "infed_auc": null,
+  "n_classified": 64,
+  "llm_calls": 4,
+  "model": "nemotron-3-super-120b-a12b",
+  "seed": 2,
+  "reasoning_model": true,
+  "k_feats": 10,
+  "k_shot": 10,
+  "n_per_fold": 16,
+  "n_asked": 64,
+  "n_parsed": 34,
+  "n_fallback": 30,
+  "parse_rate": 0.5312,
+  "n_api_errors": 1,
+  "folds": [
+    {
+      "client": "Tray1",
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.030\nQ1: 0.996\nQ2: 0.999\nQ3: 0.222\nQ4: 0.956\nQ5: 0.062\nQ6: 0.999\nQ7: 0.580\nQ8: 0.948\nQ9: 0.997\nQ10: 0.000\nQ11: 1.000\nQ12: 0.016\nQ13: 0.368\nQ14: 1.000\nQ15: 0.999"
+    },
+    {
+      "client": "Tray3",
+      "n_asked": 16,
+      "n_parsed": 2,
+      "parse_rate": 0.125,
+      "api_error": null,
+      "reply_head": "Q0: 0.0000\nQ1: 1.0000\nQ2:"
+    },
+    {
+      "client": "Tray4",
+      "n_asked": 16,
+      "n_parsed": 0,
+      "parse_rate": 0.0,
+      "api_error": "RuntimeError: NaviGator request failed after 6 retries: empty content with finish_reason='length' (reasoning likely consumed max_tokens=20000)",
+      "reply_head": ""
+    },
+    {
+      "client": "Tray5",
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.99996\nQ1: 0.99869\nQ2: 0.99980\nQ3: 0.99200\nQ4: 0.93100\nQ5: 0.04000\nQ6: 0.18700\nQ7: 0.44450\nQ8: 0.0000015\nQ9: 0.00127\nQ10: 0.000304\nQ11: 0.99984\nQ12: 0.99997\nQ13: 0.57150\nQ14: 0.99999\nQ15: 0.98420"
+    }
+  ],
+  "paired_head": "logistic_l2",
+  "paired_head_acc": 0.7188,
+  "paired_head_auc": 0.7621,
+  "paired_delta_acc": -0.25,
+  "mcnemar_b_llm_only_right": 3,
+  "mcnemar_c_head_only_right": 19,
+  "mcnemar_p": 0.000855,
+  "bank": "tomato_union",
+  "bank_task": "tomato",
+  "bank_size": 476,
+  "bank_hash": "3d494b60351541e1",
+  "bank_provenance": "programs_from_ledger(exp_005 ledger.jsonl) -- union incl. over-emission and unevaluated offspring",
+  "size_b": 120
+}

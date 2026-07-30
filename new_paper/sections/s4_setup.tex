@@ -1,0 +1,32 @@
+\section{Experimental Setup}
+\label{sec:setup}
+
+This paper scores the LLM band-math bank against 12 classical representations of the same
+spectrum. The set covers the raw spectrum, a B-spline basis \cite{ramsay2005fda}, Gaussian
+windows, and window means and slopes. It also covers scatter correction by the standard normal
+variate (SNV) \cite{barnes1989snv}, the first and second Savitzky-Golay derivatives, and continuum
+removal. The set closes with a Haar wavelet basis, a literature index set, a tiled grammar
+bank, and pairwise enumeration. Table~\ref{tab:leaderboard} gives the feature count of each. Only
+the feature map differs across the 13 representations.
+
+A roster of 23 classification heads fits every representation \cite{pedregosa2011sklearn}. The
+roster spans penalized linear models, linear discriminant analysis (LDA), support vector machines
+(SVM), and partial least squares discriminant analysis (PLS-DA) \cite{barker2003plsda}. It also
+holds quadratic discriminant analysis, naive Bayes, nearest neighbor rules, tree ensembles, and
+neural networks. Table~\ref{tab:leaderboard} reports the best head per
+representation among the 13 deterministic heads. Such a head carries no random state, so it
+returns the same score under any seed.
+
+A nested check tests that convention. An inner leave-one-week-out loop picks the head on the
+training folds alone, and the optimism is the flat score minus the nested score. That optimism is
+exactly $0.0000$ for the LLM bank. It is $+0.0186$ for the B-spline basis and $+0.0189$ for the
+literature index set. The convention therefore lifts the two comparators and not the bank.
+
+Every contrast pairs on the replication unit. That unit is the week fold under cold transfer and
+the seed within session. A 95 percent confidence interval uses the Student $t$ multiplier for that
+count, which is 2.365 at 8 folds and 2.776 at 5 seeds. This paper reports the paired $t$ test, the
+Wilcoxon signed-rank test, and the interval for each contrast. This paper reports those intervals
+rather than a formal equivalence test. An interval that contains zero means that the comparison
+detected no difference at this sample size.
+
+Every score comes from one rerun under a single recorded software environment.

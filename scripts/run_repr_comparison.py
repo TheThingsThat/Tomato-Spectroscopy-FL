@@ -27,6 +27,8 @@ from tomato_fl.domain import TomatoSpectraDomain
 from tomato_fl.discovery.evolve import DiscoveryConfig, evolve
 from tomato_fl.discovery.gate import Candidate, NoveltyGate
 from tomato_fl.discovery.program import column
+from tomato_fl import run_io as RIO
+from tomato_fl import llm_budget as LB
 
 
 def _dual(y, groups):
@@ -87,7 +89,7 @@ def infed_masks(y, groups, seed=0, test_frac=0.3):
     return ~test, test
 
 
-def main(model="gpt-oss-120b", seed=0, data_mode=None):
+def main(model="gpt-oss-120b", seed=0, data_mode=None, out_path=None):
     dom = TomatoSpectraDomain(clip_saturation=False)
     X, y, groups, meta = dom.load()
     X = np.asarray(X, dtype=float); y = np.asarray(y).astype(int); groups = np.asarray(groups)
@@ -99,9 +101,9 @@ def main(model="gpt-oss-120b", seed=0, data_mode=None):
     if model and model != "mock":
         from tomato_fl.black_box_llm import BlackBoxLLM
         from tomato_fl.discovery.llm_operator import LLMOperator
-        reasoning = "oss" in model.lower()
+        reasoning = LB.is_reasoning_model(model)
         llm = BlackBoxLLM(mock=False, model=model, temperature=0.8,
-                          max_tokens=6000 if reasoning else 2000, timeout=150 if reasoning else 90)
+                          max_tokens=LB.REASONING_MAX_TOKENS if reasoning else 2000, timeout=LB.REASONING_TIMEOUT if reasoning else 90)
         operator = LLMOperator(llm)
         cfg = DiscoveryConfig(n_islands=2, pop=6, generations=2, seed=seed)   # bounded budget
 
@@ -136,10 +138,13 @@ def main(model="gpt-oss-120b", seed=0, data_mode=None):
                "gate_effect_per_fold": redisc, "fedavg_raw_cold_baseline": 0.738,
                "llm_query_calls": (llm.n_calls if llm else 0),
                "operator_stats": (operator.stats if operator else None)}
-    out = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "00_eda",
-                                       "repr_comparison%s.json" % (("_" + data_mode) if data_mode else "_nogate")))
-    with open(out, "w") as f:
-        json.dump(summary, f, indent=2, default=str)
+    # seed is now in the tag: R79/R80/R82/R83 were all seed-0 and a multiseed re-run (B5) would
+    # otherwise overwrite itself. "nogate" is the historical label for the ungrounded variant.
+    out = RIO.resolve_out("repr_comparison",
+                          RIO.run_tag(data_mode=data_mode, seed=seed,
+                                      variant=None if data_mode else "nogate"),
+                          out_override=out_path)
+    RIO.atomic_write(out, summary, default=str)
 
     print("=== Logistic regression on representations, head FIXED, seed=%d ===" % seed)
     print("novel-arm operator: %s%s   data_mode=%s" % (
@@ -157,8 +162,24 @@ def main(model="gpt-oss-120b", seed=0, data_mode=None):
     return summary
 
 
+def _take_flag(args, name):
+    """Pop `--name VALUE` out of `args` and return VALUE (or None).
+
+    Flags MUST be consumed before positionals are parsed. P0.4 appended flag scans AFTER the
+    existing positional parse, which made `--out PATH` land in `int(sys.argv[2])` (crash) and made
+    a flag VALUE become the model id in run_repr_comparison. Consume first, then parse positionals.
+    """
+    if name in args:
+        i = args.index(name)
+        val = args[i + 1] if i + 1 < len(args) else None
+        del args[i:i + 2]
+        return val
+    return None
+
 if __name__ == "__main__":
     _args = sys.argv[1:]
+    _seed = _take_flag(_args, "--seed")             # consume flags BEFORE the model positional,
+    _out = _take_flag(_args, "--out")               # else a flag VALUE becomes the model id
     _mode = "curves" if "curves" in _args else ("profile" if "data" in _args else None)
     _m = next((a for a in _args if a not in ("data", "curves")), "gpt-oss-120b")
-    main(model=_m, data_mode=_mode)
+    main(model=_m, data_mode=_mode, seed=int(_seed) if _seed is not None else 0, out_path=_out)

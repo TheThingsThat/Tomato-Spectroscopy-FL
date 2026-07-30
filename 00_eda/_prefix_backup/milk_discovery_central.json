@@ -1,0 +1,22 @@
+{
+  "seed": 0,
+  "model": "gpt-oss-120b",
+  "task": "milk mastitis SCC>200",
+  "central": true,
+  "metric": "AUC",
+  "head": "balanced L2 logistic",
+  "infed": {
+    "raw": 0.693,
+    "bspline": 0.711,
+    "known_milk": 0.684,
+    "novel_llm": 0.684
+  },
+  "cold_mean_leave_one_week_out": {
+    "raw": null,
+    "bspline": null,
+    "known_milk": null,
+    "novel_llm": null
+  },
+  "avg_n_novel": 12.0,
+  "llm_query_calls": 4
+}

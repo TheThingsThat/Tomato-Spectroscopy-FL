@@ -66,7 +66,22 @@ caught by nested-CV/McNemar. Honest best = **tie on both**, not a beat.
 0.688) by discovering that **composition-ratio band-math** is milk's right representation, with ~87 targeted
 features. It **matches (not exceeds)** an exhaustive enumeration of the same band-math grammar (0.769–0.797)
 — the LLM's value is finding the winning representation directly/interpretably, not out-performing brute
-force. Genuinely LLM-critical (LLM = feature generator). This is the paper's real LLM win.
+force.
+
+> ⚠️ **DOWNGRADED — do not quote "the paper's real LLM win".** Three things overturn the strong reading:
+> (1) **R93 (dimensionality-matched control):** this comparison gave the LLM bank **89 features and
+> B-spline 10**. At a matched budget of k=10 the ordering REVERSES — bspline **0.7010** vs llm_bandmath
+> **0.6903** — and the LLM bank leads at *no* matched budget (at k=80 `sg1` 0.7341 and `contrem` 0.7255
+> both beat it). It needs k=40 merely to match B-spline's 10-feature score, i.e. it is **Pareto-dominated
+> at low dimensionality**, which is exactly where a parsimony claim must win.
+> (2) `FINAL_SUMMARY.md` already notes a stronger classical pipeline (`SNV:bspline+smooth → PLS-DA`,
+> **0.79**) beats this 0.769.
+> (3) `paper/sections/01_introduction.tex:38` had already conceded the milk edge "is dimensionality and
+> an evaluation artifact rather than representation"; R93 supplies the number.
+>
+> **What survives:** the LLM bank beats *brute-force enumeration* and *raw* at every matched budget on
+> both tasks (R93), and its features are physically interpretable. That is a narrower, defensible claim —
+> parity-with-interpretability, not an accuracy win.
 
 **Combined:** milk = genuine LLM win (band-math beats smooth); tomato = representation-bound (LLM
 ties-to-slightly-trails, concept-shift ceiling). The **representation-match symmetry** — same LLM band-math

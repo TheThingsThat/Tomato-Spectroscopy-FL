@@ -1,0 +1,69 @@
+{
+  "classifier": "llm_icl_fewshot",
+  "family": "OpenAI-oss",
+  "cold_acc": 0.6719,
+  "cold_auc": 0.7217,
+  "infed_acc": null,
+  "infed_auc": null,
+  "n_classified": 64,
+  "llm_calls": 4,
+  "model": "gpt-oss-20b",
+  "seed": 1,
+  "reasoning_model": true,
+  "k_feats": 10,
+  "k_shot": 10,
+  "n_per_fold": 16,
+  "n_asked": 64,
+  "n_parsed": 64,
+  "n_fallback": 0,
+  "parse_rate": 1.0,
+  "n_api_errors": 0,
+  "folds": [
+    {
+      "client": "Tray1",
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.999907\nQ1: 0.139000\nQ2: 0.999938\nQ3: 0.916000\nQ4: 0.083000\nQ5: 0.456000\nQ6: 0.149000\nQ7: 0.999604\nQ8: 0.993700\nQ9: 0.000778\nQ10: 0.999934\nQ11: 0.889000\nQ12: 0.999990\nQ13: 0.003430\nQ14: 0.152000\nQ15: 0.877000"
+    },
+    {
+      "client": "Tray3",
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.999784\nQ1: 0.744000\nQ2: 0.005300\nQ3: 0.058000\nQ4: 0.999701\nQ5: 0.999997\nQ6: 0.990400\nQ7: 0.302000\nQ8: 0.999970\nQ9: 0.034000\nQ10: 0.999890\nQ11: 0.262000\nQ12: 0.999726\nQ13: 0.999280\nQ14: 0.999999\nQ15: 0.986700"
+    },
+    {
+      "client": "Tray4",
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 1.0\nQ1: 1.0\nQ2: 1.0\nQ3: 0.0\nQ4: 0.0\nQ5: 0.0\nQ6: 1.0\nQ7: 1.0\nQ8: 0.0\nQ9: 0.0\nQ10: 1.0\nQ11: 1.0\nQ12: 0.0\nQ13: 1.0\nQ14: 1.0\nQ15: 1.0"
+    },
+    {
+      "client": "Tray5",
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.609  \nQ1: 0.057  \nQ2: 0.059  \nQ3: 0.485  \nQ4: 0.642  \nQ5: 0.845  \nQ6: 0.045  \nQ7: 0.064  \nQ8: 0.683  \nQ9: 0.019  \nQ10: 0.389  \nQ11: 0.055  \nQ12: 0.036  \nQ13: 0.236  \nQ14: 0.892  \nQ15: 0.371"
+    }
+  ],
+  "paired_head": "logistic_l2",
+  "paired_head_acc": 0.75,
+  "paired_head_auc": 0.8115,
+  "paired_delta_acc": -0.0781,
+  "mcnemar_b_llm_only_right": 4,
+  "mcnemar_c_head_only_right": 9,
+  "mcnemar_p": 0.266846,
+  "bank": "tomato_union",
+  "bank_task": "tomato",
+  "bank_size": 476,
+  "bank_hash": "3d494b60351541e1",
+  "bank_provenance": "programs_from_ledger(exp_005 ledger.jsonl) -- union incl. over-emission and unevaluated offspring",
+  "size_b": 20,
+  "is_reasoning": true
+}

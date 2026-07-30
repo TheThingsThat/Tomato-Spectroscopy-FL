@@ -1,0 +1,129 @@
+{
+  "model": "mock",
+  "mock": true,
+  "n_seeds": 2,
+  "note": "MOCK smoke: the mock emits labels not JSON, so n_parsed=0 and the grounding/rediscovery rates are null - this run only validates plumbing. Pass a real model for the publishable multi-seed result.",
+  "cells": [
+    "full",
+    "physics_blind",
+    "task_blind",
+    "all_blind"
+  ],
+  "per_cell": {
+    "full": {
+      "grounding_rate": null,
+      "rediscovery_rate": null,
+      "topup_fraction": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "n": 2
+      },
+      "mean_n_parsed": 0.0
+    },
+    "physics_blind": {
+      "grounding_rate": null,
+      "rediscovery_rate": null,
+      "topup_fraction": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "n": 2
+      },
+      "mean_n_parsed": 0.0
+    },
+    "task_blind": {
+      "grounding_rate": null,
+      "rediscovery_rate": null,
+      "topup_fraction": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "n": 2
+      },
+      "mean_n_parsed": 0.0
+    },
+    "all_blind": {
+      "grounding_rate": null,
+      "rediscovery_rate": null,
+      "topup_fraction": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "n": 2
+      },
+      "mean_n_parsed": 0.0
+    }
+  },
+  "per_run": [
+    {
+      "cell": "full",
+      "seed": 0,
+      "n_parsed": 0,
+      "grounding_rate": null,
+      "rediscovery_rate": null,
+      "topup_fraction": 1.0,
+      "llm_calls": 3
+    },
+    {
+      "cell": "full",
+      "seed": 1,
+      "n_parsed": 0,
+      "grounding_rate": null,
+      "rediscovery_rate": null,
+      "topup_fraction": 1.0,
+      "llm_calls": 3
+    },
+    {
+      "cell": "physics_blind",
+      "seed": 0,
+      "n_parsed": 0,
+      "grounding_rate": null,
+      "rediscovery_rate": null,
+      "topup_fraction": 1.0,
+      "llm_calls": 3
+    },
+    {
+      "cell": "physics_blind",
+      "seed": 1,
+      "n_parsed": 0,
+      "grounding_rate": null,
+      "rediscovery_rate": null,
+      "topup_fraction": 1.0,
+      "llm_calls": 3
+    },
+    {
+      "cell": "task_blind",
+      "seed": 0,
+      "n_parsed": 0,
+      "grounding_rate": null,
+      "rediscovery_rate": null,
+      "topup_fraction": 1.0,
+      "llm_calls": 3
+    },
+    {
+      "cell": "task_blind",
+      "seed": 1,
+      "n_parsed": 0,
+      "grounding_rate": null,
+      "rediscovery_rate": null,
+      "topup_fraction": 1.0,
+      "llm_calls": 3
+    },
+    {
+      "cell": "all_blind",
+      "seed": 0,
+      "n_parsed": 0,
+      "grounding_rate": null,
+      "rediscovery_rate": null,
+      "topup_fraction": 1.0,
+      "llm_calls": 3
+    },
+    {
+      "cell": "all_blind",
+      "seed": 1,
+      "n_parsed": 0,
+      "grounding_rate": null,
+      "rediscovery_rate": null,
+      "topup_fraction": 1.0,
+      "llm_calls": 3
+    }
+  ],
+  "total_llm_calls": 24
+}

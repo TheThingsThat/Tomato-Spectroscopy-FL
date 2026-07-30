@@ -1,0 +1,30 @@
+%% abstract.tex -- abstract + index terms. \input this directly after \maketitle.
+%% IEEE template CRITICAL rule: no math and no symbols in the abstract. Numbers stay in plain text.
+%% The \textbf wrapper matches the 2025 submission (see reference/FORMATTING_NOTES_from_2025_submission.md,
+%% revision 2). It needs newtxtext in the preamble to render bold correctly.
+
+\begin{abstract}
+\textbf{%
+Mastitis screening in a dairy herd needs a fast test. A laboratory somatic cell count is slow, and
+near infrared spectroscopy reads a sample in seconds. Feature construction drives the accuracy of
+such a test, and standard practice uses fixed chemometric preprocessing. This paper tests whether a
+large language model can propose those features instead. The model reads a task description, the
+sensing modality, and a block of milk absorption physics, never a spectrum and never a label. On
+1224 samples from 8 weekly sessions, the resulting bank of symbolic band-math
+features is statistically indistinguishable from standard chemometric preprocessing. That
+comparison covers standard normal variate scatter correction, the Savitzky-Golay first derivative,
+and window means and slopes, under a within-session protocol and a leave-one-week-out cold transfer
+protocol. The bank scores higher than a B-spline basis and a hand-curated literature index set on
+both protocols. The bank holds 89 interpretable features against 2460 for brute-force pairwise
+enumeration. Each feature is a program of 1 to 6 operations over named absorption bands. Five
+controls test whether the language model supplies that value. One replaces the model with a
+deterministic search over the same grammar, which matches the bank within session and scores higher
+under cold transfer. The language model gives a cheap route to a compact bank, not a necessary
+one.%
+}
+\end{abstract}
+
+\begin{IEEEkeywords}
+Chemometrics, feature generation, interpretability, large language models, mastitis screening,
+near infrared spectroscopy, wavelength selection.
+\end{IEEEkeywords}

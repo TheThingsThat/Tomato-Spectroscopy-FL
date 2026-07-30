@@ -32,7 +32,7 @@ Two-column IEEEtran ≈ 10 columns over 5 pages. Budget in **columns** (col).
 | — | Title, Abstract (~200 w), Index Terms | 0.5 col | 6-beat abstract: problem → deficiency → proposal → comparison design → headline result → significance. |
 | I | Introduction | 1.5 col | Federated VIS/NIR disease detection matters; per-client (cold) transfer is the hard, under-studied regime; LLMs can *propose domain features* but whether that helps is representation-dependent and untested across tasks with opposite signal structure. **This work bridges that gap.** |
 | II | Materials and Methods | 2.5 col + Fig 1 | Two frozen tasks/protocols; an LLM (gpt-oss-120b) generates band-math / smooth-window features that a linear head classifies; 23-model roster; leave-one-client-out cold + in-federation evaluation; per-sample McNemar / nested-CV / bootstrap rigor. |
-| III | Results | 3.0 col + Table I, Figs 2–4, Table II | (A) **Representation-match law**: the identical LLM band-math pipeline *wins milk, loses tomato*; LLM smooth ties tomato. (B) Cold transfer is a **linear-model regime**; deep/tree models collapse on tomato. (C) Tomato's cold ceiling is an **irreducible concept shift** (sign inversion across trays), confirmed by few-shot. (D) One **universal recipe** (SNV→B-spline+smooth→PLS-DA) matches the best classical on both tasks; none honestly beats both. |
+| III | Results | 3.0 col + Table I, Figs 2–4, Table II | (A) **Representation-match law** ⚠️ *needs restating after R93 — the milk "win" was DIMENSIONALITY (89 LLM features vs B-spline's 10); at matched k=10 bspline 0.7010 > llm 0.6903*: the identical LLM band-math pipeline *loses tomato and does not lead milk at matched budget*; LLM smooth ties tomato. (B) Cold transfer is a **linear-model regime**; deep/tree models collapse on tomato. (C) Tomato's cold ceiling is an **irreducible concept shift** (sign inversion across trays), confirmed by few-shot. (D) One **universal recipe** (SNV→B-spline+smooth→PLS-DA) matches the best classical on both tasks; none honestly beats both. |
 | IV | Discussion | 1.5 col | Representation, not model class, is decisive; the LLM adds value only when it emits the task's native representation; the tomato ceiling is a federated-deployment cautionary tale; honest evaluation is essential (every test-tuned "beat" was refuted). |
 | V | Conclusion and Future Work | 0.5 col | LLM feature generation helps when representation-matched; concept-shift bounds cross-client transfer; 2–3 concrete next steps. |
 | — | References | ~1.0 col | ~22–26 entries (see reference plan). |
@@ -86,7 +86,7 @@ honest mean±std and satisfies the ≥5-seed rule.
    `REFERENCES_ADDED.md`. [35] is explicitly "not a public citation" → excluded.
 
 Nothing else is a gap: the LLM headlines (`exp_003` 10-seed, `exp_005` 5-seed, `exp_009` 10-seed),
-generator-vs-classifier (`exp_006` 5-seed), all classical baselines (`paper/sweep_*` 5-seed), the 23-model
+generator-vs-classifier (`exp_006` — ⚠️ **the LLM row was 5-seed only for the CLASSICAL rows; the LLM row was a single unseeded call, always seed 0, until A1**), all classical baselines (`paper/sweep_*` 5-seed), the 23-model
 benchmark (`exp_020` 5-seed), and in-fed (`exp_027` 5-seed) are already ≥5 seeds.
 
 ---

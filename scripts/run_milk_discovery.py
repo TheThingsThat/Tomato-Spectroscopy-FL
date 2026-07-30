@@ -33,8 +33,9 @@ from tomato_fl.bspline_features import compute_bspline_matrix
 from tomato_fl.domain import MilkNIRDomain
 from tomato_fl.discovery.evolve import DiscoveryConfig, evolve
 from tomato_fl.discovery.program import column
+from tomato_fl.paths import MILK_CSV as CSV
+from tomato_fl import llm_budget as LB
 
-CSV = r"C:/Users/ziyou.tian/Desktop/Milk Near Infared Data/data_table.csv"
 
 TASK = "distinguish milk with MASTITIS (elevated somatic cell count, SCC>200) from healthy milk"
 MODALITY = "milk NIR transmittance spectra (960-1690 nm)"
@@ -107,9 +108,9 @@ def main(model="gpt-oss-120b", seed=0, central=False, sdaap=False, fresh_sdaap=F
     llm = None
     if model and model != "mock":
         from tomato_fl.black_box_llm import BlackBoxLLM
-        reasoning = "oss" in model.lower()
+        reasoning = LB.is_reasoning_model(model)
         llm = BlackBoxLLM(mock=False, model=model, temperature=0.8,
-                          max_tokens=6000 if reasoning else 2000, timeout=150 if reasoning else 90)
+                          max_tokens=LB.REASONING_MAX_TOKENS if reasoning else 2000, timeout=LB.REASONING_TIMEOUT if reasoning else 90)
 
     # --- known / literature arm ---
     Fk, knames = dom.compute_features(X, meta)       # 15 HARDCODED literature MILK_FEATURES (default)
@@ -154,10 +155,18 @@ def main(model="gpt-oss-120b", seed=0, central=False, sdaap=False, fresh_sdaap=F
     else:
         cold = {a: [] for a in arms}
         n_novel = []
-        for held in weeks:
+        # Progress per fold. The first print used to be AFTER the whole loop, so a run that died
+        # mid-way left a 0-byte log and no way to tell how far it got -- which is exactly what
+        # happened on the first B9 attempt.
+        print("cold-transfer: %d leave-one-week-out folds, ~%d LLM calls total"
+              % (len(weeks), len(weeks) * 4), flush=True)
+        for fi, held in enumerate(weeks, 1):
             m_tr, m_te = groups != held, groups == held
             progs = discover_milk(X[m_tr], wl, y[m_tr], groups[m_tr], operator, cfg)
             n_novel.append(len(progs))
+            print("  fold %d/%d  held=%s  n_novel=%d  (llm_calls so far: %s)"
+                  % (fi, len(weeks), held, len(progs),
+                     getattr(llm, "n_calls", "n/a")), flush=True)
             Rf = {"raw": X, "bspline": Fb, "known_milk": Fk, "novel_llm": _cols(progs, X, wl)}
             for a in arms:
                 auc = logistic_auc(Rf[a][m_tr], y[m_tr], Rf[a][m_te], y[m_te])

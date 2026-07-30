@@ -30,6 +30,8 @@ from tomato_fl.discovery.evolve import DiscoveryConfig, evolve
 from tomato_fl.discovery.gate import Candidate, NoveltyGate
 from tomato_fl.discovery.llm_operator import spectral_summary
 from tomato_fl.discovery.program import column
+from tomato_fl import run_io as RIO
+from tomato_fl import llm_budget as LB
 
 
 def bspline_smooth(X, wl, n_basis=16, degree=3):
@@ -70,7 +72,7 @@ def discover_novel_on(Xdisc, wl, ytr, gtr, operator, cfg, seed=0, n_perm=400):
     return [d.program for d, r in zip(disc, reps) if r.is_novel and r.grounding.passed]
 
 
-def main(model="gpt-oss-120b", seed=0, n_basis_smooth=16):
+def main(model="gpt-oss-120b", seed=0, n_basis_smooth=16, out_path=None):
     dom = TomatoSpectraDomain(clip_saturation=False)
     X, y, groups, meta = dom.load()
     X = np.asarray(X, dtype=float); y = np.asarray(y).astype(int); groups = np.asarray(groups)
@@ -85,9 +87,9 @@ def main(model="gpt-oss-120b", seed=0, n_basis_smooth=16):
     if model and model != "mock":
         from tomato_fl.black_box_llm import BlackBoxLLM
         from tomato_fl.discovery.llm_operator import LLMOperator
-        reasoning = "oss" in model.lower()
+        reasoning = LB.is_reasoning_model(model)
         llm = BlackBoxLLM(mock=False, model=model, temperature=0.8,
-                          max_tokens=6000 if reasoning else 2000, timeout=150 if reasoning else 90)
+                          max_tokens=LB.REASONING_MAX_TOKENS if reasoning else 2000, timeout=LB.REASONING_TIMEOUT if reasoning else 90)
         operator = LLMOperator(llm)
         cfg = DiscoveryConfig(n_islands=2, pop=6, generations=2, seed=seed)
 
@@ -108,9 +110,12 @@ def main(model="gpt-oss-120b", seed=0, n_basis_smooth=16):
                "n_basis_smooth": n_basis_smooth, "head": "StandardScaler + LogisticRegression (L2)",
                "cold_per_tray": cold, "cold_mean": cold_mean, "avg_n_novel": float(np.mean(n_novel)),
                "llm_query_calls": (llm.n_calls if llm else 0)}
-    out = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "00_eda", "bspline_integration.json"))
-    with open(out, "w") as f:
-        json.dump(summary, f, indent=2, default=str)
+    # R84 wrote all 3 seeds to this one path; only the last survived, which is exactly how the
+    # seed-0 "win" (0.880 > 0.862) came to look robust. Model+seed are in the tag now.
+    out = RIO.resolve_out("bspline_integration",
+                          RIO.run_tag(model=(llm.model if llm else "mock"), seed=seed),
+                          out_override=out_path)
+    RIO.atomic_write(out, summary, default=str)
 
     print("=== B-spline integration into LLM discovery (cold-LOTO, head fixed), seed=%d ===" % seed)
     print("novel arm: features on B-spline-SMOOTHED spectra (n_basis=%d), (a)-profile grounded; op=%s%s"
@@ -124,8 +129,23 @@ def main(model="gpt-oss-120b", seed=0, n_basis_smooth=16):
     return summary
 
 
+def _take_flag(args, name):
+    """Pop `--name VALUE` out of `args` and return VALUE (or None).
+
+    Flags MUST be consumed before positionals are parsed. P0.4 appended flag scans AFTER the
+    existing positional parse, which made `--out PATH` land in `int(sys.argv[2])` (crash) and made
+    a flag VALUE become the model id in run_repr_comparison. Consume first, then parse positionals.
+    """
+    if name in args:
+        i = args.index(name)
+        val = args[i + 1] if i + 1 < len(args) else None
+        del args[i:i + 2]
+        return val
+    return None
+
 if __name__ == "__main__":
-    m = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].isdigit() else "gpt-oss-120b"
-    s = int(sys.argv[2]) if len(sys.argv) > 2 else (
-        int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 0)
-    main(model=m, seed=s)
+    args = sys.argv[1:]
+    out = _take_flag(args, "--out")                 # consume flags BEFORE positionals
+    m = next((a for a in args if not a.isdigit()), "gpt-oss-120b")
+    s_ = next((int(a) for a in args if a.isdigit()), 0)
+    main(model=m, seed=s_, out_path=out)

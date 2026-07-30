@@ -1,0 +1,82 @@
+% VI. Controls
+% Every number here is read from new_paper/artifacts/controls_milk.json, which
+% new_paper/scripts/make_tables.py writes.
+%
+% Table II is GONE ON PURPOSE. Its every fact now lives in the prose below, one
+% subsection per control, each carrying its own number and its own source. The
+% section opens with an unnumbered lead-in rather than a "Why These Controls"
+% subsection, because that heading plus its prose cost a sixth page, and the
+% "no prior work reports these controls" claim already sits in Sec. I,
+% contribution 2. Do not re-add \input{tables/table2_controls}. The generator no longer writes that
+% fragment, and the file is deleted. make_tables.py still computes the five
+% controls into new_paper/artifacts/controls_milk.json, which is what the numbers
+% below are read from. Deleting the float is what bought the space
+% these subsections spend, so a re-added table costs a page.
+\section{Controls}
+\label{sec:controls}
+
+A reported accuracy does not show that the language model supplied that score.
+The grammar, the prompt, and the structure of the data split are the other
+candidates. Five controls test each directly, and every score below is an area
+under the ROC curve.
+
+\subsection{Deterministic Enumeration of the Same Grammar}
+
+Control 1 asks whether a deterministic search over the same grammar needs the
+model at all. The enumeration builds every ordered ratio and every normalized
+difference over a 19 band grid at 40 nm spacing. That grid gives 513 features
+against the 89 of the bank, and it reads no prompt. Those 513 columns are the
+pairwise part of the tiled grammar bank of Table~\ref{tab:leaderboard}, without its
+curvatures, depths and named indices. At the fixed linear support vector machine
+head of the generating run, the enumeration scores 0.7965 under cold transfer
+against 0.7505 for the bank. At each representation's best deterministic head it
+scores 0.7824 on ridge against 0.7671 on linear discriminant analysis. Within
+session the same pair reads 0.7491 against 0.7498, which is a tie. A subset
+outscoring the bank that contains it reflects head-dependent capacity, not an
+error.
+
+\subsection{Random Bands Inside the Same Grammar}
+
+Control 2 asks whether the band choices carry the value, or the grammar does.
+Each of the 89 programs keeps its tree shape and node types. Every band slot is
+redrawn uniformly over 960 to 1690 nm. The filter for constant and row dependent
+columns then runs again. Over 200 draws the published bank sits at percentile
+35.5 under cold transfer and 4.5 within session, at one-sided $p$ values of 0.65
+and 0.95. The draws average 0.7712 and 0.7707, so a randomly banded bank of the
+same size and shape scores above the published bank on both protocols. The band
+choices therefore carry no measurable advantage, and the grammar carries the
+value. This randomization scheme is defined in this work.
+
+\subsection{What the Prompt Supplied}
+
+Control 3 asks how much of the physical grounding the prompt supplied. The
+physics block names exactly 10 distinct bands. The whole prompt prints 13
+distinct bands, because the modality line adds 960 and 1690 nm and an avoid-list
+name adds 1440 nm. The 89 committed programs read 393 band slots. At a 10 nm
+tolerance 52.9 percent of those slots sit near a printed band, against 30.1
+percent for bands drawn uniformly over the span. The prompt therefore supplies a
+real but partial share of the band positions.
+
+\subsection{Generation Variance}
+
+Control 4 asks how much one generating run decides the reported score. The
+generation ledger holds 12 runs of the same prompt against the same model. Each
+run keeps between 82 and 90 programs. Across those runs the score within session
+averages 0.7670, with a standard deviation of 0.0110 and a best of 0.7846. Under
+cold transfer the same 12 runs average 0.7775 with a standard deviation of 0.0094.
+The published bank scores 0.7498 and ranks 12 of 12 within session. That bank is
+the run the generating experiment persisted, and no selection took place. The run
+to run standard deviation of 0.0110 exceeds four of the six near zero contrasts of
+Section~\ref{sec:results}.
+
+\subsection{Animal Identity}
+
+Control 5 asks whether an animal is ever split across training and test. Every
+held-out row belongs to a cow that also appears in training, 1224 rows of 1224,
+under both protocols. A predictor that reads the training positive rate of each
+cow, and no spectra, reaches 0.8750 within session and 0.8519 under cold
+transfer. That predictor does not compete with any row of
+Table~\ref{tab:leaderboard}. It needs a laboratory somatic cell count for every
+animal, and near infrared spectroscopy exists to replace that count. Control 5
+therefore measures the subject structure of the split, and it offers no
+deployable screening rule.

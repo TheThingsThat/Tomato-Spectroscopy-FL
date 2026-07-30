@@ -1,0 +1,339 @@
+{
+ "generator": "new_paper/scripts/make_tables.py",
+ "task": "milk",
+ "env": {
+  "python": "3.14.6",
+  "numpy": "2.5.1",
+  "scipy": "1.18.0",
+  "scikit-learn": "1.9.0",
+  "torch": "2.13.0",
+  "platform": "Darwin-arm64",
+  "platform_full": "macOS-26.5.2-arm64-arm-64bit-Mach-O"
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "bank": {
+  "hash": "e420795d852a8a51",
+  "n_features": 89,
+  "source": "research_loop.feature_banks bank 'milk_bank' (exp_003 metrics.json['llm_features'] -- 89 strings, seed 9)"
+ },
+ "c1": {
+  "enum_n_features": 513,
+  "llm_n_features": 89,
+  "fixed_head": "LinearSVC on standardized columns (research_loop.exp_003_milk_llm.svm_auc)",
+  "fixed_head_cold_enum": 0.796502,
+  "fixed_head_cold_llm": 0.750503,
+  "fixed_head_cold_enum_committed": 0.7965,
+  "fixed_head_cold_llm_committed": 0.7505,
+  "committed_protocol_string": "leave-one-week-out cold AUC, LinearSVC head; LLM band-math bank generated ONCE",
+  "committed_source": "research_loop/experiments/exp_003_milk_llm/metrics.json",
+  "best_head_enum": {
+   "cold_auc": 0.782419,
+   "cold_head": "ridge",
+   "infed_auc": 0.74911,
+   "infed_head": "ridge"
+  },
+  "best_head_llm": {
+   "cold_auc": 0.767067,
+   "cold_head": "lda",
+   "infed_auc": 0.749811,
+   "infed_head": "lda"
+  }
+ },
+ "c2": {
+  "n_draws": 200,
+  "n_requested": 200,
+  "rng_seed": 0,
+  "head": "lda",
+  "spec": "make_tables._rand_like (structure held, band slots redrawn uniformly over 960-1690 nm, feature_banks._filter reapplied)",
+  "published_cold": 0.767067,
+  "published_infed": 0.749811,
+  "published_n_kept": 89,
+  "mean_kept": 88.96,
+  "cold": {
+   "percentile": 35.5,
+   "p_one_sided": 0.647,
+   "random_mean": 0.771232,
+   "random_sd": 0.011963,
+   "random_min": 0.729743,
+   "random_max": 0.802483
+  },
+  "infed": {
+   "percentile": 4.5,
+   "p_one_sided": 0.955,
+   "random_mean": 0.770705,
+   "random_sd": 0.011129,
+   "random_min": 0.727248,
+   "random_max": 0.799391
+  }
+ },
+ "c3": {
+  "prompt_bands": [
+   960,
+   970,
+   1020,
+   1060,
+   1150,
+   1210,
+   1300,
+   1412,
+   1440,
+   1450,
+   1472,
+   1500,
+   1690
+  ],
+  "n_programs": 89,
+  "n_slots": 393,
+  "hits": {
+   "5": 158,
+   "10": 208,
+   "15": 220,
+   "20": 294,
+   "25": 306,
+   "30": 341
+  },
+  "tolerance_nm": 15,
+  "hits_15nm": 220,
+  "pct_15nm": 56.0,
+  "ops_convention": "a continuum depth or a curvature reads three bands and counts 2, a ratio or a normalized difference counts 1, a combine counts 1",
+  "ops_min": 1,
+  "ops_max": 6,
+  "ops_median": 4.0,
+  "ops_mean": 3.4157,
+  "ops_single": 5,
+  "ops_histogram": {
+   "1": 5,
+   "2": 28,
+   "3": 7,
+   "4": 24,
+   "5": 24,
+   "6": 1
+  },
+  "nodes_min": 1,
+  "nodes_max": 5,
+  "nodes_median": 3.0,
+  "nodes_mean": 2.2809,
+  "nodes_single": 33,
+  "nodes_histogram": {
+   "1": 33,
+   "3": 55,
+   "5": 1
+  },
+  "root_node_census": {
+   "Combine": 56,
+   "Continuum": 13,
+   "Curvature": 15,
+   "NormDiff": 5
+  },
+  "leaf_node_census": {
+   "Continuum": 50,
+   "Curvature": 51,
+   "NormDiff": 34,
+   "Ratio": 11
+  },
+  "source": "research_loop/experiments/exp_003_milk_llm/ledger.jsonl (prompt text) and research_loop.feature_banks.load_bank('milk_bank')"
+ },
+ "c4": {
+  "n_draws": 12,
+  "draws": [
+   {
+    "idx": 0,
+    "seed": 0,
+    "model": "gpt-oss-120b",
+    "n_parsed": 92,
+    "n_kept": 90,
+    "hash": "002a33999c92905b",
+    "cold_auc": 0.792249,
+    "cold_head": "lda",
+    "infed_auc": 0.779024,
+    "infed_head": "lda"
+   },
+   {
+    "idx": 1,
+    "seed": 1,
+    "model": "gpt-oss-120b",
+    "n_parsed": 90,
+    "n_kept": 87,
+    "hash": "734a9fe9018554cd",
+    "cold_auc": 0.784504,
+    "cold_head": "lda",
+    "infed_auc": 0.777613,
+    "infed_head": "lda"
+   },
+   {
+    "idx": 2,
+    "seed": 0,
+    "model": "gpt-oss-120b",
+    "n_parsed": 88,
+    "n_kept": 86,
+    "hash": "9301ef85c666f64c",
+    "cold_auc": 0.782491,
+    "cold_head": "lda",
+    "infed_auc": 0.765188,
+    "infed_head": "lda"
+   },
+   {
+    "idx": 3,
+    "seed": 1,
+    "model": "gpt-oss-120b",
+    "n_parsed": 91,
+    "n_kept": 90,
+    "hash": "da55f8448e238c8c",
+    "cold_auc": 0.768315,
+    "cold_head": "lda",
+    "infed_auc": 0.762282,
+    "infed_head": "lda"
+   },
+   {
+    "idx": 4,
+    "seed": 2,
+    "model": "gpt-oss-120b",
+    "n_parsed": 89,
+    "n_kept": 87,
+    "hash": "b75593b92ae8be6b",
+    "cold_auc": 0.775247,
+    "cold_head": "lda",
+    "infed_auc": 0.752772,
+    "infed_head": "lda"
+   },
+   {
+    "idx": 5,
+    "seed": 3,
+    "model": "gpt-oss-120b",
+    "n_parsed": 87,
+    "n_kept": 82,
+    "hash": "30210df21cb28652",
+    "cold_auc": 0.78359,
+    "cold_head": "lda",
+    "infed_auc": 0.767503,
+    "infed_head": "lda"
+   },
+   {
+    "idx": 6,
+    "seed": 4,
+    "model": "gpt-oss-120b",
+    "n_parsed": 91,
+    "n_kept": 89,
+    "hash": "13a01e60ed2cb834",
+    "cold_auc": 0.767766,
+    "cold_head": "lda",
+    "infed_auc": 0.771866,
+    "infed_head": "lda"
+   },
+   {
+    "idx": 7,
+    "seed": 5,
+    "model": "gpt-oss-120b",
+    "n_parsed": 88,
+    "n_kept": 86,
+    "hash": "feac4e24bcf07dca",
+    "cold_auc": 0.773357,
+    "cold_head": "lda",
+    "infed_auc": 0.768324,
+    "infed_head": "lda"
+   },
+   {
+    "idx": 8,
+    "seed": 6,
+    "model": "gpt-oss-120b",
+    "n_parsed": 88,
+    "n_kept": 87,
+    "hash": "c0860fede6f0c051",
+    "cold_auc": 0.772291,
+    "cold_head": "ridge",
+    "infed_auc": 0.75315,
+    "infed_head": "lda"
+   },
+   {
+    "idx": 9,
+    "seed": 7,
+    "model": "gpt-oss-120b",
+    "n_parsed": 89,
+    "n_kept": 86,
+    "hash": "94b7c51149387c5c",
+    "cold_auc": 0.793156,
+    "cold_head": "lda",
+    "infed_auc": 0.784605,
+    "infed_head": "lda"
+   },
+   {
+    "idx": 10,
+    "seed": 8,
+    "model": "gpt-oss-120b",
+    "n_parsed": 89,
+    "n_kept": 88,
+    "hash": "04d93645f6a95140",
+    "cold_auc": 0.769718,
+    "cold_head": "lda",
+    "infed_auc": 0.771562,
+    "infed_head": "lda"
+   },
+   {
+    "idx": 11,
+    "seed": 9,
+    "model": "gpt-oss-120b",
+    "n_parsed": 92,
+    "n_kept": 89,
+    "hash": "e420795d852a8a51",
+    "cold_auc": 0.767067,
+    "cold_head": "lda",
+    "infed_auc": 0.749811,
+    "infed_head": "lda"
+   }
+  ],
+  "infed_mean": 0.766975,
+  "infed_sd_population": 0.010523,
+  "infed_sd_sample": 0.010991,
+  "infed_max": 0.784605,
+  "infed_min": 0.749811,
+  "published_hash": "e420795d852a8a51",
+  "published_idx": [
+   11
+  ],
+  "published_rank": [
+   12
+  ],
+  "published_infed": [
+   0.749811
+  ],
+  "published_run_parsed": 92,
+  "published_run_kept": 89,
+  "requested_per_run": 96,
+  "source": "research_loop/experiments/exp_003_milk_llm/ledger.jsonl"
+ },
+ "c5": {
+  "infed_auc": 0.874984,
+  "infed_auc_per_seed": [
+   0.863919,
+   0.868232,
+   0.882598,
+   0.895697,
+   0.864473
+  ],
+  "infed_acc": 0.843052,
+  "cold_auc": 0.851868,
+  "cold_auc_per_fold": [
+   0.834464,
+   0.866512,
+   0.848259,
+   0.896939,
+   0.86059,
+   0.848437,
+   0.840215,
+   0.81953
+  ],
+  "infed_unseen_cows": 0,
+  "infed_test_rows": 1835,
+  "cold_unseen_cows": 0,
+  "cold_test_rows": 1224,
+  "rows_with_cow_in_training": 1224,
+  "n_rows": 1224,
+  "source": "Cow_ID column of the milk CSV (tomato_fl.paths.MILK_CSV), no spectra"
+ }
+}

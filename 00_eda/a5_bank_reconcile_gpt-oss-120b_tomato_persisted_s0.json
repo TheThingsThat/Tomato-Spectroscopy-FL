@@ -1,0 +1,67 @@
+{
+  "classifier": "llm_icl_fewshot",
+  "family": "LLM",
+  "cold_acc": 0.5938,
+  "cold_auc": 0.5369,
+  "infed_acc": null,
+  "infed_auc": null,
+  "n_classified": 64,
+  "llm_calls": 4,
+  "model": "gpt-oss-120b",
+  "seed": 0,
+  "reasoning_model": true,
+  "k_feats": 10,
+  "k_shot": 10,
+  "n_per_fold": 16,
+  "n_asked": 64,
+  "n_parsed": 64,
+  "n_fallback": 0,
+  "parse_rate": 1.0,
+  "n_api_errors": 0,
+  "folds": [
+    {
+      "client": "Tray1",
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 1\nQ1: 1\nQ2: 1\nQ3: 1\nQ4: 0\nQ5: 1\nQ6: 1\nQ7: 1\nQ8: 1\nQ9: 1\nQ10: 1\nQ11: 1\nQ12: 1\nQ13: 1\nQ14: 1\nQ15: 1"
+    },
+    {
+      "client": "Tray3",
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.35\nQ1: 0.27\nQ2: 0.01\nQ3: 0.03\nQ4: 0.00\nQ5: 0.998\nQ6: 1.00\nQ7: 0.01\nQ8: 0.71\nQ9: 0.04\nQ10: 0.04\nQ11: 0.50\nQ12: 0.00\nQ13: 0.06\nQ14: 0.94\nQ15: 0.00"
+    },
+    {
+      "client": "Tray4",
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.695  \nQ1: 0.630  \nQ2: 0.9998  \nQ3: 0.9999  \nQ4: 0.881  \nQ5: 0.997  \nQ6: 0.861  \nQ7: 0.456  \nQ8: 0.976  \nQ9: 0.280  \nQ10: 0.9997  \nQ11: 0.028  \nQ12: 0.033  \nQ13: 0.719  \nQ14: 0.0066  \nQ15: 0.993"
+    },
+    {
+      "client": "Tray5",
+      "n_asked": 16,
+      "n_parsed": 16,
+      "parse_rate": 1.0,
+      "api_error": null,
+      "reply_head": "Q0: 0.90\nQ1: 0.90\nQ2: 0.60\nQ3: 0.10\nQ4: 0.10\nQ5: 0.10\nQ6: 0.90\nQ7: 0.90\nQ8: 0.90\nQ9: 0.10\nQ10: 0.90\nQ11: 0.90\nQ12: 0.90\nQ13: 0.90\nQ14: 0.10\nQ15: 0.90"
+    }
+  ],
+  "paired_head": "logistic_l2",
+  "paired_head_acc": 0.6875,
+  "paired_head_auc": 0.6837,
+  "paired_delta_acc": -0.0938,
+  "mcnemar_b_llm_only_right": 5,
+  "mcnemar_c_head_only_right": 11,
+  "mcnemar_p": 0.210114,
+  "bank": "tomato_persisted",
+  "bank_task": "tomato",
+  "bank_size": 40,
+  "bank_hash": "fc5d8fc7daa9ba62",
+  "bank_provenance": "exp_005 metrics.json['llm_features'] -- the 40 strings actually committed (of a claimed 90)"
+}

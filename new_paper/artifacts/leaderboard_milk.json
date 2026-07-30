@@ -1,0 +1,1906 @@
+{
+ "generator": "new_paper/scripts/make_tables.py",
+ "task": "milk",
+ "protocol_cold": "leave-one-week-out over 8 fixed week folds",
+ "protocol_infed": "per-client stratified 70/30, 5 seeds",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "margin": 0.05,
+ "env": {
+  "python": "3.14.6",
+  "numpy": "2.5.1",
+  "scipy": "1.18.0",
+  "scikit-learn": "1.9.0",
+  "torch": "2.13.0",
+  "platform": "Darwin-arm64",
+  "platform_full": "macOS-26.5.2-arm64-arm-64bit-Mach-O"
+ },
+ "n_rows": 1224,
+ "n_bands": 256,
+ "wl_nm": [
+  960.0,
+  1690.0
+ ],
+ "folds": [
+  "W1",
+  "W2",
+  "W3",
+  "W4",
+  "W5",
+  "W6",
+  "W7",
+  "W8"
+ ],
+ "deterministic_heads": [
+  "calibrated_svm",
+  "gaussian_nb",
+  "hgb",
+  "knn",
+  "lda",
+  "logistic_l2",
+  "nearest_centroid",
+  "plsda",
+  "qda",
+  "ridge",
+  "svm_linear",
+  "svm_rbf",
+  "voting_soft"
+ ],
+ "reps": {
+  "pairwise_brute": {
+   "label": "Pairwise enumeration",
+   "n_features": 2460,
+   "source": "research_loop/experiments/exp_020_model_benchmark/bench_milk_pairwise_brute.json",
+   "committed_n_features": 2460,
+   "committed_stamped": false,
+   "committed_env_drift": [
+    [
+     "python",
+     null,
+     "3.14.6"
+    ],
+    [
+     "numpy",
+     null,
+     "2.5.1"
+    ],
+    [
+     "scipy",
+     null,
+     "1.18.0"
+    ],
+    [
+     "scikit-learn",
+     null,
+     "1.9.0"
+    ],
+    [
+     "torch",
+     null,
+     "2.13.0"
+    ],
+    [
+     "platform",
+     null,
+     "Darwin-arm64"
+    ]
+   ],
+   "candidates": [
+    "calibrated_svm",
+    "logistic_l2",
+    "ridge",
+    "svm_linear",
+    "voting_soft"
+   ],
+   "pruned": {
+    "gaussian_nb": {
+     "cold": 0.6143,
+     "infed": 0.5829
+    },
+    "hgb": {
+     "cold": 0.7073,
+     "infed": 0.6956
+    },
+    "knn": {
+     "cold": 0.6637,
+     "infed": 0.6345
+    },
+    "lda": {
+     "cold": 0.7022,
+     "infed": 0.6727
+    },
+    "nearest_centroid": {
+     "cold": 0.5901,
+     "infed": 0.5644
+    },
+    "plsda": {
+     "cold": 0.7018,
+     "infed": 0.6731
+    },
+    "svm_rbf": {
+     "cold": 0.678,
+     "infed": 0.6617
+    }
+   },
+   "failed": {},
+   "heads": {
+    "calibrated_svm": {
+     "cold_auc": 0.778561,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.754451,
+     "infed_auc_seed_sd": 0.028256,
+     "committed_cold_auc": 0.7786,
+     "committed_infed_auc": 0.7545
+    },
+    "logistic_l2": {
+     "cold_auc": 0.779949,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.755714,
+     "infed_auc_seed_sd": 0.01834,
+     "committed_cold_auc": 0.7799,
+     "committed_infed_auc": 0.7557
+    },
+    "ridge": {
+     "cold_auc": 0.786501,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.766691,
+     "infed_auc_seed_sd": 0.023214,
+     "committed_cold_auc": 0.7865,
+     "committed_infed_auc": 0.7667
+    },
+    "svm_linear": {
+     "cold_auc": 0.785216,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.756498,
+     "infed_auc_seed_sd": 0.022268,
+     "committed_cold_auc": 0.7852,
+     "committed_infed_auc": 0.7565
+    },
+    "voting_soft": {
+     "cold_auc": 0.754352,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.714371,
+     "infed_auc_seed_sd": 0.025613,
+     "committed_cold_auc": 0.7544,
+     "committed_infed_auc": 0.7144
+    }
+   },
+   "cold": {
+    "head": "ridge",
+    "auc": 0.786501,
+    "seed_sd": 0.0,
+    "committed": 0.7865
+   },
+   "infed": {
+    "head": "ridge",
+    "auc": 0.766691,
+    "seed_sd": 0.023214,
+    "committed": 0.7667
+   },
+   "sec": 154.5
+  },
+  "dsl_bank": {
+   "label": "Grammar bank, enumerated",
+   "n_features": 576,
+   "source": "research_loop/experiments/exp_020_model_benchmark/bench_milk_dsl_bank.json",
+   "committed_n_features": 576,
+   "committed_stamped": false,
+   "committed_env_drift": [
+    [
+     "python",
+     null,
+     "3.14.6"
+    ],
+    [
+     "numpy",
+     null,
+     "2.5.1"
+    ],
+    [
+     "scipy",
+     null,
+     "1.18.0"
+    ],
+    [
+     "scikit-learn",
+     null,
+     "1.9.0"
+    ],
+    [
+     "torch",
+     null,
+     "2.13.0"
+    ],
+    [
+     "platform",
+     null,
+     "Darwin-arm64"
+    ]
+   ],
+   "candidates": [
+    "calibrated_svm",
+    "lda",
+    "logistic_l2",
+    "ridge",
+    "svm_linear",
+    "voting_soft"
+   ],
+   "pruned": {
+    "gaussian_nb": {
+     "cold": 0.618,
+     "infed": 0.5882
+    },
+    "hgb": {
+     "cold": 0.7192,
+     "infed": 0.6904
+    },
+    "knn": {
+     "cold": 0.6421,
+     "infed": 0.6194
+    },
+    "nearest_centroid": {
+     "cold": 0.5974,
+     "infed": 0.5685
+    },
+    "plsda": {
+     "cold": 0.6931,
+     "infed": 0.6788
+    },
+    "qda": {
+     "cold": 0.6939,
+     "infed": 0.6767
+    },
+    "svm_rbf": {
+     "cold": 0.6739,
+     "infed": 0.6565
+    }
+   },
+   "failed": {},
+   "heads": {
+    "calibrated_svm": {
+     "cold_auc": 0.763556,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.74614,
+     "infed_auc_seed_sd": 0.027879,
+     "committed_cold_auc": 0.7636,
+     "committed_infed_auc": 0.7461
+    },
+    "lda": {
+     "cold_auc": 0.753097,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.737856,
+     "infed_auc_seed_sd": 0.023745,
+     "committed_cold_auc": 0.7531,
+     "committed_infed_auc": 0.7379
+    },
+    "logistic_l2": {
+     "cold_auc": 0.764944,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.738041,
+     "infed_auc_seed_sd": 0.024623,
+     "committed_cold_auc": 0.7654,
+     "committed_infed_auc": 0.738
+    },
+    "ridge": {
+     "cold_auc": 0.779853,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.757707,
+     "infed_auc_seed_sd": 0.026716,
+     "committed_cold_auc": 0.7799,
+     "committed_infed_auc": 0.7577
+    },
+    "svm_linear": {
+     "cold_auc": 0.768888,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.746416,
+     "infed_auc_seed_sd": 0.031159,
+     "committed_cold_auc": 0.7689,
+     "committed_infed_auc": 0.7464
+    },
+    "voting_soft": {
+     "cold_auc": 0.760826,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.720007,
+     "infed_auc_seed_sd": 0.036741,
+     "committed_cold_auc": 0.7607,
+     "committed_infed_auc": 0.72
+    }
+   },
+   "cold": {
+    "head": "ridge",
+    "auc": 0.779853,
+    "seed_sd": 0.0,
+    "committed": 0.7799
+   },
+   "infed": {
+    "head": "ridge",
+    "auc": 0.757707,
+    "seed_sd": 0.026716,
+    "committed": 0.7577
+   },
+   "sec": 40.7
+  },
+  "snv": {
+   "label": "Scatter correction (SNV)",
+   "n_features": 256,
+   "source": "research_loop/experiments/exp_020_model_benchmark/bench_milk_snv.json",
+   "committed_n_features": 256,
+   "committed_stamped": false,
+   "committed_env_drift": [
+    [
+     "python",
+     null,
+     "3.14.6"
+    ],
+    [
+     "numpy",
+     null,
+     "2.5.1"
+    ],
+    [
+     "scipy",
+     null,
+     "1.18.0"
+    ],
+    [
+     "scikit-learn",
+     null,
+     "1.9.0"
+    ],
+    [
+     "torch",
+     null,
+     "2.13.0"
+    ],
+    [
+     "platform",
+     null,
+     "Darwin-arm64"
+    ]
+   ],
+   "candidates": [
+    "calibrated_svm",
+    "logistic_l2",
+    "plsda",
+    "ridge",
+    "svm_linear",
+    "svm_rbf",
+    "voting_soft"
+   ],
+   "pruned": {
+    "gaussian_nb": {
+     "cold": 0.6367,
+     "infed": 0.6073
+    },
+    "hgb": {
+     "cold": 0.6813,
+     "infed": 0.6626
+    },
+    "knn": {
+     "cold": 0.6725,
+     "infed": 0.658
+    },
+    "lda": {
+     "cold": 0.6646,
+     "infed": 0.6844
+    },
+    "nearest_centroid": {
+     "cold": 0.6115,
+     "infed": 0.5854
+    }
+   },
+   "failed": {},
+   "heads": {
+    "calibrated_svm": {
+     "cold_auc": 0.759306,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.732921,
+     "infed_auc_seed_sd": 0.04066,
+     "committed_cold_auc": 0.7593,
+     "committed_infed_auc": 0.7329
+    },
+    "logistic_l2": {
+     "cold_auc": 0.735182,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.705304,
+     "infed_auc_seed_sd": 0.026268,
+     "committed_cold_auc": 0.7352,
+     "committed_infed_auc": 0.7053
+    },
+    "plsda": {
+     "cold_auc": 0.736594,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.706033,
+     "infed_auc_seed_sd": 0.033618,
+     "committed_cold_auc": 0.7366,
+     "committed_infed_auc": 0.706
+    },
+    "ridge": {
+     "cold_auc": 0.772446,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.73805,
+     "infed_auc_seed_sd": 0.028588,
+     "committed_cold_auc": 0.7724,
+     "committed_infed_auc": 0.738
+    },
+    "svm_linear": {
+     "cold_auc": 0.765361,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.739821,
+     "infed_auc_seed_sd": 0.035142,
+     "committed_cold_auc": 0.7654,
+     "committed_infed_auc": 0.7398
+    },
+    "svm_rbf": {
+     "cold_auc": 0.694581,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.694881,
+     "infed_auc_seed_sd": 0.044246,
+     "committed_cold_auc": 0.6946,
+     "committed_infed_auc": 0.6949
+    },
+    "voting_soft": {
+     "cold_auc": 0.698316,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.691929,
+     "infed_auc_seed_sd": 0.022664,
+     "committed_cold_auc": 0.6983,
+     "committed_infed_auc": 0.6919
+    }
+   },
+   "cold": {
+    "head": "ridge",
+    "auc": 0.772446,
+    "seed_sd": 0.0,
+    "committed": 0.7724
+   },
+   "infed": {
+    "head": "svm_linear",
+    "auc": 0.739821,
+    "seed_sd": 0.035142,
+    "committed": 0.7398
+   },
+   "sec": 32.6
+  },
+  "smooth": {
+   "label": "Window means and slopes",
+   "n_features": 31,
+   "source": "research_loop/experiments/exp_020_model_benchmark/bench_milk_smooth.json",
+   "committed_n_features": 31,
+   "committed_stamped": false,
+   "committed_env_drift": [
+    [
+     "python",
+     null,
+     "3.14.6"
+    ],
+    [
+     "numpy",
+     null,
+     "2.5.1"
+    ],
+    [
+     "scipy",
+     null,
+     "1.18.0"
+    ],
+    [
+     "scikit-learn",
+     null,
+     "1.9.0"
+    ],
+    [
+     "torch",
+     null,
+     "2.13.0"
+    ],
+    [
+     "platform",
+     null,
+     "Darwin-arm64"
+    ]
+   ],
+   "candidates": [
+    "calibrated_svm",
+    "lda",
+    "logistic_l2",
+    "plsda",
+    "ridge",
+    "svm_linear"
+   ],
+   "pruned": {
+    "gaussian_nb": {
+     "cold": 0.6439,
+     "infed": 0.6152
+    },
+    "hgb": {
+     "cold": 0.6606,
+     "infed": 0.6621
+    },
+    "knn": {
+     "cold": 0.6708,
+     "infed": 0.638
+    },
+    "nearest_centroid": {
+     "cold": 0.6403,
+     "infed": 0.6106
+    },
+    "qda": {
+     "cold": 0.6848,
+     "infed": 0.6718
+    },
+    "svm_rbf": {
+     "cold": 0.6986,
+     "infed": 0.6887
+    },
+    "voting_soft": {
+     "cold": 0.7183,
+     "infed": 0.6856
+    }
+   },
+   "failed": {},
+   "heads": {
+    "calibrated_svm": {
+     "cold_auc": 0.752013,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.724666,
+     "infed_auc_seed_sd": 0.040665,
+     "committed_cold_auc": 0.752,
+     "committed_infed_auc": 0.7247
+    },
+    "lda": {
+     "cold_auc": 0.771492,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.739959,
+     "infed_auc_seed_sd": 0.031991,
+     "committed_cold_auc": 0.7715,
+     "committed_infed_auc": 0.74
+    },
+    "logistic_l2": {
+     "cold_auc": 0.729659,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.687483,
+     "infed_auc_seed_sd": 0.027803,
+     "committed_cold_auc": 0.7297,
+     "committed_infed_auc": 0.6875
+    },
+    "plsda": {
+     "cold_auc": 0.725304,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.684337,
+     "infed_auc_seed_sd": 0.033111,
+     "committed_cold_auc": 0.7253,
+     "committed_infed_auc": 0.6843
+    },
+    "ridge": {
+     "cold_auc": 0.748241,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.70702,
+     "infed_auc_seed_sd": 0.034967,
+     "committed_cold_auc": 0.7482,
+     "committed_infed_auc": 0.707
+    },
+    "svm_linear": {
+     "cold_auc": 0.745631,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.726916,
+     "infed_auc_seed_sd": 0.043267,
+     "committed_cold_auc": 0.7456,
+     "committed_infed_auc": 0.7269
+    }
+   },
+   "cold": {
+    "head": "lda",
+    "auc": 0.771492,
+    "seed_sd": 0.0,
+    "committed": 0.7715
+   },
+   "infed": {
+    "head": "lda",
+    "auc": 0.739959,
+    "seed_sd": 0.031991,
+    "committed": 0.74
+   },
+   "sec": 17.9
+  },
+  "llm": {
+   "label": "LLM band-math bank",
+   "n_features": 89,
+   "source": "research_loop.make_figbench.build_bank('gptoss_milk'); cells cross-checked against 00_eda/figbench_gptoss_milk.json",
+   "committed_n_features": 89,
+   "committed_stamped": false,
+   "committed_env_drift": [
+    [
+     "python",
+     null,
+     "3.14.6"
+    ],
+    [
+     "numpy",
+     null,
+     "2.5.1"
+    ],
+    [
+     "scipy",
+     null,
+     "1.18.0"
+    ],
+    [
+     "scikit-learn",
+     null,
+     "1.9.0"
+    ],
+    [
+     "torch",
+     null,
+     "2.13.0"
+    ],
+    [
+     "platform",
+     null,
+     "Darwin-arm64"
+    ]
+   ],
+   "candidates": [
+    "calibrated_svm",
+    "hgb",
+    "lda",
+    "logistic_l2",
+    "ridge",
+    "svm_linear",
+    "voting_soft"
+   ],
+   "pruned": {
+    "gaussian_nb": {
+     "cold": 0.631,
+     "infed": 0.5854
+    },
+    "knn": {
+     "cold": 0.678,
+     "infed": 0.6316
+    },
+    "nearest_centroid": {
+     "cold": 0.6257,
+     "infed": 0.5937
+    },
+    "plsda": {
+     "cold": 0.6876,
+     "infed": 0.687
+    },
+    "qda": {
+     "cold": 0.7001,
+     "infed": 0.6694
+    },
+    "svm_rbf": {
+     "cold": 0.6842,
+     "infed": 0.6745
+    }
+   },
+   "failed": {},
+   "heads": {
+    "calibrated_svm": {
+     "cold_auc": 0.728371,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.723503,
+     "infed_auc_seed_sd": 0.025449,
+     "committed_cold_auc": 0.7284,
+     "committed_infed_auc": 0.7235
+    },
+    "hgb": {
+     "cold_auc": 0.723057,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.697952,
+     "infed_auc_seed_sd": 0.021767,
+     "committed_cold_auc": 0.7231,
+     "committed_infed_auc": 0.698
+    },
+    "lda": {
+     "cold_auc": 0.767067,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.749811,
+     "infed_auc_seed_sd": 0.015802,
+     "committed_cold_auc": 0.7671,
+     "committed_infed_auc": 0.7498
+    },
+    "logistic_l2": {
+     "cold_auc": 0.734174,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.721492,
+     "infed_auc_seed_sd": 0.024112,
+     "committed_cold_auc": 0.7342,
+     "committed_infed_auc": 0.7215
+    },
+    "ridge": {
+     "cold_auc": 0.740639,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.737183,
+     "infed_auc_seed_sd": 0.023556,
+     "committed_cold_auc": 0.7406,
+     "committed_infed_auc": 0.7372
+    },
+    "svm_linear": {
+     "cold_auc": 0.72711,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.728715,
+     "infed_auc_seed_sd": 0.031101,
+     "committed_cold_auc": 0.7271,
+     "committed_infed_auc": 0.7287
+    },
+    "voting_soft": {
+     "cold_auc": 0.740137,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.718532,
+     "infed_auc_seed_sd": 0.022513,
+     "committed_cold_auc": 0.7401,
+     "committed_infed_auc": 0.7185
+    }
+   },
+   "cold": {
+    "head": "lda",
+    "auc": 0.767067,
+    "seed_sd": 0.0,
+    "committed": 0.7671
+   },
+   "infed": {
+    "head": "lda",
+    "auc": 0.749811,
+    "seed_sd": 0.015802,
+    "committed": 0.7498
+   },
+   "sec": 172.2,
+   "bank_hash": "e420795d852a8a51",
+   "bank_source": "research_loop.feature_banks bank 'milk_bank' (exp_003 metrics.json['llm_features'] -- 89 strings, seed 9)"
+  },
+  "gsmooth": {
+   "label": "Gaussian windows",
+   "n_features": 20,
+   "source": "research_loop/experiments/exp_020_model_benchmark/bench_milk_gsmooth.json",
+   "committed_n_features": 20,
+   "committed_stamped": false,
+   "committed_env_drift": [
+    [
+     "python",
+     null,
+     "3.14.6"
+    ],
+    [
+     "numpy",
+     null,
+     "2.5.1"
+    ],
+    [
+     "scipy",
+     null,
+     "1.18.0"
+    ],
+    [
+     "scikit-learn",
+     null,
+     "1.9.0"
+    ],
+    [
+     "torch",
+     null,
+     "2.13.0"
+    ],
+    [
+     "platform",
+     null,
+     "Darwin-arm64"
+    ]
+   ],
+   "candidates": [
+    "lda",
+    "plsda"
+   ],
+   "pruned": {
+    "calibrated_svm": {
+     "cold": 0.6869,
+     "infed": 0.5953
+    },
+    "gaussian_nb": {
+     "cold": 0.6433,
+     "infed": 0.6121
+    },
+    "hgb": {
+     "cold": 0.6539,
+     "infed": 0.6152
+    },
+    "knn": {
+     "cold": 0.6255,
+     "infed": 0.6108
+    },
+    "logistic_l2": {
+     "cold": 0.6968,
+     "infed": 0.6562
+    },
+    "nearest_centroid": {
+     "cold": 0.6417,
+     "infed": 0.6128
+    },
+    "qda": {
+     "cold": 0.6684,
+     "infed": 0.6468
+    },
+    "ridge": {
+     "cold": 0.7063,
+     "infed": 0.6715
+    },
+    "svm_linear": {
+     "cold": 0.4489,
+     "infed": 0.4828
+    },
+    "svm_rbf": {
+     "cold": 0.6498,
+     "infed": 0.6517
+    },
+    "voting_soft": {
+     "cold": 0.7101,
+     "infed": 0.6775
+    }
+   },
+   "failed": {},
+   "heads": {
+    "lda": {
+     "cold_auc": 0.760991,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.727949,
+     "infed_auc_seed_sd": 0.030624,
+     "committed_cold_auc": 0.761,
+     "committed_infed_auc": 0.7279
+    },
+    "plsda": {
+     "cold_auc": 0.717686,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.681432,
+     "infed_auc_seed_sd": 0.032653,
+     "committed_cold_auc": 0.7177,
+     "committed_infed_auc": 0.6814
+    }
+   },
+   "cold": {
+    "head": "lda",
+    "auc": 0.760991,
+    "seed_sd": 0.0,
+    "committed": 0.761
+   },
+   "infed": {
+    "head": "lda",
+    "auc": 0.727949,
+    "seed_sd": 0.030624,
+    "committed": 0.7279
+   },
+   "sec": 0.2
+  },
+  "sg1": {
+   "label": "Savitzky-Golay, first derivative",
+   "n_features": 256,
+   "source": "research_loop/experiments/exp_020_model_benchmark/bench_milk_sg1.json",
+   "committed_n_features": 256,
+   "committed_stamped": false,
+   "committed_env_drift": [
+    [
+     "python",
+     null,
+     "3.14.6"
+    ],
+    [
+     "numpy",
+     null,
+     "2.5.1"
+    ],
+    [
+     "scipy",
+     null,
+     "1.18.0"
+    ],
+    [
+     "scikit-learn",
+     null,
+     "1.9.0"
+    ],
+    [
+     "torch",
+     null,
+     "2.13.0"
+    ],
+    [
+     "platform",
+     null,
+     "Darwin-arm64"
+    ]
+   ],
+   "candidates": [
+    "calibrated_svm",
+    "hgb",
+    "knn",
+    "logistic_l2",
+    "ridge",
+    "svm_linear",
+    "voting_soft"
+   ],
+   "pruned": {
+    "gaussian_nb": {
+     "cold": 0.6458,
+     "infed": 0.6173
+    },
+    "lda": {
+     "cold": 0.6632,
+     "infed": 0.6904
+    },
+    "nearest_centroid": {
+     "cold": 0.615,
+     "infed": 0.5879
+    },
+    "plsda": {
+     "cold": 0.7062,
+     "infed": 0.6881
+    },
+    "svm_rbf": {
+     "cold": 0.7058,
+     "infed": 0.6935
+    }
+   },
+   "failed": {},
+   "heads": {
+    "calibrated_svm": {
+     "cold_auc": 0.746212,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.731012,
+     "infed_auc_seed_sd": 0.03121,
+     "committed_cold_auc": 0.7462,
+     "committed_infed_auc": 0.731
+    },
+    "hgb": {
+     "cold_auc": 0.737245,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.71593,
+     "infed_auc_seed_sd": 0.029316,
+     "committed_cold_auc": 0.7372,
+     "committed_infed_auc": 0.7159
+    },
+    "knn": {
+     "cold_auc": 0.693403,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.700281,
+     "infed_auc_seed_sd": 0.019836,
+     "committed_cold_auc": 0.6934,
+     "committed_infed_auc": 0.7003
+    },
+    "logistic_l2": {
+     "cold_auc": 0.757907,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.743769,
+     "infed_auc_seed_sd": 0.021302,
+     "committed_cold_auc": 0.7579,
+     "committed_infed_auc": 0.7438
+    },
+    "ridge": {
+     "cold_auc": 0.754354,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.742358,
+     "infed_auc_seed_sd": 0.027953,
+     "committed_cold_auc": 0.7544,
+     "committed_infed_auc": 0.7424
+    },
+    "svm_linear": {
+     "cold_auc": 0.73608,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.729997,
+     "infed_auc_seed_sd": 0.027704,
+     "committed_cold_auc": 0.7361,
+     "committed_infed_auc": 0.73
+    },
+    "voting_soft": {
+     "cold_auc": 0.703942,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.69405,
+     "infed_auc_seed_sd": 0.023281,
+     "committed_cold_auc": 0.7039,
+     "committed_infed_auc": 0.6941
+    }
+   },
+   "cold": {
+    "head": "logistic_l2",
+    "auc": 0.757907,
+    "seed_sd": 0.0,
+    "committed": 0.7579
+   },
+   "infed": {
+    "head": "logistic_l2",
+    "auc": 0.743769,
+    "seed_sd": 0.021302,
+    "committed": 0.7438
+   },
+   "sec": 194.2
+  },
+  "sg2": {
+   "label": "Savitzky-Golay, second derivative",
+   "n_features": 256,
+   "source": "research_loop/experiments/exp_020_model_benchmark/bench_milk_sg2.json",
+   "committed_n_features": 256,
+   "committed_stamped": false,
+   "committed_env_drift": [
+    [
+     "python",
+     null,
+     "3.14.6"
+    ],
+    [
+     "numpy",
+     null,
+     "2.5.1"
+    ],
+    [
+     "scipy",
+     null,
+     "1.18.0"
+    ],
+    [
+     "scikit-learn",
+     null,
+     "1.9.0"
+    ],
+    [
+     "torch",
+     null,
+     "2.13.0"
+    ],
+    [
+     "platform",
+     null,
+     "Darwin-arm64"
+    ]
+   ],
+   "candidates": [
+    "calibrated_svm",
+    "hgb",
+    "lda",
+    "logistic_l2",
+    "plsda",
+    "ridge",
+    "svm_linear",
+    "svm_rbf",
+    "voting_soft"
+   ],
+   "pruned": {
+    "gaussian_nb": {
+     "cold": 0.6186,
+     "infed": 0.5786
+    },
+    "knn": {
+     "cold": 0.6391,
+     "infed": 0.6208
+    },
+    "nearest_centroid": {
+     "cold": 0.594,
+     "infed": 0.5649
+    }
+   },
+   "failed": {},
+   "heads": {
+    "calibrated_svm": {
+     "cold_auc": 0.734716,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.705618,
+     "infed_auc_seed_sd": 0.032573,
+     "committed_cold_auc": 0.7347,
+     "committed_infed_auc": 0.7056
+    },
+    "hgb": {
+     "cold_auc": 0.710508,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.680546,
+     "infed_auc_seed_sd": 0.017057,
+     "committed_cold_auc": 0.7105,
+     "committed_infed_auc": 0.6805
+    },
+    "lda": {
+     "cold_auc": 0.661228,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.687556,
+     "infed_auc_seed_sd": 0.019273,
+     "committed_cold_auc": 0.6612,
+     "committed_infed_auc": 0.6876
+    },
+    "logistic_l2": {
+     "cold_auc": 0.733946,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.712148,
+     "infed_auc_seed_sd": 0.022914,
+     "committed_cold_auc": 0.7339,
+     "committed_infed_auc": 0.7121
+    },
+    "plsda": {
+     "cold_auc": 0.737862,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.702426,
+     "infed_auc_seed_sd": 0.028127,
+     "committed_cold_auc": 0.7379,
+     "committed_infed_auc": 0.7024
+    },
+    "ridge": {
+     "cold_auc": 0.729949,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.712988,
+     "infed_auc_seed_sd": 0.026308,
+     "committed_cold_auc": 0.7299,
+     "committed_infed_auc": 0.713
+    },
+    "svm_linear": {
+     "cold_auc": 0.719398,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.698247,
+     "infed_auc_seed_sd": 0.035729,
+     "committed_cold_auc": 0.7194,
+     "committed_infed_auc": 0.6982
+    },
+    "svm_rbf": {
+     "cold_auc": 0.707061,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.675002,
+     "infed_auc_seed_sd": 0.047614,
+     "committed_cold_auc": 0.7071,
+     "committed_infed_auc": 0.675
+    },
+    "voting_soft": {
+     "cold_auc": 0.686323,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.672512,
+     "infed_auc_seed_sd": 0.022536,
+     "committed_cold_auc": 0.6863,
+     "committed_infed_auc": 0.6725
+    }
+   },
+   "cold": {
+    "head": "plsda",
+    "auc": 0.737862,
+    "seed_sd": 0.0,
+    "committed": 0.7379
+   },
+   "infed": {
+    "head": "ridge",
+    "auc": 0.712988,
+    "seed_sd": 0.026308,
+    "committed": 0.713
+   },
+   "sec": 192.8
+  },
+  "bspline": {
+   "label": "B-spline basis",
+   "n_features": 10,
+   "source": "research_loop/experiments/exp_020_model_benchmark/bench_milk_bspline.json",
+   "committed_n_features": 10,
+   "committed_stamped": false,
+   "committed_env_drift": [
+    [
+     "python",
+     null,
+     "3.14.6"
+    ],
+    [
+     "numpy",
+     null,
+     "2.5.1"
+    ],
+    [
+     "scipy",
+     null,
+     "1.18.0"
+    ],
+    [
+     "scikit-learn",
+     null,
+     "1.9.0"
+    ],
+    [
+     "torch",
+     null,
+     "2.13.0"
+    ],
+    [
+     "platform",
+     null,
+     "Darwin-arm64"
+    ]
+   ],
+   "candidates": [
+    "knn",
+    "lda",
+    "logistic_l2",
+    "plsda",
+    "qda",
+    "ridge",
+    "svm_rbf",
+    "voting_soft"
+   ],
+   "pruned": {
+    "calibrated_svm": {
+     "cold": 0.6513,
+     "infed": 0.6138
+    },
+    "gaussian_nb": {
+     "cold": 0.6567,
+     "infed": 0.6292
+    },
+    "hgb": {
+     "cold": 0.6597,
+     "infed": 0.6336
+    },
+    "nearest_centroid": {
+     "cold": 0.6449,
+     "infed": 0.6182
+    },
+    "svm_linear": {
+     "cold": 0.5115,
+     "infed": 0.476
+    }
+   },
+   "failed": {},
+   "heads": {
+    "knn": {
+     "cold_auc": 0.665774,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.679255,
+     "infed_auc_seed_sd": 0.013852,
+     "committed_cold_auc": 0.6658,
+     "committed_infed_auc": 0.6793
+    },
+    "lda": {
+     "cold_auc": 0.71791,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.681635,
+     "infed_auc_seed_sd": 0.035405,
+     "committed_cold_auc": 0.7179,
+     "committed_infed_auc": 0.6816
+    },
+    "logistic_l2": {
+     "cold_auc": 0.70095,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.666793,
+     "infed_auc_seed_sd": 0.032489,
+     "committed_cold_auc": 0.701,
+     "committed_infed_auc": 0.6668
+    },
+    "plsda": {
+     "cold_auc": 0.719974,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.683341,
+     "infed_auc_seed_sd": 0.03468,
+     "committed_cold_auc": 0.72,
+     "committed_infed_auc": 0.6833
+    },
+    "qda": {
+     "cold_auc": 0.711037,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.684835,
+     "infed_auc_seed_sd": 0.034441,
+     "committed_cold_auc": 0.711,
+     "committed_infed_auc": 0.6848
+    },
+    "ridge": {
+     "cold_auc": 0.717208,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.68097,
+     "infed_auc_seed_sd": 0.028108,
+     "committed_cold_auc": 0.7172,
+     "committed_infed_auc": 0.681
+    },
+    "svm_rbf": {
+     "cold_auc": 0.700581,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.69596,
+     "infed_auc_seed_sd": 0.046284,
+     "committed_cold_auc": 0.7017,
+     "committed_infed_auc": 0.6942
+    },
+    "voting_soft": {
+     "cold_auc": 0.694401,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.658472,
+     "infed_auc_seed_sd": 0.02976,
+     "committed_cold_auc": 0.6944,
+     "committed_infed_auc": 0.6585
+    }
+   },
+   "cold": {
+    "head": "plsda",
+    "auc": 0.719974,
+    "seed_sd": 0.0,
+    "committed": 0.72
+   },
+   "infed": {
+    "head": "svm_rbf",
+    "auc": 0.69596,
+    "seed_sd": 0.046284,
+    "committed": 0.6942
+   },
+   "sec": 2.2
+  },
+  "contrem": {
+   "label": "Continuum removal",
+   "n_features": 256,
+   "source": "research_loop/experiments/exp_020_model_benchmark/bench_milk_contrem.json",
+   "committed_n_features": 256,
+   "committed_stamped": false,
+   "committed_env_drift": [
+    [
+     "python",
+     null,
+     "3.14.6"
+    ],
+    [
+     "numpy",
+     null,
+     "2.5.1"
+    ],
+    [
+     "scipy",
+     null,
+     "1.18.0"
+    ],
+    [
+     "scikit-learn",
+     null,
+     "1.9.0"
+    ],
+    [
+     "torch",
+     null,
+     "2.13.0"
+    ],
+    [
+     "platform",
+     null,
+     "Darwin-arm64"
+    ]
+   ],
+   "candidates": [
+    "calibrated_svm",
+    "lda",
+    "logistic_l2",
+    "plsda",
+    "ridge",
+    "svm_linear",
+    "voting_soft"
+   ],
+   "pruned": {
+    "gaussian_nb": {
+     "cold": 0.6238,
+     "infed": 0.5866
+    },
+    "hgb": {
+     "cold": 0.6314,
+     "infed": 0.65
+    },
+    "knn": {
+     "cold": 0.609,
+     "infed": 0.6154
+    },
+    "nearest_centroid": {
+     "cold": 0.6014,
+     "infed": 0.5701
+    },
+    "svm_rbf": {
+     "cold": 0.6159,
+     "infed": 0.6415
+    }
+   },
+   "failed": {},
+   "heads": {
+    "calibrated_svm": {
+     "cold_auc": 0.695817,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.689567,
+     "infed_auc_seed_sd": 0.031808,
+     "committed_cold_auc": 0.6958,
+     "committed_infed_auc": 0.6896
+    },
+    "lda": {
+     "cold_auc": 0.665283,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.681708,
+     "infed_auc_seed_sd": 0.021834,
+     "committed_cold_auc": 0.6653,
+     "committed_infed_auc": 0.6817
+    },
+    "logistic_l2": {
+     "cold_auc": 0.693576,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.690324,
+     "infed_auc_seed_sd": 0.018333,
+     "committed_cold_auc": 0.6936,
+     "committed_infed_auc": 0.6903
+    },
+    "plsda": {
+     "cold_auc": 0.681462,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.67622,
+     "infed_auc_seed_sd": 0.024486,
+     "committed_cold_auc": 0.6815,
+     "committed_infed_auc": 0.6762
+    },
+    "ridge": {
+     "cold_auc": 0.706001,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.700636,
+     "infed_auc_seed_sd": 0.025647,
+     "committed_cold_auc": 0.706,
+     "committed_infed_auc": 0.7006
+    },
+    "svm_linear": {
+     "cold_auc": 0.695243,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.68704,
+     "infed_auc_seed_sd": 0.033148,
+     "committed_cold_auc": 0.6952,
+     "committed_infed_auc": 0.687
+    },
+    "voting_soft": {
+     "cold_auc": 0.691931,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.681026,
+     "infed_auc_seed_sd": 0.022287,
+     "committed_cold_auc": 0.6919,
+     "committed_infed_auc": 0.681
+    }
+   },
+   "cold": {
+    "head": "ridge",
+    "auc": 0.706001,
+    "seed_sd": 0.0,
+    "committed": 0.706
+   },
+   "infed": {
+    "head": "ridge",
+    "auc": 0.700636,
+    "seed_sd": 0.025647,
+    "committed": 0.7006
+   },
+   "sec": 30.8
+  },
+  "wavelet": {
+   "label": "Haar wavelet",
+   "n_features": 256,
+   "source": "research_loop/experiments/exp_020_model_benchmark/bench_milk_wavelet.json",
+   "committed_n_features": 256,
+   "committed_stamped": false,
+   "committed_env_drift": [
+    [
+     "python",
+     null,
+     "3.14.6"
+    ],
+    [
+     "numpy",
+     null,
+     "2.5.1"
+    ],
+    [
+     "scipy",
+     null,
+     "1.18.0"
+    ],
+    [
+     "scikit-learn",
+     null,
+     "1.9.0"
+    ],
+    [
+     "torch",
+     null,
+     "2.13.0"
+    ],
+    [
+     "platform",
+     null,
+     "Darwin-arm64"
+    ]
+   ],
+   "candidates": [
+    "calibrated_svm",
+    "hgb",
+    "lda",
+    "logistic_l2",
+    "plsda",
+    "ridge",
+    "svm_linear",
+    "svm_rbf",
+    "voting_soft"
+   ],
+   "pruned": {
+    "gaussian_nb": {
+     "cold": 0.637,
+     "infed": 0.6011
+    },
+    "knn": {
+     "cold": 0.6472,
+     "infed": 0.6361
+    },
+    "nearest_centroid": {
+     "cold": 0.6082,
+     "infed": 0.5742
+    }
+   },
+   "failed": {},
+   "heads": {
+    "calibrated_svm": {
+     "cold_auc": 0.68559,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.690388,
+     "infed_auc_seed_sd": 0.017318,
+     "committed_cold_auc": 0.6856,
+     "committed_infed_auc": 0.6904
+    },
+    "hgb": {
+     "cold_auc": 0.687245,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.648944,
+     "infed_auc_seed_sd": 0.023908,
+     "committed_cold_auc": 0.6872,
+     "committed_infed_auc": 0.6489
+    },
+    "lda": {
+     "cold_auc": 0.658985,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.682612,
+     "infed_auc_seed_sd": 0.022404,
+     "committed_cold_auc": 0.659,
+     "committed_infed_auc": 0.6826
+    },
+    "logistic_l2": {
+     "cold_auc": 0.699625,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.690176,
+     "infed_auc_seed_sd": 0.023504,
+     "committed_cold_auc": 0.6996,
+     "committed_infed_auc": 0.6902
+    },
+    "plsda": {
+     "cold_auc": 0.686737,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.665713,
+     "infed_auc_seed_sd": 0.029504,
+     "committed_cold_auc": 0.6867,
+     "committed_infed_auc": 0.6657
+    },
+    "ridge": {
+     "cold_auc": 0.702895,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.700351,
+     "infed_auc_seed_sd": 0.025051,
+     "committed_cold_auc": 0.7029,
+     "committed_infed_auc": 0.7004
+    },
+    "svm_linear": {
+     "cold_auc": 0.68832,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.690711,
+     "infed_auc_seed_sd": 0.030715,
+     "committed_cold_auc": 0.6883,
+     "committed_infed_auc": 0.6907
+    },
+    "svm_rbf": {
+     "cold_auc": 0.695856,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.66516,
+     "infed_auc_seed_sd": 0.047645,
+     "committed_cold_auc": 0.6959,
+     "committed_infed_auc": 0.6652
+    },
+    "voting_soft": {
+     "cold_auc": 0.689269,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.676727,
+     "infed_auc_seed_sd": 0.017472,
+     "committed_cold_auc": 0.6893,
+     "committed_infed_auc": 0.6767
+    }
+   },
+   "cold": {
+    "head": "ridge",
+    "auc": 0.702895,
+    "seed_sd": 0.0,
+    "committed": 0.7029
+   },
+   "infed": {
+    "head": "ridge",
+    "auc": 0.700351,
+    "seed_sd": 0.025051,
+    "committed": 0.7004
+   },
+   "sec": 201.8
+  },
+  "known": {
+   "label": "Literature index set",
+   "n_features": 15,
+   "source": "research_loop/experiments/exp_020_model_benchmark/bench_milk_known.json",
+   "committed_n_features": 15,
+   "committed_stamped": false,
+   "committed_env_drift": [
+    [
+     "python",
+     null,
+     "3.14.6"
+    ],
+    [
+     "numpy",
+     null,
+     "2.5.1"
+    ],
+    [
+     "scipy",
+     null,
+     "1.18.0"
+    ],
+    [
+     "scikit-learn",
+     null,
+     "1.9.0"
+    ],
+    [
+     "torch",
+     null,
+     "2.13.0"
+    ],
+    [
+     "platform",
+     null,
+     "Darwin-arm64"
+    ]
+   ],
+   "candidates": [
+    "lda",
+    "logistic_l2",
+    "plsda",
+    "qda",
+    "ridge",
+    "voting_soft"
+   ],
+   "pruned": {
+    "calibrated_svm": {
+     "cold": 0.6047,
+     "infed": 0.5465
+    },
+    "gaussian_nb": {
+     "cold": 0.6315,
+     "infed": 0.5992
+    },
+    "hgb": {
+     "cold": 0.6228,
+     "infed": 0.5928
+    },
+    "knn": {
+     "cold": 0.622,
+     "infed": 0.6129
+    },
+    "nearest_centroid": {
+     "cold": 0.6297,
+     "infed": 0.5982
+    },
+    "svm_linear": {
+     "cold": 0.3983,
+     "infed": 0.4526
+    },
+    "svm_rbf": {
+     "cold": 0.6172,
+     "infed": 0.607
+    }
+   },
+   "failed": {},
+   "heads": {
+    "lda": {
+     "cold_auc": 0.689525,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.663048,
+     "infed_auc_seed_sd": 0.025459,
+     "committed_cold_auc": 0.6895,
+     "committed_infed_auc": 0.663
+    },
+    "logistic_l2": {
+     "cold_auc": 0.68823,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.642782,
+     "infed_auc_seed_sd": 0.023923,
+     "committed_cold_auc": 0.6882,
+     "committed_infed_auc": 0.6428
+    },
+    "plsda": {
+     "cold_auc": 0.685121,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.659376,
+     "infed_auc_seed_sd": 0.02312,
+     "committed_cold_auc": 0.6851,
+     "committed_infed_auc": 0.6594
+    },
+    "qda": {
+     "cold_auc": 0.673701,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.649636,
+     "infed_auc_seed_sd": 0.046668,
+     "committed_cold_auc": 0.6737,
+     "committed_infed_auc": 0.6496
+    },
+    "ridge": {
+     "cold_auc": 0.686605,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.65053,
+     "infed_auc_seed_sd": 0.023689,
+     "committed_cold_auc": 0.6866,
+     "committed_infed_auc": 0.6505
+    },
+    "voting_soft": {
+     "cold_auc": 0.670954,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.623872,
+     "infed_auc_seed_sd": 0.030958,
+     "committed_cold_auc": 0.671,
+     "committed_infed_auc": 0.6239
+    }
+   },
+   "cold": {
+    "head": "lda",
+    "auc": 0.689525,
+    "seed_sd": 0.0,
+    "committed": 0.6895
+   },
+   "infed": {
+    "head": "lda",
+    "auc": 0.663048,
+    "seed_sd": 0.025459,
+    "committed": 0.663
+   },
+   "sec": 1.1
+  },
+  "raw": {
+   "label": "Raw spectrum",
+   "n_features": 256,
+   "source": "research_loop/experiments/exp_020_model_benchmark/bench_milk_raw.json",
+   "committed_n_features": 256,
+   "committed_stamped": false,
+   "committed_env_drift": [
+    [
+     "python",
+     null,
+     "3.14.6"
+    ],
+    [
+     "numpy",
+     null,
+     "2.5.1"
+    ],
+    [
+     "scipy",
+     null,
+     "1.18.0"
+    ],
+    [
+     "scikit-learn",
+     null,
+     "1.9.0"
+    ],
+    [
+     "torch",
+     null,
+     "2.13.0"
+    ],
+    [
+     "platform",
+     null,
+     "Darwin-arm64"
+    ]
+   ],
+   "candidates": [
+    "calibrated_svm",
+    "lda",
+    "logistic_l2",
+    "plsda",
+    "qda",
+    "ridge",
+    "svm_linear",
+    "voting_soft"
+   ],
+   "pruned": {
+    "gaussian_nb": {
+     "cold": 0.6184,
+     "infed": 0.5706
+    },
+    "hgb": {
+     "cold": 0.579,
+     "infed": 0.5763
+    },
+    "knn": {
+     "cold": 0.6022,
+     "infed": 0.6044
+    },
+    "nearest_centroid": {
+     "cold": 0.586,
+     "infed": 0.5533
+    },
+    "svm_rbf": {
+     "cold": 0.6249,
+     "infed": 0.629
+    }
+   },
+   "failed": {
+    "qda": "LinAlgError: The covariance matrix of class 1 is not full rank. When using `solver='svd'` the number of samples in each class should "
+   },
+   "heads": {
+    "calibrated_svm": {
+     "cold_auc": 0.676252,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.669698,
+     "infed_auc_seed_sd": 0.028369,
+     "committed_cold_auc": 0.6763,
+     "committed_infed_auc": 0.6697
+    },
+    "lda": {
+     "cold_auc": 0.656534,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.686403,
+     "infed_auc_seed_sd": 0.022487,
+     "committed_cold_auc": 0.6565,
+     "committed_infed_auc": 0.6864
+    },
+    "logistic_l2": {
+     "cold_auc": 0.672703,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.664321,
+     "infed_auc_seed_sd": 0.018332,
+     "committed_cold_auc": 0.6724,
+     "committed_infed_auc": 0.6643
+    },
+    "plsda": {
+     "cold_auc": 0.660545,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.658196,
+     "infed_auc_seed_sd": 0.022983,
+     "committed_cold_auc": 0.6605,
+     "committed_infed_auc": 0.6582
+    },
+    "ridge": {
+     "cold_auc": 0.676236,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.667475,
+     "infed_auc_seed_sd": 0.016816,
+     "committed_cold_auc": 0.6762,
+     "committed_infed_auc": 0.6675
+    },
+    "svm_linear": {
+     "cold_auc": 0.686762,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.675224,
+     "infed_auc_seed_sd": 0.032826,
+     "committed_cold_auc": 0.6868,
+     "committed_infed_auc": 0.6748
+    },
+    "voting_soft": {
+     "cold_auc": 0.661991,
+     "cold_auc_seed_sd": 0.0,
+     "infed_auc": 0.660788,
+     "infed_auc_seed_sd": 0.028299,
+     "committed_cold_auc": 0.662,
+     "committed_infed_auc": 0.6608
+    }
+   },
+   "cold": {
+    "head": "svm_linear",
+    "auc": 0.686762,
+    "seed_sd": 0.0,
+    "committed": 0.6868
+   },
+   "infed": {
+    "head": "lda",
+    "auc": 0.686403,
+    "seed_sd": 0.022487,
+    "committed": 0.6864
+   },
+   "sec": 117.5
+  }
+ }
+}

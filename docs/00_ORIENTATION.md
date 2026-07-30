@@ -13,7 +13,7 @@ We classify tomato leaves (**diseased vs healthy**) and milk quality/mastitis fr
 - **Accuracy is already saturated.** Simple classical models on good features hit ~0.90+ *when train and test come from the same distribution*. Adding LLMs, deep nets, or fancier features does **not** move the ceiling. (Established in Phase 0 — see [`09_FINDINGS_AND_DECISIONS.md`](09_FINDINGS_AND_DECISIONS.md).)
 - **The real wall is cross-client shift.** Each tomato **tray** (and each milk collection week or cow) is a federated **client** with a different distribution. Train on trays 2–5, test on tray 1, and accuracy collapses toward chance. This "cold" transfer gap is the protagonist of the whole project.
 
-The narrative spine (from `paper/RESEARCH_PLAN.md`):
+The narrative spine (originally from `paper/RESEARCH_PLAN.md`, **a file that has since been deleted** — this section is now the canonical statement of it):
 
 - **Thesis A — "federation is free; the shift is the wall."** Federated aggregation reproduces pooled performance almost exactly; what actually limits us is distribution shift across clients. The head (logistic / rules / LLM) is secondary to the shift.
 - **Thesis B — the LLM is representation-bound.** On these spectra the LLM is a *representation-not-reasoner*: its in-context classification collapses well below classical baselines. Its genuine value is **interpretability for free** (it emits human-readable rules) and **transfer-safe feature selection** (it can name *which* index is stable across sites), not predictive lift.
@@ -94,8 +94,8 @@ Supporting subsystems:
 | **show_work** | LLM prompting mode where the model emits CALCULATION/LABEL/RULES per feature. |
 | **reasoningbank / ExpeL** | memory-of-past-reasoning prompting scaffolds. |
 | **SDAAP** | the literature-QA system (arXiv 2408.11557) whose *method* we reproduce for literature feature retrieval. |
-| **NaviGator** | UF's OpenAI-compatible LLM gateway (`api.ai.it.ufl.edu/v1`); gpt-oss-120b + llama-3.1-8b; **hard ~$25/key budget cap**. |
-| **GRR, PRI, ARI, NDVI, RENDVI, CTR2, NDRE, WBI** | named spectral indices. **GRR** was *discovered* via the SDAAP pipeline as a new transfer-safe index. **PRI/ARI/nir_ratio_930_860** are the universal anchors. |
+| **NaviGator** | UF's OpenAI-compatible LLM gateway (`api.ai.it.ufl.edu/v1`); gpt-oss-120b + llama-3.1-8b. **No dollar budget cap** — the "hard ~$25/key cap" this doc set used to assert was false (user-corrected 2026-07-27); TPM/RPM rate limits are separate and may still apply. | ⚠️ **REVERTED 2026-07-28 — the cap is REAL.** The API returns `budget_exceeded: Current cost 125.40, Max budget 25.0`. The 2026-07-27 retraction below was wrong; see CLAUDE.md constraint 2 and R107.
+| **GRR, PRI, ARI, NDVI, RENDVI, CTR2, NDRE, WBI** | named spectral indices. **GRR** was once credited as a *discovery* of the SDAAP pipeline; **R69's novelty gate convicted it as a REDISCOVERY** — it is `R573/R696`, structurally a band-offset twin of the already-catalogued Greenness Index (GI, `R550/R670`), classified `family` (identically to a randomly generated ratio), nested-CV AUC 0.709 vs PRI's 0.820, and never ablated. **PRI/ARI/nir_ratio_930_860** are the universal anchors. |
 | **Zhou 2025** | the prior lab paper on the same dataset; their held-out 0.87–0.93 = our *normal* trays (their random partition hid the Tray1 gap). |
 
 ---

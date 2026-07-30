@@ -1,0 +1,55 @@
+\section{Introduction}
+
+\IEEEPARstart{M}{astitis} is an inflammation of the bovine udder that lowers milk yield and raises the cost of
+production. Somatic cell count (SCC) is the reference measure of the condition. A laboratory SCC
+assay is accurate, but it is slow and it costs money for every sample, so a herd is tested on a
+schedule. Near-infrared (NIR) spectroscopy measures a milk sample in
+seconds and needs no reagent. Published work reports that NIR separates subclinical mastitis from
+healthy milk well enough to screen a herd \cite{rodriguez2025mastitis}. Screening, not diagnosis, is
+the target application.
+
+The difficulty is the representation. One transmittance spectrum holds 256 wavelength channels
+\cite{diazolivares2023milk}. Neighboring channels move together, and a classifier fitted on the raw
+channels ranks last among the 13 representations this paper compares. Chemometrics answers this with
+fixed preprocessing. Scatter correction removes the multiplicative offset of particle size
+\cite{barnes1989snv}, derivative filters remove the baseline, and smoothing trades resolution for
+variance. A functional basis such as a B-spline expansion compresses the curve into a few
+coefficients \cite{ramsay2005fda}. A practitioner picks one pipeline from this menu by hand and by
+convention. Milk samples also arrive session by session, and a representation that helps inside one
+session need not transfer to the next \cite{morenotorres2012unifying}.
+
+Recent work asks a large language model (LLM) to write the features instead. CAAFE reads a dataset
+description, writes feature code, and keeps the code that improves a downstream classifier
+\cite{hollmann2023caafe}. A related system generates feature functions for few-shot tabular learning
+from column descriptions alone \cite{han2024featllm}. Both systems target tabular data, where the
+column names carry the meaning. Spectroscopy differs in a way that should favor the approach. A
+spectral feature is arithmetic over a small number of named absorption bands, and physics names
+those bands, and an LLM has read that literature. The generator studied here reads the prompt only,
+so it reads no data.
+
+%% CITATIONS NEEDED before submission. This paragraph positions the work against two literatures
+%% the reviewer flagged as absent: automated wavelength selection in chemometrics (successive
+%% projections, competitive adaptive reweighted sampling, interval PLS, genetic-algorithm selection)
+%% and symbolic-regression / genetic-programming feature construction. The ARGUMENT is written here
+%% without citations because no verified reference for either literature exists in refs.bib. Do not
+%% ship the paper until real citations replace this comment.
+Prior work reports the accuracy of the generated features and stops there. Prior work does not test
+whether the LLM, rather than the search space it writes into, supplies that accuracy. Five controls
+settle the question, and this paper runs all five. They replace the model with a deterministic
+enumeration of the same grammar. They redraw the bands at random inside that grammar. They audit
+how many emitted bands the prompt already printed. They repeat the generation. They test whether
+animal identity alone carries the signal.
+
+This paper evaluates 13 representations on one public milk NIR dataset under two session-grouped
+protocols. It makes three contributions.
+
+\begin{enumerate}
+  \item A head-to-head comparison of an LLM band-math bank against 12 classical representations.
+        The protocols are a within-session split and a cold transfer that holds out a whole week.
+  \item A suite of five controls that asks whether the LLM supplies the reported accuracy. No prior
+        work on LLM feature generation for spectroscopy known to the authors reports these controls.
+  \item The finding. The LLM bank does not beat standard preprocessing, and no test at this sample
+        size detects a difference between them. It scores higher than a B-spline basis and higher
+        than a literature index set, at 89 features against 2460 for a pairwise enumeration. A
+        deterministic enumeration of the same grammar, with no model call, does as well.
+\end{enumerate}

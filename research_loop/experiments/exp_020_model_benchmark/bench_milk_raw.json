@@ -37,6 +37,18 @@
       "sec": 71.6
     },
     {
+      "model": "calibrated_svm",
+      "cold_acc": 0.7976,
+      "cold_acc_std": 0.0,
+      "cold_auc": 0.6763,
+      "cold_auc_std": 0.0,
+      "infed_acc": 0.8011,
+      "infed_acc_std": 0.0039,
+      "infed_auc": 0.6697,
+      "infed_auc_std": 0.0284,
+      "sec": 28.2
+    },
+    {
       "model": "ridge",
       "cold_acc": 0.8016,
       "cold_acc_std": 0.0,
@@ -73,6 +85,18 @@
       "sec": 4.6
     },
     {
+      "model": "voting_soft",
+      "cold_acc": 0.7556,
+      "cold_acc_std": 0.0,
+      "cold_auc": 0.662,
+      "cold_auc_std": 0.0,
+      "infed_acc": 0.7499,
+      "infed_acc_std": 0.0137,
+      "infed_auc": 0.6608,
+      "infed_auc_std": 0.0283,
+      "sec": 1.1
+    },
+    {
       "model": "plsda",
       "cold_acc": 0.7987,
       "cold_acc_std": 0.0,
@@ -101,12 +125,12 @@
       "cold_acc": 0.7943,
       "cold_acc_std": 0.0,
       "cold_auc": 0.6451,
-      "cold_auc_std": 0.0001,
+      "cold_auc_std": 0.0,
       "infed_acc": 0.7984,
       "infed_acc_std": 0.0,
-      "infed_auc": 0.6124,
-      "infed_auc_std": 0.0378,
-      "sec": 4.7
+      "infed_auc": 0.6122,
+      "infed_auc_std": 0.0376,
+      "sec": 6.7
     },
     {
       "model": "cnn1d_torch",
@@ -193,6 +217,30 @@
       "sec": 230.8
     },
     {
+      "model": "bagging",
+      "cold_acc": 0.7894,
+      "cold_acc_std": 0.0035,
+      "cold_auc": 0.5889,
+      "cold_auc_std": 0.0076,
+      "infed_acc": 0.7869,
+      "infed_acc_std": 0.01,
+      "infed_auc": 0.5931,
+      "infed_auc_std": 0.0089,
+      "sec": 73.4
+    },
+    {
+      "model": "nearest_centroid",
+      "cold_acc": 0.5378,
+      "cold_acc_std": 0.0,
+      "cold_auc": 0.586,
+      "cold_auc_std": 0.0,
+      "infed_acc": 0.5232,
+      "infed_acc_std": 0.0174,
+      "infed_auc": 0.5533,
+      "infed_auc_std": 0.0431,
+      "sec": 0.1
+    },
+    {
       "model": "hgb",
       "cold_acc": 0.7806,
       "cold_acc_std": 0.0,
@@ -215,6 +263,31 @@
       "infed_auc": 0.5954,
       "infed_auc_std": 0.029,
       "sec": 296.9
+    },
+    {
+      "model": "sgd_log",
+      "cold_acc": 0.704,
+      "cold_acc_std": 0.0102,
+      "cold_auc": 0.5266,
+      "cold_auc_std": 0.016,
+      "infed_acc": 0.6948,
+      "infed_acc_std": 0.0379,
+      "infed_auc": 0.5565,
+      "infed_auc_std": 0.0928,
+      "sec": 1.1
+    },
+    {
+      "model": "passive_aggressive",
+      "cold_acc": 0.6753,
+      "cold_acc_std": 0.0315,
+      "cold_auc": 0.5108,
+      "cold_auc_std": 0.0156,
+      "infed_acc": 0.7019,
+      "infed_acc_std": 0.0456,
+      "infed_auc": 0.5101,
+      "infed_auc_std": 0.0764,
+      "sec": 0.3
     }
-  ]
+  ],
+  "n_failed": 0
 }

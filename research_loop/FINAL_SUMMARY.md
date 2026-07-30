@@ -14,7 +14,7 @@ The *same* LLM band-math pipeline **wins on milk, loses on tomato** — because 
   classical `SNV:bspline+smooth → PLS-DA` = 0.79 actually beats the LLM band-math — the LLM is a good
   feature-gen result, not the SOTA milk pipeline.
 - Tomato: LLM smooth features tie classical (0.855 vs 0.884, McNemar indistinguishable in 2/5 seeds);
-  LLM band-math **loses** (0.733, p<1e-4). LLM = good generator, poor classifier (ICL collapses 0.53/0.58).
+  LLM band-math **loses** (0.733, p<1e-4). "Good generator, poor classifier" is now **half-retracted**: the *classifier* half stands, but **R93** shows the milk generator win was DIMENSIONALITY (89 feats vs B-spline's 10; at matched k=10 bspline 0.7010 > llm 0.6903). The ICL figures 0.53/0.58 also predate the **P0.2 parser fix** and a `parse_rate` was never recorded — regenerate before quoting.
 
 **2. Tomato cold-transfer is an irreducible concept-shift ceiling.**
 5 of 10 B-spline features **invert class-direction across trays** (|corr| up to 0.87); the disease signal

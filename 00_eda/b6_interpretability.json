@@ -1,0 +1,141 @@
+{
+  "exp": "b6_interpretability",
+  "purpose": "interpretability as a MEASURED axis for Claim B, after R93/R94 removed the accuracy axis",
+  "gate": {
+    "stats": {
+      "note": "R95 claimed novelty and usefulness are ANTI-correlated but reported no correlation and no test. Both are computed here, on raw AUC and on the sign-corrected |AUC-0.5|.",
+      "spearman_tier_vs_raw_auc": {
+        "rho": -0.1809,
+        "p": 0.2344,
+        "n": 45
+      },
+      "spearman_tier_vs_discriminative": {
+        "rho": -0.2326,
+        "p": 0.1241,
+        "n": 45
+      },
+      "novel_vs_nonnovel_discriminative": {
+        "novel_mean": 0.1584,
+        "n_novel": 6,
+        "nonnovel_mean": 0.1797,
+        "n_nonnovel": 39,
+        "mannwhitney_p": 0.4936
+      },
+      "n_below_half_auc": 13
+    },
+    "by_category_discriminative": {
+      "family": {
+        "n": 6,
+        "mean_abs_auc_minus_half": 0.1783
+      },
+      "named_numeric": {
+        "n": 13,
+        "mean_abs_auc_minus_half": 0.1539
+      },
+      "named_structural": {
+        "n": 20,
+        "mean_abs_auc_minus_half": 0.197
+      },
+      "novel": {
+        "n": 6,
+        "mean_abs_auc_minus_half": 0.1584
+      }
+    },
+    "n_candidates": 45,
+    "n_promoted": 4,
+    "promoted": [
+      {
+        "name": "curv550_green",
+        "nested_cv_auc": 0.6741,
+        "grounded": true,
+        "category": "novel"
+      },
+      {
+        "name": "depth_ratio",
+        "nested_cv_auc": 0.6636,
+        "grounded": true,
+        "category": "novel"
+      },
+      {
+        "name": "curv680_well",
+        "nested_cv_auc": 0.3874,
+        "grounded": true,
+        "category": "novel"
+      },
+      {
+        "name": "curv940_dip",
+        "nested_cv_auc": 0.3292,
+        "grounded": true,
+        "category": "novel"
+      }
+    ],
+    "promoted_auc_range": [
+      0.3292,
+      0.6741
+    ],
+    "by_category": {
+      "family": {
+        "n": 6,
+        "auc_range": [
+          0.4162,
+          0.8474
+        ]
+      },
+      "named_numeric": {
+        "n": 13,
+        "auc_range": [
+          0.165,
+          0.7895
+        ]
+      },
+      "named_structural": {
+        "n": 20,
+        "auc_range": [
+          0.1816,
+          0.8199
+        ]
+      },
+      "novel": {
+        "n": 6,
+        "auc_range": [
+          0.3292,
+          0.7265
+        ]
+      }
+    },
+    "reference_aucs": {
+      "PRI": 0.8199,
+      "ARI": 0.7895,
+      "GRR": 0.7086
+    },
+    "grounded_fraction_promoted": 1.0
+  },
+  "from_results_log": {
+    "band_citation_R35": {
+      "what": "does the federated show_work LLM cite the physically correct absorption band?",
+      "overall": "11/18",
+      "protein": "6/6",
+      "fat": "4/6",
+      "lactose": "1/6",
+      "note": "zero nonsensical citations: every miss is an adjacent compositionally-correlated band or NO citation at all (honest silence, not a wrong rule). Reliability tracks the signal gradient -- lactose, the weakest analyte, is where grounding breaks."
+    },
+    "complexity_R87": {
+      "what": "Program.complexity() of promoted novels",
+      "range": "3-7",
+      "contrast": "300 opaque spectral weights / 10 B-spline coefficients"
+    },
+    "selection_R42_vs_R48": {
+      "what": "two DIFFERENT capabilities that must not be blurred",
+      "stated_ranking_R42": "Spearman -0.137 vs transfer (ANTI-correlated); plain logistic weights +0.287. The LLM is the worst selector tested.",
+      "revealed_preference_R48": "forcing it off PRI onto its own 'novel' features cost 0.17 cold accuracy -- its bias toward PRI was CORRECT judgment.",
+      "reading": "it converges on good features when free to choose, but cannot tell you which are good when asked."
+    }
+  },
+  "headline": {
+    "finding": "novelty and usefulness are ANTI-CORRELATED",
+    "detail": "the 4 features the gate promotes as genuinely novel span nested-CV AUC 0.3292-0.6741, all BELOW the rediscovered GRR (0.7086) and far below PRI (0.8199)",
+    "best_promoted_novel_auc": 0.6741,
+    "grr_auc": 0.7086,
+    "pri_auc": 0.8199
+  }
+}

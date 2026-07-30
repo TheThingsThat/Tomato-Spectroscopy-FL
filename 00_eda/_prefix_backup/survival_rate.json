@@ -1,0 +1,246 @@
+{
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "by_tray": {
+    "Tray1": {
+      "survival_rep_by_seed": [
+        0.0,
+        0.125,
+        0.125
+      ],
+      "mean": 0.083,
+      "min": 0.0,
+      "max": 0.125,
+      "eff_rank_by_seed": [
+        1.62,
+        2.31,
+        1.8
+      ]
+    },
+    "Tray3": {
+      "survival_rep_by_seed": [
+        0.9,
+        0.75,
+        0.857
+      ],
+      "mean": 0.836,
+      "min": 0.75,
+      "max": 0.9,
+      "eff_rank_by_seed": [
+        1.97,
+        2.75,
+        1.6
+      ]
+    },
+    "Tray4": {
+      "survival_rep_by_seed": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "eff_rank_by_seed": [
+        2.23,
+        2.95,
+        1.22
+      ]
+    },
+    "Tray5": {
+      "survival_rep_by_seed": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "eff_rank_by_seed": [
+        1.76,
+        2.55,
+        1.56
+      ]
+    }
+  },
+  "survival_rep_excl_tray1_mean": 0.945,
+  "per_seed": {
+    "0": [
+      {
+        "held": "Tray1",
+        "n_novel": 22,
+        "n_rep": 8,
+        "eff_rank": 1.62,
+        "n_survive_full": 0,
+        "n_survive_rep": 0,
+        "survival_full": 0.0,
+        "survival_rep": 0.0,
+        "failure_modes": {
+          "inverts_on_holdout": 22,
+          "not_significant": 0
+        }
+      },
+      {
+        "held": "Tray3",
+        "n_novel": 19,
+        "n_rep": 10,
+        "eff_rank": 1.97,
+        "n_survive_full": 16,
+        "n_survive_rep": 9,
+        "survival_full": 0.842,
+        "survival_rep": 0.9,
+        "failure_modes": {
+          "inverts_on_holdout": 0,
+          "not_significant": 3
+        }
+      },
+      {
+        "held": "Tray4",
+        "n_novel": 16,
+        "n_rep": 8,
+        "eff_rank": 2.23,
+        "n_survive_full": 16,
+        "n_survive_rep": 8,
+        "survival_full": 1.0,
+        "survival_rep": 1.0,
+        "failure_modes": {
+          "inverts_on_holdout": 0,
+          "not_significant": 0
+        }
+      },
+      {
+        "held": "Tray5",
+        "n_novel": 16,
+        "n_rep": 8,
+        "eff_rank": 1.76,
+        "n_survive_full": 16,
+        "n_survive_rep": 8,
+        "survival_full": 1.0,
+        "survival_rep": 1.0,
+        "failure_modes": {
+          "inverts_on_holdout": 0,
+          "not_significant": 0
+        }
+      }
+    ],
+    "1": [
+      {
+        "held": "Tray1",
+        "n_novel": 18,
+        "n_rep": 8,
+        "eff_rank": 2.31,
+        "n_survive_full": 1,
+        "n_survive_rep": 1,
+        "survival_full": 0.056,
+        "survival_rep": 0.125,
+        "failure_modes": {
+          "inverts_on_holdout": 17,
+          "not_significant": 0
+        }
+      },
+      {
+        "held": "Tray3",
+        "n_novel": 14,
+        "n_rep": 8,
+        "eff_rank": 2.75,
+        "n_survive_full": 11,
+        "n_survive_rep": 6,
+        "survival_full": 0.786,
+        "survival_rep": 0.75,
+        "failure_modes": {
+          "inverts_on_holdout": 1,
+          "not_significant": 2
+        }
+      },
+      {
+        "held": "Tray4",
+        "n_novel": 17,
+        "n_rep": 8,
+        "eff_rank": 2.95,
+        "n_survive_full": 17,
+        "n_survive_rep": 8,
+        "survival_full": 1.0,
+        "survival_rep": 1.0,
+        "failure_modes": {
+          "inverts_on_holdout": 0,
+          "not_significant": 0
+        }
+      },
+      {
+        "held": "Tray5",
+        "n_novel": 15,
+        "n_rep": 6,
+        "eff_rank": 2.55,
+        "n_survive_full": 15,
+        "n_survive_rep": 6,
+        "survival_full": 1.0,
+        "survival_rep": 1.0,
+        "failure_modes": {
+          "inverts_on_holdout": 0,
+          "not_significant": 0
+        }
+      }
+    ],
+    "2": [
+      {
+        "held": "Tray1",
+        "n_novel": 21,
+        "n_rep": 8,
+        "eff_rank": 1.8,
+        "n_survive_full": 5,
+        "n_survive_rep": 1,
+        "survival_full": 0.238,
+        "survival_rep": 0.125,
+        "failure_modes": {
+          "inverts_on_holdout": 15,
+          "not_significant": 1
+        }
+      },
+      {
+        "held": "Tray3",
+        "n_novel": 16,
+        "n_rep": 7,
+        "eff_rank": 1.6,
+        "n_survive_full": 15,
+        "n_survive_rep": 6,
+        "survival_full": 0.938,
+        "survival_rep": 0.857,
+        "failure_modes": {
+          "inverts_on_holdout": 1,
+          "not_significant": 0
+        }
+      },
+      {
+        "held": "Tray4",
+        "n_novel": 12,
+        "n_rep": 3,
+        "eff_rank": 1.22,
+        "n_survive_full": 12,
+        "n_survive_rep": 3,
+        "survival_full": 1.0,
+        "survival_rep": 1.0,
+        "failure_modes": {
+          "inverts_on_holdout": 0,
+          "not_significant": 0
+        }
+      },
+      {
+        "held": "Tray5",
+        "n_novel": 19,
+        "n_rep": 7,
+        "eff_rank": 1.56,
+        "n_survive_full": 19,
+        "n_survive_rep": 7,
+        "survival_full": 1.0,
+        "survival_rep": 1.0,
+        "failure_modes": {
+          "inverts_on_holdout": 0,
+          "not_significant": 0
+        }
+      }
+    ]
+  }
+}

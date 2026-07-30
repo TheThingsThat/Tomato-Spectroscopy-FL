@@ -44,8 +44,15 @@ representation-bound).
    ⚠️ **Both datasets share one folder** on macOS (they were two folders on the old Windows box), so any
    tomato glob must be `Tray*.csv`, never `*.csv`, or it will try to parse the milk CSV as a tray file.
    The milk file is named `Milk Composition Data Table.csv` (the code's old `data_table.csv`).
-2. **NaviGator LLM has a HARD ~$25 per-key budget cap** (separate from TPM/RPM); gpt-oss reasoning burns it fast.
-   **Default to the deterministic mock** for development; spend real API only on bounded, intended final runs.
+2. **⚠️ NaviGator HAS a HARD ~$25 per-key budget cap, and it is currently EXCEEDED.** **MEASURED 2026-07-28: `{"error":{"message":"Budget has been exceeded! Current cost: 125.40, Max budget: 25.0","type":"budget_exceeded"}}` — the cap is REAL and is currently 5x exceeded, so calls are being REJECTED.**
+   History, because this flip-flopped and the record must be clear: the docs long asserted a ~$25 cap; on
+   2026-07-27 it was retracted as false on the user's word; on 2026-07-28 the API itself returned
+   `budget_exceeded` with the exact figure, so the retraction was WRONG and is reverted here.
+   **Practical consequence:** live LLM runs will fail with HTTP 400. Those failures look like proxy
+   flakiness in logs unless you read the response BODY — that mistake cost most of a session.
+   **Default to the deterministic mock**, and treat any 400 as budget-exhausted until proven otherwise.
+   TPM/RPM rate limits are a separate mechanism.
+
 3. **`LUMIR-repro/` (a sibling Desktop folder) is an UNLICENSED clone** — never commit it into this repo,
    redistribute it, or copy its code (`sandbox.py`/`codegen.py` here are clean-room from behavior).
 4. **`00_eda/RESULTS_LOG.md` is the single living results doc** — append every experiment (an R-number section +

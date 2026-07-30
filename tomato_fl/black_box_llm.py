@@ -139,11 +139,30 @@ class BlackBoxLLM:
                     time.sleep(wait)
                     continue
                 resp.raise_for_status()
-                # Reasoning models (e.g. gpt-oss) return a separate reasoning_content
-                # and may leave content empty/None if max_tokens is too small — guard
-                # against None so one such response can't crash a long run.
-                content = resp.json()["choices"][0]["message"].get("content")
-                return (content or "").strip()
+                # Reasoning models (e.g. gpt-oss) emit reasoning tokens BEFORE `content`. If the
+                # budget runs out mid-reasoning the API returns HTTP 200 with `finish_reason:
+                # "length"` and an EMPTY content -- a successful-looking response carrying nothing.
+                #
+                # This used to be returned as a normal empty string, and that is how the published
+                # Claim-A numbers came to measure a truncation rather than a classification: the
+                # caller's parser saw nothing, every row fell back to p=0.5, and on an imbalanced
+                # target that manufactures a plausible accuracy at chance AUC (R98).
+                #
+                # An empty completion is a FAILURE, so it is now retried like any transient error
+                # and, if it never resolves, RAISES -- callers record it as an api_error instead of
+                # silently scoring an empty reply.
+                choice = resp.json()["choices"][0]
+                content = (choice["message"].get("content") or "").strip()
+                if not content:
+                    finish = choice.get("finish_reason")
+                    last_detail = (f"empty content with finish_reason={finish!r} "
+                                   f"(reasoning likely consumed max_tokens={self.max_tokens})")
+                    if attempt == 0 or attempt == self.max_retries - 1:
+                        print(f"  [api] empty completion (finish_reason={finish}), retrying "
+                              f"(attempt {attempt+1}/{self.max_retries})", file=sys.stderr, flush=True)
+                    time.sleep(min(2.0 ** attempt + random.random(), self.max_backoff))
+                    continue
+                return content
             except requests.exceptions.RequestException as e:
                 last_detail = str(e)
                 time.sleep(min(2.0 ** attempt + random.random(), self.max_backoff))

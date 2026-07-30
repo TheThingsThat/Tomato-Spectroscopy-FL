@@ -1,0 +1,371 @@
+{
+  "dataset": {
+    "n_rows": 1224,
+    "n_bands": 256,
+    "wl_nm": [
+      960.0,
+      1690.0
+    ],
+    "folds": [
+      "W1",
+      "W2",
+      "W3",
+      "W4",
+      "W5",
+      "W6",
+      "W7",
+      "W8"
+    ],
+    "positive_rate": 0.2026,
+    "primary": "auc"
+  },
+  "bank": {
+    "key": "gptoss_milk",
+    "hash": "e420795d852a8a51",
+    "source": "research_loop.feature_banks bank 'milk_bank' (exp_003 metrics.json['llm_features'] -- 89 strings, seed 9)",
+    "n_features": 89
+  },
+  "n_features": {
+    "bspline": 10,
+    "known": 15,
+    "llm": 89
+  },
+  "heads": {
+    "cold": {
+      "llm": "lda",
+      "bspline": "plsda",
+      "known": "lda"
+    },
+    "infed": {
+      "llm": "lda",
+      "bspline": "svm_rbf",
+      "known": "lda"
+    }
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "env": {
+    "python": "3.14.6",
+    "numpy": "2.5.1",
+    "scipy": "1.18.0",
+    "scikit-learn": "1.9.0",
+    "torch": "2.13.0",
+    "platform": "Darwin-arm64",
+    "platform_full": "macOS-26.5.2-arm64-arm-64bit-Mach-O"
+  },
+  "cold": {
+    "llm": {
+      "head": "lda",
+      "per_fold": [
+        0.738338,
+        0.719577,
+        0.777363,
+        0.883673,
+        0.782758,
+        0.723437,
+        0.791819,
+        0.719569
+      ],
+      "mean": 0.767067,
+      "seed_spread": 0.0
+    },
+    "bspline": {
+      "head": "plsda",
+      "per_fold": [
+        0.700099,
+        0.66336,
+        0.687811,
+        0.832653,
+        0.760549,
+        0.685156,
+        0.70482,
+        0.725347
+      ],
+      "mean": 0.719974,
+      "seed_spread": 0.0
+    },
+    "known": {
+      "head": "lda",
+      "per_fold": [
+        0.679319,
+        0.682981,
+        0.598259,
+        0.832653,
+        0.716132,
+        0.699219,
+        0.650086,
+        0.65755
+      ],
+      "mean": 0.689525,
+      "seed_spread": 0.0
+    }
+  },
+  "infed": {
+    "llm": {
+      "head": "lda",
+      "per_seed": [
+        0.760908,
+        0.730652,
+        0.749792,
+        0.772899,
+        0.734803
+      ],
+      "mean": 0.749811,
+      "std": 0.015802
+    },
+    "bspline": {
+      "head": "svm_rbf",
+      "per_seed": [
+        0.695231,
+        0.606724,
+        0.721243,
+        0.72544,
+        0.731159
+      ],
+      "mean": 0.69596,
+      "std": 0.046284
+    },
+    "known": {
+      "head": "lda",
+      "per_seed": [
+        0.674246,
+        0.620007,
+        0.697399,
+        0.668112,
+        0.655475
+      ],
+      "mean": 0.663048,
+      "std": 0.025459
+    }
+  },
+  "contrasts": [
+    {
+      "n": 8,
+      "delta": 0.07754187500000002,
+      "sd": 0.05393380706924131,
+      "lo": 0.03245208390697388,
+      "hi": 0.12263166609302617,
+      "p_t": 0.004770292100715405,
+      "p_wilcoxon": 0.0078125,
+      "wilcoxon_floor": 0.0078125,
+      "wins": 8,
+      "crosses_zero": false,
+      "protocol": "cold",
+      "comparator": "known",
+      "label_1": "vs literature",
+      "label_2": "cold transfer",
+      "unit": "week fold",
+      "head_llm": "lda",
+      "head_comparator": "lda",
+      "mean_llm": 0.767067,
+      "mean_comparator": 0.689525,
+      "replicates_llm": [
+        0.738338,
+        0.719577,
+        0.777363,
+        0.883673,
+        0.782758,
+        0.723437,
+        0.791819,
+        0.719569
+      ],
+      "replicates_comparator": [
+        0.679319,
+        0.682981,
+        0.598259,
+        0.832653,
+        0.716132,
+        0.699219,
+        0.650086,
+        0.65755
+      ]
+    },
+    {
+      "n": 8,
+      "delta": 0.047092375000000034,
+      "sd": 0.03176818933613356,
+      "lo": 0.020533504072698494,
+      "hi": 0.07365124592730157,
+      "p_t": 0.004071899079867233,
+      "p_wilcoxon": 0.015625,
+      "wilcoxon_floor": 0.0078125,
+      "wins": 7,
+      "crosses_zero": false,
+      "protocol": "cold",
+      "comparator": "bspline",
+      "label_1": "vs B-spline",
+      "label_2": "cold transfer",
+      "unit": "week fold",
+      "head_llm": "lda",
+      "head_comparator": "plsda",
+      "mean_llm": 0.767067,
+      "mean_comparator": 0.719974,
+      "replicates_llm": [
+        0.738338,
+        0.719577,
+        0.777363,
+        0.883673,
+        0.782758,
+        0.723437,
+        0.791819,
+        0.719569
+      ],
+      "replicates_comparator": [
+        0.700099,
+        0.66336,
+        0.687811,
+        0.832653,
+        0.760549,
+        0.685156,
+        0.70482,
+        0.725347
+      ]
+    },
+    {
+      "n": 5,
+      "delta": 0.08676299999999999,
+      "sd": 0.023085714338092277,
+      "lo": 0.05809829963357437,
+      "hi": 0.1154277003664256,
+      "p_t": 0.0010972949635936846,
+      "p_wilcoxon": 0.0625,
+      "wilcoxon_floor": 0.0625,
+      "wins": 5,
+      "crosses_zero": false,
+      "protocol": "infed",
+      "comparator": "known",
+      "label_1": "vs literature",
+      "label_2": "within session",
+      "unit": "seed",
+      "head_llm": "lda",
+      "head_comparator": "lda",
+      "mean_llm": 0.749811,
+      "mean_comparator": 0.663048,
+      "replicates_llm": [
+        0.760908,
+        0.730652,
+        0.749792,
+        0.772899,
+        0.734803
+      ],
+      "replicates_comparator": [
+        0.674246,
+        0.620007,
+        0.697399,
+        0.668112,
+        0.655475
+      ]
+    },
+    {
+      "n": 5,
+      "delta": 0.053851399999999994,
+      "sd": 0.045421448461051936,
+      "lo": -0.0025467773003559624,
+      "hi": 0.11024957730035595,
+      "p_t": 0.05691823083876014,
+      "p_wilcoxon": 0.0625,
+      "wilcoxon_floor": 0.0625,
+      "wins": 5,
+      "crosses_zero": true,
+      "protocol": "infed",
+      "comparator": "bspline",
+      "label_1": "vs B-spline",
+      "label_2": "within session",
+      "unit": "seed",
+      "head_llm": "lda",
+      "head_comparator": "svm_rbf",
+      "mean_llm": 0.749811,
+      "mean_comparator": 0.69596,
+      "replicates_llm": [
+        0.760908,
+        0.730652,
+        0.749792,
+        0.772899,
+        0.734803
+      ],
+      "replicates_comparator": [
+        0.695231,
+        0.606724,
+        0.721243,
+        0.72544,
+        0.731159
+      ]
+    }
+  ],
+  "crosscheck_vs_committed": [
+    {
+      "rep": "llm",
+      "protocol": "cold",
+      "head": "lda",
+      "committed": 0.7671,
+      "recomputed": 0.7671,
+      "delta": 0.0,
+      "artifact": "00_eda/figbench_gptoss_milk.json"
+    },
+    {
+      "rep": "llm",
+      "protocol": "infed",
+      "head": "lda",
+      "committed": 0.7498,
+      "recomputed": 0.7498,
+      "delta": 0.0,
+      "artifact": "00_eda/figbench_gptoss_milk.json"
+    },
+    {
+      "rep": "bspline",
+      "protocol": "cold",
+      "head": "plsda",
+      "committed": 0.72,
+      "recomputed": 0.72,
+      "delta": 0.0,
+      "artifact": "research_loop/experiments/exp_020_model_benchmark/bench_milk_bspline.json"
+    },
+    {
+      "rep": "bspline",
+      "protocol": "infed",
+      "head": "svm_rbf",
+      "committed": 0.6942,
+      "recomputed": 0.696,
+      "delta": 0.0018,
+      "artifact": "research_loop/experiments/exp_020_model_benchmark/bench_milk_bspline.json"
+    },
+    {
+      "rep": "known",
+      "protocol": "cold",
+      "head": "lda",
+      "committed": 0.6895,
+      "recomputed": 0.6895,
+      "delta": 0.0,
+      "artifact": "research_loop/experiments/exp_020_model_benchmark/bench_milk_known.json"
+    },
+    {
+      "rep": "known",
+      "protocol": "infed",
+      "head": "lda",
+      "committed": 0.663,
+      "recomputed": 0.663,
+      "delta": 0.0,
+      "artifact": "research_loop/experiments/exp_020_model_benchmark/bench_milk_known.json"
+    }
+  ],
+  "figure": {
+    "pdf": "new_paper/figures/fig1_contrasts.pdf",
+    "size_in": [
+      3.4,
+      2.38
+    ],
+    "min_font_pt": 8,
+    "monochrome": true,
+    "margins_in": {
+      "left": 0.2192,
+      "bottom": 0.0559,
+      "right": 0.085,
+      "top": 0.0738
+    }
+  }
+}

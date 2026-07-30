@@ -29,6 +29,8 @@ from tomato_fl.domain import TomatoSpectraDomain
 from tomato_fl.discovery.evolve import DiscoveryConfig, evolve
 from tomato_fl.discovery.gate import Candidate, NoveltyGate
 from tomato_fl.discovery.program import column
+from tomato_fl import run_io as RIO
+from tomato_fl import llm_budget as LB
 
 
 def _dual(y, groups):
@@ -66,7 +68,7 @@ def novel_columns_from_train(X, wl, y, groups, held, *, cfg=None, operator=None,
     return M, [d.describe for d, r in zip(disc, reports) if r.is_novel and r.grounding.passed]
 
 
-def main(seed: int = 0, model: str = None):
+def main(seed: int = 0, model: str = None, out_path: str = None):
     dom = TomatoSpectraDomain(clip_saturation=False)
     X, y, groups, meta = dom.load()
     X = np.asarray(X, dtype=float); y = np.asarray(y).astype(int); groups = np.asarray(groups)
@@ -79,9 +81,9 @@ def main(seed: int = 0, model: str = None):
     if model:
         from tomato_fl.black_box_llm import BlackBoxLLM
         from tomato_fl.discovery.llm_operator import LLMOperator
-        reasoning = "oss" in model.lower()
+        reasoning = LB.is_reasoning_model(model)
         llm = BlackBoxLLM(mock=False, model=model, temperature=0.8,
-                          max_tokens=6000 if reasoning else 2000, timeout=150 if reasoning else 90)
+                          max_tokens=LB.REASONING_MAX_TOKENS if reasoning else 2000, timeout=LB.REASONING_TIMEOUT if reasoning else 90)
         operator = LLMOperator(llm)
         cfg = DiscoveryConfig(n_islands=2, pop=6, generations=2, seed=seed)   # bounded LLM budget
         print("LLM operator: model=%s (per-fold discovery, bounded 2x6x2)" % llm.model)
@@ -102,11 +104,11 @@ def main(seed: int = 0, model: str = None):
                "fedavg_logistic_cold_baseline": 0.738, "per_tray": per_tray, "cold_mean": means,
                "llm_query_calls": (llm.n_calls if llm else 0),
                "operator_stats": (operator.stats if operator else None)}
-    tag = ("_" + str(llm.model).replace("/", "_").replace(":", "_")) if llm else ""
-    out = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "00_eda",
-                                       "hybrid_classification%s.json" % tag))
-    with open(out, "w") as f:
-        json.dump(summary, f, indent=2, default=str)
+    # R74 ran 3 seeds into ONE filename, so only the last survived. Seed is in the tag now.
+    out = RIO.resolve_out("hybrid_classification",
+                          RIO.run_tag(model=(llm.model if llm else "mock"), seed=seed),
+                          out_override=out_path)
+    RIO.atomic_write(out, summary, default=str)
 
     print("=== Hybrid pipeline classification - cold-LOTO (pooled-train L1-logistic), seed=%d ===" % seed)
     print("discovery operator: %s%s" % (
@@ -125,8 +127,24 @@ def main(seed: int = 0, model: str = None):
     return summary
 
 
+def _take_flag(args, name):
+    """Pop `--name VALUE` out of `args` and return VALUE (or None).
+
+    Flags MUST be consumed before positionals are parsed. P0.4 appended flag scans AFTER the
+    existing positional parse, which made `--out PATH` land in `int(sys.argv[2])` (crash) and made
+    a flag VALUE become the model id in run_repr_comparison. Consume first, then parse positionals.
+    """
+    if name in args:
+        i = args.index(name)
+        val = args[i + 1] if i + 1 < len(args) else None
+        del args[i:i + 2]
+        return val
+    return None
+
 if __name__ == "__main__":
     import sys
-    model = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].isdigit() else None
-    seed = int(sys.argv[2]) if len(sys.argv) > 2 else (int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 0)
-    main(seed=seed, model=model)
+    args = sys.argv[1:]
+    out = _take_flag(args, "--out")                 # consume flags BEFORE positionals
+    model = args[0] if args and not args[0].isdigit() else None
+    seed = next((int(a) for a in args if a.isdigit()), 0)
+    main(seed=seed, model=model, out_path=out)

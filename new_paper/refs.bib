@@ -1,0 +1,301 @@
+%% refs.bib — merged bibliography for the IEEE MIT URTC 2026 milk-NIR submission.
+%%
+%% PROVENANCE
+%%   Straight merge of old_paper/paper/refs_provided.bib (14 entries) and
+%%   old_paper/paper/refs_added.bib (11 entries) = 25 entries. Every entry body is VERBATIM.
+%%   No key collisions existed between the two files, so no entry was dropped or rewritten;
+%%   "deduplicated" here means "checked for duplicates and none were found".
+%%   Only the grouping comments below are new.
+%%
+%% ⚠️ SCOPE GATE — THIS PAPER IS MILK ONLY.
+%%   Six entries inherited from the 2025 submission are tomato / plant-disease references.
+%%   They are kept here only because the merge was asked for verbatim. They are quarantined in
+%%   the DO NOT USE block at the bottom. Citing any of them violates the milk-only scope.
+%%
+%% ⚠️ In main.tex use:  \bibliography{refs}   (NOT \bibliography{refs_provided,refs_added})
+%%
+%% ⚠️ MISSING ENTRIES. Methods named in the locked claim have NO entry in this file:
+%%   Savitzky--Golay, Gaussian smoothing, continuum removal, wavelet transform, the Wilcoxon
+%%   signed-rank test, ridge regression. Do not invent them. See the audit report for the list.
+
+
+%% =======================================================================================
+%% GROUP 1 — SAFE. Milk, mastitis, and the dataset itself. Core of this paper.
+%% =======================================================================================
+
+@article{diazolivares2023milk,
+  author  = {Diaz-Olivares, Jose A. and van Nuenen, Arnout and Gote, Martin J. and Fonseca D\'{i}az, Valeria and Saeys, Wouter and Adriaens, Ines and Aernouts, Ben},
+  title   = {Near-Infrared Spectra Dataset of Milk Composition in Transmittance Mode},
+  journal = {Data in Brief},
+  year    = {2023},
+  volume  = {51},
+  pages   = {109767},
+  doi     = {10.1016/j.dib.2023.109767}
+}
+
+@article{rodriguez2025mastitis,
+  author  = {Rodr\'{i}guez-Hern\'{a}ndez, Pablo and N\'{u}\~{n}ez-S\'{a}nchez, Nieves and Molina-Gay, Silvia and Rodr\'{i}guez-Est\'{e}vez, Vicente and Cardoso-Toset, Fernando},
+  title   = {Near Infrared Spectroscopy Analysis as a Screening Tool to Classify Milk from Bovine Subclinical Mastitis and Promote Pathogen-Based Therapy},
+  journal = {Applied Food Research},
+  year    = {2025},
+  volume  = {5},
+  number  = {1},
+  pages   = {100651},
+  doi     = {10.1016/j.afres.2024.100651}
+}
+
+
+%% =======================================================================================
+%% GROUP 2 — SAFE. Chemometric preprocessing and functional representations.
+%%   NOTE: barnes1989snv covers SNV only. Savitzky--Golay, Gaussian smoothing, continuum
+%%   removal and wavelets have NO entry here and must be supplied before those baselines
+%%   can be cited. ramsay2005fda is modality-neutral and is the correct B-spline citation.
+%% =======================================================================================
+
+@article{barnes1989snv,
+  author  = {Barnes, R. J. and Dhanoa, M. S. and Lister, Susan J.},
+  title   = {Standard Normal Variate Transformation and De-Trending of Near-Infrared Diffuse Reflectance Spectra},
+  journal = {Applied Spectroscopy},
+  year    = {1989},
+  volume  = {43},
+  number  = {5},
+  pages   = {772--777},
+  doi     = {10.1366/0003702894202201}
+}
+
+@book{ramsay2005fda,
+  author    = {Ramsay, James O. and Silverman, Bernard W.},
+  title     = {Functional Data Analysis},
+  edition   = {2nd},
+  publisher = {Springer},
+  address   = {New York, NY, USA},
+  year      = {2005},
+  doi       = {10.1007/b98888}
+}
+
+@article{wang1991standardization,
+  author  = {Wang, Yongdong and Veltkamp, David J. and Kowalski, Bruce R.},
+  title   = {Multivariate Instrument Standardization},
+  journal = {Analytical Chemistry},
+  year    = {1991},
+  volume  = {63},
+  number  = {23},
+  pages   = {2750--2756},
+  doi     = {10.1021/ac00023a016}
+}
+
+
+%% =======================================================================================
+%% GROUP 3 — SAFE. Classifier heads and implementation.
+%% =======================================================================================
+
+@article{barker2003plsda,
+  author  = {Barker, Matthew and Rayens, William},
+  title   = {Partial Least Squares for Discrimination},
+  journal = {Journal of Chemometrics},
+  year    = {2003},
+  volume  = {17},
+  number  = {3},
+  pages   = {166--173},
+  doi     = {10.1002/cem.785}
+}
+
+@article{pedregosa2011sklearn,
+  author  = {Pedregosa, F. and others},
+  title   = {Scikit-learn: Machine Learning in {P}ython},
+  journal = {Journal of Machine Learning Research},
+  year    = {2011},
+  volume  = {12},
+  pages   = {2825--2830}
+}
+
+
+%% =======================================================================================
+%% GROUP 4 — SAFE. Federated learning and distribution shift.
+%% =======================================================================================
+
+@inproceedings{mcmahan2017fedavg,
+  author    = {McMahan, H. Brendan and Moore, Eider and Ramage, Daniel and Hampson, Seth and Ar\c{c}as, Blaise Ag\"{u}era y},
+  title     = {Communication-Efficient Learning of Deep Networks from Decentralized Data},
+  booktitle = {Proc. 20th Int. Conf. Artif. Intell. Statist. (AISTATS)},
+  series    = {PMLR}, volume = {54}, pages = {1273--1282}, year = {2017}
+}
+
+@article{kairouz2021advances,
+  author  = {Kairouz, Peter and McMahan, H. Brendan and Avent, Brendan and others},
+  title   = {Advances and Open Problems in Federated Learning},
+  journal = {Foundations and Trends in Machine Learning},
+  year    = {2021}, volume = {14}, number = {1--2}, pages = {1--210},
+  doi     = {10.1561/2200000083}
+}
+
+@article{morenotorres2012unifying,
+  author  = {Moreno-Torres, Jose G. and Raeder, Troy and Alaiz-Rodr\'{i}guez, Roc\'{i}o and Chawla, Nitesh V. and Herrera, Francisco},
+  title   = {A Unifying View on Dataset Shift in Classification},
+  journal = {Pattern Recognition},
+  year    = {2012}, volume = {45}, number = {1}, pages = {521--530},
+  doi     = {10.1016/j.patcog.2011.06.019}
+}
+
+
+%% =======================================================================================
+%% GROUP 5 — SAFE. LLM-driven feature engineering. The OUTLINE names CAAFE and LLM-FE for
+%%   Introduction paragraph 3; hollmann2023caafe and han2024featllm are those two entries.
+%% =======================================================================================
+
+@inproceedings{hollmann2023caafe,
+  author    = {Hollmann, Noah and M\"{u}ller, Samuel and Hutter, Frank},
+  title     = {Large Language Models for Automated Data Science: Introducing {CAAFE} for Context-Aware Automated Feature Engineering},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2023},
+  volume    = {36},
+  note      = {arXiv:2305.03403}
+}
+
+@inproceedings{han2024featllm,
+  author    = {Han, Sungwon and Yoon, Jinsung and Arik, Sercan O. and Pfister, Tomas},
+  title     = {Large Language Models Can Automatically Engineer Features for Few-Shot Tabular Learning},
+  booktitle = {Proceedings of the 41st International Conference on Machine Learning (ICML)},
+  year      = {2024},
+  note      = {arXiv:2404.09491}
+}
+
+@inproceedings{brown2020fewshot,
+  author    = {Brown, Tom B. and others},
+  title     = {Language Models are Few-Shot Learners},
+  booktitle = {Adv. Neural Inf. Process. Syst. (NeurIPS)}, volume = {33}, year = {2020}
+}
+
+@inproceedings{yang2024optimizers,
+  author    = {Yang, Chengrun and Wang, Xuezhi and Lu, Yifeng and Liu, Hanxiao and Le, Quoc V. and Zhou, Denny and Chen, Xinyun},
+  title     = {Large Language Models as Optimizers},
+  booktitle = {Proc. Int. Conf. Learn. Represent. (ICLR)}, year = {2024}
+}
+
+
+%% =======================================================================================
+%% GROUP 6 — SAFE but probably out of scope for this paper. Active learning and the
+%%   McNemar test. The 2025 paper used McNemar as its significance test; this paper uses
+%%   the paired t-test and Wilcoxon signed-rank instead, so mcnemar1947 is likely unneeded
+%%   and there is NO Wilcoxon entry in this file.
+%% =======================================================================================
+
+@article{mcnemar1947,
+  author  = {McNemar, Quinn},
+  title   = {Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages},
+  journal = {Psychometrika},
+  year    = {1947},
+  volume  = {12},
+  number  = {2},
+  pages   = {153--157},
+  doi     = {10.1007/BF02295996}
+}
+
+@inproceedings{sener2018coreset,
+  author    = {Sener, Ozan and Savarese, Silvio},
+  title     = {Active Learning for Convolutional Neural Networks: A Core-Set Approach},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2018},
+  note      = {arXiv:1708.00489}
+}
+
+@techreport{settles2009active,
+  author      = {Settles, Burr},
+  title       = {Active Learning Literature Survey},
+  institution = {University of Wisconsin--Madison},
+  number      = {Computer Sciences Technical Report 1648},
+  year        = {2009}
+}
+
+
+%% =======================================================================================
+%% GROUP 7 — VERIFY BEFORE CITING. Both are arXiv preprints. new_paper/OUTLINE.md line 79
+%%   explicitly says to verify these before citing. old_paper/paper/literature_cited.md
+%%   marks liang2024sdaap [Impl] (implemented, so it was read) and su2025spectrallm [Cons]
+%%   (considered, NOT read). su2025spectrallm is also recorded there as "accepted, ICLR
+%%   2026", which this entry does not reflect — if it is cited, the venue should be updated.
+%%   su2025spectrallm was present but NEVER CITED in the 2025 submission.
+%% =======================================================================================
+
+@article{liang2024sdaap,
+  author  = {Liang, Jiheng and Xie, Zujie and Yu, Ziru and Yu, Xiangyang},
+  title   = {Enhancing Spectral Knowledge Interrogation: A Reliable Retrieval-Augmented Generative Framework on Large Language Models},
+  journal = {arXiv preprint arXiv:2408.11557},
+  year    = {2024}
+}
+
+@article{su2025spectrallm,
+  author  = {Su, Yunyue and Chen, Jiahui and Jiang, Zao and Zhong, Zhenyi and Wang, Liang and Liu, Qiang and Zhang, Zhaoxiang},
+  title   = {{SpectraLLM}: Uncovering the Ability of {LLMs} for Molecular Structure Elucidation from Multi-Spectral Data},
+  journal = {arXiv preprint arXiv:2508.08441},
+  year    = {2025}
+}
+
+
+%% =======================================================================================
+%% ############### DO NOT USE — TOMATO / PLANT-DISEASE. SCOPE VIOLATION. ###############
+%%
+%%   These five entries are real and complete, but every one of them is a plant / leaf /
+%%   vegetation reference carried over from the 2025 tomato submission. This paper is MILK
+%%   ONLY and must not cite tomato evidence for anything, including interpretability.
+%%   Cite none of them. They are retained only because the merge was specified as verbatim.
+%% =======================================================================================
+
+@article{carter1994ratios,
+  author  = {Carter, Gregory A.},
+  title   = {Ratios of Leaf Reflectances in Narrow Wavebands as Indicators of Plant Stress},
+  journal = {International Journal of Remote Sensing},
+  year    = {1994}, volume = {15}, number = {3}, pages = {697--703},
+  doi     = {10.1080/01431169408954109}
+}
+
+@article{gitelson2003chlorophyll,
+  author  = {Gitelson, Anatoly A. and Gritz, Yuri and Merzlyak, Mark N.},
+  title   = {Relationships Between Leaf Chlorophyll Content and Spectral Reflectance and Algorithms for Non-Destructive Chlorophyll Assessment in Higher Plant Leaves},
+  journal = {Journal of Plant Physiology},
+  year    = {2003}, volume = {160}, number = {3}, pages = {271--282},
+  doi     = {10.1078/0176-1617-00887}
+}
+
+@article{sankaran2010review,
+  author  = {Sankaran, Sindhuja and Mishra, Ashish and Ehsani, Reza and Davis, Cristina},
+  title   = {A Review of Advanced Techniques for Detecting Plant Diseases},
+  journal = {Computers and Electronics in Agriculture},
+  year    = {2010}, volume = {72}, number = {1}, pages = {1--13},
+  doi     = {10.1016/j.compag.2010.02.007}
+}
+
+@article{mahlein2016imaging,
+  author  = {Mahlein, Anne-Katrin},
+  title   = {Plant Disease Detection by Imaging Sensors -- Parallels and Specific Demands for Precision Agriculture and Plant Phenotyping},
+  journal = {Plant Disease},
+  year    = {2016}, volume = {100}, number = {2}, pages = {241--251},
+  doi     = {10.1094/PDIS-03-15-0340-FE}
+}
+
+@article{lowe2017hyperspectral,
+  author  = {Lowe, Amy and Harrison, Nicola and French, Andrew P.},
+  title   = {Hyperspectral Image Analysis Techniques for the Detection and Classification of the Early Onset of Plant Disease and Stress},
+  journal = {Plant Methods},
+  year    = {2017}, volume = {13}, pages = {80},
+  doi     = {10.1186/s13007-017-0233-z}
+}
+
+
+%% =======================================================================================
+%% ################ DO NOT USE — PLACEHOLDER. NOT A REAL CITATION. ################
+%%
+%%   zhou2025priorlab has NO verified authors ("Zhou, J. and others"), NO real venue
+%%   (howpublished = "in-house study"), and carries its own TODO. old_paper's own
+%%   REFERENCES_ADDED.md says it "must be completed with the lab's actual publication
+%%   details before submission" — that never happened. It is ALSO tomato-scoped.
+%%   Two independent reasons not to cite it. Do not attempt to complete it by guessing.
+%% =======================================================================================
+
+% TODO: verify authors, full title, and venue with the lab's actual publication before submission.
+@misc{zhou2025priorlab,
+  author       = {Zhou, J. and others},
+  title        = {Federated {B}-spline Functional Classification of the Tomato {VIS/NIR} Seedling-Disease Dataset},
+  howpublished = {University of Florida, in-house study},
+  year         = {2025}
+}

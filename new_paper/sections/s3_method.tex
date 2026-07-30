@@ -1,0 +1,68 @@
+\section{Method}
+\label{sec:method}
+
+\subsection{The Prompt}
+
+One prompt builds the whole bank. The prompt carries four parts. The task line
+names subclinical mastitis and the somatic cell count threshold. The modality
+line names milk near infrared transmittance over 960 to 1690 nm. The physics
+block lists the absorption bands. The last part names 15 known milk indices that
+a proposal must not repeat. Those 15 indices are the literature index set that
+Table~\ref{tab:leaderboard} scores as a representation. The generator was therefore
+told not to reproduce a comparator it is later measured against. It also asks for
+composite forms over plain two-band ratios.
+
+The physics block reads exactly as follows.
+
+\begin{quote}
+\small
+NIR window absorptions: fat C-H $\sim$1150/1210 nm; protein N-H $\sim$1500 \&
+1020 nm; lactose O-H $\sim$1060 nm; water O-H $\sim$970/1450 nm; free/bound
+water $\sim$1412/1472 nm; scatter/baseline $\sim$1300 nm. Somatic cells have NO
+direct NIR band, so mastitis shows only as subtle composition/scatter shifts
+(elevated chloride \& protein, altered fat-globule scattering, lowered lactose).
+\end{quote}
+
+Section~\ref{sec:controls} audits this block against the emitted bands.
+
+The language model reads no spectra and no labels. It reads the prompt only. The
+bank therefore reads no data.
+
+\subsection{The Grammar}
+
+Let $R_\lambda$ denote the recorded value at wavelength $\lambda$. A proposal is
+a tree over five node types. Ratio returns $R_a/R_b$. Normalized difference
+returns $\mathrm{nd}(a,b)=(R_a-R_b)/(R_a+R_b)$. Continuum depth
+$\mathrm{depth}(c,\mathrm{lo},\mathrm{hi})$ returns the drop at center band $c$
+below the straight line joining shoulders $\mathrm{lo}$ and $\mathrm{hi}$.
+Curvature returns
+$\mathrm{curv}(\mathrm{lo},c,\mathrm{hi})=R_{\mathrm{lo}}-2R_c+R_{\mathrm{hi}}$.
+Combine applies a ratio, a difference, or a normalized difference to two
+sub-programs. The combine ratio divides by the magnitude of the right
+sub-program. Every named wavelength snaps to the nearest of the 256 instrument
+channels.
+
+Three committed programs show the range. The bank holds
+$\mathrm{nd}(1020,1060)$, one operation over the protein and lactose bands. It
+holds $\mathrm{nd}(1412,1472)/\mathrm{curv}(1040,1060,1080)$, four operations
+that read free against bound water over the curvature at lactose. The largest
+program is
+$(R_{1500}/R_{1060})/\mathrm{nd}(1412,1472)$ over
+$\mathrm{curv}(1380,1412,1440)$, which is six operations.
+
+\subsection{Generation and the Bank}
+
+The run queries gpt-oss-120b at temperature 0.8. Six calls request 16 programs
+each, so the run asks for 96. The replies parse to 92 programs, and three
+duplicates drop out. A filter then removes any
+constant column and any column whose value for one row depends on another row.
+Neither filter removes anything on this run. The second filter keeps the
+featurize-then-split protocol sound. The surviving bank holds 89 programs, and
+each program gives one feature column.
+
+Program size counts grammar operations. A continuum depth or a curvature counts
+2, because it reads three bands. A ratio, a normalized difference, and a combine
+each count 1. Across the 89 programs the size runs from 1 to 6, with median 4
+and mean 3.42. Five programs use a single operation, and no program is a plain
+two-band ratio. A preprocessed spectrum instead carries 256 dense channel
+weights.

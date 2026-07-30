@@ -2,9 +2,11 @@
 
 Runs the evolutionary loop with the NaviGator BlackBoxLLM as the mutation/crossover operator,
 then adjudicates every survivor through the novelty gate. Bounded on purpose (small population /
-few generations) to respect the ~$25/key NaviGator budget; the exact query count is printed.
+few generations) to keep wall-clock and rate-limit usage sane; the exact query count is printed.
+(There is NO dollar budget cap -- the "~$25/key" figure this file used to cite was false.)
 
-Run: PYTHONPATH=. .venv-nvflare/Scripts/python.exe scripts/run_discovery_llm.py
+Run: PYTHONPATH=. .venv/bin/python scripts/run_discovery_llm.py [model] [data|curves]
+             [--seed N] [--variant NAME] [--ledger PATH] [--sdaap-avoid RAG.json] [--out PATH]
 Requires a NaviGator key (~/.navigator_key or $NAVIGATOR_API_KEY).
 """
 
@@ -21,11 +23,14 @@ from tomato_fl.discovery.evolve import DiscoveryConfig, evolve
 from tomato_fl.discovery.gate import Candidate, NoveltyGate, provenance_line
 from tomato_fl.discovery.ledger import RunLedger
 from tomato_fl.discovery.llm_operator import LLMOperator
+from tomato_fl import run_io as RIO
+from tomato_fl import llm_budget as LB
 
 
 def main(model: str = None, islands: int = 2, pop: int = 8, generations: int = 3, seed: int = 0,
          max_tokens: int = 2000, timeout: int = 90, data_mode: str = None,
-         ledger_path: str = None, sdaap_avoid: str = None):
+         ledger_path: str = None, sdaap_avoid: str = None,
+         variant: str = None, out_path: str = None):
     dom = TomatoSpectraDomain(clip_saturation=False)
     X, y, groups, meta = dom.load()
     X = np.asarray(X, dtype=float); y = np.asarray(y).astype(int); groups = np.asarray(groups)
@@ -71,16 +76,20 @@ def main(model: str = None, islands: int = 2, pop: int = 8, generations: int = 3
                      "complexity": d.complexity,              # #5 (reported, never a sort key)
                      "grounding": gmap,                       # #6 machine-computed provenance map
                      "provenance": provenance_line(d.describe, gmap)})
-    summary = {"model": llm.model, "llm_query_calls": llm.n_calls, "operator_stats": op.stats,
+    # `seed` and `data_mode` are recorded IN the artifact, not just the filename. R78 collided with
+    # R76 because the two runs differed only in the physics prompt -- an axis absent from both the
+    # tag and the summary, so the surviving file could not even be identified after the fact.
+    summary = {"model": llm.model, "seed": seed, "data_mode": data_mode, "variant": variant,
+               "llm_query_calls": llm.n_calls, "operator_stats": op.stats,
                "ledger": (os.path.abspath(ledger_path) if ledger_path else None),
                "n_discovered": len(disc),
                "n_novel": sum(x["is_novel"] for x in rows),
                "n_promoted": sum(x["promoted"] for x in rows), "rows": rows}
-    tag = str(llm.model).replace("/", "_").replace(":", "_") + (("_" + data_mode) if data_mode else "")
-    out = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "00_eda",
-                                       "discovery_llm_%s.json" % tag))
-    with open(out, "w") as f:
-        json.dump(summary, f, indent=2, default=str)
+    out = RIO.resolve_out("discovery_llm",
+                          RIO.run_tag(model=llm.model, data_mode=data_mode, seed=seed,
+                                      variant=variant),
+                          out_override=out_path)
+    RIO.atomic_write(out, summary, default=str)
 
     print("\nLLM query calls: %d   operator stats (programs from LLM vs grammar fallback): %s" % (
         llm.n_calls, op.stats))
@@ -114,10 +123,14 @@ if __name__ == "__main__":
 
     ledger_path = _flag("--ledger")
     sdaap_avoid = _flag("--sdaap-avoid")
+    _seed = _flag("--seed")                                   # seed was previously unreachable
+    variant = _flag("--variant")                              # name any axis the tag would miss
+    out_path = _flag("--out")
     mode = "curves" if "curves" in args else ("profile" if "data" in args else None)
     m = next((a for a in args if a not in ("data", "curves")), None)
     # reasoning models (gpt-oss) emit separate reasoning tokens, so `content` comes back empty
     # unless max_tokens is large; they are also slower -> bump both.
-    reasoning = bool(m and "oss" in m.lower())
-    main(model=m, max_tokens=6000 if reasoning else 2000, timeout=150 if reasoning else 90,
-         data_mode=mode, ledger_path=ledger_path, sdaap_avoid=sdaap_avoid)
+    reasoning = LB.is_reasoning_model(m)
+    main(model=m, max_tokens=LB.REASONING_MAX_TOKENS if reasoning else 2000, timeout=LB.REASONING_TIMEOUT if reasoning else 90,
+         data_mode=mode, ledger_path=ledger_path, sdaap_avoid=sdaap_avoid,
+         seed=int(_seed) if _seed is not None else 0, variant=variant, out_path=out_path)

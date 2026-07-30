@@ -149,7 +149,7 @@
       "cold_acc": 0.7929,
       "cold_acc_std": 0.0,
       "cold_auc": 0.6829,
-      "cold_auc_std": 0.0,
+      "cold_auc_std": 0.0001,
       "infed_acc": 0.7956,
       "infed_acc_std": 0.0057,
       "infed_auc": 0.6473,
@@ -288,5 +288,6 @@
       "infed_auc_std": 0.0743,
       "sec": 1.5
     }
-  ]
+  ],
+  "n_failed": 0
 }

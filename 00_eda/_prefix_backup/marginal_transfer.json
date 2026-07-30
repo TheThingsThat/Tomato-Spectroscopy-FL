@@ -1,0 +1,359 @@
+{
+  "seed": 0,
+  "source": "mock",
+  "top_k": 15,
+  "base": [
+    "(R531-R570)/(R531+R570)",
+    "R930/R860"
+  ],
+  "n_gatepassing_novels": 43,
+  "n_positive_marginal": 17,
+  "n_positive_and_truncated": 8,
+  "verdict": "REWIRE JUSTIFIED (some complementary novels were truncated by univariate top_k)",
+  "rows": [
+    {
+      "program": "ratio(diff((R970-R930)/(R970+R930), R531/R700), diff(R570/R531, R940/R531))",
+      "univariate_fitness": 0.8968,
+      "univariate_rank": 0,
+      "marginal_over_base": 0.0033,
+      "positive_marginal": true,
+      "truncated_by_top_k": false
+    },
+    {
+      "program": "ratio(diff((R970-R930)/(R970+R930), R531/R700), nd(R930/R700, R700/R930))",
+      "univariate_fitness": 0.8868,
+      "univariate_rank": 1,
+      "marginal_over_base": 0.0022,
+      "positive_marginal": true,
+      "truncated_by_top_k": false
+    },
+    {
+      "program": "diff(R570/R531, ratio(R940/R531, R705/R900))",
+      "univariate_fitness": 0.8813,
+      "univariate_rank": 2,
+      "marginal_over_base": 0.0002,
+      "positive_marginal": true,
+      "truncated_by_top_k": false
+    },
+    {
+      "program": "ratio(diff((R970-R930)/(R970+R930), (R531-R700)/(R531+R700)), diff(R570/R531, R940/R531))",
+      "univariate_fitness": 0.8794,
+      "univariate_rank": 3,
+      "marginal_over_base": 0.0043,
+      "positive_marginal": true,
+      "truncated_by_top_k": false
+    },
+    {
+      "program": "nd(nd(R930/R700, (R700-R930)/(R700+R930)), diff((R970-R930)/(R970+R930), R531/R700))",
+      "univariate_fitness": 0.8736,
+      "univariate_rank": 4,
+      "marginal_over_base": -0.0033,
+      "positive_marginal": false,
+      "truncated_by_top_k": false
+    },
+    {
+      "program": "diff(R570/R531, R940/R531)",
+      "univariate_fitness": 0.868,
+      "univariate_rank": 5,
+      "marginal_over_base": -0.0069,
+      "positive_marginal": false,
+      "truncated_by_top_k": false
+    },
+    {
+      "program": "diff((R970-R930)/(R970+R930), R531/R700)",
+      "univariate_fitness": 0.8669,
+      "univariate_rank": 6,
+      "marginal_over_base": 0.0037,
+      "positive_marginal": true,
+      "truncated_by_top_k": false
+    },
+    {
+      "program": "diff(R970/R930, R531/R700)",
+      "univariate_fitness": 0.8647,
+      "univariate_rank": 7,
+      "marginal_over_base": 0.0048,
+      "positive_marginal": true,
+      "truncated_by_top_k": false
+    },
+    {
+      "program": "ratio(R970/R930, R531/R700)",
+      "univariate_fitness": 0.8592,
+      "univariate_rank": 8,
+      "marginal_over_base": 0.003,
+      "positive_marginal": true,
+      "truncated_by_top_k": false
+    },
+    {
+      "program": "diff((R970-R930)/(R970+R930), (R531-R700)/(R531+R700))",
+      "univariate_fitness": 0.8591,
+      "univariate_rank": 9,
+      "marginal_over_base": 0.0037,
+      "positive_marginal": true,
+      "truncated_by_top_k": false
+    },
+    {
+      "program": "diff(R570/R531, (R940-R531)/(R940+R531))",
+      "univariate_fitness": 0.8533,
+      "univariate_rank": 10,
+      "marginal_over_base": -0.0074,
+      "positive_marginal": false,
+      "truncated_by_top_k": false
+    },
+    {
+      "program": "nd(diff((R970-R930)/(R970+R930), (R531-R700)/(R531+R700)), diff((R970-R930)/(R970+R930), R531/R700))",
+      "univariate_fitness": 0.8528,
+      "univariate_rank": 11,
+      "marginal_over_base": 0.0022,
+      "positive_marginal": true,
+      "truncated_by_top_k": false
+    },
+    {
+      "program": "diff(R900/R700, R700/R930)",
+      "univariate_fitness": 0.8507,
+      "univariate_rank": 12,
+      "marginal_over_base": -0.0023,
+      "positive_marginal": false,
+      "truncated_by_top_k": false
+    },
+    {
+      "program": "nd(nd(R930/R700, R700/R930), diff(R900/R700, R700/R930))",
+      "univariate_fitness": 0.8505,
+      "univariate_rank": 13,
+      "marginal_over_base": -0.003,
+      "positive_marginal": false,
+      "truncated_by_top_k": false
+    },
+    {
+      "program": "ratio(diff((R970-R930)/(R970+R930), R531/R700), R690/R940)",
+      "univariate_fitness": 0.8494,
+      "univariate_rank": 14,
+      "marginal_over_base": -0.0047,
+      "positive_marginal": false,
+      "truncated_by_top_k": false
+    },
+    {
+      "program": "nd(R930/R700, diff(R700/R930, R950/R930))",
+      "univariate_fitness": 0.8475,
+      "univariate_rank": 15,
+      "marginal_over_base": -0.008,
+      "positive_marginal": false,
+      "truncated_by_top_k": true
+    },
+    {
+      "program": "nd(R930/R700, (R700-R930)/(R700+R930))",
+      "univariate_fitness": 0.8474,
+      "univariate_rank": 16,
+      "marginal_over_base": -0.0075,
+      "positive_marginal": false,
+      "truncated_by_top_k": true
+    },
+    {
+      "program": "ratio(R950/R700, R700/R930)",
+      "univariate_fitness": 0.8458,
+      "univariate_rank": 17,
+      "marginal_over_base": -0.0088,
+      "positive_marginal": false,
+      "truncated_by_top_k": true
+    },
+    {
+      "program": "nd((R570-R531)/(R570+R531), R940/R531)",
+      "univariate_fitness": 0.8434,
+      "univariate_rank": 18,
+      "marginal_over_base": -0.0044,
+      "positive_marginal": false,
+      "truncated_by_top_k": true
+    },
+    {
+      "program": "nd(ratio(R930/R970, (R950-R705)/(R950+R705)), (R690-R940)/(R690+R940))",
+      "univariate_fitness": 0.8426,
+      "univariate_rank": 19,
+      "marginal_over_base": -0.0083,
+      "positive_marginal": false,
+      "truncated_by_top_k": true
+    },
+    {
+      "program": "diff(R900/R700, (R700-R930)/(R700+R930))",
+      "univariate_fitness": 0.8384,
+      "univariate_rank": 20,
+      "marginal_over_base": -0.0006,
+      "positive_marginal": false,
+      "truncated_by_top_k": true
+    },
+    {
+      "program": "diff(nd((R570-R531)/(R570+R531), R950/R720), (R970-R531)/(R970+R531))",
+      "univariate_fitness": 0.8362,
+      "univariate_rank": 21,
+      "marginal_over_base": -0.0042,
+      "positive_marginal": false,
+      "truncated_by_top_k": true
+    },
+    {
+      "program": "diff(nd((R570-R531)/(R570+R531), R950/R720), R970/R531)",
+      "univariate_fitness": 0.8352,
+      "univariate_rank": 22,
+      "marginal_over_base": -0.0057,
+      "positive_marginal": false,
+      "truncated_by_top_k": true
+    },
+    {
+      "program": "ratio(R930/R970, (R950-R705)/(R950+R705))",
+      "univariate_fitness": 0.835,
+      "univariate_rank": 23,
+      "marginal_over_base": 0.0004,
+      "positive_marginal": true,
+      "truncated_by_top_k": true
+    },
+    {
+      "program": "diff(ratio((R570-R531)/(R570+R531), (R800-R531)/(R800+R531)), R970/R531)",
+      "univariate_fitness": 0.8341,
+      "univariate_rank": 24,
+      "marginal_over_base": 0.0006,
+      "positive_marginal": true,
+      "truncated_by_top_k": true
+    },
+    {
+      "program": "nd(ratio(R900/R570, R690/R550), (R700-R900)/(R700+R900))",
+      "univariate_fitness": 0.8275,
+      "univariate_rank": 25,
+      "marginal_over_base": 0.0008,
+      "positive_marginal": true,
+      "truncated_by_top_k": true
+    },
+    {
+      "program": "ratio(R970/R930, R570/R700)",
+      "univariate_fitness": 0.8256,
+      "univariate_rank": 26,
+      "marginal_over_base": 0.0033,
+      "positive_marginal": true,
+      "truncated_by_top_k": true
+    },
+    {
+      "program": "diff(R930/R570, (R700-R900)/(R700+R900))",
+      "univariate_fitness": 0.8222,
+      "univariate_rank": 27,
+      "marginal_over_base": 0.001,
+      "positive_marginal": true,
+      "truncated_by_top_k": true
+    },
+    {
+      "program": "nd(R700/R940, (R720-R970)/(R720+R970))",
+      "univariate_fitness": 0.821,
+      "univariate_rank": 28,
+      "marginal_over_base": -0.0118,
+      "positive_marginal": false,
+      "truncated_by_top_k": true
+    },
+    {
+      "program": "diff(ratio((R700-R940)/(R700+R940), (R720-R970)/(R720+R970)), ratio(R930/R550, R720/R750))",
+      "univariate_fitness": 0.8188,
+      "univariate_rank": 29,
+      "marginal_over_base": -0.0231,
+      "positive_marginal": false,
+      "truncated_by_top_k": true
+    },
+    {
+      "program": "diff((R570-R531)/(R570+R531), R940/R531)",
+      "univariate_fitness": 0.8187,
+      "univariate_rank": 30,
+      "marginal_over_base": -0.0076,
+      "positive_marginal": false,
+      "truncated_by_top_k": true
+    },
+    {
+      "program": "ratio(ratio(R900/R570, (R700-R900)/(R700+R900)), (R690-R940)/(R690+R940))",
+      "univariate_fitness": 0.817,
+      "univariate_rank": 31,
+      "marginal_over_base": 0.0016,
+      "positive_marginal": true,
+      "truncated_by_top_k": true
+    },
+    {
+      "program": "nd(R930/R700, R670/R930)",
+      "univariate_fitness": 0.8157,
+      "univariate_rank": 32,
+      "marginal_over_base": -0.0125,
+      "positive_marginal": false,
+      "truncated_by_top_k": true
+    },
+    {
+      "program": "nd(R570/R531, (R570-R531)/(R570+R531))",
+      "univariate_fitness": 0.808,
+      "univariate_rank": 33,
+      "marginal_over_base": -0.008,
+      "positive_marginal": false,
+      "truncated_by_top_k": true
+    },
+    {
+      "program": "ratio(diff((R970-R930)/(R970+R930), R531/R700), R720/R940)",
+      "univariate_fitness": 0.8045,
+      "univariate_rank": 34,
+      "marginal_over_base": -0.019,
+      "positive_marginal": false,
+      "truncated_by_top_k": true
+    },
+    {
+      "program": "diff(nd(R930/R700, R700/R930), nd(ratio(R900/R570, R690/R550), (R700-R900)/(R700+R900)))",
+      "univariate_fitness": 0.8025,
+      "univariate_rank": 35,
+      "marginal_over_base": 0.0012,
+      "positive_marginal": true,
+      "truncated_by_top_k": true
+    },
+    {
+      "program": "ratio((R700-R940)/(R700+R940), (R720-R970)/(R720+R970))",
+      "univariate_fitness": 0.7997,
+      "univariate_rank": 36,
+      "marginal_over_base": -0.0246,
+      "positive_marginal": false,
+      "truncated_by_top_k": true
+    },
+    {
+      "program": "ratio(R900/R570, (R700-R900)/(R700+R900))",
+      "univariate_fitness": 0.7991,
+      "univariate_rank": 37,
+      "marginal_over_base": -0.002,
+      "positive_marginal": false,
+      "truncated_by_top_k": true
+    },
+    {
+      "program": "nd(R900/R570, (R700-R900)/(R700+R900))",
+      "univariate_fitness": 0.7991,
+      "univariate_rank": 38,
+      "marginal_over_base": -0.0009,
+      "positive_marginal": false,
+      "truncated_by_top_k": true
+    },
+    {
+      "program": "diff(R930/R970, (R930-R970)/(R930+R970))",
+      "univariate_fitness": 0.7983,
+      "univariate_rank": 39,
+      "marginal_over_base": -0.0009,
+      "positive_marginal": false,
+      "truncated_by_top_k": true
+    },
+    {
+      "program": "diff(nd(R970/R930, R531/R970), R531/R700)",
+      "univariate_fitness": 0.797,
+      "univariate_rank": 40,
+      "marginal_over_base": 0.0012,
+      "positive_marginal": true,
+      "truncated_by_top_k": true
+    },
+    {
+      "program": "ratio(R900/R570, R700/R900)",
+      "univariate_fitness": 0.7919,
+      "univariate_rank": 41,
+      "marginal_over_base": -0.0019,
+      "positive_marginal": false,
+      "truncated_by_top_k": true
+    },
+    {
+      "program": "nd(ratio(R900/R570, R690/R550), (R720-R900)/(R720+R900))",
+      "univariate_fitness": 0.7893,
+      "univariate_rank": 42,
+      "marginal_over_base": -0.0085,
+      "positive_marginal": false,
+      "truncated_by_top_k": true
+    }
+  ]
+}

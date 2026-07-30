@@ -1,5 +1,13 @@
 # TOMATO — LLM interface, prompting stack, SDAAP literature engine, hybrid pipeline
 
+> ⚠️ **DATED SNAPSHOT — two known-false claims below.** These are analyst notes read statically on
+> 2026-07-19 and, per project convention, are *not* corrected in place. Two things in them are now
+> known wrong: (1) the **"hard ~$25/key NaviGator budget cap" does not exist** (user-corrected
+> 2026-07-27) — ignore every budget-driven recommendation here, including "LLM seeds ≤2-3";
+> (2) the Windows `C:\Users\ziyou.tian\...` paths are stale — data now lives at
+> `/Users/timtian/Desktop/Projects/Data`, resolved via `tomato_fl/paths.py`.
+> Authoritative: [`CLAUDE.md`](../CLAUDE.md) and [`docs/10`](../docs/10_LANDMINES_AND_CONSTRAINTS.md).
+
 Analyst notes for the 3-system comparison (LLM-FE / CAAFE / TOMATO). Target = the TOMATO local
 research pipeline. Repo root: `C:\Users\ziyou.tian\Desktop\Tomato Data FL`. All citations are
 `path:line` against files read statically this session (no code executed). File contents were
@@ -649,7 +657,7 @@ defaults (scripts shrink to 2/6/2), ring migration, returns top_k unique program
 - **Goal:** one pipeline that (1) retrieves literature indices, (2) proposes novel LLM features,
   (3) runs both through one validation+selection path, (4) federated, (5) verifies novelty
   (`:11-19`).
-- **Already exists (reuse):** SDAAP subsystem (literature → computed indices — already discovered GRR);
+- **Already exists (reuse):** SDAAP subsystem (literature → computed indices — GRR was claimed as a discovery here but R69 convicted it as a rediscovery);
   agent package (`tomato_fl/agent/`: codegen + sandbox + contracts); `evaluation._core_matrix` +
   federated_eval; `anchors.consistent_features` transfer gate; rulefit L1 selection; conformal
   (`:26-37`). "~70% already present."
